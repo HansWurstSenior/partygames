@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.8.11",
+    "changes": {
+      "de": [
+        "Kniffeln (Spiel einrichten): Hinweistexte unter den Optionen auf das Wesentliche gekürzt und den letzten Absatz entfernt (Details stehen weiterhin in den Spielregeln)."
+      ],
+      "en": [
+        "Yahtzee (Setup): condensed the option hints to the essentials and removed the final paragraph (full details remain in the rules)."
+      ]
+    }
+  },
+  {
     "version": "6.8.10",
     "changes": {
       "de": [
