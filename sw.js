@@ -1,5 +1,6 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+  {"version": "6.8.13", "changes": {"de": ["Service Worker: Optionale Dateien parallel laden und bei Cache-Lesefehlern auf das Netzwerk ausweichen."], "en": ["Service worker: Load optional files concurrently and fall back to the network when cache reads fail."]}},
   {
     "version": "6.8.12",
     "changes": {
@@ -1211,11 +1212,11 @@ async function installRelease() {
         const cache = await caches.open(CACHE);
         await cache.put(ENTRY, response);
         // Optional assets must not prevent installing the validated application shell.
-        await Promise.allSettled(SHELL.slice(1).map(async path => {
+        const optionalAssets = SHELL.slice(1).map(async path => {
             const asset = await releaseFetch(path, 5000);
             await cache.put(new URL(path, BASE).href, asset);
-        }));
-        await Promise.allSettled([refreshTerms(5000)]);
+        });
+        await Promise.allSettled([...optionalAssets, refreshTerms(5000)]);
     } catch (error) {
         try { await notifyInstallationError(error); } catch (notificationError) {
             console.warn('Installation error notification failed:', notificationError);
@@ -1228,7 +1229,11 @@ async function installRelease() {
 // Keep this parser aligned with the app; the release check compares both copies.
 const EXTRA_MAX_CHARS=200000,EXTRA_MAX_CATS=30,EXTRA_MAX_TERMS=2000,EXTRA_TERM_MAX=40;
 const BAD_KEYS=new Set(['__proto__','constructor','prototype','Alle Kategorien']);
-function cleanTerm(v){return typeof v==='string'&&v.trim().length>=1&&v.trim().length<=EXTRA_TERM_MAX&&!/[\u0000-\u001f\u007f<>|]/.test(v)?v.trim().replace(/\s+/g,' '):''}
+function cleanTerm(value) {
+ if(typeof value!=='string'||/[\u0000-\u001f\u007f<>|]/.test(value))return '';
+ const trimmed=value.trim();
+ return trimmed.length>0&&trimmed.length<=EXTRA_TERM_MAX?trimmed.replace(/\s+/g,' '):'';
+}
 function parseExtra(text){
  if(typeof text!=='string'||text.length>EXTRA_MAX_CHARS)throw new Error('size');
  let data;try{data=JSON.parse(text)}catch(_){throw new Error('json')}
@@ -1311,35 +1316,43 @@ async function activateRelease() {
         .map(key => caches.delete(key)));
 }
 
+async function readShellCache(key) {
+    let cache;
+    try {
+        cache = await caches.open(CACHE);
+        return { cache, saved: await cache.match(key) };
+    } catch (error) {
+        console.warn('Shell cache could not be read:', error);
+        return { cache, saved: undefined };
+    }
+}
+
+async function storeShellResponse(cache, key, response) {
+    if (!cache || !response.ok) return;
+    try { await cache.put(key, response.clone()); }
+    catch (error) { console.warn('Shell response could not be cached:', error); }
+}
+
 async function cachedAsset(request) {
-    const cache = await caches.open(CACHE);
-    const saved = await cache.match(request);
+    const { cache, saved } = await readShellCache(request);
     if (saved) return saved;
     const response = await fetch(request);
-    if (response.ok) {
-        try { await cache.put(request, response.clone()); } catch (error) {
-            console.warn('Optional asset could not be cached:', error);
-        }
-    }
+    await storeShellResponse(cache, request, response);
     return response;
 }
 
 async function applicationNavigation(request, forceRefresh) {
-    const cache = await caches.open(CACHE);
-    const saved = await cache.match(ENTRY);
+    const { cache, saved } = await readShellCache(ENTRY);
     if (saved && !forceRefresh) return saved;
     try {
         const response = forceRefresh
             ? await releaseFetch('./index.html', 20000)
             : await fetch(request);
+        if (!response.ok) return saved || response;
         const sameRelease = applicationVersion(await response.clone().text()) === RELEASE.version;
-        // A manual refresh must not silently mix a new HTML release with the old shell.
-        if (!sameRelease && saved) return saved;
-        if (sameRelease && response.ok) {
-            try { await cache.put(ENTRY, response.clone()); } catch (error) {
-                console.warn('Application refresh could not be cached:', error);
-            }
-        }
+        // Never replace the cached shell with HTML from another release.
+        if (!sameRelease) return saved || response;
+        await storeShellResponse(cache, ENTRY, response);
         return response;
     } catch (error) {
         if (saved) return saved;
