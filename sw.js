@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.8.10",
+    "changes": {
+      "de": [
+        "Hauptmenü: Auswahlbuttons bei Schwimmen und Kniffeln vereinheitlicht („Auf einem Gerät“ mit einheitlichem Untertitel sowie „Online mit Freunden“ mit weißem Weltkugel-Piktogramm)."
+      ],
+      "en": [
+        "Main menu: unified mode buttons for Thirty-One and Yahtzee (“On one device” with shared subtitle and “Online with friends” with white globe icon)."
+      ]
+    }
+  },
+  {
     "version": "6.8.9",
     "changes": {
       "de": [
