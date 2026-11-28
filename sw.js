@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.8.9",
+    "changes": {
+      "de": [
+        "Schwimmen: Schriftart, Schriftgrößen und Beschriftungen (Name & Zugangscode) an Kniffeln angeglichen sowie den Hinweistext zwischen Name und Zugangscode im Online-Menü entfernt."
+      ],
+      "en": [
+        "Thirty-One: aligned font family, sizes, and field labels (Name & Access code) with Yahtzee and removed the helper text between Name and Access code in the online menu."
+      ]
+    }
+  },
+  {
     "version": "6.8.8",
     "changes": {
       "de": [
