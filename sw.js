@@ -1,6 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.8.12",
+    "changes": {
+      "de": [
+        "Kopfzeilen aller Spiele: „Spielregeln“ und „Zum Menü“ bleiben nun bei jedem Spiel rechts neben dem Titel in einer Zeile.",
+        "Kompaktere Buttons und Abstände in den Spielmenüs, um das Scrollen nach unten deutlich zu reduzieren."
+      ],
+      "en": [
+        "Game headers: “Rules” and “Main menu” now stay on a single row to the right of the title across all games.",
+        "Slightly scaled down buttons and spacing in game menus to reduce downward scrolling."
+      ]
+    }
+  },
+  {
     "version": "6.8.11",
     "changes": {
       "de": [
