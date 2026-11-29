@@ -1,5 +1,6 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+  {"version": "7.1.0", "changes": {"de": ["Pokern (Texas Hold’em): Neuer Offline-Modus „Auf einem Gerät“ für 2–8 Spieler – Spieler 1 ist ein Mensch, alle weiteren Plätze stehen automatisch auf KI (ohne Geräteweitergabe).", "Spieleranzahl (2–8), Blinds, Startchips und Blind-Erhöhung direkt in der lokalen Poker-Lobby wählbar."], "en": ["Poker (Texas Hold’em): New offline mode “On one device” for 2–8 players — Player 1 is human, all remaining seats are automatically AI (no device passing).", "Player count (2–8), blinds, starting chips, and blind escalation selectable directly in the local Poker lobby."]}},
   {"version": "7.0.6", "changes": {"de": ["Kniffeln: Gäste nehmen nach einem kurzen Verbindungsabbruch denselben Sitz und Spielstand wieder auf."], "en": ["Yahtzee: Guests resume the same seat and game state after a short connection loss."]}},
   {"version": "7.0.5", "changes": {"de": ["Pokern: Unterbrochene Gastverbindungen können innerhalb von 45 Sekunden denselben Sitz wiederaufnehmen. Enthält die All-in-, PIN- und Pot-Korrekturen."], "en": ["Poker: Guests can reclaim their seat within 45 seconds after a connection loss. Includes all-in, PIN, and pot fixes."]}},
   {
