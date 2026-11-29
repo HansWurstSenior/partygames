@@ -1,5 +1,36 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+  {"version": "7.0.6", "changes": {"de": ["Kniffeln: Gäste nehmen nach einem kurzen Verbindungsabbruch denselben Sitz und Spielstand wieder auf."], "en": ["Yahtzee: Guests resume the same seat and game state after a short connection loss."]}},
+  {"version": "7.0.5", "changes": {"de": ["Pokern: Unterbrochene Gastverbindungen können innerhalb von 45 Sekunden denselben Sitz wiederaufnehmen. Enthält die All-in-, PIN- und Pot-Korrekturen."], "en": ["Poker: Guests can reclaim their seat within 45 seconds after a connection loss. Includes all-in, PIN, and pot fixes."]}},
+  {
+    "version": "7.0.2",
+    "changes": {
+      "de": [
+        "Pokern (Online): Sitzplatz-Indizes bleiben stabil, wenn ein Gast den Tisch während einer Partie verlässt; laufende Hände und Showdowns werden sauber fortgesetzt.",
+        "Pokern: Englische Bildkarten-Indizes (J/Q statt B/D), 8 eindeutige Spielerfarben am Tisch sowie einheitliche Zugangscode-/Netzwerkdiagnose-Zeile wie in Schwimmen und Kniffeln.",
+        "Manifest und README auf acht Partyspiele inklusive Pokern (Texas Hold’em) aktualisiert."
+      ],
+      "en": [
+        "Poker (Online): seat indices remain stable when a guest leaves mid-game; active hands and showdowns continue cleanly.",
+        "Poker: English court card indices (J/Q instead of B/D), 8 distinct table player colors, and unified access code / network diagnostics row matching Thirty-One and Yahtzee.",
+        "Updated manifest and README to eight party games including Poker (Texas Hold’em)."
+      ]
+    }
+  },
+  {"version": "7.0.1", "changes": {"de": ["Pokern: Handvorschau wiederverwenden, ungültige Setzbeträge abweisen und das Board nach den Blinds bei bereits ausgeglichenem All-in direkt aufdecken."], "en": ["Poker: Reuse hand previews, reject invalid bet amounts, and run out the board after the blinds when all-in bets are already matched."]}},
+  {
+    "version": "7.0.0",
+    "changes": {
+      "de": [
+        "Neues achtes Spiel: Pokern (Texas Hold’em No-Limit) im Online-Modus für 2–8 Spieler mit Blinds, Side-Pots, Split-Pot und vollständiger Handbewertung.",
+        "Kartengrafik aus Schwimmen auf das vollständige 52er-Blatt (2 bis Ass) erweitert."
+      ],
+      "en": [
+        "New 8th game: Poker (Texas Hold’em No-Limit) in online mode for 2–8 players with blinds, side pots, split pot, and full hand evaluation.",
+        "Extended the card graphics from Thirty-One to the full 52-card deck (2 through Ace)."
+      ]
+    }
+  },
   {
     "version": "6.9.5",
     "changes": {

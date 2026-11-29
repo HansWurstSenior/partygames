@@ -38,6 +38,10 @@ Der Würfelklassiker für 1–8 Spieler mit vollständigem Wertungsblock, 63er-B
 
 Das Würfel- und Bluffspiel (Liar's Dice) für 2–6 Spieler mit farbigen Würfeln, geheimer Würfelansicht, steigenden Geboten auf die Gesamtzahl aller Würfel am Tisch sowie den Ansagen *Dudo!* (Anzweifeln) und optional *Calza!* (Genau) und der Sonderrunde *Palifico*.
 
+### Pokern / Texas Hold’em
+
+Die No-Limit-Variante von Texas Hold’em im Online-Modus für 2–8 Spieler auf eigenen Geräten. Mit rotierendem Dealer-Button, Small und Big Blind (inklusive Heads-Up-Regel), optionaler Blind-Erhöhung, Setzrunden von Pre-Flop bis River, automatischer Berechnung von Nebenpots (*Side Pots*), Pot-Teilung (*Split Pot*) und vollständiger 7-aus-5-Handbewertung.
+
 ## Gemeinsam spielen
 
 - Spielregeln sind direkt in der Anwendung nachlesbar.
