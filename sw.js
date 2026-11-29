@@ -1,5 +1,18 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+  {
+    "version": "6.9.0",
+    "changes": {
+      "de": [
+        "Hauptmenü auf das Meiern-Design vereinheitlicht: einheitliche Schriftart, Formatierung und einzeilige Spielbeschreibungen für alle sieben Spiele.",
+        "Schwimmen & Kniffeln: Online-Buttons auf identische Größe gebracht und redundanten Hinweis „Internet erforderlich“ entfernt."
+      ],
+      "en": [
+        "Unified the main menu to match Mia’s design: consistent typography, layout, and one-line descriptions across all seven games.",
+        "Thirty-One & Yahtzee: matched online button sizing and removed the redundant “internet required” note."
+      ]
+    }
+  },
   {"version": "6.8.13", "changes": {"de": ["Service Worker: Optionale Dateien parallel laden und bei Cache-Lesefehlern auf das Netzwerk ausweichen."], "en": ["Service worker: Load optional files concurrently and fall back to the network when cache reads fail."]}},
   {
     "version": "6.8.12",
