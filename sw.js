@@ -1,6 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.9.2",
+    "changes": {
+      "de": [
+        "Online-Modi (Schwimmen & Kniffeln): Zugangscode-Feld verkürzt und „Netzwerkdiagnose“ daneben platziert.",
+        "Online-Modi (Schwimmen & Kniffeln): Zufallsnamen entfernt, Name als Pflichtfeld gesetzt und gespeicherte Namen beibehalten."
+      ],
+      "en": [
+        "Online modes (Thirty-One & Yahtzee): shortened access code field and placed “Network diagnostics” next to it.",
+        "Online modes (Thirty-One & Yahtzee): removed random names, made name required, and kept saved names."
+      ]
+    }
+  },
+  {
     "version": "6.9.1",
     "changes": {
       "de": [
