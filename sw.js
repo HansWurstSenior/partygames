@@ -1,6 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.9.3",
+    "changes": {
+      "de": [
+        "Kniffeln (Online): Hinweis „Bitte zuerst deinen Namen eingeben.“ wird nun ebenfalls direkt im Online-Menü angezeigt.",
+        "Online-Modi: Beispielname im Namensfeld entfernt."
+      ],
+      "en": [
+        "Yahtzee (Online): now also displays the “Please enter your name first.” notice directly in the online menu.",
+        "Online modes: removed example placeholder from the name input."
+      ]
+    }
+  },
+  {
     "version": "6.9.2",
     "changes": {
       "de": [
