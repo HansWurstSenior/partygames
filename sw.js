@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.9.1",
+    "changes": {
+      "de": [
+        "Schwimmen: Handy-Piktogramm im Menü durch eine Spielkarte ersetzt."
+      ],
+      "en": [
+        "Thirty-One: replaced the phone menu icon with a playing card."
+      ]
+    }
+  },
+  {
     "version": "6.9.0",
     "changes": {
       "de": [
