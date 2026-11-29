@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.9.5",
+    "changes": {
+      "de": [
+        "Dark Mode: Schriften in den Spiel- und Aktionsbuttons aller Spiele im Hauptmenü deutlich lesbar gemacht."
+      ],
+      "en": [
+        "Dark mode: made text on game and action buttons across all games in the main menu clearly visible."
+      ]
+    }
+  },
+  {
     "version": "6.9.4",
     "changes": {
       "de": [
