@@ -1,6 +1,17 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "6.9.4",
+    "changes": {
+      "de": [
+        "Kniffeln (Online): Hinweis „Bitte zuerst deinen Namen eingeben.“ direkt über dem Namensfeld wie bei Schwimmen platziert."
+      ],
+      "en": [
+        "Yahtzee (Online): placed the “Please enter your name first.” notice directly above the name field like in Thirty-One."
+      ]
+    }
+  },
+  {
     "version": "6.9.3",
     "changes": {
       "de": [
