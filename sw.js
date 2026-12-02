@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.3.1",
+    "changes": {
+      "de": [
+        "Saubere Release-Version 7.3.1 für das Update-Modul bereitgestellt (nach 7.3.0-Plattdeutsch-Integration)."
+      ],
+      "en": [
+        "Published clean release version 7.3.1 for the update module (following the 7.3.0 Low German release)."
+      ],
+      "pd": [
+        "Saubere Release-Version 7.3.1 för dat Update-Modul klor maakt (na de 7.3.0-Plattdüütsch-Version)."
+      ]
+    }
+  },
+  {
     "version": "7.3.0",
     "changes": {
       "de": [
