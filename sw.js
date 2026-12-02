@@ -1,26 +1,332 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
-  {"version": "7.2.7", "changes": {"de": ["Doppelten HTML-Block mit Spielregeln, Changelog und Netzwerkdiagnose entfernt.", "Unmaskierte </script>-Zeichenfolge im Changelog-Skript maskiert und fehlendes schließendes Skript-Tag ergänzt."], "en": ["Removed a duplicated HTML block containing game rules, changelog, and network diagnostics.", "Escaped an unescaped </script> sequence in the changelog script and restored the missing closing script tag."]}},
-  {"version": "7.2.7", "changes": {"de": ["Verbliebene rohe </script>-Zeichenfolgen in Skript-Strings maskiert, sodass release_check.py ohne Fehler durchläuft."], "en": ["Escaped remaining raw </script> sequences in script strings so release_check.py passes with zero errors."]}},
-  {"version": "7.2.5", "changes": {"de": ["Überschüssige </script>-Tags in index.html entfernt, sodass Öffnungs- und Schließ-Tags exakt ausgeglichen sind."], "en": ["Removed extra </script> tags in index.html so opening and closing script tags match 1:1."]}},
-  {"version": "7.2.4", "changes": {"de": ["Vorzeitiges Schließen des HTML-Parsers durch </script> in Vorlagen-Texten entschärft und release_check.py ergänzt."], "en": ["Escaped </script> in templates to avoid premature HTML parser closing and added release_check.py."]}},
-  {"version": "7.2.3", "changes": {"de": ["Versehentlich doppelt angehängte Modul-/Skriptblöcke am Ende von index.html entfernt (~1,09 MB gespart) und alle Skripte geprüft."], "en": ["Removed accidentally duplicated module/script blocks at the end of index.html (~1.09 MB saved) and verified all scripts."]}},
-  {"version": "7.2.2", "changes": {"de": ["Kniffeln und Pokern: Die doppelte gelbe Infozeile unter „Online mit Freunden“ wurde entfernt."], "en": ["Yahtzee and Poker: Removed the duplicate yellow status line under “Online with friends”."]}},
-  {"version": "7.2.1", "changes": {"de": ["Schwimmen, Kniffeln und Pokern: „Räume (1–4)“ und „Code eingeben“ bleiben einzeilig ohne Umbruch.", "Schwimmen: Die Infozeile „0 von 4 Räumen aktiv.“ unter „Online mit Freunden“ wird jetzt ebenfalls angezeigt und aktualisiert."], "en": ["Thirty-One, Yahtzee, and Poker: “Rooms (1–4)” and “Enter code” stay on a single line without wrapping.", "Thirty-One: Added and updated the “0 of 4 rooms active.” summary line under “Online with friends”."]}},
-  {"version": "7.2.0", "changes": {"de": ["Schwimmen: Raumzeilen und Statusmeldungen in der Online-Lobby („Raum 1“, „Kein aktiver Raum gefunden“, „Spieler · Beitreten“) an Kniffeln und Pokern angeglichen.", "Pokern (Online): Gemeinsamen PeerJS-/ICE-/Diagnose-Stack sowie Transport-Watchdog (watchTransportFailure) konsolidiert, sodass alle drei Online-Spiele denselben Netzwerkpfad nutzen."], "en": ["Thirty-One: Aligned room rows and status labels in the online lobby (“Room 1”, “No active room found”, “players · Join”) with Yahtzee and Poker.", "Poker (Online): Consolidated shared PeerJS/ICE/diagnostics stack and transport watchdog (watchTransportFailure) so all three online games share the same network path."]}},
-  {"version": "7.1.10", "changes": {"de": ["Pokern (Online): Siegesanimation beim Spielende auch auf dem Host bei Gast-Aktionen ausgelöst und das Tisch-Journal beim Verlassen/Zurücksetzen sauber geleert."], "en": ["Poker (Online): Triggered game-over celebration on the host after guest actions too and cleared the table log cleanly on reset."]}},
-  {"version": "7.1.9", "changes": {"de": ["Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode“ erscheinen erst dann, wenn man komplett ausgeschieden ist und nur noch KI-Gegner im Rennen sind – nicht schon beim einfachen Folden in einer Hand."], "en": ["Poker (AI duel): Show Rematch, Abort, and Auto-Mode buttons only once the human player is completely eliminated and AI opponents remain in the match — not on a single-hand fold."]}},
-  {"version": "7.1.8", "changes": {"de": ["Schwimmen: Im Button „Auf einem Gerät“ wird wieder das Kartensymbol statt des Chip-Stapels angezeigt.", "Pokern: Im Button „Auf einem Gerät“ wird nun der Chip-Stapel statt des Kartensymbols angezeigt."], "en": ["Thirty-One: Restored the playing card icon on the “On one device” button instead of the chip stack.", "Poker: Displayed the poker chip stack on the “On one device” button instead of the playing card."]}},
-  {"version": "7.1.7", "changes": {"de": ["Pokern: Auch im Menü-Button „Auf einem Gerät“ wird nun der gestapelte Pokerchip statt des alten Kartensymbols angezeigt."], "en": ["Poker: Also updated the “On one device” menu button icon from a playing card to a stacked poker chip."]}},
-  {"version": "7.1.6", "changes": {"de": ["Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode / Auto: AN“ stehen jetzt fest oberhalb des Kartentisches, damit sie im Auto-Mode nicht mehr durch wechselnde Showdown- oder Aktionshöhen springen."], "en": ["Poker (AI duel): Placed Rematch, Abort, and Auto-Mode / Auto: ON buttons in a fixed bar above the table felt so they stay stationary during fast Auto-Mode rounds."]}},
-  {"version": "7.1.5", "changes": {"de": ["Pokern: Piktogramm im Hauptmenü auf einen Stapel Pokerchips umgestellt.", "Pokern (KI-Duell): Revanche, Abbrechen und Auto-Mode (schneller automatischer Durchlauf bis Spielende) ergänzt.", "Pokern (KI): Drei KI-Stärken (Normal, Stark, Profi) eingeführt und individuell pro Spielerplatz wählbar gemacht."], "en": ["Poker: Updated the main menu icon to a stack of poker chips.", "Poker (AI duel): Added Rematch, Abort, and Auto-Mode (fast automatic run to match end).", "Poker (AI): Added three AI levels (Normal, Strong, Pro) configurable individually per AI seat."]}},
-  {"version": "7.1.4", "changes": {"de": ["Pokern (Showdown): Aufgedeckte Karten der Mitspieler noch größer in den Spielerfeldern dargestellt.", "Pokern (Spielende): Komplette Siegesanimation mit Strahlenkranz, Kartensymbolen, Konfetti und Siegesfanfare aus den übrigen Spielen übernommen."], "en": ["Poker (Showdown): Displayed revealed opponent hole cards even larger inside seat boxes.", "Poker (Game over): Integrated the full victory celebration with rays, suit emblems, confetti, and fanfare from the other games."]}},
-  {"version": "7.1.3", "changes": {"de": ["Pokern: Spielerfelder zeigen Aktionen verständlich an (z. B. „mitgegangen“, „rausgegangen“, „erhöht auf“).", "Aufklappbares Tisch-Journal unterhalb des Tisches ergänzt, um den Ablauf der aktuellen Hand nachzuvollziehen."], "en": ["Poker: Player boxes display clear action descriptions (e.g. “called”, “folded”, “raised to”).", "Added a collapsible table log below the table to follow the current hand."]}},
-  {"version": "7.1.2", "changes": {"de": ["Pokern: Verdeckte Gegnerkarten werden während laufender Setzrunden ausgeblendet und die Spielerboxen kompakter dargestellt, damit Gemeinschaftskarten, eigene Hand und Aktionsbuttons näher zusammenrücken.", "Pokern (Showdown): Zum Rundenende blenden die Karten der verbliebenen Mitspieler vergrößert mit Zoom-Animation ein und Gewinnerboxen werden hervorgehoben."], "en": ["Poker: Face-down opponent cards are hidden during active betting rounds and player boxes are more compact so community cards, your hand, and action buttons fit closer together.", "Poker (Showdown): At round end, remaining opponents’ cards zoom in at a larger size and winning seats are highlighted."]}},
-  {"version": "7.1.1", "changes": {"de": ["Pokern: „Nächste Hand geben“ funktioniert nun auch im Offline-Modus („Auf einem Gerät“) zuverlässig inklusive automatischer KI-Züge der neuen Hand.", "Pokern (gegen KI): Eigene Namen für KI-Gegner sowie zwei KI-Stärken („KI (normal)“ und „KI (stark)“) wählbar."], "en": ["Poker: “Deal next hand” now works reliably in offline mode (“On one device”) including automatic AI turns in the next hand.", "Poker (vs AI): Custom names for AI opponents and two AI strengths (“AI (normal)” and “AI (strong)”) selectable."]}},
-  {"version": "7.1.0", "changes": {"de": ["Pokern (Texas Hold’em): Neuer Offline-Modus „Auf einem Gerät“ für 2–8 Spieler – Spieler 1 ist ein Mensch, alle weiteren Plätze stehen automatisch auf KI (ohne Geräteweitergabe).", "Spieleranzahl (2–8), Blinds, Startchips und Blind-Erhöhung direkt in der lokalen Poker-Lobby wählbar."], "en": ["Poker (Texas Hold’em): New offline mode “On one device” for 2–8 players — Player 1 is human, all remaining seats are automatically AI (no device passing).", "Player count (2–8), blinds, starting chips, and blind escalation selectable directly in the local Poker lobby."]}},
-  {"version": "7.0.6", "changes": {"de": ["Kniffeln: Gäste nehmen nach einem kurzen Verbindungsabbruch denselben Sitz und Spielstand wieder auf."], "en": ["Yahtzee: Guests resume the same seat and game state after a short connection loss."]}},
-  {"version": "7.0.5", "changes": {"de": ["Pokern: Unterbrochene Gastverbindungen können innerhalb von 45 Sekunden denselben Sitz wiederaufnehmen. Enthält die All-in-, PIN- und Pot-Korrekturen."], "en": ["Poker: Guests can reclaim their seat within 45 seconds after a connection loss. Includes all-in, PIN, and pot fixes."]}},
+  {
+    "version": "7.3.0",
+    "changes": {
+      "de": [
+        "Neuer Sprachschlüssel „PD“ (Plattdeutsch · Emsland / Haselünne): Menüs, Spielablauf, Spielregeln und Änderungsverlauf komplett auf Plattdeutsch umschaltbar."
+      ],
+      "en": [
+        "New language option “PD” (Low German · Emsland / Haselünne): menus, gameplay, rules, and version history can now be switched to Low German."
+      ],
+      "pd": [
+        "Neeje Spraakwahl „PD“ (Plattdüütsch · Emsland / Haselünne): Menüs, Spölafloop, Spölregeln un Versionsverloop laat sik nu heel up Plattdüütsch ümschalten."
+      ]
+    }
+  },
+  {
+    "version": "7.2.7",
+    "changes": {
+      "de": [
+        "Doppelten HTML-Block mit Spielregeln, Changelog und Netzwerkdiagnose entfernt.",
+        "Unmaskierte </script>-Zeichenfolge im Changelog-Skript maskiert und fehlendes schließendes Skript-Tag ergänzt."
+      ],
+      "en": [
+        "Removed a duplicated HTML block containing game rules, changelog, and network diagnostics.",
+        "Escaped an unescaped </script> sequence in the changelog script and restored the missing closing script tag."
+      ],
+      "pd": [
+        "Doppelten HTML-Block mit Spölregeln, Changelog und Nettwarkdiagnose wegmaakt.",
+        "Unmaskierte </script>-Zeichenfolge im Changelog-Skript maskiert und fehlendes schließendes Skript-Tag bifoogt."
+      ]
+    }
+  },
+  {
+    "version": "7.2.5",
+    "changes": {
+      "de": [
+        "Überschüssige </script>-Tags in index.html entfernt, sodass Öffnungs- und Schließ-Tags exakt ausgeglichen sind."
+      ],
+      "en": [
+        "Removed extra </script> tags in index.html so opening and closing script tags match 1:1."
+      ],
+      "pd": [
+        "Überschüssige </script>-Tags in index.html wegmaakt, sodass Öffnungs- und Schließ-Tags exakt ausgeglichen sind."
+      ]
+    }
+  },
+  {
+    "version": "7.2.4",
+    "changes": {
+      "de": [
+        "Vorzeitiges Schließen des HTML-Parsers durch </script> in Vorlagen-Texten entschärft und release_check.py ergänzt."
+      ],
+      "en": [
+        "Escaped </script> in templates to avoid premature HTML parser closing and added release_check.py."
+      ],
+      "pd": [
+        "Vorzeitiges Schließen des HTML-Parsers durch </script> in Vorlagen-Texten entschärft und release_check.py bifoogt."
+      ]
+    }
+  },
+  {
+    "version": "7.2.3",
+    "changes": {
+      "de": [
+        "Versehentlich doppelt angehängte Modul-/Skriptblöcke am Ende von index.html entfernt (~1,09 MB gespart) und alle Skripte geprüft."
+      ],
+      "en": [
+        "Removed accidentally duplicated module/script blocks at the end of index.html (~1.09 MB saved) and verified all scripts."
+      ],
+      "pd": [
+        "Versehentlich doppelt angehängte Modul-/Skriptblöcke am Ende von index.html wegmaakt (~1,09 MB gespart) und alle Skripte geprüft."
+      ]
+    }
+  },
+  {
+    "version": "7.2.2",
+    "changes": {
+      "de": [
+        "Kniffeln und Pokern: Die doppelte gelbe Infozeile unter „Online mit Freunden“ wurde entfernt."
+      ],
+      "en": [
+        "Yahtzee and Poker: Removed the duplicate yellow status line under “Online with friends”."
+      ],
+      "pd": [
+        "Kniffeln und Pokern: Die doppelte gelbe Infozeile unter „Online mit Freunden“ is wegmaakt."
+      ]
+    }
+  },
+  {
+    "version": "7.2.1",
+    "changes": {
+      "de": [
+        "Schwimmen, Kniffeln und Pokern: „Räume (1–4)“ und „Code eingeben“ bleiben einzeilig ohne Umbruch.",
+        "Schwimmen: Die Infozeile „0 von 4 Räumen aktiv.“ unter „Online mit Freunden“ wird jetzt ebenfalls angezeigt und aktualisiert."
+      ],
+      "en": [
+        "Thirty-One, Yahtzee, and Poker: “Rooms (1–4)” and “Enter code” stay on a single line without wrapping.",
+        "Thirty-One: Added and updated the “0 of 4 rooms active.” summary line under “Online with friends”."
+      ],
+      "pd": [
+        "Swemmen, Kniffeln und Pokern: „Rüüm (1–4)“ und „Code eingeben“ bleiben einzeilig ohne Umbruch.",
+        "Swemmen: Die Infozeile „0 von 4 Rüümn aktiv.“ unter „Online mit Freunden“ wird jetzt ebenfalls angezeigt und opfrischt."
+      ]
+    }
+  },
+  {
+    "version": "7.2.0",
+    "changes": {
+      "de": [
+        "Schwimmen: Raumzeilen und Statusmeldungen in der Online-Lobby („Raum 1“, „Kein aktiver Raum gefunden“, „Spieler · Beitreten“) an Kniffeln und Pokern angeglichen.",
+        "Pokern (Online): Gemeinsamen PeerJS-/ICE-/Diagnose-Stack sowie Transport-Watchdog (watchTransportFailure) konsolidiert, sodass alle drei Online-Spiele denselben Netzwerkpfad nutzen."
+      ],
+      "en": [
+        "Thirty-One: Aligned room rows and status labels in the online lobby (“Room 1”, “No active room found”, “players · Join”) with Yahtzee and Poker.",
+        "Poker (Online): Consolidated shared PeerJS/ICE/diagnostics stack and transport watchdog (watchTransportFailure) so all three online games share the same network path."
+      ],
+      "pd": [
+        "Swemmen: Ruumzeilen und Statusmeldungen in der Online-Lobby („Ruum 1“, „Kein aktiver Ruum gefunden“, „Spelers · Beitreten“) an Kniffeln und Pokern angeglichen.",
+        "Pokern (Online): Gemeinsamen PeerJS-/ICE-/Diagnose-Stack sowie Transport-Watchdog (watchTransportFailure) konsolidiert, sodass alle drei Online-Spiele denselben Netzwerkpfad nutzen."
+      ]
+    }
+  },
+  {
+    "version": "7.1.10",
+    "changes": {
+      "de": [
+        "Pokern (Online): Siegesanimation beim Spielende auch auf dem Host bei Gast-Aktionen ausgelöst und das Tisch-Journal beim Verlassen/Zurücksetzen sauber geleert."
+      ],
+      "en": [
+        "Poker (Online): Triggered game-over celebration on the host after guest actions too and cleared the table log cleanly on reset."
+      ],
+      "pd": [
+        "Pokern (Online): Siegesanimation beim Spielende auch auf dem Host bei Gast-Aktionen ausgelöst und das Tisch-Journal beim Verlassen/Zurücksetzen sauber geleert."
+      ]
+    }
+  },
+  {
+    "version": "7.1.9",
+    "changes": {
+      "de": [
+        "Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode“ erscheinen erst dann, wenn man komplett ausgeschieden ist und nur noch KI-Gegner im Rennen sind – nicht schon beim einfachen Folden in einer Hand."
+      ],
+      "en": [
+        "Poker (AI duel): Show Rematch, Abort, and Auto-Mode buttons only once the human player is completely eliminated and AI opponents remain in the match — not on a single-hand fold."
+      ],
+      "pd": [
+        "Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode“ erscheinen erst dann, wenn man komplett ausgeschieden ist und nur noch KI-Gegner im Rennen sind – nich schon beim einfachen Folden in einer Hand."
+      ]
+    }
+  },
+  {
+    "version": "7.1.8",
+    "changes": {
+      "de": [
+        "Schwimmen: Im Button „Auf einem Gerät“ wird wieder das Kartensymbol statt des Chip-Stapels angezeigt.",
+        "Pokern: Im Button „Auf einem Gerät“ wird nun der Chip-Stapel statt des Kartensymbols angezeigt."
+      ],
+      "en": [
+        "Thirty-One: Restored the playing card icon on the “On one device” button instead of the chip stack.",
+        "Poker: Displayed the poker chip stack on the “On one device” button instead of the playing card."
+      ],
+      "pd": [
+        "Swemmen: Im Button „Auf einem Gerät“ wird wieder das Kortensymbol statt des Chip-Stapels angezeigt.",
+        "Pokern: Im Button „Auf einem Gerät“ wird nun der Chip-Stapel statt des Kortensymbols angezeigt."
+      ]
+    }
+  },
+  {
+    "version": "7.1.7",
+    "changes": {
+      "de": [
+        "Pokern: Auch im Menü-Button „Auf einem Gerät“ wird nun der gestapelte Pokerchip statt des alten Kartensymbols angezeigt."
+      ],
+      "en": [
+        "Poker: Also updated the “On one device” menu button icon from a playing card to a stacked poker chip."
+      ],
+      "pd": [
+        "Pokern: Auch im Menü-Button „Auf einem Gerät“ wird nun der gestapelte Pokerchip statt des alten Kortensymbols angezeigt."
+      ]
+    }
+  },
+  {
+    "version": "7.1.6",
+    "changes": {
+      "de": [
+        "Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode / Auto: AN“ stehen jetzt fest oberhalb des Kartentisches, damit sie im Auto-Mode nicht mehr durch wechselnde Showdown- oder Aktionshöhen springen."
+      ],
+      "en": [
+        "Poker (AI duel): Placed Rematch, Abort, and Auto-Mode / Auto: ON buttons in a fixed bar above the table felt so they stay stationary during fast Auto-Mode rounds."
+      ],
+      "pd": [
+        "Pokern (KI-Duell): Die Buttons „Revanche“, „Abbrechen“ und „Auto-Mode / Auto: AN“ stehen jetzt fest oberhalb des Kortentisches, damit sie im Auto-Mode nich mehr durch wechselnde Showdown- oder Aktionshöhen springen."
+      ]
+    }
+  },
+  {
+    "version": "7.1.5",
+    "changes": {
+      "de": [
+        "Pokern: Piktogramm im Hauptmenü auf einen Stapel Pokerchips umgestellt.",
+        "Pokern (KI-Duell): Revanche, Abbrechen und Auto-Mode (schneller automatischer Durchlauf bis Spielende) ergänzt.",
+        "Pokern (KI): Drei KI-Stärken (Normal, Stark, Profi) eingeführt und individuell pro Spielerplatz wählbar gemacht."
+      ],
+      "en": [
+        "Poker: Updated the main menu icon to a stack of poker chips.",
+        "Poker (AI duel): Added Rematch, Abort, and Auto-Mode (fast automatic run to match end).",
+        "Poker (AI): Added three AI levels (Normal, Strong, Pro) configurable individually per AI seat."
+      ],
+      "pd": [
+        "Pokern: Piktogramm im Hööftmenü auf einen Stapel Pokerchips umgestellt.",
+        "Pokern (KI-Duell): Revanche, Abbrechen und Auto-Mode (schneller automatischer Durchlauf bis Spielende) bifoogt.",
+        "Pokern (KI): Drei KI-Stärken (Normal, Stark, Profi) eingeführt und individuell pro Spelersplatz wählbar gemacht."
+      ]
+    }
+  },
+  {
+    "version": "7.1.4",
+    "changes": {
+      "de": [
+        "Pokern (Showdown): Aufgedeckte Karten der Mitspieler noch größer in den Spielerfeldern dargestellt.",
+        "Pokern (Spielende): Komplette Siegesanimation mit Strahlenkranz, Kartensymbolen, Konfetti und Siegesfanfare aus den übrigen Spielen übernommen."
+      ],
+      "en": [
+        "Poker (Showdown): Displayed revealed opponent hole cards even larger inside seat boxes.",
+        "Poker (Game over): Integrated the full victory celebration with rays, suit emblems, confetti, and fanfare from the other games."
+      ],
+      "pd": [
+        "Pokern (Showdown): Aufgedeckte Korten der Mitspieler noch größer in den Spelersfeldern dargestellt.",
+        "Pokern (Spielende): Komplette Siegesanimation mit Strahlenkranz, Kortensymbolen, Konfetti und Siegesfanfare aus den übrigen Spielen übernommen."
+      ]
+    }
+  },
+  {
+    "version": "7.1.3",
+    "changes": {
+      "de": [
+        "Pokern: Spielerfelder zeigen Aktionen verständlich an (z. B. „mitgegangen“, „rausgegangen“, „erhöht auf“).",
+        "Aufklappbares Tisch-Journal unterhalb des Tisches ergänzt, um den Ablauf der aktuellen Hand nachzuvollziehen."
+      ],
+      "en": [
+        "Poker: Player boxes display clear action descriptions (e.g. “called”, “folded”, “raised to”).",
+        "Added a collapsible table log below the table to follow the current hand."
+      ],
+      "pd": [
+        "Pokern: Spelersfelder zeigen Aktionen verständlich an (z. B. „mitgegangen“, „rausgegangen“, „erhöht auf“).",
+        "Aufklappbares Tisch-Journal unterhalb des Tisches bifoogt, um den Ablauf der aktuellen Hand nachzuvollziehen."
+      ]
+    }
+  },
+  {
+    "version": "7.1.2",
+    "changes": {
+      "de": [
+        "Pokern: Verdeckte Gegnerkarten werden während laufender Setzrunden ausgeblendet und die Spielerboxen kompakter dargestellt, damit Gemeinschaftskarten, eigene Hand und Aktionsbuttons näher zusammenrücken.",
+        "Pokern (Showdown): Zum Rundenende blenden die Karten der verbliebenen Mitspieler vergrößert mit Zoom-Animation ein und Gewinnerboxen werden hervorgehoben."
+      ],
+      "en": [
+        "Poker: Face-down opponent cards are hidden during active betting rounds and player boxes are more compact so community cards, your hand, and action buttons fit closer together.",
+        "Poker (Showdown): At round end, remaining opponents’ cards zoom in at a larger size and winning seats are highlighted."
+      ],
+      "pd": [
+        "Pokern: Verdeckte Gegnerkarten werden während laufender Setzrunden ausgeblendet und die Spelersboxen kompakter dargestellt, damit Gemeinschaftskarten, eigene Hand und Aktionsbuttons näher zusammenrücken.",
+        "Pokern (Showdown): Zum Runnnende blenden die Korten der verbliebenen Mitspieler vergrößert mit Zoom-Animation ein und Gewinnerboxen werden hervorgehoben."
+      ]
+    }
+  },
+  {
+    "version": "7.1.1",
+    "changes": {
+      "de": [
+        "Pokern: „Nächste Hand geben“ funktioniert nun auch im Offline-Modus („Auf einem Gerät“) zuverlässig inklusive automatischer KI-Züge der neuen Hand.",
+        "Pokern (gegen KI): Eigene Namen für KI-Gegner sowie zwei KI-Stärken („KI (normal)“ und „KI (stark)“) wählbar."
+      ],
+      "en": [
+        "Poker: “Deal next hand” now works reliably in offline mode (“On one device”) including automatic AI turns in the next hand.",
+        "Poker (vs AI): Custom names for AI opponents and two AI strengths (“AI (normal)” and “AI (strong)”) selectable."
+      ],
+      "pd": [
+        "Pokern: „Nächste Hand geben“ funktioniert nun auch im Offline-Modus („Auf einem Gerät“) zuverlässig inklusive automatischer KI-Züge der neuen Hand.",
+        "Pokern (gegen KI): Eigene Namen für KI-Gegner sowie zwei KI-Stärken („KI (normal)“ und „KI (stark)“) wählbar."
+      ]
+    }
+  },
+  {
+    "version": "7.1.0",
+    "changes": {
+      "de": [
+        "Pokern (Texas Hold’em): Neuer Offline-Modus „Auf einem Gerät“ für 2–8 Spieler – Spieler 1 ist ein Mensch, alle weiteren Plätze stehen automatisch auf KI (ohne Geräteweitergabe).",
+        "Spieleranzahl (2–8), Blinds, Startchips und Blind-Erhöhung direkt in der lokalen Poker-Lobby wählbar."
+      ],
+      "en": [
+        "Poker (Texas Hold’em): New offline mode “On one device” for 2–8 players — Player 1 is human, all remaining seats are automatically AI (no device passing).",
+        "Player count (2–8), blinds, starting chips, and blind escalation selectable directly in the local Poker lobby."
+      ],
+      "pd": [
+        "Pokern (Texas Hold’em): Neuer Offline-Modus „Auf einem Gerät“ für 2–8 Spelers – Spelers 1 ist ein Mensch, alle weiteren Plätze stehen automatisch auf KI (ohne Geräteweitergabe).",
+        "Spelersanzahl (2–8), Blinds, Startchips und Blind-Erhöhung direkt in der lokalen Poker-Lobby wählbar."
+      ]
+    }
+  },
+  {
+    "version": "7.0.6",
+    "changes": {
+      "de": [
+        "Kniffeln: Gäste nehmen nach einem kurzen Verbindungsabbruch denselben Sitz und Spielstand wieder auf."
+      ],
+      "en": [
+        "Yahtzee: Guests resume the same seat and game state after a short connection loss."
+      ],
+      "pd": [
+        "Kniffeln: Gäste nehmen nach einem kurzen Verbindungsabbruch denselben Sitz und Spielstand wieder auf."
+      ]
+    }
+  },
+  {
+    "version": "7.0.5",
+    "changes": {
+      "de": [
+        "Pokern: Unterbrochene Gastverbindungen können innerhalb von 45 Sekunden denselben Sitz wiederaufnehmen. Enthält die All-in-, PIN- und Pot-Korrekturen."
+      ],
+      "en": [
+        "Poker: Guests can reclaim their seat within 45 seconds after a connection loss. Includes all-in, PIN, and pot fixes."
+      ],
+      "pd": [
+        "Pokern: Unterbrochene Gastverbindungen können innerhalb von 45 Sekunden denselben Sitz wiederaufnehmen. Enthält die All-in-, PIN- und Pot-Korrekturen."
+      ]
+    }
+  },
   {
     "version": "7.0.2",
     "changes": {
@@ -33,10 +339,28 @@ const RELEASE_HISTORY=[
         "Poker (Online): seat indices remain stable when a guest leaves mid-game; active hands and showdowns continue cleanly.",
         "Poker: English court card indices (J/Q instead of B/D), 8 distinct table player colors, and unified access code / network diagnostics row matching Thirty-One and Yahtzee.",
         "Updated manifest and README to eight party games including Poker (Texas Hold’em)."
+      ],
+      "pd": [
+        "Pokern (Online): Sitzplatz-Indizes bleiben stabil, wenn ein Gast den Tisch während einer Partie verlässt; laufende Hände und Showdowns werden sauber fortgesetzt.",
+        "Pokern: Englische Bildkarten-Indizes (J/Q statt B/D), 8 eindeutige Spelersfarben am Tisch sowie einheitliche Togangscode-/Nettwarkdiagnose-Zeile wie in Swemmen und Kniffeln.",
+        "Manifest und README auf acht Partyspiele inklusive Pokern (Texas Hold’em) opfrischt."
       ]
     }
   },
-  {"version": "7.0.1", "changes": {"de": ["Pokern: Handvorschau wiederverwenden, ungültige Setzbeträge abweisen und das Board nach den Blinds bei bereits ausgeglichenem All-in direkt aufdecken."], "en": ["Poker: Reuse hand previews, reject invalid bet amounts, and run out the board after the blinds when all-in bets are already matched."]}},
+  {
+    "version": "7.0.1",
+    "changes": {
+      "de": [
+        "Pokern: Handvorschau wiederverwenden, ungültige Setzbeträge abweisen und das Board nach den Blinds bei bereits ausgeglichenem All-in direkt aufdecken."
+      ],
+      "en": [
+        "Poker: Reuse hand previews, reject invalid bet amounts, and run out the board after the blinds when all-in bets are already matched."
+      ],
+      "pd": [
+        "Pokern: Handvorschau wiederverwenden, ungültige Setzbeträge abweisen und das Board nach den Blinds bei bereits ausgeglichenem All-in direkt aufdecken."
+      ]
+    }
+  },
   {
     "version": "7.0.0",
     "changes": {
@@ -47,6 +371,10 @@ const RELEASE_HISTORY=[
       "en": [
         "New 8th game: Poker (Texas Hold’em No-Limit) in online mode for 2–8 players with blinds, side pots, split pot, and full hand evaluation.",
         "Extended the card graphics from Thirty-One to the full 52-card deck (2 through Ace)."
+      ],
+      "pd": [
+        "Neues achtes Spiel: Pokern (Texas Hold’em No-Limit) im Online-Modus für 2–8 Spelers mit Blinds, Side-Pots, Split-Pot und vollständiger Handbewertung.",
+        "Kortengrafik aus Swemmen auf das vollständige 52er-Blatt (2 bis Ass) erweitert."
       ]
     }
   },
@@ -58,6 +386,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Dark mode: made text on game and action buttons across all games in the main menu clearly visible."
+      ],
+      "pd": [
+        "Dark Mode: Schriften in den Spiel- und Aktionsbuttons aller Spiele im Hööftmenü deutlich lesbar gemacht."
       ]
     }
   },
@@ -69,6 +400,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee (Online): placed the “Please enter your name first.” notice directly above the name field like in Thirty-One."
+      ],
+      "pd": [
+        "Kniffeln (Online): Hinweis „Bitte zuerst deinen Namen eingeben.“ direkt über dem Namensfeld wie bei Swemmen platziert."
       ]
     }
   },
@@ -82,6 +416,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee (Online): now also displays the “Please enter your name first.” notice directly in the online menu.",
         "Online modes: removed example placeholder from the name input."
+      ],
+      "pd": [
+        "Kniffeln (Online): Hinweis „Bitte zuerst deinen Namen eingeben.“ wird nun ebenfalls direkt im Online-Menü angezeigt.",
+        "Online-Modi: Beispielname im Namensfeld wegmaakt."
       ]
     }
   },
@@ -95,6 +433,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Online modes (Thirty-One & Yahtzee): shortened access code field and placed “Network diagnostics” next to it.",
         "Online modes (Thirty-One & Yahtzee): removed random names, made name required, and kept saved names."
+      ],
+      "pd": [
+        "Online-Modi (Swemmen & Kniffeln): Togangscode-Feld verkürzt und „Nettwarkdiagnose“ daneben platziert.",
+        "Online-Modi (Swemmen & Kniffeln): Zufallsnamen wegmaakt, Name als Pflichtfeld gesetzt und gespeicherte Namen beibehalten."
       ]
     }
   },
@@ -106,6 +448,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Thirty-One: replaced the phone menu icon with a playing card."
+      ],
+      "pd": [
+        "Swemmen: Handy-Piktogramm im Menü durch eine Spielkarte ersetzt."
       ]
     }
   },
@@ -119,10 +464,27 @@ const RELEASE_HISTORY=[
       "en": [
         "Unified the main menu to match Mia’s design: consistent typography, layout, and one-line descriptions across all seven games.",
         "Thirty-One & Yahtzee: matched online button sizing and removed the redundant “internet required” note."
+      ],
+      "pd": [
+        "Hööftmenü auf das Meiern-Design tohoopbrocht: einheitliche Schriftart, Formatierung und einzeilige Spielbeschreibungen für alle sieben Spiele.",
+        "Swemmen & Kniffeln: Online-Buttons auf identische Größe gebracht und redundanten Hinweis „Internet erforderlich“ wegmaakt."
       ]
     }
   },
-  {"version": "6.8.13", "changes": {"de": ["Service Worker: Optionale Dateien parallel laden und bei Cache-Lesefehlern auf das Netzwerk ausweichen."], "en": ["Service worker: Load optional files concurrently and fall back to the network when cache reads fail."]}},
+  {
+    "version": "6.8.13",
+    "changes": {
+      "de": [
+        "Service Worker: Optionale Dateien parallel laden und bei Cache-Lesefehlern auf das Netzwerk ausweichen."
+      ],
+      "en": [
+        "Service worker: Load optional files concurrently and fall back to the network when cache reads fail."
+      ],
+      "pd": [
+        "Service Worker: Optionale Dateien parallel laden und bei Cache-Lesefehlern auf das Netzwerk ausweichen."
+      ]
+    }
+  },
   {
     "version": "6.8.12",
     "changes": {
@@ -133,6 +495,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Game headers: “Rules” and “Main menu” now stay on a single row to the right of the title across all games.",
         "Slightly scaled down buttons and spacing in game menus to reduce downward scrolling."
+      ],
+      "pd": [
+        "Kopfzeilen aller Spiele: „Spölregeln“ und „Zum Menü“ bleiben nun bei jedem Spiel rechts neben dem Titel in einer Zeile.",
+        "Kompaktere Buttons und Abstände in den Spielmenüs, um das Scrollen nach unten deutlich zu reduzieren."
       ]
     }
   },
@@ -144,6 +510,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee (Setup): condensed the option hints to the essentials and removed the final paragraph (full details remain in the rules)."
+      ],
+      "pd": [
+        "Kniffeln (Spiel einrichten): Hinweistexte unter den Optionen auf das Wesentliche gekürzt und den letzten Absatz wegmaakt (Details stehen weiterhin in den Spölregeln)."
       ]
     }
   },
@@ -155,6 +524,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Main menu: unified mode buttons for Thirty-One and Yahtzee (“On one device” with shared subtitle and “Online with friends” with white globe icon)."
+      ],
+      "pd": [
+        "Hööftmenü: Auswahlbuttons bei Swemmen und Kniffeln tohoopbrocht („Auf einem Gerät“ mit einheitlichem Untertitel sowie „Online mit Freunden“ mit weißem Weltkugel-Piktogramm)."
       ]
     }
   },
@@ -166,6 +538,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Thirty-One: aligned font family, sizes, and field labels (Name & Access code) with Yahtzee and removed the helper text between Name and Access code in the online menu."
+      ],
+      "pd": [
+        "Swemmen: Schriftart, Schriftgrößen und Beschriftungen (Name & Togangscode) an Kniffeln angeglichen sowie den Hinweistext zwischen Name und Togangscode im Online-Menü wegmaakt."
       ]
     }
   },
@@ -181,6 +556,11 @@ const RELEASE_HISTORY=[
         "Yahtzee (Online): moved “Copy access code to clipboard” directly below the access code field and removed the duplicate middle code button.",
         "Thirty-One (Online): placed the yellow “Enter code” button right next to “Refresh” in the room list, matching Yahtzee.",
         "Thirty-One (Online): fixed z-index layering of the access code modal so the dialog opens reliably in the foreground."
+      ],
+      "pd": [
+        "Kniffeln (Online): Button „Togangscode in Zwischenablage kopieren“ direkt unter das Togangscode-Feld nach oben verschoben; doppelten mittleren Code-Button wegmaakt.",
+        "Swemmen (Online): Gelben Button „Code eingeben“ wie bei Kniffeln direkt neben „Aktualisieren“ in der Ruumliste platziert.",
+        "Swemmen (Online): Überlagerung/z-Index des Togangscode-Modals korrigiert, sodass sich das Eingabefenster zuverlässig im Vordergrund öffnet."
       ]
     }
   },
@@ -198,6 +578,12 @@ const RELEASE_HISTORY=[
         "Yahtzee (Online): added “Copy access code to clipboard” button.",
         "Yahtzee (Online): “Join lobby” expands the room list below (with arrow icon & subtitle) while keeping “Create lobby” visible.",
         "Thirty-One & Yahtzee (Online): simplified access code entry via a dedicated modal without scrolling."
+      ],
+      "pd": [
+        "Kniffeln (Online): Namensfeld markiert beim Fokussieren nun den kompletten Namen.",
+        "Kniffeln (Online): Button „Togangscode in Zwischenablage kopieren“ bifoogt.",
+        "Kniffeln (Online): „Lobby beitreten“ klappt die Ruumliste unterhalb auf (inklusive Pfeil-Icon & Untertitel), ohne „Lobby erstellen“ auszublenden.",
+        "Swemmen & Kniffeln (Online): Togangscode-Eingabe über ein eigenes Modal deutlich vereinfacht (kein Scrollen nötig)."
       ]
     }
   },
@@ -213,6 +599,11 @@ const RELEASE_HISTORY=[
         "All game menus now consistently show “Rules” and “Main menu” in the top-right header.",
         "Network diagnostics now appears only in the two online menus of Yahtzee and Thirty-One.",
         "Thirty-One: aligned the setup menus (Pass-and-Play and Online) visually with the other games (game title, short description, player count, modes, and action buttons)."
+      ],
+      "pd": [
+        "Alle Spielmenüs zeigen oben rechts einheitlich „Spölregeln“ und „Zum Menü“.",
+        "Nettwarkdiagnose erscheint nur noch in den beiden Online-Menüs von Kniffeln und Swemmen.",
+        "Swemmen: Vorbereitungsmenüs (Pass-and-Play und Online) optisch an die übrigen Spiele angeglichen (Spielname, Kurzbeschreibung, Spelersanzahl, Modi und Aktionsbuttons)."
       ]
     }
   },
@@ -224,6 +615,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: removed stray closing brace in the game script introduced in 6.8.4 so Yahtzee initializes cleanly again. All 6.8.4 improvements (online dice wobble animation & instant local die holding) remain active."
+      ],
+      "pd": [
+        "Kniffeln: Überflüssige schließende Klammer im Spielskript (eingeschlichen in 6.8.4) wegmaakt, sodass Kniffeln wieder fehlerfrei startet. Alle Neuerungen aus 6.8.4 (Wörpel-Wackelanimation online & verzögerungsfreies Wörpelhalten) sind aktiv."
       ]
     }
   },
@@ -237,6 +631,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee (Online with friends): dice now wobble during rolls across all connected devices (host and guests).",
         "Yahtzee (Online with friends): holding/unholding individual dice updates locally without lag; held dice are synced to other players when rolling."
+      ],
+      "pd": [
+        "Kniffeln (Online mit Frünnen): Wörpel wackeln jetzt beim Wörpeln auf allen verbundenen Geräten (Host und Mitspieler).",
+        "Kniffeln (Online mit Frünnen): Das Markieren/Halten einzelner Wörpel reagiert sofort lokal ohne Verzögerung; die gehaltenen Wörpel werden gebündelt beim nächsten Wurf an die Mitspieler übertragen."
       ]
     }
   },
@@ -250,10 +648,27 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee (Online with friends): when a player leaves the game, the host and remaining players immediately receive a notice (including rematch check if no players remain).",
         "Thirty-One (Online with friends): also shows an immediate notice on the end screen when a player leaves."
+      ],
+      "pd": [
+        "Kniffeln (Online mit Frünnen): Wenn ein Mitspieler das Spiel verlässt, erhalten Host und übrige Mitspieler sofort einen Hinweis (inkl. Revanche-Prüfung, falls niemand mehr da ist).",
+        "Swemmen (Online mit Frünnen): Auch auf dem Endbildschirm wird beim Verlassen eines Mitspielers direkt ein Hinweis angezeigt."
       ]
     }
   },
-  {"version": "6.8.1", "changes": {"de": ["Schwimmen: Online-Lobby optisch an Kniffeln angelehnt und veraltete Versionshinweise entfernt."], "en": ["Thirty-One: Restyled the online lobby to match Yahtzee and removed outdated version notices."]}},
+  {
+    "version": "6.8.1",
+    "changes": {
+      "de": [
+        "Schwimmen: Online-Lobby optisch an Kniffeln angelehnt und veraltete Versionshinweise entfernt."
+      ],
+      "en": [
+        "Thirty-One: Restyled the online lobby to match Yahtzee and removed outdated version notices."
+      ],
+      "pd": [
+        "Swemmen: Online-Lobby optisch an Kniffeln angelehnt und veraltete Versionshinweise wegmaakt."
+      ]
+    }
+  },
   {
     "version": "6.8.0",
     "changes": {
@@ -268,6 +683,12 @@ const RELEASE_HISTORY=[
         "Werewolf: the moderator village overview and voting screen now also display the status of the witch’s healing and poison potions when roles are revealed.",
         "Impostor: expanded the extra term list hochstapler-begriffe.json with three new categories (“Professions”, “Movies & Series”, and “Countries & Cities”, 20 bilingual terms each).",
         "Manifest: updated app description to seven party games."
+      ],
+      "pd": [
+        "Kniffeln: Doppelte Vorlagen-IDs bei Einstellungen, PIN-Dialog und CSV-Import bereinigt, sodass Fokus-Wiederherstellung und Statusmeldungen eindeutig zugeordnet sind.",
+        "Werwulv: In der Spielleitungs-Übersicht und Abstimmung wird bei eingeblendeten Rollen nun auch der Status von Heil- und Gifttrank der Hexe angezeigt.",
+        "Hochstapler: Zusatzliste hochstapler-begriffe.json um die drei Kategorien „Berufe“, „Filme & Serien“ und „Länder & Städte“ (je 20 zweisprachige Begriffe) erweitert.",
+        "Manifest: App-Beschreibung auf sieben Partyspiele opfrischt."
       ]
     }
   },
@@ -279,6 +700,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Main menu: fixed active selection styling for Thirty-One and Yahtzee tabs in both themes (amber in Default mode, white with dark text in Dark mode)."
+      ],
+      "pd": [
+        "Hööftmenü: Aktive Auswahlfarbe von Swemmen und Kniffeln in beiden Farbmodi korrigiert (gelb im Default-Design, weiß mit dunkler Schrift im Dark-Design)."
       ]
     }
   },
@@ -292,6 +716,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Main menu: swapped Thirty-One and Perudo in the game selector so online-capable games (Thirty-One and Yahtzee) sit side by side.",
         "Main menu: added a top-right globe icon on Yahtzee and Thirty-One tabs so games with online mode are immediately recognizable."
+      ],
+      "pd": [
+        "Hööftmenü: Swemmen und Perudo in der Spielauswahl getauscht und die Online-Spiele (Swemmen und Kniffeln) nebeneinander platziert.",
+        "Hööftmenü: Bei Kniffeln und Swemmen jeweils oben rechts in der Ecke ein Weltkugel-Piktogramm bifoogt, um Spiele mit Online-Modus sofort kenntlich zu machen."
       ]
     }
   },
@@ -305,6 +733,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee (Online with friends): added missing host response to room discovery queries (KN_DISCOVER) so active lobbies appear in the room list and can be joined.",
         "Network diagnostics: diagnostic export filename and app field now report “Kniffeln” instead of “Schwimmen” when opened from Yahtzee."
+      ],
+      "pd": [
+        "Kniffeln (Online mit Frünnen): Fehlende Antwort des Hosts auf Ruumsuche-Anfragen (KN_DISCOVER) bifoogt, sodass aktive Lobbys gefunden werden und der Beitritt per Ruumliste oder Code funktioniert.",
+        "Nettwarkdiagnose: Dateiname und App-Kennung der Diagnosedatei zeigen bei geöffnetem Kniffeln nun „Kniffeln-Nettwarkdiagnose-…“ statt „Swemmen“."
       ]
     }
   },
@@ -316,6 +748,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: removed the duplicate Network diagnostics button at the bottom of the online view while keeping the button in the top header."
+      ],
+      "pd": [
+        "Kniffeln: Den doppelten Nettwarkdiagnose-Button unten in der Online-Ansicht wegmaakt; der Button oben in der Kopfzeile bleibt erhalten."
       ]
     }
   },
@@ -327,6 +762,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: release build 6.7.2 with Network diagnostics in header and online setup, 2-slot room scan window with retry pass, and compact pothole straight option."
+      ],
+      "pd": [
+        "Kniffeln: Vollständiger Release-Stand 6.7.2 mit Nettwarkdiagnose in Kopfzeile und Online-Setup, 2er-Ruumsuchfenster mit Wiederholungsversuch und kompakter Schlagloch-Option."
       ]
     }
   },
@@ -338,6 +776,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: added Network diagnostics option in header and online view and aligned room scanning/connection with Thirty-One's 2-slot probe window, retry pass, RTC failure handling, and diagnostics snapshot."
+      ],
+      "pd": [
+        "Kniffeln: Nettwarkdiagnose-Option in Kopfzeile und Online-Ansicht bifoogt sowie Ruumsuche und Verbindung auf das 2er-Fenster mit Wiederholungsversuch, RTC-Fehlererkennung und Diagnose-Einbindung aus Swemmen abgestimmt."
       ]
     }
   },
@@ -349,6 +790,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: moved “Rules” (along with “What’s new?” and “Exit”) below the three game modes; made the “Pothole Large Straight” option control more compact and closer to its label in both online and offline views."
+      ],
+      "pd": [
+        "Kniffeln: Im Menü liegen „Spölregeln“ (inklusive „Was ist neu?“ und „Beenden“) nun unter den drei Spielvarianten; das Auswahlfeld für „Große Straße mit Schlagloch“ ist kompakter und näher am Text platziert (online wie offline)."
       ]
     }
   },
@@ -360,6 +804,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: added “Online with friends” menu entry with room creation (4-digit access code), room scan/join, and state sync using Thirty-One's PeerJS networking."
+      ],
+      "pd": [
+        "Kniffeln: Neuer Menüeintrag „Online mit Freunden“ mit Ruum-Erstellung (4-stelligem Togangscode), Ruumsuche/Beitritt und Synchronisation über die PeerJS-Technik aus Swemmen."
       ]
     }
   },
@@ -371,6 +818,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: when enabled, “Pothole Large Straight” is treated like any other category (including scratching with 0), and excluded from open/next categories when disabled."
+      ],
+      "pd": [
+        "Kniffeln: „Große Straße mit Schlagloch“ wird bei aktivierter Option wie alle anderen Kategorien behandelt (inklusive Streichen mit 0) und bei deaktivierter Option nich als offenes/nächstes Feld gezählt."
       ]
     }
   },
@@ -382,6 +832,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Thirty-One: added a space between the life count and the life-ring icon in the in-game player strip (e.g. “2 🛟”)."
+      ],
+      "pd": [
+        "Swemmen: In der Spelersleiste im Spielfeld steht nun ein Leerzeichen zwischen der Lebenszahl und dem Rettungsring (z. B. „2 🛟“)."
       ]
     }
   },
@@ -393,6 +846,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Thirty-One (Pass-and-Play): selected player count (2–6) and Human/AI settings now persist across sessions instead of resetting to 5 players or Human."
+      ],
+      "pd": [
+        "Swemmen (Wiedergeven): Gewählte Spelersanzahl (2–6) und Mensch/KI-Auswahl bleiben dauerhaft gespeichert und werden nich mehr auf 5 Spelers bzw. Mensch zurückgesetzt."
       ]
     }
   },
@@ -406,6 +862,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee: clarified rules for “Pothole Large Straight” (35 points) and “Top to bottom” in German and English.",
         "Manifest: updated Partygames description to seven games."
+      ],
+      "pd": [
+        "Kniffeln: Spölregeln für „Große Straße mit Schlagloch“ (35 Punkte) und „Von oben nach unten“ up Düütsch, Engelsch un Plattdüütsch präzisiert.",
+        "Manifest: Beschreibung von Partygames auf sieben Spiele opfrischt."
       ]
     }
   },
@@ -417,6 +877,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: fixed the startup syntax error (“Invalid regular expression: missing /”); all features from 6.6.4 remain intact."
+      ],
+      "pd": [
+        "Kniffeln: Fehler beim Starten des Spielskripts („Invalid regular expression: missing /“) afstellt; alle Funktionen aus 6.6.4 bleiben vollständig erhalten."
       ]
     }
   },
@@ -430,6 +893,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee: added optional “Pothole Large Straight” category (35 points for 4 sequential numbers with a gap of 1).",
         "Yahtzee: added “Top to bottom” option — categories must be scored or scratched with 0 strictly from top to bottom."
+      ],
+      "pd": [
+        "Kniffeln: Neue optionale Kategorie „Große Straße mit Schlagloch“ (35 Punkte bei 4 aufeinanderfolgenden Zahlen mit einer Lücke von 1).",
+        "Kniffeln: Neue Spielvariante „Von oben nach unten“ – Einträge oder Streichungen (0) erfolgen streng von oben nach unten."
       ]
     }
   },
@@ -445,6 +912,11 @@ const RELEASE_HISTORY=[
         "Yahtzee: the upper bonus row on the score sheet now reads “Upper (Bonus +35 at 63)”.",
         "Yahtzee (digital): two AI difficulty levels can be selected — “AI (normal)” and “AI (strong)”.",
         "Thirty-One: the in-game header now includes “Rules” and “Main menu” like the other games; the duplicate sound button inside the game header has been removed."
+      ],
+      "pd": [
+        "Kniffeln: Im Punkteblock steht in der Bonuszeile jetzt „Oben (Bonus +35 ab 63)“.",
+        "Kniffeln (digital): Zwei KI-Schwierigkeitsgrade wählbar – „KI (normal)“ und „KI (stark)“.",
+        "Swemmen: Die Kopfzeile im Spiel zeigt nun wie bei den übrigen Spielen „Spölregeln“ und „Zum Menü“; der doppelte Ton-Button im Spielfeld entfällt."
       ]
     }
   },
@@ -456,10 +928,26 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Thirty-One: cards selected to swap keep their yellow highlight border in the dark theme instead of turning white."
+      ],
+      "pd": [
+        "Swemmen: Zu tauschende Korten bleiben auch im Dark-Design gelb umrahmt statt weiß."
       ]
     }
   },
-{"version": "6.6.1", "changes": {"de": ["Hochstapler: Bei fehlender, ungültiger oder nicht erreichbarer Zusatzliste bleibt die letzte gültige Liste nutzbar."], "en": ["Impostor: The last valid extra term list remains available when the new list is missing, invalid, or unreachable."]}},
+  {
+    "version": "6.6.1",
+    "changes": {
+      "de": [
+        "Hochstapler: Bei fehlender, ungültiger oder nicht erreichbarer Zusatzliste bleibt die letzte gültige Liste nutzbar."
+      ],
+      "en": [
+        "Impostor: The last valid extra term list remains available when the new list is missing, invalid, or unreachable."
+      ],
+      "pd": [
+        "Hochstapler: Bei fehlender, ungültiger oder nich erreichbarer Zusatzliste bleibt die letzte gültige Liste nutzbar."
+      ]
+    }
+  },
   {
     "version": "6.6.0",
     "changes": {
@@ -470,6 +958,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Thirty-One: the match ends as soon as the last human player has been eliminated. AI opponents no longer play on against each other.",
         "Yahtzee (digital): AI opponents can be chosen for players 2–8. The AI rolls visibly, holds dice, scores on its own and shows its last move. Player 1 is always human."
+      ],
+      "pd": [
+        "Swemmen: Sobald der letzte menschliche Spelers ausgeschieden ist, endet die Partie. KI-Gegner spielen nich gegeneinander weiter.",
+        "Kniffeln (digital): KI-Gegner für Spelers 2–8 wählbar. Die KI würfelt sichtbar mit Haltewahl, trägt selbstständig ein und zeigt ihren letzten Zug an. Spelers 1 bleibt immer ein Mensch."
       ]
     }
   },
@@ -481,6 +973,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Werewolf: the “Moderator – set lovers” button on the intro screen has been removed. The lovers are set in the Cupid step of the night flow."
+      ],
+      "pd": [
+        "Werwulv: Der Button „Spielleiter – Verliebte festlegen“ auf dem Einleitungsbildschirm entfällt. Die Verliebten werden im Amor-Schritt des Nachtablaufs festgelegt."
       ]
     }
   },
@@ -494,6 +989,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Werewolf: the witch’s healing and poison potions can each be used only once per game. Used potions are greyed out and marked with a note.",
         "Werewolf: changing the night victim after choosing the healing potion cancels the healing choice. Undoing an elimination makes a potion used in that night available again. “New round – same names & roles” now starts card dealing directly instead of landing on the setup page."
+      ],
+      "pd": [
+        "Werwulv: Heil- und Gifttrank der Hexe können pro Partie nur je einmal eingesetzt werden. Eingesetzte Tränke sind danach ausgegraut und mit Hinweis markiert.",
+        "Werwulv: Wird das Nachtopfer nach dem Heiltrank geändert, wird der Heiltrank wieder zurückgenommen. „Ausscheiden rückgängig“ macht einen dabei eingesetzten Gifttrank oder Heiltrank wieder verfügbar. „Neue Runn – gleiche Namen & Rollen“ startet jetzt direkt mit der Kortenverteilung statt auf der Einstellungsseite zu landen."
       ]
     }
   },
@@ -507,6 +1006,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Werewolf: when the witch has been eliminated, the healing and poison choices at night are greyed out and cannot be selected; the narration stays available.",
         "Werewolf: new game variant “Without role detail” with an explanation on the start screen. Eliminations only reveal “Village team” or “Werewolf”; the exact role stays hidden."
+      ],
+      "pd": [
+        "Werwulv: Ist die Hexe ausgeschieden, sind Heil- und Gifttrank in der Nacht ausgegraut und nich mehr wählbar; der Vorlesetext bleibt erhalten.",
+        "Werwulv: Neue Spielvariante „Ohne Rollendetail“ mit Erklärung im Start-Bildschirm. Beim Ausscheiden wird nur „Dorfseite“ oder „Werwulv“ aufgedeckt, die genaue Rolle bleibt verborgen."
       ]
     }
   },
@@ -520,6 +1023,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Werewolf: the note for the Peeking Girl is now the first night step, before Cupid.",
         "Werewolf: the Cupid step uses a player list like the wolf victim and witch steps: tap two people, roles are shown to the moderator only."
+      ],
+      "pd": [
+        "Werwulv: Der Hinweis zum blinzelnden Mädchen steht jetzt als erster Nachtschritt vor Amor.",
+        "Werwulv: Amor-Schritt mit Spelersliste wie bei Werwulv-Opfer und Hexe: zwei Personen antippen, Rollen werden nur der Spielleitung angezeigt."
       ]
     }
   },
@@ -535,6 +1042,11 @@ const RELEASE_HISTORY=[
         "Impostor: term update mode with an optional extra list hochstapler-begriffe.json (100 new terms across the five existing categories). The 100 built-in terms stay unchanged.",
         "New “Term source” choice (built-in + extra, built-in only, extra only) and an “Update terms” button with status display. The list is validated, stored for offline use and can add new categories.",
         "Werewolf: scroll position is kept while entering votes and night selections."
+      ],
+      "pd": [
+        "Hochstapler: Begriffsupdate-Modus mit optionaler Zusatzliste hochstapler-begriffe.json (100 neue Begriffe in den fünf bestehenden Kategorien). Die 100 eingebauten Begriffe bleiben unverändert.",
+        "Neue Auswahl „Begriffsquelle“ (eingebaut + Zusatz, nur eingebaut, nur Zusatz) und Button „Begriffe aktualisieren“ mit Statusanzeige. Die Liste wird geprüft, offline zwischengespeichert und kann um neue Kategorien erweitert werden.",
+        "Werwulv: Scrollposition bleibt bei Stimmeneingabe und Nachtauswahl erhalten."
       ]
     }
   },
@@ -550,6 +1062,11 @@ const RELEASE_HISTORY=[
         "Werewolf: night order shown as side-by-side tabs with a fixed tab bar and fixed action bar to reduce scrolling.",
         "Seer: player list with roles and alive/dead status directly in the Seer step.",
         "Private night selections are concealed when the app is interrupted and shown again only after moderator confirmation."
+      ],
+      "pd": [
+        "Werwulv: Nacht-Reihenfolge als nebeneinanderliegende Tabs mit festem Tab-Leiste und fester Aktionsleiste, damit weniger gescrollt werden muss.",
+        "Seherin: Spelersliste mit Rollen und Lebend-/Tot-Status direkt im Seherin-Schritt.",
+        "Private Nachtauswahlen werden bei App-Unterbrechung verdeckt und erst nach Spielleitungs-Bestätigung wieder angezeigt."
       ]
     }
   },
@@ -565,6 +1082,11 @@ const RELEASE_HISTORY=[
         "Werewolf: names in private moderator selections include their role, including night victim, witch potions, lovers and elimination confirmation.",
         "Village overview and voting can show roles after explicit moderator confirmation; public cards and initial role distribution remain concealed.",
         "Moderator role revelation resets on interruption or when leaving the view. Fixed returning to the village overview in the guided flow."
+      ],
+      "pd": [
+        "Werwulv: Namen in privaten Spielleitungs-Auswahlen zeigen die zugehörige Rolle, unter anderem bei Nachtopfer, Hexentränken, Verliebten und Ausscheidungsbestätigung.",
+        "Dorfübersicht und Abstimmung können Rollen nach ausdrücklicher Spielleitungsbestätigung einblenden; öffentliche Korten und die Rollenverteilung bleiben verdeckt.",
+        "Rollen-Einblendung wird bei Unterbrechung oder Wechsel in eine andere Ansicht zurückgesetzt. Rückkehr zur Dorfübersicht im geführten Ablauf korrigiert."
       ]
     }
   },
@@ -576,6 +1098,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Werewolf: added a guided moderator flow with opening narration, night turn order, dawn death announcement, discussion phase, and village council voting and banishment."
+      ],
+      "pd": [
+        "Werwulv: Geführter Spielablauf für die Spielleitung mit Einleitungstext, Nacht-Reihenfolge, Tagesanbruch-Bekanntgabe, Diskussionsrunde sowie Abstimmung und Verbannung in der Dorfversammlung bifoogt."
       ]
     }
   },
@@ -591,6 +1116,11 @@ const RELEASE_HISTORY=[
         "Fixed the menu lock after repeatedly opening and closing Impostor rules; orphaned interaction locks are cleared only on an otherwise unobstructed main menu.",
         "Back navigation closes network diagnostics, match statistics and Perudo rules before leaving a game view.",
         "Old history markers no longer automatically leave the app on reload. Features from 6.3.2 are retained."
+      ],
+      "pd": [
+        "Menüsperre nach wiederholtem Öffnen und Schließen der Hochstapler-Regeln afstellt; verwaiste Eingabesperren werden nur im freien Hööftmenü aufgehoben.",
+        "Zurück-Navigation schließt Nettwarkdiagnose, Match-Statistik und Perudo-Regeln korrekt, bevor eine Spielansicht verlassen wird.",
+        "Alte Verlaufsmarker führen beim Neuladen nich mehr automatisch aus der App. Die Neuerungen aus 6.3.2 bleiben erhalten."
       ]
     }
   },
@@ -604,6 +1134,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Integrated the confetti victory animation and fanfare from Thirty-One into Yahtzee, Perudo, Mia, Secret Hitler, and Impostor.",
         "Added collapsible round and policy history plus direct rematch buttons for Perudo, Mia, and Secret Hitler on the end screen."
+      ],
+      "pd": [
+        "Konfetti-Sieganimation und Fanfare aus Swemmen auch in Kniffeln, Perudo, Meiern, Secret Hitler und Hochstapler integriert.",
+        "Aufklappbaren Runnn- und Gesetzesverlauf sowie direkte Revanche-Buttons für Perudo, Meiern und Secret Hitler auf dem Endbildschirm bifoogt."
       ]
     }
   },
@@ -619,6 +1153,11 @@ const RELEASE_HISTORY=[
         "Bundled shared release entries from version 6.1.9 onward into a single template instead of duplicating them seven times in index.html.",
         "Aligned the translation dictionary for versions 6.3.0 and 6.3.1 completely across German and English.",
         "Added automated consistency verification for version, title, log templates, and dictionary coverage."
+      ],
+      "pd": [
+        "Gemeinsame Release-Einträge ab Version 6.1.9 in einem zentralen Template gebündelt statt siebenfach in index.html zu duplizieren.",
+        "Übersetzungs-Dictionary für Version 6.3.0 und 6.3.1 vollständig up Düütsch, Engelsch un Plattdüütsch abgeglichen.",
+        "Automatische Konsistenzprüfung für Version, Titel, Log-Templates und Dictionary-Abdeckung bifoogt."
       ]
     }
   },
@@ -634,6 +1173,11 @@ const RELEASE_HISTORY=[
         "Consolidated all seven game modules (Thirty-One, Impostor, Werewolf, Secret Hitler, Mia, Yahtzee, Perudo) to version 6.3.0 and added distinct role icons for Liberal, Fascist, and Hitler in Secret Hitler.",
         "Unified shared helpers for HTML escaping, player colors, and focus safety across all modules.",
         "Aligned version labels, network protocol messages, manifest, and service worker cache to 6.3.0."
+      ],
+      "pd": [
+        "Alle sieben Spielmodule (Swemmen, Hochstapler, Werwulv, Secret Hitler, Meiern, Kniffeln, Perudo) auf Version 6.3.0 konsolidiert und eindeutige Rollensymbole für Secret Hitler bifoogt.",
+        "Gemeinsame Hilfsfunktionen für HTML-Escaping, Spelersfarben und Fokus-Sicherheit über alle Module tohoopbrocht.",
+        "Versionshinweise, Netzwerk-Protokollmeldungen, Manifest und Service-Worker-Cache vollständig auf 6.3.0 abgeglichen."
       ]
     }
   },
@@ -649,6 +1193,11 @@ const RELEASE_HISTORY=[
         "Update dialog: short preview of the latest changes, with complete notes under “Show more”.",
         "Update, Check and Later remain outside the scrolling content, including when the history is expanded.",
         "Complete change lists are built only when expanded; German, English and Dark Theme remain supported."
+      ],
+      "pd": [
+        "Update-Dialog: kurze Vorschau der neuesten Änderungen, vollständige Hinweise über „Mehr anzeigen“.",
+        "Aktualisieren, Prüfen und Später bleiben außerhalb des scrollbaren Inhalts sichtbar – auch bei aufgeklapptem Verlauf.",
+        "Vollständige Änderungslisten werden erst beim Ausklappen aufgebaut; Deutsch, Englisch und Dark Theme bleiben unterstützt."
       ]
     }
   },
@@ -666,6 +1215,12 @@ const RELEASE_HISTORY=[
         "After handoff confirmation, raise, Dudo and optional Calza are immediately available. View your own dice without rerolling.",
         "Showdowns display the original dice before losses or recovery. Interruptions conceal private dice without changing results.",
         "Regular update from 6.2.1; no downgrade or special installation required."
+      ],
+      "pd": [
+        "Perudo: Alle verbliebenen Wörpel werden nur einmal am Runnnanfang geworfen und bleiben während der Gebotsfolge unverändert.",
+        "Nach der Übergabebestätigung sind Erhöhen, Dudo und optional Calza sofort erreichbar. Eigene Wörpel dürfen ohne erneutes Wörpeln angesehen werden.",
+        "Auflösungen zeigen die ursprünglichen Wörpel vor Verlust oder Rückgewinn. Unterbrechungen verdecken private Wörpel, ohne Ergebnisse zu ändern.",
+        "Reguläres Update von 6.2.1; keine Downgrade- oder Sonderinstallation erforderlich."
       ]
     }
   },
@@ -683,6 +1238,12 @@ const RELEASE_HISTORY=[
         "Player setup builds rows in one pass; tab and screen navigation validate targets and avoid redundant state changes.",
         "Refactored the service worker into clear functions: bounded retries, release-safe manual refresh, offline fallback and caching recovered optional assets.",
         "Kept public calls, DOM IDs, stored formats and game rules; no new runtime dependencies."
+      ],
+      "pd": [
+        "Übersetzung verarbeitet DOM-Änderungen inkrementell und bündelt Namensabfragen je Durchlauf; vollständiger Sprachwechsel bleibt synchron möglich.",
+        "Spielvorbereitung erstellt Spelerszeilen in einem Durchlauf; Tab- und Bildschirmnavigation prüfen Ziele und vermeiden unnötige Zustandsänderungen.",
+        "Service Worker in klar abgegrenzte Funktionen aufgeteilt: begrenzte Wiederholungen, release-sichere manuelle Aktualisierung, Offline-Fallback und nachträgliches Caching optionaler Dateien.",
+        "Öffentliche Aufrufe, DOM-IDs, Speicherformate und Spölregeln beibehalten; keine neuen Laufzeitabhängigkeiten."
       ]
     }
   },
@@ -696,6 +1257,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Colored player names across all games: Impostor, Secret Hitler, Thirty-One, and Yahtzee now display distinct player colors in setup, gameplay, and results just like Werewolf, Mia, and Perudo.",
         "Name memory verified and hardened: entered player names persist across sessions in all seven party games, while accidentally cleared fields safely fall back to default names on reload."
+      ],
+      "pd": [
+        "Farbige Spelersnamen in allen Spielen: Hochstapler, Secret Hitler, Swemmen und Kniffeln zeigen nun wie Werwulv, Meiern und Perudo feste Spelersfarben in Vorbereitung, Spielansicht und Auswertung.",
+        "Namensgedächtnis geprüft und afsekert: Eingegebene Spelersnamen bleiben in allen sieben Partyspielen über Sitzungen hinweg gespeichert; versehentlich geleerte Felder fallen beim Neuladen sauber auf Standardnamen zurück."
       ]
     }
   },
@@ -713,6 +1278,12 @@ const RELEASE_HISTORY=[
         "Restored Perudo to the shared panel grid and kept installation and version information inside the main menu.",
         "Removed an ineffective visibility workaround. Invalid screen targets are rejected without hiding the current view.",
         "Added structural and browser checks for both Thirty-One entry points."
+      ],
+      "pd": [
+        "Swemmen wieder erreichbar: ein zu früh geschlossener Menücontainer bei Perudo is korrigiert. Lokale und Online-Vorbereitung sowie Spielfeld liegen wieder im App-Rahmen.",
+        "Perudo korrekt in das gemeinsame Panel-Raster eingeordnet; Installation und Versionszeile wieder Teil des Hööftmenüs.",
+        "Wirkungslosen Sichtbarkeits-Workaround wegmaakt. Ungültige Bildschirmziele werden zurückgewiesen, ohne die aktuelle Ansicht zu verstecken.",
+        "Struktur- und Browserprüfungen für beide Swemmen-Einstiege bifoogt."
       ]
     }
   },
@@ -726,6 +1297,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Localization & title: unified references to “Seven party games” / “Sieben Partyspiele” during language switches and localization.",
         "Thirty-One navigation: added visibility and layout safeguards for the setup screens."
+      ],
+      "pd": [
+        "Sprach- und Titelanzeige: Verweise auf „Sieben Partyspiele“ / „Seven party games“ beim Lokalisieren und Sprachwechsel tohoopbrocht.",
+        "Swemmen-Navigation: Sichtbarkeits- und Layout-Absicherung für die Setup-Ansichten bifoogt."
       ]
     }
   },
@@ -739,6 +1314,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Code cleanup: removed duplicate Impostor rules script and unused mode handler in Yahtzee.",
         "Stability: guarded focus calls after view and render transitions and unified version and game descriptions."
+      ],
+      "pd": [
+        "Code-Bereinigung: Doppeltes Hochstapler-Regelskript sowie ungenutzten Modus-Handler in Kniffeln wegmaakt.",
+        "Stabilität: Fokus-Aufrufe nach Ansichts- und Renderwechseln afsekert und Versions-/Spielbeschreibungen tohoopbrocht."
       ]
     }
   },
@@ -754,6 +1333,11 @@ const RELEASE_HISTORY=[
         "Mia: ensured the 2-die wobble animation triggers reliably on every roll.",
         "Perudo: disabled Dudo and Calza after rolling for all players.",
         "Werewolf: added colored player names and accent styling."
+      ],
+      "pd": [
+        "Meiern: 2-Wörpel-Zitteranimation beim Wörpeln bei jedem Zug zuverlässig ausgelöst.",
+        "Perudo: Dudo und Calza nach dem Wörpeln für alle Spelers deaktiviert.",
+        "Werwulv: Farbige Spelersnamen und Akzentfärbungen bifoogt."
       ]
     }
   },
@@ -765,6 +1349,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Mia: added colored player cards and dice like Perudo and disabled Challenge after rolling."
+      ],
+      "pd": [
+        "Meiern: Farbige Spelerskarten und Wörpel wie in Perudo bifoogt sowie „Anzweifeln“ nach dem Wörpeln deaktiviert."
       ]
     }
   },
@@ -776,6 +1363,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Mia: integrated bid buttons directly on the dice screen (skipping the extra cover step) with the 2-die wobble animation like Perudo."
+      ],
+      "pd": [
+        "Meiern: Direkte Ansage-Auswahl auf demselben Screen wie die Wörpel (ohne Extra-Zwischenschritt) und 2-Wörpel-Animation wie in Perudo."
       ]
     }
   },
@@ -789,6 +1379,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Perudo: fixed Continue button on handoff screen; dice wobble while rolling and stay hidden until tapping “Reveal dice”.",
         "Mia: added dice wobble animation while rolling and kept rolled dice hidden until tapping “Reveal dice”."
+      ],
+      "pd": [
+        "Perudo: Weiter-Button auf dem Übergabe-Screen repariert; Wörpel zittern beim Wörpeln und bleiben bis zum Tippen auf „Wörpel aufdecken“ verdeckt.",
+        "Meiern: Zitteranimation beim Wörpeln bifoogt und gefallene Wörpel bis zum Tippen auf „Wörpel aufdecken“ verdeckt gehalten."
       ]
     }
   },
@@ -802,6 +1396,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Perudo: fixed the Continue button on the handoff screen.",
         "Mia: removed the cup and adopted the wobbling dice slots and handoff screen with previous bid and shake lock from Perudo."
+      ],
+      "pd": [
+        "Perudo: Weiter-Button auf dem Übergabe-Bildschirm repariert.",
+        "Meiern: Wörpelbecher wegmaakt und durch wackelnde Wörpel-Slots sowie den Übergabe-Bildschirm mit vorheriger Ansage und Schüttelsperre wie in Perudo ersetzt."
       ]
     }
   },
@@ -813,6 +1411,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Perudo: added a handoff screen showing the previous bid with shake-to-roll locked until the next player taps Continue."
+      ],
+      "pd": [
+        "Perudo: Übergabe-Bildschirm mit vorheriger Ansage und Schüttelsperre bifoogt, damit beim Weitergeben des Smartphones kein versehentlicher Wurf ausgelöst wird."
       ]
     }
   },
@@ -824,6 +1425,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Perudo: removed cups and adopted Yahtzee's top dice-row rolling mechanic with colored dice, longer wobble animation, and shake-to-roll support."
+      ],
+      "pd": [
+        "Perudo: Wörpelbecher wegmaakt, Kniffeln-Wörpelreihe mit farbigen Wörpeln, längerer Zitteranimation und Schüttel-Sensorik übernommen."
       ]
     }
   },
@@ -835,6 +1439,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Name memory: entered player names are now persisted across sessions in Perudo and the remaining party games as well."
+      ],
+      "pd": [
+        "Namensgedächtnis: Eingetippte Spelersnamen werden nun auch bei Perudo sowie den weiteren Partyspielen dauerhaft gespeichert."
       ]
     }
   },
@@ -846,6 +1453,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Perudo: the active player's name is now engraved along a curve on their colored dice cup."
+      ],
+      "pd": [
+        "Perudo: Der Name des aktiven Spelerss wird nun gebogen als Gravur auf dem farbigen Wörpelbecher angezeigt."
       ]
     }
   },
@@ -857,6 +1467,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Perudo: removed duplicate dice row, clustered dice in 3/2 rows inside the dark cup shadow with cup slightly offset, and rolled dice when lifting the cup."
+      ],
+      "pd": [
+        "Perudo: Doppelte Wörpelreihe wegmaakt, Wörpel in 3er-/2er-Gruppen im dunklen Becher-Schatten angeordnet (Becher leicht versetzt) und Wurf beim Anheben des Bechers ausgelöst."
       ]
     }
   },
@@ -868,6 +1481,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "New game Perudo (2–6 players): colored cups and dice, cup animation + dice row, plus Dudo, Palifico and Calza."
+      ],
+      "pd": [
+        "Neues Spiel Perudo (2–6 Spelers): farbige Wörpelbecher und Wörpel, Becheranimation + Wörpelreihe sowie Dudo, Palifico und Calza."
       ]
     }
   },
@@ -879,6 +1495,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: on the score sheet, after adding an extra Yahtzee bonus under the default rule (+100 pts & scratch box), other categories only offer “0 (Scratch)”."
+      ],
+      "pd": [
+        "Kniffeln: Im Kniffel-Block steht nach Auswahl des Folge-Kniffel-Bonus in der Standardregel (+100 Pkt. & Feld streichen) bei anderen Feldern nur noch „0 (Streichen)“ zur Auswahl."
       ]
     }
   },
@@ -890,6 +1509,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Name inputs: removed the extra “Edit” button across all games; focusing any player name field now automatically selects the entire name for easy overwriting."
+      ],
+      "pd": [
+        "Namenseingabe: Zusätzlichen „Ändern“-Button in allen Spielen wegmaakt; beim Antippen eines Namensfelds wird überall direkt der komplette Name markiert."
       ]
     }
   },
@@ -901,6 +1523,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Main menu: unified dark-mode button styling across all six games with dark surfaces and light text."
+      ],
+      "pd": [
+        "Hööftmenü: Dark-Mode-Stil der Spiel-Buttons einheitlich für alle sechs Spiele auf dunkle Flächen und helle Schrift gesetzt."
       ]
     }
   },
@@ -912,6 +1537,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Main menu: reliably applied dark styling and light text to both Yahtzee mode buttons in dark mode."
+      ],
+      "pd": [
+        "Hööftmenü: Dark-Mode-Darstellung der beiden Kniffeln-Buttons zuverlässig auf dunkle Flächen und helle Schrift umgestellt."
       ]
     }
   },
@@ -925,6 +1553,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee: added undo correction (“Undo last entry”) to revert accidental category or score entries.",
         "Main menu: styled Yahtzee mode buttons consistently in dark mode."
+      ],
+      "pd": [
+        "Kniffeln: Korrekturfunktion („Letzten Eintrag korrigieren“) bifoogt, um versehentliche Feld- oder Punkteinträge rückgängig zu machen.",
+        "Hööftmenü: Kniffeln-Auswahlbuttons im Dark-Mode an das dunkle Design angeglichen."
       ]
     }
   },
@@ -936,6 +1568,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: added CSV export and import for both modes to save completed rounds or resume interrupted games."
+      ],
+      "pd": [
+        "Kniffeln: CSV-Export und CSV-Import für beide Spielvarianten bifoogt, um gespielte Runnn zu sichern oder unterbrochene Partien fortzusetzen."
       ]
     }
   },
@@ -947,6 +1582,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: set “+100 pts & scratch box (0)” as default for both modes (other options remain selectable before game start)."
+      ],
+      "pd": [
+        "Kniffeln: Regel „+100 Pkt. & Feld streichen (0)“ als Standard bei beiden Spielvarianten gesetzt (weitere Varianten bleiben vor Spielstart wählbar)."
       ]
     }
   },
@@ -958,6 +1596,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: added pre-game option for multiple-Yahtzee rules (Joker + 100 pts, +50 pts & any open box, or no extra bonus)."
+      ],
+      "pd": [
+        "Kniffeln: Vor Spielstart wählbare Sonderregel für mehrere Kniffel bifoogt (Joker + 100 Pkt., +50 Pkt. & freies Feld oder ohne Zusatzbonus)."
       ]
     }
   },
@@ -969,6 +1610,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: both modes (“Full digital” and “Own dice cup / Score sheet”) are now selectable directly from the main menu."
+      ],
+      "pd": [
+        "Kniffeln: Beide Spielvarianten („Komplett digital spielen“ und „Eigener Wörpelbecher / Kniffel-Block“) stehen nun direkt im Hööftmenü zur Auswahl."
       ]
     }
   },
@@ -990,6 +1634,14 @@ const RELEASE_HISTORY=[
         "Roll button works without motion permission; shaking is optional and paused in dialogs and in the background.",
         "Service worker downloads time out including response bodies; old caches are retained when multiple pages are open.",
         "Added an executable release check covering syntax, versions, Yahtzee initialization and scoring regressions."
+      ],
+      "pd": [
+        "Kniffeln-Start repariert; Wörpelbeschriftung vereinfacht und doppelte Start-Ereignisse wegmaakt.",
+        "Initialisierungsdiagnose verhindert bei fehlerhaftem Spielskript einen stummen Menüausfall.",
+        "Kniffeln-Wertung und Joker-Pflichtfelder korrigiert; manuelle Eingaben, Bonusbuchungen und veraltete Bedienelemente afsekert.",
+        "Wörpelbutton funktioniert ohne Sensorfreigabe; Schütteln ist optional und in Dialogen sowie im Hintergrund pausiert.",
+        "Service-Worker-Downloads inklusive Antwortinhalt zeitlich begrenzt; alte Caches bei mehreren offenen Ansichten erhalten.",
+        "Ausführbare Release-Prüfung für Syntax, Versionen, Kniffeln-Initialisierung und Wertungsregressionen bifoogt."
       ]
     }
   },
@@ -1003,6 +1655,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Yahtzee: score-sheet mode now uses dropdown menus with only valid scores per category instead of free-text inputs.",
         "Code cleanup: removed version-suffixed internal identifiers."
+      ],
+      "pd": [
+        "Kniffeln: Im Modus „Nur Kniffel-Block“ werden Punkte jetzt per Dropdown-Menü mit den jeweils gültigen Punktzahlen statt per Freitextfeld ausgewählt.",
+        "Code bereinigt: versionsgebundene interne Bezeichner wegmaakt."
       ]
     }
   },
@@ -1014,6 +1670,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Service worker: retried release version check during CDN propagation to avoid transient mismatch errors."
+      ],
+      "pd": [
+        "Service Worker: Mehrfacher Abgleich der Zielversion bei CDN-Verzögerung, um kurzzeitige Mismatch-Fehler zu vermeiden."
       ]
     }
   },
@@ -1025,6 +1684,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: added direct inline tab switching and visibility safeguard in the main menu."
+      ],
+      "pd": [
+        "Kniffeln: Direkte Inline-Tab-Umschaltung und Sichtbarkeitsabsicherung im Hööftmenü bifoogt."
       ]
     }
   },
@@ -1036,6 +1698,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: hardened tab switching and start button with capture event delegation and clean attribute handling."
+      ],
+      "pd": [
+        "Kniffeln: Tab-Auswahl und Startbutton durch Capture-Event-Delegation und sauberes Attribut-Handling afsekert."
       ]
     }
   },
@@ -1047,6 +1712,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Yahtzee: fixed the main menu start button so the game opens reliably on all devices."
+      ],
+      "pd": [
+        "Kniffeln: Startbutton im Hööftmenü repariert, sodass sich das Spiel auf allen Geräten zuverlässig öffnen lässt."
       ]
     }
   },
@@ -1062,6 +1730,11 @@ const RELEASE_HISTORY=[
         "Added Yahtzee (Kniffeln) as the sixth party game (1–8 players).",
         "Two modes: Full digital with 5 dice (including hold, shake-to-roll and vibration) or score-sheet-only mode for physical dice.",
         "Standard rules with 63 upper bonus, Yahtzee bonus (+100) and Joker rule in German and English."
+      ],
+      "pd": [
+        "Kniffeln (Yahtzee) als sechstes Partyspiel bifoogt (1–8 Spelers).",
+        "Zwei Modi: Komplett digital mit 5 Wörpeln (inklusive Halten, Schütteln und Vibration) oder als reiner Kniffel-Block für echte Wörpel.",
+        "Standardregeln mit 63er-Bonus, Kniffel-Bonus (+100) und Joker-Regel up Düütsch, Engelsch un Plattdüütsch."
       ]
     }
   },
@@ -1075,6 +1748,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Mia: removed the handoff screen — after a bid, the next player immediately sees the bid and covered cup.",
         "Haptic rolling: shake your smartphone to roll the cup, with vibration feedback during rolling and reveal."
+      ],
+      "pd": [
+        "Meiern: Übergabebildschirm wegmaakt – nach der Ansage sieht die nächste Person direkt die Ansage und den verdeckten Becher.",
+        "Haptisches Wörpeln: Becher lässt sich durch Schütteln des Smartphones auslösen; Vibration begleitet das Wörpeln und Aufdecken."
       ]
     }
   },
@@ -1092,6 +1769,12 @@ const RELEASE_HISTORY=[
         "Optional drinking mode (18+) instead of lives: one drinking prompt per round lost, including Mia; no elimination.",
         "Mode selection, results and rules fully updated in German and English.",
         "README replaced with a version-independent project description and short game summaries."
+      ],
+      "pd": [
+        "Meiern: kompakter Übergabebildschirm ohne dekorativen Wörpelbecher; verdeckte Bereitschaftsbestätigung bleibt erhalten.",
+        "Optionaler Trinkmodus (18+) statt Leben: eine Trinkaufforderung pro verlorener Runn, auch bei Mäxchen; kein Ausscheiden.",
+        "Moduswahl, Ergebnisanzeige und Spölregeln vollständig up Düütsch, Engelsch un Plattdüütsch bifoogt.",
+        "README durch eine versionsunabhängige Projektbeschreibung mit kurzen Spielporträts ersetzt."
       ]
     }
   },
@@ -1103,6 +1786,9 @@ const RELEASE_HISTORY=[
       ],
       "en": [
         "Mia now uses the same single-column tab width as the other games, leaving room for three more games in the second row."
+      ],
+      "pd": [
+        "Meiern nutzt in der Spielauswahl nun dieselbe Icon-Breite wie die übrigen Spiele, sodass in der zweiten Zeile Platz für drei weitere Spiele bleibt."
       ]
     }
   },
@@ -1120,6 +1806,12 @@ const RELEASE_HISTORY=[
         "Animated dice cup, private rolls, rising bids, blind passes and challenges with automatic life tracking.",
         "New game selector with a second row on mobile; complete German and English Mia rules.",
         "Main-menu version now uses the same version metadata as the update bell."
+      ],
+      "pd": [
+        "Meiern (Mäxchen) als fünftes Partyspiel: offline an einem Gerät für 2–12 Menschen.",
+        "Animierter Wörpelbecher, private Wörpelansicht, steigende Ansagen, Blindweitergabe und Anzweifeln mit automatischer Lebenswertung.",
+        "Neue Spielauswahl mit zweiter Zeile auf mobilen Geräten; vollständige deutsche und englische Mia-Anleitung.",
+        "Versionsanzeige im Hööftmenü wird nun aus derselben Metadaten-Version wie die Update-Glocke erzeugt."
       ]
     }
   },
@@ -1135,6 +1827,11 @@ const RELEASE_HISTORY=[
         "Desktop layout widens noticeably from 900 pixels; menu, setup and rules use available space better.",
         "Larger menu and action targets plus clear hover feedback for mouse and trackpad.",
         "Update checks, language selection, color scheme and Android Back remain unchanged."
+      ],
+      "pd": [
+        "Desktop-Ansicht ab 900 Pixel Breite deutlich verbreitert; Menü, Einstellungen und Regeln nutzen den verfügbaren Platz besser.",
+        "Größere Menü- und Aktionsflächen sowie klare Hover-Rückmeldung für Maus und Trackpad.",
+        "Updateprüfung, Sprachwahl, Farbschema und Android-Zurück bleiben unverändert."
       ]
     }
   },
@@ -1150,6 +1847,11 @@ const RELEASE_HISTORY=[
         "Update checks now also fetch the server version and retry registration after failures.",
         "Downloads and installation are monitored to completion; incomplete updates are reported as errors.",
         "Missing icons no longer block app updates. The bell shows the server version and error information."
+      ],
+      "pd": [
+        "Updateprüfung mit zusätzlichem Versionsabruf vom Server und erneuter Registrierung nach Fehlern.",
+        "Herunterladen und Bereitstellen werden bis zum Abschluss geprüft; unvollständige Updates werden als Fehler angezeigt.",
+        "Fehlende Icons blockieren kein App-Update mehr. Serverversion und Fehlerhinweise sind in der Glocke sichtbar."
       ]
     }
   },
@@ -1163,6 +1865,10 @@ const RELEASE_HISTORY=[
       "en": [
         "The selected Default or Dark color scheme is remembered when reopening the app.",
         "The saved theme is applied on startup; language selection and Android Back remain unchanged."
+      ],
+      "pd": [
+        "Das gewählte Farbschema Default oder Dark bleibt beim erneuten Öffnen erhalten.",
+        "Das gespeicherte Schema wird bereits beim Start angewendet; Sprachwahl und Android-Zurück bleiben unverändert."
       ]
     }
   },
@@ -1178,6 +1884,11 @@ const RELEASE_HISTORY=[
         "Android Back at the start of the app history is no longer intercepted by the exit dialog.",
         "Removed the extra exit history entry; existing legacy entries are migrated where possible when upgrading at the main menu.",
         "The separate Exit button keeps its confirmation."
+      ],
+      "pd": [
+        "Android-Zurück am Anfang des App-Verlaufs wird nich mehr durch den Beenden-Dialog abgefangen.",
+        "Zusätzlichen Beenden-Verlaufseintrag wegmaakt; vorhandene alte Einträge werden beim Upgrade am Hööftmenü nach Möglichkeit bereinigt.",
+        "Der separate Beenden-Button behält seine Rückfrage."
       ]
     }
   },
@@ -1193,6 +1904,11 @@ const RELEASE_HISTORY=[
         "Version history in sw.js, grouped by version in German and English.",
         "Update details show all recorded changes since the currently open version.",
         "The complete recorded version history is available even when no update is pending."
+      ],
+      "pd": [
+        "Versionshistorie in sw.js, nach Version gruppiert und up Düütsch, Engelsch un Plattdüütsch.",
+        "Die Glocke zeigt beim Update alle hinterlegten Änderungen seit der geöffneten Version.",
+        "Der gesamte hinterlegte Versionsverlauf ist auch ohne anstehendes Update einsehbar."
       ]
     }
   },
@@ -1208,6 +1924,11 @@ const RELEASE_HISTORY=[
         "Three menu buttons: Rules, What’s new and Exit.",
         "Exit after confirmation; Back also asks at the start of the app history.",
         "Manual closing instructions are shown if the browser blocks automatic closing."
+      ],
+      "pd": [
+        "Drei Menübuttons: Spölregeln, Was ist neu? und Beenden.",
+        "Beenden nach Rückfrage; Zurück fragt am Anfang des App-Verlaufs ebenfalls nach.",
+        "Bei blockiertem automatischem Schließen wird ein Hinweis zum manuellen Schließen angezeigt."
       ]
     }
   },
@@ -1223,6 +1944,11 @@ const RELEASE_HISTORY=[
         "All four game guides restructured for clarity in German and English.",
         "Thirty-One: correctly show a draw when all remaining players are eliminated together.",
         "Werewolf: fixed cancelling private role review; lovers can be viewed privately after the first elimination."
+      ],
+      "pd": [
+        "Alle vier Spielanleitungen up Düütsch, Engelsch un Plattdüütsch verständlicher gegliedert.",
+        "Swemmen: Unentschieden bei gleichzeitigem Ausscheiden aller letzten Spelers korrekt angezeigt.",
+        "Werwulv: Abbrechen der privaten Rollenansicht repariert; Verliebte nach dem ersten Ausscheiden geschützt einsehbar."
       ]
     }
   },
@@ -1236,6 +1962,10 @@ const RELEASE_HISTORY=[
       "en": [
         "Update bell with automatic and manual version checks.",
         "Release notes, offline status and updates after confirmation."
+      ],
+      "pd": [
+        "Update-Glocke mit automatischer und manueller Versionsprüfung.",
+        "Änderungshinweise, Offline-Status und Aktualisierung nach Bestätigung."
       ]
     }
   }
@@ -1244,7 +1974,7 @@ const RELEASE={
  version:RELEASE_HISTORY[0].version,
  history:RELEASE_HISTORY,
  // Compatibility summary for update dialogs predating version-history support.
- changes:Object.fromEntries(['de','en'].map(language=>[language,
+ changes:Object.fromEntries(['de','en','pd'].map(language=>[language,
   RELEASE_HISTORY.filter(entry=>entry.version!=='5.4.14').flatMap(entry=>
    entry.changes[language].map(note=>'Version '+entry.version+': '+note)
   )
