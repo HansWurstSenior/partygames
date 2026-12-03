@@ -1,6 +1,14 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.3.3",
+    "changes": {
+      "de": ["Plattdeutsch (Emsland) für Menüs, Spielregeln, Dialoge und Meldungen flächendeckend ergänzt; wortbasierter Fallback statt Teilstring-Ersetzung."],
+      "en": ["Added Low German (Emsland) across menus, game rules, dialogs and messages; word-based fallback replaces substring replacement."],
+      "pd": ["Plattdüütsch (Emsland) för Menüs, Spölregeln, Dialoge un Meldungen överall dorto kamen; woortbasierten Fallback statt Deelstring-Ersetten."]
+    }
+  },
+  {
     "version": "7.3.2",
     "changes": {
       "de": [
