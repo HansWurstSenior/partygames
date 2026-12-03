@@ -1,6 +1,14 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.3.4",
+    "changes": {
+      "de": ["Update-Prüfung korrigiert: Ein bereits wartender neuer Service Worker wird erkannt, statt SERVER_WORKER_MISMATCH zu melden."],
+      "en": ["Fixed the update check: an already waiting new service worker is detected instead of reporting SERVER_WORKER_MISMATCH."],
+      "pd": ["Update-Prööv utbessert: Een al wachtenden nee Service Worker warrt erkennt, statt SERVER_WORKER_MISMATCH to melden."]
+    }
+  },
+  {
     "version": "7.3.3",
     "changes": {
       "de": ["Plattdeutsch (Emsland) für Menüs, Spielregeln, Dialoge und Meldungen flächendeckend ergänzt; wortbasierter Fallback statt Teilstring-Ersetzung."],
