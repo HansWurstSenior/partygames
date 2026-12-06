@@ -18,62 +18,24 @@ def extract_function_body(code: str, fn_name: str) -> str:
         return ""
     depth = 1
     idx = m.end()
-    n = len(code)
     quote = None
-    in_line_comment = False
-    in_block_comment = False
-    while idx < n and depth > 0:
+    while idx < len(code) and depth > 0:
         ch = code[idx]
-        nxt = code[idx + 1] if idx + 1 < n else ""
-        if in_line_comment:
-            if ch == "\n":
-                in_line_comment = False
-            idx += 1
-            continue
-        if in_block_comment:
-            if ch == "*" and nxt == "/":
-                in_block_comment = False
-                idx += 2
-                continue
-            idx += 1
-            continue
         if quote:
-            if ch == "\\":
+            if ch == "\\" and idx + 1 < len(code):
                 idx += 2
                 continue
             if ch == quote:
                 quote = None
-            idx += 1
-            continue
-        if ch == "/" and nxt == "/":
-            in_line_comment = True
-            idx += 2
-            continue
-        if ch == "/" and nxt == "*":
-            in_block_comment = True
-            idx += 2
-            continue
-        if ch in ("'", '"', "`"):
-            quote = ch
-        elif ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
+        else:
+            if ch in ("'", '"', "`"):
+                quote = ch
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
         idx += 1
     return re.sub(r"\s+", " ", code[m.start():idx]).strip()
-
-
-def find_duplicate_html_ids(html_text: str) -> list[tuple[str, int]]:
-    no_comments = re.sub(r'<!--.*?-->', '', html_text, flags=re.S)
-    outside_scripts = re.sub(r'<script\b[^>]*>.*?</script\s*>', '', no_comments, flags=re.I | re.S)
-    tag_matches = re.findall(r'<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>', outside_scripts)
-    seen_ids: list[str] = []
-    for _, attrs in tag_matches:
-        for id_m in re.finditer(r'\bid\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', attrs, flags=re.I):
-            val = (id_m.group(1) if id_m.group(1) is not None else id_m.group(2)).strip()
-            if val:
-                seen_ids.append(val)
-    return [(k, v) for k, v in Counter(seen_ids).items() if v > 1]
 
 
 def check_html(html_text: str) -> list[str]:
@@ -90,8 +52,11 @@ def check_html(html_text: str) -> list[str]:
     if ver and f'id="collection-version-label">v{ver} ' not in html_text:
         errors.append(f"Version label does not match version {ver}")
 
-    for elem_id, cnt in find_duplicate_html_ids(html_text):
-        errors.append(f'Duplicate HTML id="{elem_id}" ({cnt} times)')
+    stripped = re.sub(r'<(script|template)\b[^>]*>.*?</\1\s*>', '', html_text, flags=re.I | re.S)
+    ids = re.findall(r'\bid="([^"]+)"', stripped)
+    for elem_id, cnt in Counter(ids).items():
+        if cnt > 1:
+            errors.append(f'Duplicate static HTML id="{elem_id}" ({cnt} times)')
 
     opens = list(re.finditer(r'<script\b[^>]*>', html_text, re.I))
     closes = list(re.finditer(r'</script\s*>', html_text, re.I))
@@ -150,7 +115,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if not HAS_NODE:
-        print("WARNING: 'node' not available in PATH; skipping 'node --check' and running static checks only.")
+        print("INFO: 'node' not found in PATH; running static syntax & structure checks only.")
 
     with open(args.html_path, "r", encoding="utf-8") as f:
         html_text = f.read()

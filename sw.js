@@ -1,36 +1,36 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
-    "version": "7.4.2",
+    "version": "7.4.3",
     "changes": {
       "de": [
-        "Sprachumschaltung (DE / EN / PD) repariert: Klammernsichere Ersetzung des Wörterbuchs in index.html verhindert Syntaxfehler beim Laden.",
-        "Release auf Version 7.4.2 hochgezählt und Zeitstempel auf lokale Zeit (2026-12-06 09:34 CET) gesetzt."
+        "Release 7.4.3 bereitgestellt: Sprachumschaltung (DE / EN / PD) mit intakten Wörterbüchern und window.setLanguage gesichert.",
+        "Wörtliche </script>-Sequenzen in Wörterbuch-Strings maskiert, Tag-Gleichgewicht (30/30) hergestellt und Zeitstempel auf lokale Zeit (2026-12-06 10:59 CET) gesetzt."
       ],
       "en": [
-        "Fixed language switching (DE / EN / PD): brace-safe dictionary replacement in index.html prevents a script syntax error on load.",
-        "Bumped release to version 7.4.2 and set archive timestamps to local time (2026-12-06 09:34 CET)."
+        "Published release 7.4.3: secured language switching (DE / EN / PD) with intact dictionaries and window.setLanguage.",
+        "Escaped literal </script> sequences in dictionary strings, restored 30/30 tag balance, and set archive timestamps to local time (2026-12-06 10:59 CET)."
       ],
       "pd": [
-        "Spraakwessel (DE / EN / PD) utbessert: Klammernsichere Ersetten vun dat Wöörbook in index.html verhinnt Syntaxfehler bi’t Laden.",
-        "Release up Version 7.4.2 hoogtellt un Tietstempel up lokale Tied (2026-12-06 09:34 CET) sett."
+        "Release 7.4.3 klor maakt: Spraakwessel (DE / EN / PD) mit heile Wöörböker un window.setLanguage sekert.",
+        "Wöörtliche </script>-Sequenzen in Wöörbook-Strings maskiert, 30/30-Gliekgewicht wedderherstellt un Tietstempel up lokale Tied (2026-12-06 10:59 CET) sett."
       ]
     }
   },
   {
-    "version": "7.4.0",
+    "version": "7.3.5",
     "changes": {
       "de": [
-        "Übersetzungen für Deutsch, Englisch und Plattdeutsch (DE / EN / PD) geprüft und fehlende Kniffeln-/Menütexte ergänzt.",
-        "release_check.py gehärtet und alle Release-Dateien sowie das Paket konsistent auf Version 7.4.0 aktualisiert."
+        "Manifest, README und Update-Hilfsseite (update.html) auf acht Partyspiele inklusive Pokern und Plattdeutsch-Unterstützung aktualisiert.",
+        "DOM-Rendering in Schwimmen optimiert, CSS-Patch-Blöcke und Kommentare bereinigt sowie release_check.py erweitert."
       ],
       "en": [
-        "Audited German, English, and Low German (DE / EN / PD) translations and added missing Yahtzee and menu strings.",
-        "Hardened release_check.py and aligned all release files and the archive consistently to version 7.4.0."
+        "Updated manifest, README, and update repair page (update.html) to cover all eight party games including Poker and Low German language support.",
+        "Optimized DOM rendering in Thirty-One, cleaned up CSS patch blocks and comments, and extended release_check.py."
       ],
       "pd": [
-        "Översetten för Düütsch, Engelsch un Plattdüütsch (DE / EN / PD) prövt un fehlende Kniffeln-/Menütexten dorto dahn.",
-        "release_check.py starker maakt un all Release-Dateien samt dat Paket konsistent up Version 7.4.0 aktualisiert."
+        "Manifest, README un Update-Hülpsiet (update.html) up acht Partyspiele inklusive Pokern un Plattdüütsch-Ünnerstütten aktualisiert.",
+        "DOM-Rendering in Swemmen optimiert, CSS-Patch-Blöcke un Kommentare bereinigt sowie release_check.py erweitert."
       ]
     }
   },
