@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.0",
+    "changes": {
+      "de": [
+        "Stufe 1: Secret-Hitler-Spielbretter als externe Bilddateien unter ./assets/ ausgelagert (-370 KB in index.html) und in den Service-Worker-Shell-Cache aufgenommen.",
+        "Stufe 2: Doppelte Changelog-Log-Templates aus index.html entfernt (-85 KB) und „Was ist neu?“ zentral aus dem Release-Verlauf aufgebaut."
+      ],
+      "en": [
+        "Stage 1: Externalized Secret Hitler board artwork to ./assets/ (-370 KB in index.html) and included assets in the service worker shell cache.",
+        "Stage 2: Removed duplicate changelog templates from index.html (-85 KB) and rendered “What's new?” centrally from release history."
+      ],
+      "pd": [
+        "Stufe 1: Secret-Hitler-Spölbretter as externe Bilddateien ünnen ./assets/ utlagert (-370 KB in index.html) un in den Service-Worker-Shell-Cache upnahmen.",
+        "Stufe 2: Dubbelte Changelog-Log-Templates ut index.html rutnahmen (-85 KB) un „Wat is nee?“ zentral ut den Release-Verloop upbuut."
+      ]
+    }
+  },
+  {
     "version": "7.4.3",
     "changes": {
       "de": [
@@ -2064,6 +2081,8 @@ const CACHE = CACHE_PREFIX + RELEASE.version;
 const SHELL = [
     './index.html', './update.html', './manifest.webmanifest',
     './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
+,
+    './assets/sh-fascist.jpg', './assets/sh-liberal.jpg', './assets/sh-roles.jpg'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;
