@@ -1,16 +1,16 @@
 Partygames – Veröffentlichung und Updates
 
-Diese Datei beschreibt die Veröffentlichung. Die README enthält ausschließlich die allgemeine Projektbeschreibung und muss bei Versionswechseln nicht angepasst werden.
+Diese Datei beschreibt die Veröffentlichung. Die README enthält die allgemeine Projektbeschreibung für alle acht Spiele und drei Sprachen (Deutsch, Englisch, Plattdeutsch).
 
 Veröffentlichen:
 - index.html und sw.js gemeinsam ersetzen, möglichst in einem GitHub-Commit.
-- README.md beziehungsweise README.txt durch die gewünschte aktuelle Projektbeschreibung ersetzen.
+- README.md beziehungsweise README.txt bei Bedarf aktualisieren.
 - Vorhandenes Manifest und den Ordner icons beibehalten, sofern das Update dafür keine neuen Dateien enthält.
-- Ein Update-ZIP enthält nur die ausdrücklich aufgeführten Dateien; bestehende zusätzliche Dateien nicht versehentlich entfernen.
+- Ein Update-ZIP enthält nur die vorgesehenen Projektdateien; bestehende zusätzliche Dateien nicht versehentlich entfernen.
 
 Versionspflege:
 - Die application-version in index.html und der erste Eintrag in RELEASE_HISTORY in sw.js müssen übereinstimmen.
-- Neue Release-Einträge mit Änderungen auf Deutsch und Englisch oben ergänzen; bestehende Historie beibehalten.
+- Neue Release-Einträge mit Änderungen auf Deutsch, Englisch und Plattdeutsch (de, en, pd) oben ergänzen; bestehende Historie beibehalten.
 - RELEASE.version und die Cache-Version werden daraus abgeleitet.
 - Live-Versionsanzeigen der Oberfläche werden aus den Anwendungsmetadaten erzeugt. Alte Changelog-Überschriften nicht umnummerieren.
 

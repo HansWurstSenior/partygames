@@ -1,19 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
-    "version": "7.3.5",
+    "version": "7.4.0",
     "changes": {
       "de": [
-        "Manifest, README und Update-Hilfsseite (update.html) auf acht Partyspiele inklusive Pokern und Plattdeutsch-Unterstützung aktualisiert.",
-        "DOM-Rendering in Schwimmen optimiert, veraltete Kommentare bereinigt und release_check.py um Prüfung auf doppelte HTML-IDs sowie Versions- und Parser-Abgleich mit sw.js erweitert."
+        "release_check.py gehärtet: Klammer- und String-/Kommentar-sichere Funktionsprüfung, verbesserte Prüfung auf doppelte HTML-IDs und klare Meldung bei fehlendem Node.js.",
+        "Abschlusstest durchgeführt und alle Release-Dateien sowie das Paket konsistent auf Version 7.4.0 aktualisiert."
       ],
       "en": [
-        "Updated manifest, README, and update repair page (update.html) to cover all eight party games including Poker and Low German language support.",
-        "Optimized DOM rendering in Thirty-One, cleaned up legacy comments, and extended release_check.py with duplicate HTML ID checks plus version and parser sync checks against sw.js."
+        "Hardened release_check.py: quote-, escape-, and comment-aware function extraction, improved duplicate HTML ID detection, and explicit notice when Node.js is missing.",
+        "Executed final verification tests and aligned all release files and the archive consistently to version 7.4.0."
       ],
       "pd": [
-        "Manifest, README un Update-Hülpsiet (update.html) up acht Partyspiele inklusive Pokern un Plattdüütsch-Ünnerstütten aktualisiert.",
-        "DOM-Rendering in Swemmen optimiert, veraltete Kommentare bereinigt un release_check.py um Prööv up doppelte HTML-IDs sowie Versions- un Parser-Abgliek mit sw.js erweitert."
+        "release_check.py starker maakt: Klammer-, String- un Kommentar-sichere Funktschoonsprööv, betere Prööv up doppelte HTML-IDs un düütliche Mellen, wenn Node.js fehlt.",
+        "Afslusstest maakt un all Release-Dateien samt dat Paket konsistent up Version 7.4.0 aktualisiert."
       ]
     }
   },
