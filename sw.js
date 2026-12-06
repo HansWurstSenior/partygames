@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.3",
+    "changes": {
+      "de": [
+        "Schritt 1 der Bereinigung: Statischen Alt-Changelog-Ballast aus index.html entfernt und verbliebene Englisch-Einträge in i18n/en.json ausgelagert.",
+        "index.html weiter verschlankt und auf Version 7.5.3 für den Test-Release angehoben."
+      ],
+      "en": [
+        "Cleanup step 1: removed legacy static changelog markup from index.html and moved remaining English dictionary entries into i18n/en.json.",
+        "Slimmed index.html further and bumped version to 7.5.3 for testing."
+      ],
+      "pd": [
+        "Tritt 1 vun’t Uprömen: Olen statischen Changelog-Ballast ut index.html rutnahmen un restliche engelsche Indrääg in i18n/en.json utlagert.",
+        "index.html wieder slanker maakt un up Version 7.5.3 för den Test-Release sett."
+      ]
+    }
+  },
+  {
     "version": "7.5.2",
     "changes": {
       "de": [
