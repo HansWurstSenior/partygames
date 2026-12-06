@@ -131,7 +131,7 @@ def main() -> int:
     if args.zip_path:
         with zipfile.ZipFile(args.zip_path, "r") as zf:
             names = zf.namelist()
-            for req in ["index.html", "sw.js", "manifest.webmanifest", "README.md"]:
+            for req in ["index.html", "sw.js", "manifest.webmanifest", "README.md", "assets/sh-fascist.jpg", "assets/sh-liberal.jpg", "assets/sh-roles.jpg", "i18n/en.json", "i18n/pd.json"]:
                 if req not in names:
                     errs.append(f"ZIP missing {req}")
             if "index.html" in names:

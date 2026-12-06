@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.1",
+    "changes": {
+      "de": [
+        "Stufe 3: Wörterbücher für Englisch (i18n/en.json) und Plattdeutsch (i18n/pd.json) ausgelagert (-345 KB in index.html) und bei Bedarf nachgeladen.",
+        "Sprachdateien in den Service-Worker-Shell-Cache (SHELL) aufgenommen, damit der Sprachwechsel auch offline funktioniert."
+      ],
+      "en": [
+        "Stage 3: Externalized English (i18n/en.json) and Low German (i18n/pd.json) dictionaries (-345 KB in index.html) with lazy on-demand loading.",
+        "Added language JSON files to the service worker shell cache (SHELL) for offline language switching."
+      ],
+      "pd": [
+        "Stufe 3: Wöörböker för Engelsch (i18n/en.json) un Plattdüütsch (i18n/pd.json) utlagert (-345 KB in index.html) un bi Bedarf naalaadt.",
+        "Spraakdateien in den Service-Worker-Shell-Cache (SHELL) upnahmen, dormit de Spraakwessel ok offline löppt."
+      ]
+    }
+  },
+  {
     "version": "7.5.0",
     "changes": {
       "de": [
@@ -2083,6 +2100,8 @@ const SHELL = [
     './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
 ,
     './assets/sh-fascist.jpg', './assets/sh-liberal.jpg', './assets/sh-roles.jpg'
+,
+    './i18n/en.json', './i18n/pd.json'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;
