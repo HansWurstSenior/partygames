@@ -1,19 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
-    "version": "7.5.1",
+    "version": "7.5.2",
     "changes": {
       "de": [
-        "Stufe 3: Wörterbücher für Englisch (i18n/en.json) und Plattdeutsch (i18n/pd.json) ausgelagert (-345 KB in index.html) und bei Bedarf nachgeladen.",
-        "Sprachdateien in den Service-Worker-Shell-Cache (SHELL) aufgenommen, damit der Sprachwechsel auch offline funktioniert."
+        "Sprachumschaltung (EN / PD) korrigiert: Wörterbücher werden vor dem Lokalisieren sauber nachgeladen, während index.html schlank bleibt.",
+        "Versionsnummer auf 7.5.2 erhöht, damit der Updater das Update zuverlässig erkennt."
       ],
       "en": [
-        "Stage 3: Externalized English (i18n/en.json) and Low German (i18n/pd.json) dictionaries (-345 KB in index.html) with lazy on-demand loading.",
-        "Added language JSON files to the service worker shell cache (SHELL) for offline language switching."
+        "Fixed language switching (EN / PD): dictionaries load before localization runs while keeping index.html slim.",
+        "Bumped version to 7.5.2 so the updater detects the new release."
       ],
       "pd": [
-        "Stufe 3: Wöörböker för Engelsch (i18n/en.json) un Plattdüütsch (i18n/pd.json) utlagert (-345 KB in index.html) un bi Bedarf naalaadt.",
-        "Spraakdateien in den Service-Worker-Shell-Cache (SHELL) upnahmen, dormit de Spraakwessel ok offline löppt."
+        "Spraakwessel (EN / PD) utbessert: Wöörböker warrt vör dat Lokalisieren sauber naalaadt, wiel index.html slank blifft.",
+        "Versionsnummer up 7.5.2 sett, dormit de Updater dat Update säker erkennt."
       ]
     }
   },
