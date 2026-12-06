@@ -2,7 +2,7 @@
 
 Partygames ist eine browserbasierte Sammlung für gemeinsame Spieleabende. Im Mittelpunkt stehen das Spielen miteinander, kurze Wege zur nächsten Runde und die Nutzung eines gemeinsam weitergereichten Geräts. Je nach Spiel gibt es zusätzliche Spielmöglichkeiten.
 
-Die Oberfläche und die eingebauten Spielanleitungen stehen auf Deutsch und Englisch bereit. Die Darstellung passt sich an Smartphone, Tablet und Desktop an; ein grünes Standarddesign und ein dunkles Farbschema lassen sich auswählen.
+Die Oberfläche und die eingebauten Spielanleitungen stehen auf Deutsch, Englisch und Plattdeutsch (Emsland) bereit. Die Darstellung passt sich an Smartphone, Tablet und Desktop an; ein grünes Standarddesign und ein dunkles Farbschema lassen sich auswählen.
 
 ## Spiele im Überblick
 
@@ -40,7 +40,7 @@ Das Würfel- und Bluffspiel (Liar's Dice) für 2–6 Spieler mit farbigen Würfe
 
 ### Pokern / Texas Hold’em
 
-Die No-Limit-Variante von Texas Hold’em für 2–8 Spieler – offline „Auf einem Gerät“ solo gegen KI-Gegner (ohne Geräteweitergabe) mit anpassbaren KI-Namen und zwei KI-Stärken (*normal* und *stark*) sowie im Online-Modus auf eigenen Geräten. Mit rotierendem Dealer-Button, Small und Big Blind (inklusive Heads-Up-Regel), optionaler Blind-Erhöhung, Setzrunden von Pre-Flop bis River, automatischer Berechnung von Nebenpots (*Side Pots*), Pot-Teilung (*Split Pot*) und vollständiger 7-aus-5-Handbewertung.
+Die No-Limit-Variante von Texas Hold’em für 2–8 Spieler – offline „Auf einem Gerät“ solo gegen KI-Gegner (ohne Geräteweitergabe) mit anpassbaren KI-Namen und drei KI-Stärken (*normal*, *stark* und *Profi*) sowie im Online-Modus auf eigenen Geräten. Mit rotierendem Dealer-Button, Small und Big Blind (inklusive Heads-Up-Regel), optionaler Blind-Erhöhung, Setzrunden von Pre-Flop bis River, automatischer Berechnung von Nebenpots (*Side Pots*), Pot-Teilung (*Split Pot*) und vollständiger 7-aus-5-Handbewertung.
 
 ## Gemeinsam spielen
 

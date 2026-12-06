@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.3.5",
+    "changes": {
+      "de": [
+        "Manifest, README und Update-Hilfsseite (update.html) auf acht Partyspiele inklusive Pokern und Plattdeutsch-Unterstützung aktualisiert.",
+        "DOM-Rendering in Schwimmen optimiert, veraltete Kommentare bereinigt und release_check.py um Prüfung auf doppelte HTML-IDs sowie Versions- und Parser-Abgleich mit sw.js erweitert."
+      ],
+      "en": [
+        "Updated manifest, README, and update repair page (update.html) to cover all eight party games including Poker and Low German language support.",
+        "Optimized DOM rendering in Thirty-One, cleaned up legacy comments, and extended release_check.py with duplicate HTML ID checks plus version and parser sync checks against sw.js."
+      ],
+      "pd": [
+        "Manifest, README un Update-Hülpsiet (update.html) up acht Partyspiele inklusive Pokern un Plattdüütsch-Ünnerstütten aktualisiert.",
+        "DOM-Rendering in Swemmen optimiert, veraltete Kommentare bereinigt un release_check.py um Prööv up doppelte HTML-IDs sowie Versions- un Parser-Abgliek mit sw.js erweitert."
+      ]
+    }
+  },
+  {
     "version": "7.3.4",
     "changes": {
       "de": ["Update-Prüfung korrigiert: Ein bereits wartender neuer Service Worker wird erkannt, statt SERVER_WORKER_MISMATCH zu melden."],
