@@ -1,19 +1,36 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.4.1",
+    "changes": {
+      "de": [
+        "Release auf Version 7.4.1 hochgezählt und Zeitstempel aller Paketdateien auf lokale Zeit (2026-12-06 09:30 CET) gesetzt.",
+        "Englische und plattdeutsche Übersetzungen für Kniffeln und Menüeinträge vervollständigt."
+      ],
+      "en": [
+        "Bumped release to version 7.4.1 and set archive file timestamps to local time (2026-12-06 09:30 CET).",
+        "Completed English and Low German translations for Yahtzee and menu items."
+      ],
+      "pd": [
+        "Release up Version 7.4.1 hoogtellt un Tietstempel vun all Paketdateien up lokale Tied (2026-12-06 09:30 CET) sett.",
+        "Engelsche un plattdüütsche Översetten för Kniffeln un Menüindräg vullständig maakt."
+      ]
+    }
+  },
+  {
     "version": "7.4.0",
     "changes": {
       "de": [
-        "release_check.py gehärtet: Klammer- und String-/Kommentar-sichere Funktionsprüfung, verbesserte Prüfung auf doppelte HTML-IDs und klare Meldung bei fehlendem Node.js.",
-        "Abschlusstest durchgeführt und alle Release-Dateien sowie das Paket konsistent auf Version 7.4.0 aktualisiert."
+        "Übersetzungen für Deutsch, Englisch und Plattdeutsch (DE / EN / PD) geprüft und fehlende Kniffeln-/Menütexte ergänzt.",
+        "release_check.py gehärtet und alle Release-Dateien sowie das Paket konsistent auf Version 7.4.0 aktualisiert."
       ],
       "en": [
-        "Hardened release_check.py: quote-, escape-, and comment-aware function extraction, improved duplicate HTML ID detection, and explicit notice when Node.js is missing.",
-        "Executed final verification tests and aligned all release files and the archive consistently to version 7.4.0."
+        "Audited German, English, and Low German (DE / EN / PD) translations and added missing Yahtzee and menu strings.",
+        "Hardened release_check.py and aligned all release files and the archive consistently to version 7.4.0."
       ],
       "pd": [
-        "release_check.py starker maakt: Klammer-, String- un Kommentar-sichere Funktschoonsprööv, betere Prööv up doppelte HTML-IDs un düütliche Mellen, wenn Node.js fehlt.",
-        "Afslusstest maakt un all Release-Dateien samt dat Paket konsistent up Version 7.4.0 aktualisiert."
+        "Översetten för Düütsch, Engelsch un Plattdüütsch (DE / EN / PD) prövt un fehlende Kniffeln-/Menütexten dorto dahn.",
+        "release_check.py starker maakt un all Release-Dateien samt dat Paket konsistent up Version 7.4.0 aktualisiert."
       ]
     }
   },
