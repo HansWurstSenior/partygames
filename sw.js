@@ -1,19 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
-    "version": "7.4.1",
+    "version": "7.4.2",
     "changes": {
       "de": [
-        "Release auf Version 7.4.1 hochgezählt und Zeitstempel aller Paketdateien auf lokale Zeit (2026-12-06 09:30 CET) gesetzt.",
-        "Englische und plattdeutsche Übersetzungen für Kniffeln und Menüeinträge vervollständigt."
+        "Sprachumschaltung (DE / EN / PD) repariert: Klammernsichere Ersetzung des Wörterbuchs in index.html verhindert Syntaxfehler beim Laden.",
+        "Release auf Version 7.4.2 hochgezählt und Zeitstempel auf lokale Zeit (2026-12-06 09:34 CET) gesetzt."
       ],
       "en": [
-        "Bumped release to version 7.4.1 and set archive file timestamps to local time (2026-12-06 09:30 CET).",
-        "Completed English and Low German translations for Yahtzee and menu items."
+        "Fixed language switching (DE / EN / PD): brace-safe dictionary replacement in index.html prevents a script syntax error on load.",
+        "Bumped release to version 7.4.2 and set archive timestamps to local time (2026-12-06 09:34 CET)."
       ],
       "pd": [
-        "Release up Version 7.4.1 hoogtellt un Tietstempel vun all Paketdateien up lokale Tied (2026-12-06 09:30 CET) sett.",
-        "Engelsche un plattdüütsche Översetten för Kniffeln un Menüindräg vullständig maakt."
+        "Spraakwessel (DE / EN / PD) utbessert: Klammernsichere Ersetten vun dat Wöörbook in index.html verhinnt Syntaxfehler bi’t Laden.",
+        "Release up Version 7.4.2 hoogtellt un Tietstempel up lokale Tied (2026-12-06 09:34 CET) sett."
       ]
     }
   },
