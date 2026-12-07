@@ -4,8 +4,8 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.5.7" name="application-version"/>
-<meta name="application-build" content="7.5.7-net-scanner"/>
+<meta content="7.5.8" name="application-version"/>
+<meta name="application-build" content="7.5.8-dark-yellow"/>
 <script id="dynamic-version-sync">
 document.addEventListener('DOMContentLoaded', () => {
   const v = document.querySelector('meta[name="application-version"]')?.content;
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script><meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.5.7 · Acht Partyspiele</title>
+<title>Partygames 7.5.8 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1490,7 +1490,12 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 .pg-rooms-bar>strong{white-space:nowrap;flex-shrink:0}
 .pg-rooms-bar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .pg-rooms-bar-actions button{white-space:nowrap!important}
-.pg-active-rooms-line{font-size:12px;font-weight:700;color:#bee4cc;margin:2px 0 6px;line-height:1.35}</style>
+.pg-active-rooms-line{font-size:12px;font-weight:700;color:#bee4cc;margin:2px 0 6px;line-height:1.35}
+html[data-theme="dark"] #screen-setup-internet .kn-box{background:#202020 !important;border-color:#666 !important;color:#fff !important}
+html[data-theme="dark"] #screen-setup-internet .kn-box :is(input,select){background:#303030 !important;color:#fff !important;border-color:#888 !important}
+html[data-theme="dark"] #screen-setup-internet .kn-box button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
+html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#screen-setup-local .kn-box button.kn-primary,#kn-app button.kn-primary,#pk-app button.pk-primary,#pk-app button.pk-raise,#hs-app button.hs-primary,#ww-app button.ww-primary,#sh-app button.sh-primary,#mx-app button.mx-primary,#pr-app button.pr-primary){background:#fbbf24 !important;background-image:none !important;border-color:#fde68a !important;color:#10251b !important}
+html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#screen-setup-local .kn-box button.kn-primary,#kn-app button.kn-primary,#pk-app button.pk-primary,#pk-app button.pk-raise,#hs-app button.hs-primary,#ww-app button.ww-primary,#sh-app button.sh-primary,#mx-app button.mx-primary,#pr-app button.pr-primary) :is(div,span,svg,strong,small){color:#10251b !important}</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -1617,7 +1622,7 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.7 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.8 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">

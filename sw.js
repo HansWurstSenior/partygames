@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.8",
+    "changes": {
+      "de": [
+        "Dark Mode vereinheitlicht: Online- und Setup-Masken über alle Spiele (inkl. Schwimmen, Kniffeln und Pokern) nutzen nun durchgehend dunkle Flächen (#202020) mit gelben Primärbuttons (#fbbf24) und gut lesbarer dunkler Schrift."
+      ],
+      "en": [
+        "Unified Dark Mode: Online and setup screens across all games (including Thirty-One, Yahtzee, and Poker) now consistently use dark surfaces (#202020) with amber primary buttons (#fbbf24) and crisp dark text."
+      ],
+      "pd": [
+        "Dark Mode eenheitlich maakt: Online- un Setup-Masken över all Spölen (inkl. Swemmen, Kniffeln un Pokern) bruukt nu dörgängig dünkle Flachen (#202020) mit geele Primärknöpp (#fbbf24) un good lesbore dünkle Schrift."
+      ]
+    }
+  },
+  {
     "version": "7.5.7",
     "changes": {
       "de": [
