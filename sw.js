@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.7",
+    "changes": {
+      "de": [
+        "Schwimmen (gegen KI): Gelben Auswahlrahmen auf den eigenen Handkarten während eines KI-Einzelkartentauschs behoben (Auswahl wird direkt nach dem Tausch zurückgesetzt und bei KI-Zügen unterdrückt).",
+        "PartygamesNet erweitert: Gemeinsamer Room-Scanner (2er-Fenster inkl. Retry & RTC-Prüfung), zentrales Zwischenablage-Kopieren (copyText) und einheitliche Online-Namensspeicherung in Schwimmen, Kniffeln und Pokern eingebunden."
+      ],
+      "en": [
+        "Thirty-One (vs AI): Fixed yellow selection border appearing on the human player's hand cards during an AI single-card swap (selection now resets immediately after the swap and is suppressed on AI turns).",
+        "Extended PartygamesNet: Unified room scanner (2-slot window with retry & RTC check), shared clipboard copyText helper, and unified online player name storage wired across Thirty-One, Yahtzee, and Poker."
+      ],
+      "pd": [
+        "Swemmen (gegen KI): Geelen Utwahlrahmen up de egen Handkorten wiel een KI-Eenzelkartentuusch utbessert (Utwahl warrt direkt na’n Tuusch trüggsett un bi KI-Töög ünnerdrückt).",
+        "PartygamesNet utboot: Gemeensamen Room-Scanner (2er-Finster inkl. Retry & RTC-Prööv), zentralet Twüschenaflaag-Kopeeren (copyText) un eenheitliche Online-Naamspiekern in Swemmen, Kniffeln un Pokern inbunnen."
+      ]
+    }
+  },
+  {
     "version": "7.5.6",
     "changes": {
       "de": [

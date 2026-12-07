@@ -4,8 +4,8 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.5.6" name="application-version"/>
-<meta name="application-build" content="7.5.6-net-iife"/>
+<meta content="7.5.7" name="application-version"/>
+<meta name="application-build" content="7.5.7-net-scanner"/>
 <script id="dynamic-version-sync">
 document.addEventListener('DOMContentLoaded', () => {
   const v = document.querySelector('meta[name="application-version"]')?.content;
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script><meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.5.6 · Acht Partyspiele</title>
+<title>Partygames 7.5.7 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1617,7 +1617,7 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.6 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.7 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2377,6 +2377,209 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
     document.addEventListener('visibilitychange', () => netLog('environment.visibility', { hidden: document.hidden }));
     netLog('app.start', { protocol: ONLINE_PROTOCOL, namespace: 'PARTYGAMES' });
 
+    const ONLINE_NAME_KEY = 'schwimmen_manual_name_inet-online-player-name';
+
+    function getOnlineName(maxLen = 24) {
+        try {
+            const s = localStorage.getItem(ONLINE_NAME_KEY);
+            if (s && s.trim()) return s.trim().slice(0, maxLen);
+        } catch (_) {}
+        return '';
+    }
+
+    function setOnlineName(raw, maxLen = 24) {
+        const clean = String(raw || '').trim().slice(0, maxLen);
+        if (!clean) return '';
+        try { localStorage.setItem(ONLINE_NAME_KEY, clean); } catch (_) {}
+        return clean;
+    }
+
+    async function copyText(text) {
+        const str = String(text ?? '');
+        try {
+            await navigator.clipboard.writeText(str);
+            return true;
+        } catch (_) {}
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        let ok = false;
+        try {
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, str.length);
+            ok = document.execCommand('copy');
+        } catch (_) {}
+        ta.remove();
+        return !!ok;
+    }
+
+    function scanRooms(cfg) {
+        const slots = Array.isArray(cfg.slots) && cfg.slots.length ? cfg.slots.slice() : ROOM_SLOTS.slice();
+        const prefix = String(cfg.prefix || '');
+        const protocol = Number.isInteger(cfg.protocol) ? cfg.protocol : ONLINE_PROTOCOL;
+        const role = String(cfg.role || 'scan');
+        const queryType = String(cfg.queryType || 'DISCOVERY_QUERY');
+        const ackType = cfg.ackType ? String(cfg.ackType) : '';
+        const probeTimeoutMs = Number(cfg.probeTimeoutMs) || 22000;
+        const regTimeoutMs = Number(cfg.regTimeoutMs) || 15000;
+        const maxDurationMs = Number(cfg.maxDurationMs) || 0;
+        const retryDelayMs = Number(cfg.retryDelayMs) || 300;
+        const parallel = Math.max(1, Number(cfg.parallel) || 2);
+        const escPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const unavailableRe = new RegExp(escPrefix + '(' + slots.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')');
+
+        let canceled = false, ended = false, scanPeer = null, foundCount = 0;
+        const timers = new Set(), connections = new Set();
+        const alive = () => !canceled && !ended;
+        const later = (fn, ms) => {
+            const t = setTimeout(() => { timers.delete(t); fn(); }, ms);
+            timers.add(t);
+            return t;
+        };
+        const clear = t => { clearTimeout(t); timers.delete(t); };
+        const cleanup = () => {
+            for (const t of timers) clearTimeout(t);
+            timers.clear();
+            for (const c of connections) { try { c.close(); } catch (_) {} }
+            connections.clear();
+            if (scanPeer) { try { scanPeer.destroy(); } catch (_) {} scanPeer = null; }
+        };
+        const finish = (reason, errorType) => {
+            if (!alive()) return;
+            ended = true;
+            netLog('scan.finish', { role, found: foundCount, reason: reason === 'complete' ? 'complete' : 'interrupted' });
+            cleanup();
+            if (typeof cfg.onFinish === 'function') cfg.onFinish(reason, foundCount, errorType);
+        };
+        const controller = {
+            cancel(reason = 'navigation-or-join') {
+                if (canceled || ended) return;
+                canceled = true;
+                netLog('scan.cancel', { role, reason });
+                cleanup();
+            }
+        };
+
+        netLog('scan.start', { role, protocol, namespace: prefix });
+
+        (async () => {
+            try {
+                await loadPeerLib();
+                if (typeof window.Peer !== 'function') throw new Error('PeerJS missing');
+            } catch (_) {
+                finish('library-failed');
+                return;
+            }
+            if (!alive()) return;
+            try {
+                scanPeer = createDiagnosticPeer(role, null, peerOptions());
+            } catch (_) {
+                finish('webrtc-failed');
+                return;
+            }
+            if (typeof cfg.onPeerCreated === 'function') cfg.onPeerCreated(scanPeer);
+
+            const regTimer = later(() => finish('reg-timeout'), regTimeoutMs);
+            const pending = new Map();
+            const queue = slots.map(code => ({ code, attempt: 1 }));
+
+            const nextProbe = () => {
+                if (!alive()) return;
+                while (pending.size < parallel && queue.length) {
+                    const job = queue.shift();
+                    probe(job.code, job.attempt);
+                }
+                if (!queue.length && !pending.size) finish('complete');
+            };
+
+            const probe = (code, attempt) => {
+                if (!alive()) return;
+                if (typeof cfg.onState === 'function') cfg.onState(code, 'searching', null);
+                netLog('scan.probe', { role, room: code, attempt });
+                let settled = false, conn, timer, rtcHooked = false;
+                const settle = (status, roomObj = null) => {
+                    if (settled || !alive()) return;
+                    settled = true;
+                    netLog('scan.result', { role, room: code, attempt, status });
+                    clear(timer);
+                    pending.delete(code);
+                    if (conn) { connections.delete(conn); try { conn.close(); } catch (_) {} }
+                    if (status === 'found') foundCount++;
+                    if (typeof cfg.onState === 'function') cfg.onState(code, status, roomObj);
+                    if (status === 'unreachable' && attempt === 1) queue.push({ code, attempt: 2 });
+                    later(nextProbe, retryDelayMs);
+                };
+                pending.set(code, settle);
+                timer = later(() => settle('unreachable'), probeTimeoutMs);
+                try {
+                    conn = scanPeer.connect(prefix + code, { reliable: true, metadata: { purpose: 'discovery', protocol } });
+                } catch (_) {
+                    settle('unreachable');
+                    return;
+                }
+                if (settled || !alive()) { try { conn.close(); } catch (_) {} return; }
+                connections.add(conn);
+                const checkRTC = () => {
+                    if (settled || !alive()) return;
+                    const pc = conn.peerConnection;
+                    if (!pc) { later(checkRTC, 100); return; }
+                    if (rtcHooked) return;
+                    rtcHooked = true;
+                    const onRtcFailed = () => {
+                        if (pc.connectionState === 'failed' || pc.iceConnectionState === 'failed') {
+                            netLog('scan.transport-failed', { role, room: code, attempt, reason: 'rtc-failed' });
+                            settle('unreachable');
+                        }
+                    };
+                    pc.addEventListener('connectionstatechange', onRtcFailed);
+                    pc.addEventListener('iceconnectionstatechange', onRtcFailed);
+                    onRtcFailed();
+                };
+                checkRTC();
+                conn.on('open', () => {
+                    if (alive() && !settled) {
+                        try { conn.send({ type: queryType, protocol }); } catch (_) { settle('unreachable'); }
+                    }
+                });
+                conn.on('data', d => {
+                    if (!alive() || settled) return;
+                    const parsed = typeof cfg.parseReply === 'function' ? cfg.parseReply(d, code) : null;
+                    if (!parsed) {
+                        netLog('scan.invalid-reply', { role, room: code, protocol: Number.isInteger(d?.protocol) ? d.protocol : -1 });
+                        return;
+                    }
+                    if (ackType) { try { conn.send({ type: ackType, protocol }); } catch (_) {} }
+                    netLog('scan.reply', { role, room: code, protocol: Number.isInteger(d?.protocol) ? d.protocol : protocol });
+                    settle('found', parsed);
+                });
+                conn.on('error', () => settle('unreachable'));
+                conn.on('close', () => settle('unreachable'));
+            };
+
+            scanPeer.on('open', () => {
+                if (!alive()) return;
+                clear(regTimer);
+                if (maxDurationMs > 0) later(() => finish('scan-timeout'), maxDurationMs);
+                nextProbe();
+            });
+            scanPeer.on('error', err => {
+                if (!alive()) return;
+                if (err?.type === 'peer-unavailable') {
+                    const m = String(err.message || '').match(unavailableRe);
+                    if (m && pending.has(m[1])) pending.get(m[1])('unavailable');
+                    return;
+                }
+                finish('peer-error', err?.type);
+            });
+            scanPeer.on('close', () => finish('peer-closed'));
+            scanPeer.on('disconnected', () => finish('peer-disconnected'));
+        })();
+
+        return controller;
+    }
+
     window.PartygamesNet = Object.freeze({
         ICE_CFG,
         ROOM_SLOTS,
@@ -2384,6 +2587,10 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
         loadPeerLib,
         createDiagnosticPeer,
         watchTransportFailure,
+        scanRooms,
+        copyText,
+        getOnlineName,
+        setOnlineName,
         log: netLog,
         safeWord: netSafeWord,
         roomOf: netRoom,
@@ -2789,7 +2996,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             const el=document.getElementById('inet-online-player-name');
             if(!el || el.dataset.nameSeeded==='1' || el.dataset.nameEdited==='1')return;
             if(!el.value.trim()){
-                const saved=loadManualName('inet-online-player-name');
+                const saved=window.PartygamesNet.getOnlineName(40);
                 if(saved)el.value=saved;
             }
             el.dataset.nameSeeded='1';
@@ -2875,79 +3082,52 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
         async function refreshPublicRooms() {
             if(joinInProgress||hostCreating||gameStarted||(peer&&isHost)) {setInternetStatus('Bitte den laufenden Beitritt oder Raum zuerst verlassen.');return;}
             if(roomScanController){netLog('scan.refresh-ignored',{reason:'already-running'});setInternetStatus('Raumsuche läuft bereits. Bitte das Ergebnis abwarten.');return;}
-            cancelRoomSearch();const id=scanId;netLog('scan.start',{protocol:ONLINE_PROTOCOL,namespace:ROOM_PREFIX});
+            cancelRoomSearch();const id=scanId;
             knownPublicRooms={};roomProbeStates=Object.fromEntries(ROOM_SLOTS.map(c=>[c,'searching']));
             {const al=document.getElementById('inet-active-rooms-line');if(al)al.textContent='Prüfe Räume 1–4 …';}
             scanInfo='Prüfe alle vier Räume mit maximal zwei gleichzeitigen Verbindungen. Fehlende Antworten werden einmal erneut geprüft (maximal ca. 2 Minuten). Erneutes Antippen startet die Suche nicht neu.';
             renderAvailableRoomsUI(false);
-            let canceled=false,ended=false,scanPeer=null;
-            const timers=new Set(),connections=new Set();
-            const alive=()=>!canceled&&!ended&&scanId===id;
-            const later=(f,ms)=>{const t=setTimeout(()=>{timers.delete(t);f();},ms);timers.add(t);return t;};
-            const clear=t=>{clearTimeout(t);timers.delete(t);};
-            const cleanup=()=>{
-                for(const t of timers)clearTimeout(t);timers.clear();
-                for(const c of connections){try{c.close();}catch(_){}}connections.clear();
-                if(scanPeer){try{scanPeer.destroy();}catch(_){}scanPeer=null;}
-            };
-            const controller={cancel(){if(canceled||ended)return;canceled=true;netLog('scan.cancel',{reason:'navigation-or-join'});cleanup();}};roomScanController=controller;
-            const finish=message=>{
-                if(!alive())return;ended=true;netLog('scan.finish',{found:Object.keys(knownPublicRooms).length,reason:message?'interrupted':'complete'});cleanup();
-                for(const c of ROOM_SLOTS)if(roomProbeStates[c]==='searching')roomProbeStates[c]='unreachable';
-                scanInfo=message||`${Object.keys(knownPublicRooms).length} von 4 Räumen erreichbar. Registrierung ≠ Geräteverbindung. Bei unbekannten Räumen oder fehlenden Antworten: Netzwerkdiagnose auf Host und Gast speichern.`;
-                if(roomScanController===controller)roomScanController=null;
-                {const al=document.getElementById('inet-active-rooms-line');if(al)al.textContent=`${Object.keys(knownPublicRooms).length} von 4 Räumen aktiv.`;}
-                renderAvailableRoomsUI(true);
-            };
-            try{await loadPeerLib();}catch(_){finish('Netzwerkbibliothek fehlt: keine Raumsuche durchgeführt. Möglichst über HTTPS in Safari/Chrome öffnen, nicht in einer Dateivorschau. Netzwerkdiagnose öffnen.');return;}
-            if(!alive())return;
-            try{scanPeer=createDiagnosticPeer('scan',null,internetPeerOptions());}catch(_){finish('WebRTC konnte nicht gestartet werden. Einen aktuellen Browser verwenden.');return;}
-            const registration=later(()=>finish('Der öffentliche Vermittlungsdienst antwortet nicht. Erneut versuchen.'),15000);
-            const pending=new Map();
-            const queue=ROOM_SLOTS.map(code=>({code,attempt:1}));
-            const nextProbe=()=>{if(!alive())return;while(pending.size<2&&queue.length){const job=queue.shift();probe(job.code,job.attempt);}if(!queue.length&&!pending.size)finish();};
-            const probe=(code,attempt)=>{
-                if(!alive())return;roomProbeStates[code]='searching';netLog('scan.probe',{room:code,attempt});
-                let settled=false,conn,timer;
-                const settle=status=>{
-                    if(settled||!alive())return;settled=true;netLog('scan.result',{room:code,attempt,status});clear(timer);pending.delete(code);
-                    if(conn){connections.delete(conn);try{conn.close();}catch(_){}}
-                    roomProbeStates[code]=status;
-                    if(status==='unreachable'&&attempt===1)queue.push({code,attempt:2});
-                    renderAvailableRoomsUI(false);later(nextProbe,350);
-                };
-                pending.set(code,settle);timer=later(()=>settle('unreachable'),25000);
-                try{conn=scanPeer.connect(ROOM_PREFIX+code,{reliable:true,metadata:{purpose:'discovery',protocol:ONLINE_PROTOCOL}});}catch(_){settle('unreachable');return;}
-                if(settled||!alive()){try{conn.close();}catch(_){}return;}
-                connections.add(conn);
-                let rtcWatch=null,rtcHooked=false;
-                const checkRTC=()=>{
-                    if(settled||!alive())return;
-                    const pc=conn.peerConnection;
-                    if(!pc){rtcWatch=later(checkRTC,100);return;}
-                    if(rtcHooked)return;rtcHooked=true;
-                    const failed=()=>{if(pc.connectionState==='failed'||pc.iceConnectionState==='failed'){
-                        netLog('scan.transport-failed',{room:code,attempt,reason:'rtc-failed'});settle('unreachable');
-                    }};
-                    pc.addEventListener('connectionstatechange',failed);pc.addEventListener('iceconnectionstatechange',failed);failed();
-                };
-                checkRTC();
-                conn.on('open',()=>{if(alive()&&!settled){try{conn.send({type:'DISCOVERY_QUERY',protocol:ONLINE_PROTOCOL});}catch(_){settle('unreachable');}}});
-                conn.on('data',d=>{if(!alive()||settled)return;if(!validRoomReply(d)){netLog('scan.invalid-reply',{room:code,protocol:Number.isInteger(d?.protocol)?d.protocol:-1});return;}try{conn.send({type:'DISCOVERY_ACK',protocol:ONLINE_PROTOCOL});}catch(_){}netLog('scan.reply',{room:code,protocol:d.protocol});
-                    knownPublicRooms[code]={code,name:d.roomName,hostName:d.hostName,count:d.playerCount,started:d.started,max:6};settle('found');});
-                conn.on('error',()=>settle('unreachable'));conn.on('close',()=>settle('unreachable'));
-            };
-            scanPeer.on('open',()=>{if(!alive())return;clear(registration);later(()=>finish('Suchzeit abgelaufen. Nicht bestätigte Räume sind nicht automatisch frei.'),125000);nextProbe();});
-            scanPeer.on('error',err=>{
-                if(!alive())return;
-                if(err?.type==='peer-unavailable'){
-                    const m=String(err.message||'').match(/SCHW30-422-(100[0-3])/);
-                    if(m&&pending.has(m[1]))pending.get(m[1])('unavailable');return;
+            const controller = window.PartygamesNet.scanRooms({
+                role: 'scan',
+                slots: ROOM_SLOTS,
+                prefix: ROOM_PREFIX,
+                protocol: ONLINE_PROTOCOL,
+                queryType: 'DISCOVERY_QUERY',
+                ackType: 'DISCOVERY_ACK',
+                probeTimeoutMs: 25000,
+                regTimeoutMs: 15000,
+                maxDurationMs: 125000,
+                retryDelayMs: 350,
+                parallel: 2,
+                parseReply: (d, code) => validRoomReply(d)
+                    ? { code, name: d.roomName, hostName: d.hostName, count: d.playerCount, started: d.started, max: 6 }
+                    : null,
+                onState: (code, status, room) => {
+                    if (scanId !== id) return;
+                    roomProbeStates[code] = status;
+                    if (status === 'found' && room) knownPublicRooms[code] = room;
+                    renderAvailableRoomsUI(false);
+                },
+                onFinish: (reason, _found, errorType) => {
+                    if (scanId !== id) return;
+                    for (const c of ROOM_SLOTS) if (roomProbeStates[c] === 'searching') roomProbeStates[c] = 'unreachable';
+                    if (roomScanController === controller) roomScanController = null;
+                    const msgs = {
+                        'library-failed': 'Netzwerkbibliothek fehlt: keine Raumsuche durchgeführt. Möglichst über HTTPS in Safari/Chrome öffnen, nicht in einer Dateivorschau. Netzwerkdiagnose öffnen.',
+                        'webrtc-failed': 'WebRTC konnte nicht gestartet werden. Einen aktuellen Browser verwenden.',
+                        'reg-timeout': 'Der öffentliche Vermittlungsdienst antwortet nicht. Erneut versuchen.',
+                        'scan-timeout': 'Suchzeit abgelaufen. Nicht bestätigte Räume sind nicht automatisch frei.',
+                        'peer-error': networkFailureText(errorType),
+                        'peer-closed': 'Der Vermittlungsdienst wurde geschlossen. Suche erneut starten.',
+                        'peer-disconnected': 'Die Verbindung zum Vermittlungsdienst wurde unterbrochen. Suche erneut starten.'
+                    };
+                    scanInfo = msgs[reason] || `${Object.keys(knownPublicRooms).length} von 4 Räumen erreichbar. Registrierung ≠ Geräteverbindung. Bei unbekannten Räumen oder fehlenden Antworten: Netzwerkdiagnose auf Host und Gast speichern.`;
+                    const al = document.getElementById('inet-active-rooms-line');
+                    if (al) al.textContent = `${Object.keys(knownPublicRooms).length} von 4 Räumen aktiv.`;
+                    renderAvailableRoomsUI(true);
                 }
-                finish(networkFailureText(err?.type));
             });
-            scanPeer.on('close',()=>finish('Der Vermittlungsdienst wurde geschlossen. Suche erneut starten.'));
-            scanPeer.on('disconnected',()=>finish('Die Verbindung zum Vermittlungsdienst wurde unterbrochen. Suche erneut starten.'));
+            roomScanController = controller;
         }
 
         function renderAvailableRoomsUI(final) {
@@ -3622,6 +3802,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 lastSwappedCenterIdx = selectedCenterIdx;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
+                resetSelections();
                 advanceTurn(true);
             } else {
                 if (isHost) {
@@ -3916,7 +4097,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         /* ===== BILDKARTEN: Bube, Dame, König mit Figuren, Ass mit Ring ===== */
         function buildCardNode(card,index,type) {
-            const selected=(type==='player'&&selectedHandIdx===index)||(type==='center'&&selectedCenterIdx===index);
+            const selected=!swimIsAITurn()&&((type==='player'&&selectedHandIdx===index)||(type==='center'&&selectedCenterIdx===index));
             const swapped=type==='center'&&lastSwappedCenterIdx===index;
             const centerNew=type==='center'&&isNewCenterCards;
             const names={K:'König',D:'Dame',B:'Bube',A:'Ass'},suits={H:'Herz',D:'Karo',C:'Kreuz',S:'Pik'};
@@ -4641,12 +4822,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const selectRoom=before?`Sobald mein Raum geöffnet ist, wähle in der Raumliste den Host „${hostName}“ aus`:`Wähle ${roomLabel} aus`;
             let text=heading+`\n\nAnleitung: Öffne die Spiel-Datei → „Online mit Freunden spielen“ → „Lobby beitreten“. ${selectRoom}, gib den Code ${pin} ein und warte, bis der Host das Spiel startet.`;
             text=window.translateGameText?window.translateGameText(text):text;
-            let ok=false;
-            try{await navigator.clipboard.writeText(text);ok=true;}catch(_){}
-            if(!ok){
-                const input=document.createElement('textarea');input.value=text;input.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(input);
-                try{input.focus();input.select();input.setSelectionRange(0,text.length);ok=document.execCommand('copy');}catch(_){}input.remove();
-            }
+            const ok=await window.PartygamesNet.copyText(text);
             setInternetStatus(ok?'Einladung in Zwischenablage kopiert ✓':'Automatisches Kopieren nicht möglich. Einladung wird zum Markieren angezeigt.');
             if(!ok)showNotice('Einladung kopieren',text);
         }
@@ -7179,19 +7355,8 @@ function knSeatToken(){
 }
 let knOnline=null;
 
-function knDefaultOnlineName(){
- try{
-  const s=localStorage.getItem('schwimmen_manual_name_inet-online-player-name');
-  if(s&&s.trim())return s.trim().slice(0,24);
- }catch(_){}
- return '';
-}
-function knPersistOnlineName(raw){
- const clean=String(raw||'').trim().slice(0,24);
- if(!clean)return '';
- try{localStorage.setItem('schwimmen_manual_name_inet-online-player-name',clean);}catch(_){}
- return clean;
-}
+function knDefaultOnlineName(){return window.PartygamesNet.getOnlineName(24);}
+function knPersistOnlineName(raw){return window.PartygamesNet.setOnlineName(raw,24);}
 function knRequireOnlineName(){
  const inp=document.getElementById('kn-online-name');
  const val=knPersistOnlineName(inp?inp.value:knOnline?.onlineName||'');
@@ -7205,6 +7370,7 @@ function knRequireOnlineName(){
 }
 function knResetOnline(destroyPeer=true){
  if(knOnline){
+  if(knOnline.scanController){knOnline.scanController.cancel('reset');knOnline.scanController=null;}
   for(const t of knOnline.timers)clearTimeout(t);
   knOnline.timers.clear();
   for(const c of knOnline.conns){c.intentionalClose=true;try{c.close();}catch(_){}}
@@ -7958,77 +8124,44 @@ async function knScanRooms(){
  knOnline.scanning=true;
  knOnline.status=L('Prüfe Räume 1–4 (max. 2 parallel, mit Wiederholungsversuch) …','Checking rooms 1–4 (max. 2 parallel, with retry) …','Prüfe Rüüm 1–4 (max. 2 parallel, mit Wiederholungsversuch) …');
  render();
- try{
-  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
-  if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
- }catch(_){
-  knOnline.scanning=false;
-  knOnline.status=L('Online-Bibliothek nicht erreichbar.','Online library unreachable.','Online-Bibliothek nich erreichbar.');
-  render();return;
- }
- const scanner=knMakePeer('kn-scan',null);
- knOnline.peer=scanner;
- let ended=false;
- const pending=new Map();
- const queue=KN_ROOM_SLOTS.map(code=>({code,attempt:1}));
- const finishScan=msg=>{
-  if(ended||!knOnline)return;
-  ended=true;knOnline.scanning=false;
-  for(const s of KN_ROOM_SLOTS)if(knOnline.probeState[s]==='searching')knOnline.probeState[s]='unreachable';
-  knOnline.status=msg||(Object.keys(knOnline.knownRooms).length+' '+L('von 4 Räumen aktiv.','of 4 rooms active.','van 4 Räumen aktiv.'));
-  try{scanner.destroy();}catch(_){}
-  render();
- };
- const nextProbe=()=>{
-  if(ended||!knOnline)return;
-  while(pending.size<2&&queue.length){const job=queue.shift();probeSlot(job.code,job.attempt);}
-  if(!queue.length&&!pending.size)finishScan();
- };
- const probeSlot=(code,attempt)=>{
-  if(ended||!knOnline)return;
-  knOnline.probeState[code]='searching';
-  let settled=false,conn,timer;
-  const settle=st=>{
-   if(settled||ended||!knOnline)return;
-   settled=true;clearTimeout(timer);pending.delete(code);
-   if(conn){try{conn.close();}catch(_){}}
-   knOnline.probeState[code]=st;
-   if(st==='unreachable'&&attempt===1)queue.push({code,attempt:2});
+ const session=knOnline;
+ session.scanController=window.PartygamesNet.scanRooms({
+  role:'kn-scan',
+  slots:KN_ROOM_SLOTS,
+  prefix:KN_ROOM_PREFIX,
+  protocol:KN_PROTOCOL,
+  queryType:'KN_DISCOVER',
+  probeTimeoutMs:22000,
+  regTimeoutMs:15000,
+  retryDelayMs:300,
+  parallel:2,
+  onPeerCreated:p=>{if(knOnline===session)session.peer=p;},
+  parseReply:(d,code)=>d&&d.protocol===KN_PROTOCOL&&d.type==='KN_ROOM_INFO'
+   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started}
+   :null,
+  onState:(code,st,room)=>{
+   if(knOnline!==session)return;
+   session.probeState[code]=st;
+   if(st==='found'&&room)session.knownRooms[code]=room;
    render();
-   setTimeout(nextProbe,300);
-  };
-  pending.set(code,settle);
-  timer=setTimeout(()=>settle('unreachable'),22000);
-  try{conn=scanner.connect(KN_ROOM_PREFIX+code,{reliable:true,metadata:{purpose:'discovery',protocol:KN_PROTOCOL}});}catch(_){settle('unreachable');return;}
-  const pc=conn?.peerConnection;
-  if(pc&&pc.addEventListener){
-   const onRtc=()=>{if(pc.connectionState==='failed'||pc.iceConnectionState==='failed')settle('unreachable');};
-   pc.addEventListener('connectionstatechange',onRtc);
-   pc.addEventListener('iceconnectionstatechange',onRtc);
+  },
+  onFinish:reason=>{
+   if(knOnline!==session)return;
+   session.scanning=false;
+   session.scanController=null;
+   for(const s of KN_ROOM_SLOTS)if(session.probeState[s]==='searching')session.probeState[s]='unreachable';
+   const msgs={
+    'library-failed':L('Online-Bibliothek nicht erreichbar.','Online library unreachable.','Online-Bibliothek nich erreichbar.'),
+    'webrtc-failed':L('WebRTC konnte nicht gestartet werden.','Could not start WebRTC.','WebRTC kunn nich starten warrn.'),
+    'reg-timeout':L('Vermittlungsdienst antwortet nicht.','Signaling service not responding.','Vermittlungsdienst antwortet nich.'),
+    'peer-error':L('Verbindungsfehler bei der Raumsuche.','Connection error during room scan.','Verbindungsfehler bi der Raumsuche.'),
+    'peer-disconnected':L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.'),
+    'peer-closed':L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.')
+   };
+   session.status=msgs[reason]||(Object.keys(session.knownRooms).length+' '+L('von 4 Räumen aktiv.','of 4 rooms active.','van 4 Räumen aktiv.'));
+   render();
   }
-  conn.on('open',()=>{if(!settled){try{conn.send({type:'KN_DISCOVER',protocol:KN_PROTOCOL});}catch(_){settle('unreachable');}}});
-  conn.on('data',d=>{
-   if(settled||!d||d.protocol!==KN_PROTOCOL)return;
-   if(d.type==='KN_ROOM_INFO'){
-    knOnline.knownRooms[code]={slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started};
-    settle('found');
-   }
-  });
-  conn.on('error',()=>settle('unreachable'));
-  conn.on('close',()=>settle('unreachable'));
- };
- const regTimer=setTimeout(()=>finishScan(L('Vermittlungsdienst antwortet nicht.','Signaling service not responding.','Vermittlungsdienst antwortet nich.')),15000);
- scanner.on('open',()=>{if(ended||!knOnline)return;clearTimeout(regTimer);nextProbe();});
- scanner.on('error',err=>{
-  if(ended||!knOnline)return;
-  if(err?.type==='peer-unavailable'){
-   const m=String(err.message||'').match(/KNIF66-423-(100[0-3])/);
-   if(m&&pending.has(m[1]))pending.get(m[1])('unavailable');
-   return;
-  }
-  finishScan(L('Verbindungsfehler bei der Raumsuche.','Connection error during room scan.','Verbindungsfehler bi der Raumsuche.'));
  });
- scanner.on('disconnected',()=>finishScan(L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.')));
 }
 function knRetryGuest(session){
  if(knOnline!==session||!session.resumeToken||session.retryTimer)return;
@@ -8208,12 +8341,7 @@ async function knCopyOnlineCode(fromHostRoom=false){
  if(!hostName)return;
  const roomLabel=fromHostRoom&&knOnline?.roomCode?(L('Raum ','Room ','Ruum ')+(Number(knOnline.roomCode)-999)):L('Raum 1–4','Room 1–4','Ruum 1–4');
  const text=L('Kniffeln · ','Yahtzee · ','Kniffeln · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'. '+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
- let ok=false;
- try{await navigator.clipboard.writeText(text);ok=true;}catch(_){}
- if(!ok){
-  const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
-  try{ta.focus();ta.select();ok=document.execCommand('copy');}catch(_){}ta.remove();
- }
+ const ok=await window.PartygamesNet.copyText(text);
  if(knOnline){knOnline.status=ok?L('Zugangscode & Einladung in Zwischenablage kopiert ✓','Access code & invite copied to clipboard ✓','Togangscode & Einladung in Zwischenablage kopiert ✓'):text;render();}
 }
 function renderOnlineSetup(){
@@ -9675,19 +9803,8 @@ let previousFocus=null,rulesFocus=null;
 let pkAITimer=null;
 let pkAILog=[];
 
-function pkDefaultOnlineName(){
- try{
-  const s=localStorage.getItem('schwimmen_manual_name_inet-online-player-name');
-  if(s&&s.trim())return s.trim().slice(0,24);
- }catch(_){}
- return '';
-}
-function pkPersistOnlineName(raw){
- const clean=String(raw||'').trim().slice(0,24);
- if(!clean)return '';
- try{localStorage.setItem('schwimmen_manual_name_inet-online-player-name',clean);}catch(_){}
- return clean;
-}
+function pkDefaultOnlineName(){return window.PartygamesNet.getOnlineName(24);}
+function pkPersistOnlineName(raw){return window.PartygamesNet.setOnlineName(raw,24);}
 function pkRequireOnlineName(){
  const inp=document.getElementById('pk-online-name');
  const val=pkPersistOnlineName(inp?inp.value:pkOnline?.onlineName||'');
@@ -9752,6 +9869,7 @@ function pkClearAITimer(){
 
 function pkResetOnline(destroyPeer=true){
  if(pkOnline){
+  if(pkOnline.scanController){pkOnline.scanController.cancel('reset');pkOnline.scanController=null;}
   for(const t of pkOnline.timers)clearTimeout(t);
   pkOnline.timers.clear();
   for(const c of pkOnline.conns){c.intentionalClose=true;try{c.close();}catch(_){}}
@@ -10716,77 +10834,44 @@ async function pkScanRooms(){
  pkOnline.scanning=true;
  pkOnline.status=L('Prüfe Räume 1–4 (max. 2 parallel, mit Wiederholungsversuch) …','Checking rooms 1–4 (max. 2 parallel, with retry) …','Prüfe Rüüm 1–4 (max. 2 parallel, mit Wiederholungsversuch) …');
  render();
- try{
-  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
-  if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
- }catch(_){
-  pkOnline.scanning=false;
-  pkOnline.status=L('Online-Bibliothek nicht erreichbar.','Online library unreachable.','Online-Bibliothek nich erreichbar.');
-  render();return;
- }
- const scanner=pkMakePeer('pk-scan',null);
- pkOnline.peer=scanner;
- let ended=false;
- const pending=new Map();
- const queue=PK_ROOM_SLOTS.map(code=>({code,attempt:1}));
- const finishScan=msg=>{
-  if(ended||!pkOnline)return;
-  ended=true;pkOnline.scanning=false;
-  for(const s of PK_ROOM_SLOTS)if(pkOnline.probeState[s]==='searching')pkOnline.probeState[s]='unreachable';
-  pkOnline.status=msg||(Object.keys(pkOnline.knownRooms).length+' '+L('von 4 Räumen aktiv.','of 4 rooms active.','van 4 Räumen aktiv.'));
-  try{scanner.destroy();}catch(_){}
-  render();
- };
- const nextProbe=()=>{
-  if(ended||!pkOnline)return;
-  while(pending.size<2&&queue.length){const job=queue.shift();probeSlot(job.code,job.attempt);}
-  if(!queue.length&&!pending.size)finishScan();
- };
- const probeSlot=(code,attempt)=>{
-  if(ended||!pkOnline)return;
-  pkOnline.probeState[code]='searching';
-  let settled=false,conn,timer;
-  const settle=st=>{
-   if(settled||ended||!pkOnline)return;
-   settled=true;clearTimeout(timer);pending.delete(code);
-   if(conn){try{conn.close();}catch(_){}}
-   pkOnline.probeState[code]=st;
-   if(st==='unreachable'&&attempt===1)queue.push({code,attempt:2});
+ const session=pkOnline;
+ session.scanController=window.PartygamesNet.scanRooms({
+  role:'pk-scan',
+  slots:PK_ROOM_SLOTS,
+  prefix:PK_ROOM_PREFIX,
+  protocol:PK_PROTOCOL,
+  queryType:'PK_DISCOVER',
+  probeTimeoutMs:22000,
+  regTimeoutMs:15000,
+  retryDelayMs:300,
+  parallel:2,
+  onPeerCreated:p=>{if(pkOnline===session)session.peer=p;},
+  parseReply:(d,code)=>d&&d.protocol===PK_PROTOCOL&&d.type==='PK_ROOM_INFO'
+   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started}
+   :null,
+  onState:(code,st,room)=>{
+   if(pkOnline!==session)return;
+   session.probeState[code]=st;
+   if(st==='found'&&room)session.knownRooms[code]=room;
    render();
-   setTimeout(nextProbe,300);
-  };
-  pending.set(code,settle);
-  timer=setTimeout(()=>settle('unreachable'),22000);
-  try{conn=scanner.connect(PK_ROOM_PREFIX+code,{reliable:true,metadata:{purpose:'discovery',protocol:PK_PROTOCOL}});}catch(_){settle('unreachable');return;}
-  const pc=conn?.peerConnection;
-  if(pc&&pc.addEventListener){
-   const onRtc=()=>{if(pc.connectionState==='failed'||pc.iceConnectionState==='failed')settle('unreachable');};
-   pc.addEventListener('connectionstatechange',onRtc);
-   pc.addEventListener('iceconnectionstatechange',onRtc);
+  },
+  onFinish:reason=>{
+   if(pkOnline!==session)return;
+   session.scanning=false;
+   session.scanController=null;
+   for(const s of PK_ROOM_SLOTS)if(session.probeState[s]==='searching')session.probeState[s]='unreachable';
+   const msgs={
+    'library-failed':L('Online-Bibliothek nicht erreichbar.','Online library unreachable.','Online-Bibliothek nich erreichbar.'),
+    'webrtc-failed':L('WebRTC konnte nicht gestartet werden.','Could not start WebRTC.','WebRTC kunn nich starten warrn.'),
+    'reg-timeout':L('Vermittlungsdienst antwortet nicht.','Signaling service not responding.','Vermittlungsdienst antwortet nich.'),
+    'peer-error':L('Verbindungsfehler bei der Raumsuche.','Connection error during room scan.','Verbindungsfehler bi der Raumsuche.'),
+    'peer-disconnected':L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.'),
+    'peer-closed':L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.')
+   };
+   session.status=msgs[reason]||(Object.keys(session.knownRooms).length+' '+L('von 4 Räumen aktiv.','of 4 rooms active.','van 4 Räumen aktiv.'));
+   render();
   }
-  conn.on('open',()=>{if(!settled){try{conn.send({type:'PK_DISCOVER',protocol:PK_PROTOCOL});}catch(_){settle('unreachable');}}});
-  conn.on('data',d=>{
-   if(settled||!d||d.protocol!==PK_PROTOCOL)return;
-   if(d.type==='PK_ROOM_INFO'){
-    pkOnline.knownRooms[code]={slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started};
-    settle('found');
-   }
-  });
-  conn.on('error',()=>settle('unreachable'));
-  conn.on('close',()=>settle('unreachable'));
- };
- const regTimer=setTimeout(()=>finishScan(L('Vermittlungsdienst antwortet nicht.','Signaling service not responding.','Vermittlungsdienst antwortet nich.')),15000);
- scanner.on('open',()=>{if(ended||!pkOnline)return;clearTimeout(regTimer);nextProbe();});
- scanner.on('error',err=>{
-  if(ended||!pkOnline)return;
-  if(err?.type==='peer-unavailable'){
-   const m=String(err.message||'').match(/POKR70-423-(100[0-3])/);
-   if(m&&pending.has(m[1]))pending.get(m[1])('unavailable');
-   return;
-  }
-  finishScan(L('Verbindungsfehler bei der Raumsuche.','Connection error during room scan.','Verbindungsfehler bi der Raumsuche.'));
  });
- scanner.on('disconnected',()=>finishScan(L('Verbindung zum Vermittlungsdienst getrennt.','Disconnected from signaling service.','Verbindung zum Vermittlungsdienst getrennt.')));
 }
 
 function pkRetryGuest(session){
@@ -10972,12 +11057,7 @@ async function pkCopyOnlineCode(fromHostRoom=false){
  if(!hostName)return;
  const roomLabel=fromHostRoom&&pkOnline?.roomCode?(L('Raum ','Room ','Ruum ')+(Number(pkOnline.roomCode)-999)):L('Raum 1–4','Room 1–4','Ruum 1–4');
  const text=L('Pokern (Texas Hold’em) · ','Poker (Texas Hold’em) · ','Pokern (Texas Hold’em) · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'. '+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
- let ok=false;
- try{await navigator.clipboard.writeText(text);ok=true;}catch(_){}
- if(!ok){
-  const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
-  try{ta.focus();ta.select();ok=document.execCommand('copy');}catch(_){}ta.remove();
- }
+ const ok=await window.PartygamesNet.copyText(text);
  if(pkOnline){pkOnline.status=ok?L('Zugangscode & Einladung in Zwischenablage kopiert ✓','Access code & invite copied to clipboard ✓','Togangscode & Einladung in Zwischenablage kopiert ✓'):text;render();}
 }
 
