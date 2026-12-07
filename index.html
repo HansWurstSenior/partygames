@@ -4,38 +4,83 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.5.8" name="application-version"/>
-<meta name="application-build" content="7.5.8-dark-yellow"/>
-<script id="dynamic-version-sync">
-document.addEventListener('DOMContentLoaded', () => {
-  const v = document.querySelector('meta[name="application-version"]')?.content;
-  if (!v) return;
-  document.title = document.title.replace(/\d+\.\d+\.\d+/, v);
-  const lbl = document.getElementById('collection-version-label');
-  if (lbl) lbl.textContent = lbl.textContent.replace(/\d+\.\d+\.\d+/, v);
-});
-</script><meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
+<meta content="7.5.10" name="application-version"/>
+<meta name="application-build" content="7.5.10-core-parity"/>
+<meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.5.8 · Acht Partyspiele</title>
+<title>Partygames 7.5.10 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
     const AUTO_PLAYER_NAME = /^(?:Spieler|Player) (\d+)$/;
     const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     const escapeHTML = value => String(value).replace(/[&<>"']/g, character => HTML_ENTITIES[character]);
-    const fallbackPalette = { key: 'amber', de: 'Goldgelb', en: 'Amber', color: '#fbbf24' };
+    const fallbackPalette = { key: 'amber', de: 'Goldgelb', en: 'Amber', color: '#fbbf24', cup: '#d97706', cupDark: '#92400e', die: '#fbbf24', pip: '#1c1917' };
 
     window.CollectionNameSources = [];
     window.COLLECTION_PLAYER_PALETTE = [
         fallbackPalette,
-        { key: 'emerald', de: 'Smaragd', en: 'Emerald', color: '#34d399' },
-        { key: 'crimson', de: 'Rubinrot', en: 'Crimson', color: '#f87171' },
-        { key: 'sky', de: 'Himmelblau', en: 'Sky Blue', color: '#38bdf8' },
-        { key: 'violet', de: 'Violett', en: 'Violet', color: '#a78bfa' },
-        { key: 'coral', de: 'Koralle', en: 'Coral', color: '#fb923c' },
-        { key: 'rose', de: 'Magenta', en: 'Rose', color: '#f472b6' },
-        { key: 'lime', de: 'Limette', en: 'Lime', color: '#a3e635' }
+        { key: 'emerald', de: 'Smaragd', en: 'Emerald', color: '#34d399', cup: '#059669', cupDark: '#065f46', die: '#34d399', pip: '#052e16' },
+        { key: 'crimson', de: 'Rubinrot', en: 'Crimson', color: '#f87171', cup: '#dc2626', cupDark: '#7f1d1d', die: '#f87171', pip: '#2a0606' },
+        { key: 'sky', de: 'Himmelblau', en: 'Sky Blue', color: '#38bdf8', cup: '#0284c7', cupDark: '#075985', die: '#38bdf8', pip: '#062438' },
+        { key: 'violet', de: 'Violett', en: 'Violet', color: '#a78bfa', cup: '#7c3aed', cupDark: '#4c1d95', die: '#a78bfa', pip: '#1e0b40' },
+        { key: 'coral', de: 'Koralle', en: 'Coral', color: '#fb923c', cup: '#ea580c', cupDark: '#7c2d12', die: '#fb923c', pip: '#2c1104' },
+        { key: 'rose', de: 'Magenta', en: 'Rose', color: '#f472b6', cup: '#db2777', cupDark: '#831843', die: '#f472b6', pip: '#2d0618' },
+        { key: 'lime', de: 'Limette', en: 'Lime', color: '#a3e635', cup: '#65a30d', cupDark: '#365314', die: '#a3e635', pip: '#1a2e05' }
     ];
+
+    window.collectionL = (de, en, pd) => window.gameLanguage === 'en'
+        ? en
+        : window.gameLanguage === 'pd'
+            ? (pd !== undefined ? pd : (typeof window.translatePlatt === 'function' ? window.translatePlatt(de) : de))
+            : de;
+
+    const DIE_SPOTS = Object.freeze({
+        1: [[50, 50]],
+        2: [[27, 27], [73, 73]],
+        3: [[27, 27], [50, 50], [73, 73]],
+        4: [[27, 27], [73, 27], [27, 73], [73, 73]],
+        5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]],
+        6: [[27, 25], [73, 25], [27, 50], [73, 50], [27, 75], [73, 75]]
+    });
+
+    window.PartygamesUI = Object.freeze({
+        buzz(pattern) {
+            try {
+                if (window.soundOn === false) return;
+                if (typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+            } catch (_) {}
+        },
+        dieSVG(value, opts = {}) {
+            const pal = opts.pal || null;
+            const isOneHighlight = !!opts.highlightOne && value === 1;
+            const bg = isOneHighlight ? '#fffbeb' : (pal ? pal.die : '#fff7dd');
+            const stroke = isOneHighlight ? '#f59e0b' : (pal ? pal.cupDark : '#c6a662');
+            const fill = isOneHighlight ? '#b45309' : (pal ? pal.pip : '#1d2622');
+            const inset = Number.isFinite(opts.inset) ? opts.inset : 4;
+            const size = 100 - inset * 2;
+            const sw = Number.isFinite(opts.strokeWidth) ? opts.strokeWidth : 4;
+            const r = isOneHighlight ? 10.5 : (Number.isFinite(opts.pipRadius) ? opts.pipRadius : 8.8);
+            const cls = opts.className ? ' class="' + escapeHTML(opts.className) + '"' : '';
+            const aria = opts.ariaLabel
+                ? ' role="img" aria-label="' + escapeHTML(opts.ariaLabel) + '"'
+                : ' aria-hidden="true" focusable="false"';
+            const pips = (DIE_SPOTS[value] || []).map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"/>').join('');
+            return '<svg' + cls + ' viewBox="0 0 100 100"' + aria + '><rect x="' + inset + '" y="' + inset + '" width="' + size + '" height="' + size + '" rx="18" fill="' + bg + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' + pips + '</svg>';
+        },
+        hiddenDieSVG(opts = {}) {
+            const pal = opts.pal || null;
+            const bg = pal ? pal.die : '#fff7dd';
+            const stroke = pal ? pal.cupDark : '#c6a662';
+            const fill = pal ? pal.pip : '#1d2622';
+            const inset = Number.isFinite(opts.inset) ? opts.inset : 4;
+            const size = 100 - inset * 2;
+            const sw = Number.isFinite(opts.strokeWidth) ? opts.strokeWidth : 4;
+            const textY = Number.isFinite(opts.textY) ? opts.textY : 64;
+            const cls = opts.className ? ' class="' + escapeHTML(opts.className) + '"' : '';
+            return '<svg' + cls + ' viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="' + inset + '" y="' + inset + '" width="' + size + '" height="' + size + '" rx="18" fill="' + bg + '" stroke="' + stroke + '" stroke-width="' + sw + '"/><text x="50" y="' + textY + '" text-anchor="middle" font-size="44" font-weight="900" fill="' + fill + '">?</text></svg>';
+        }
+    });
 
     window.collectionPlayerPalette = index => {
         const palette = window.COLLECTION_PLAYER_PALETTE;
@@ -1499,7 +1544,7 @@ html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#sc
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
- const L=(de,en,pd)=>window.gameLanguage==='en'?en:window.gameLanguage==='pd'?(pd!==undefined?pd:(window.translatePlatt?window.translatePlatt(de):de)):de;
+ const L=window.collectionL;
  function status(){return {ready:state.ready,error:state.error}}
  function render(){
   const panel=document.getElementById('panel-kniffeln');if(!panel)return;
@@ -1622,7 +1667,7 @@ html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#sc
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.8 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.10 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -5900,32 +5945,7 @@ observer = new MutationObserver(records => {
 localize();
 })();
 </script>
-<script id="theme-controller">(()=>{
- window.setTheme=function(theme){if(theme!=='default'&&theme!=='dark')return;
- document.documentElement.setAttribute('data-theme',theme);
- for(const option of ['default','dark']){const button=document.getElementById('theme-'+option);if(button)button.setAttribute('aria-pressed',String(option===theme));}
- const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=theme==='dark'?'#141414':'#073421';
- try{localStorage.setItem('collection-theme',theme)}catch(e){}
- };window.setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'default');
-})();</script><script>
-(function(){
- let frame=0;
- function updateGameViewport(){
-  frame=0;
-  const vv=window.visualViewport;
-  // Do not resize the game while the user is pinch-zooming.
-  if(vv&&Math.abs(vv.scale-1)>.02)return;
-  const h=Math.floor(vv?Math.min(vv.height,window.innerHeight):window.innerHeight);
-  if(h>0)document.documentElement.style.setProperty('--visible-game-height',h+'px');
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(updateGameViewport);}
- window.addEventListener('resize',schedule);
- window.addEventListener('orientationchange',schedule);
- window.addEventListener('pageshow',schedule);
- if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule);
- updateGameViewport();
-})();
-</script><section aria-label="Hochstapler" hidden="" id="hs-app"><div class="hs-wrap"><header><h1>Hochstapler</h1><div class="hs-header-actions"><button id="hs-rules-button" onclick="openHochstaplerRules()" type="button">Spielregeln</button><button id="hs-exit" type="button">Zum Menü</button></div></header><main id="hs-content" tabindex="-1"></main></div></section>
+<section aria-label="Hochstapler" hidden="" id="hs-app"><div class="hs-wrap"><header><h1>Hochstapler</h1><div class="hs-header-actions"><button id="hs-rules-button" onclick="openHochstaplerRules()" type="button">Spielregeln</button><button id="hs-exit" type="button">Zum Menü</button></div></header><main id="hs-content" tabindex="-1"></main></div></section>
 <script>
 (()=>{'use strict';
 const app=document.getElementById('hs-app'),out=document.getElementById('hs-content');
@@ -6047,22 +6067,11 @@ function cover(){if(!app.hidden){if(phase==='reveal'&&visible)handoff();if(phase
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);
 })();
 </script>
-<script>(()=>{function select(tab,focus=false){if(!tab)return;window.selectCollectionTab(tab.id);if(focus)tab.focus()}
-document.addEventListener('click',e=>{const tab=e.target.closest?.('[data-game-tab]');if(tab)select(tab)},true);
-document.addEventListener('keydown',e=>{const tab=e.target.closest?.('[data-game-tab]');if(!tab)return;const tabs=[...document.querySelectorAll('[data-game-tab]')],i=tabs.indexOf(tab);if(i<0)return;let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();select(tabs[next],true)});})();</script>
-<div aria-labelledby="hs-rule-title" aria-modal="true" class="rules-overlay hidden" id="modal-hs-rules" role="dialog"><div class="rules-panel"><div class="rules-header"><h2 id="hs-rule-title">Spielregeln – Hochstapler</h2><button class="rules-close" id="hs-rule-close" type="button">Schließen</button></div><div class="rules-scroll" tabindex="0"><p>Für 3–9 Spieler. Alle außer einer Person kennen dasselbe geheime Wort. Der Hochstapler kennt es nicht und versucht, unentdeckt zu bleiben.</p><h3>1. Vorbereitung</h3><p>Gebt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein und wählt eine Kategorie. Reicht das Gerät wie angezeigt weiter. Jede Person sieht ihre Karte allein, merkt sich das Wort oder die Hochstapler-Rolle und verdeckt die Karte wieder.</p><h3>2. Begriffe nennen</h3><p>Wer zuletzt seine Karte angesehen hat, beginnt; die Startperson wird angezeigt. Danach geht es im Uhrzeigersinn weiter. Nennt pro Zug genau einen passenden Begriff, ohne das geheime Wort zu sagen. Ihr könnt mehrere Runden spielen. Der Hochstapler hört zu und versucht, einen glaubwürdigen Begriff zu nennen.</p><h3>3. Verdacht und Abstimmung</h3><p>Jeder darf jederzeit „Challenge“ rufen. Unterbrecht die Begriffe, besprecht euren Verdacht und stimmt ohne Smartphone ab. Jede Person hat eine Stimme und darf nicht für sich selbst stimmen. Die allein höchste Stimmenzahl entscheidet; eine absolute Mehrheit ist nicht nötig.</p><h3>4. Wer gewinnt?</h3><ul><li>Hat der Hochstapler allein die meisten Stimmen, bekommt er genau einen letzten Rateversuch. Er darf das geheime Wort vorher nicht ansehen. Rät er richtig, gewinnt er; sonst gewinnt die Gruppe.</li><li>Bei Gleichstand um die meisten Stimmen oder wenn ihr eine unschuldige Person beschuldigt, gewinnt der Hochstapler.</li></ul><p>Ab der Begrifferunde braucht ihr das Gerät nicht mehr. Danach könnt ihr eine neue Runde mit gleichen Einstellungen starten oder Spieler und Kategorie anpassen.</p></div></div></div><section aria-label="Werwolf" hidden="" id="ww-app"><div class="ww-wrap"><header><h1>Werwolf</h1><div class="ww-header-actions"><button id="ww-rules-button" type="button">Spielregeln</button><button id="ww-exit" type="button">Zum Menü</button></div></header><main id="ww-content" tabindex="-1"></main></div></section><script>
-(()=>{const m=document.getElementById('modal-hs-rules'),menu=document.getElementById('screen-menu'),hs=document.getElementById('hs-app'),b=document.getElementById('hs-rule-close');let prev,wasMenu,wasHs;window.openHochstaplerRules=()=>{if(!m.classList.contains('hidden'))return;prev=document.activeElement;wasMenu=menu.hasAttribute('inert');wasHs=!!hs&&hs.hasAttribute('inert');menu.inert=true;if(hs&&!hs.hidden)hs.inert=true;m.classList.remove('hidden');m.querySelector('.rules-scroll').scrollTop=0;b.focus()};function close(){if(m.classList.contains('hidden'))return;m.classList.add('hidden');menu.inert=wasMenu;menu.toggleAttribute('inert',wasMenu);if(hs){hs.inert=wasHs;hs.toggleAttribute('inert',wasHs);}prev?.focus()}b.onclick=close;m.onclick=e=>{if(e.target===m)close()};m.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const last=m.querySelector('[tabindex="0"]');if(e.shiftKey&&document.activeElement===b){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();b.focus()}}}})();</script>
+
+<div aria-labelledby="hs-rule-title" aria-modal="true" class="rules-overlay hidden" id="modal-hs-rules" role="dialog"><div class="rules-panel"><div class="rules-header"><h2 id="hs-rule-title">Spielregeln – Hochstapler</h2><button class="rules-close" id="hs-rule-close" type="button">Schließen</button></div><div class="rules-scroll" tabindex="0"><p>Für 3–9 Spieler. Alle außer einer Person kennen dasselbe geheime Wort. Der Hochstapler kennt es nicht und versucht, unentdeckt zu bleiben.</p><h3>1. Vorbereitung</h3><p>Gebt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein und wählt eine Kategorie. Reicht das Gerät wie angezeigt weiter. Jede Person sieht ihre Karte allein, merkt sich das Wort oder die Hochstapler-Rolle und verdeckt die Karte wieder.</p><h3>2. Begriffe nennen</h3><p>Wer zuletzt seine Karte angesehen hat, beginnt; die Startperson wird angezeigt. Danach geht es im Uhrzeigersinn weiter. Nennt pro Zug genau einen passenden Begriff, ohne das geheime Wort zu sagen. Ihr könnt mehrere Runden spielen. Der Hochstapler hört zu und versucht, einen glaubwürdigen Begriff zu nennen.</p><h3>3. Verdacht und Abstimmung</h3><p>Jeder darf jederzeit „Challenge“ rufen. Unterbrecht die Begriffe, besprecht euren Verdacht und stimmt ohne Smartphone ab. Jede Person hat eine Stimme und darf nicht für sich selbst stimmen. Die allein höchste Stimmenzahl entscheidet; eine absolute Mehrheit ist nicht nötig.</p><h3>4. Wer gewinnt?</h3><ul><li>Hat der Hochstapler allein die meisten Stimmen, bekommt er genau einen letzten Rateversuch. Er darf das geheime Wort vorher nicht ansehen. Rät er richtig, gewinnt er; sonst gewinnt die Gruppe.</li><li>Bei Gleichstand um die meisten Stimmen oder wenn ihr eine unschuldige Person beschuldigt, gewinnt der Hochstapler.</li></ul><p>Ab der Begrifferunde braucht ihr das Gerät nicht mehr. Danach könnt ihr eine neue Runde mit gleichen Einstellungen starten oder Spieler und Kategorie anpassen.</p></div></div></div><section aria-label="Werwolf" hidden="" id="ww-app"><div class="ww-wrap"><header><h1>Werwolf</h1><div class="ww-header-actions"><button id="ww-rules-button" type="button">Spielregeln</button><button id="ww-exit" type="button">Zum Menü</button></div></header><main id="ww-content" tabindex="-1"></main></div></section>
 <script>
 (()=>{ 'use strict';const app=document.getElementById('ww-app'),out=document.getElementById('ww-content'),menu=document.getElementById('screen-menu');
-const WW_PALETTE=[
- {key:'amber',de:'Goldgelb',en:'Amber',color:'#fbbf24'},
- {key:'emerald',de:'Smaragd',en:'Emerald',color:'#34d399'},
- {key:'crimson',de:'Rubinrot',en:'Crimson',color:'#f87171'},
- {key:'sky',de:'Himmelblau',en:'Sky Blue',color:'#38bdf8'},
- {key:'violet',de:'Violett',en:'Violet',color:'#a78bfa'},
- {key:'coral',de:'Koralle',en:'Coral',color:'#fb923c'}
-];
-function wwPal(i){return WW_PALETTE[i%WW_PALETTE.length];}
+const wwPal=i=>window.collectionPlayerPalette(i);
 function wwNamedMarkup(name,idx){
  const pal=wwPal(idx);
  return `<span data-no-translate style="color:${pal.color};font-weight:800">${esc(name)}</span>`;
@@ -6492,8 +6501,6 @@ else if(a==='new'&&phase==='end'){g=null;setup()}
 });
 function cover(){if(!app.hidden&&privateActive){privateActive=false;gate(gateName,afterGate,gateIdx)}}document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);
 })();
-</script><script>function collectionRefreshUrl(href,stamp){const url=new URL(href);if(url.protocol!=='http:'&&url.protocol!=='https:')return null;url.searchParams.set('_collection_reload',String(stamp));return url.href;}
-function refreshCollectionPage(){const button=document.getElementById('collection-refresh');if(button.disabled)return;if(!collectionConfirm('Partygames vollständig neu laden? Nicht gespeicherte Spielstände gehen verloren. Gespeicherte Einstellungen bleiben erhalten.'))return;button.disabled=true;button.setAttribute('aria-busy','true');try{const url=collectionRefreshUrl(window.location.href,Date.now());if(url)window.location.replace(url);else window.location.reload();}catch(error){button.disabled=false;button.removeAttribute('aria-busy');collectionAlert('Die Seite konnte nicht neu geladen werden. Bitte nutze die Aktualisieren-Funktion des Browsers oder öffne die HTML-Datei erneut.');}}
 </script><script id="mia-engine">class MiaGame {
  static order=Object.freeze([31,32,41,42,43,51,52,53,54,61,62,63,64,65,11,22,33,44,55,66,21]);
  static rank(value){return MiaGame.order.indexOf(value)}
@@ -6534,23 +6541,16 @@ function refreshCollectionPage(){const button=document.getElementById('collectio
  }
  nextRound(){if(this.phase!=='round')throw Error('Round not finished');this.current=this.lives[this.result.loser]>0?this.result.loser:this.next(this.result.loser);this.round++;this.phase='roll';this.bid=null;this.bidder=null;this.dice=null;this.result=null;this.mayPeek=false}
 }
-window.MiaGame=MiaGame;</script><script id="mia-ui">(()=>{'use strict';
+window.MiaGame=MiaGame;</script><script  id="mia-ui">(()=>{'use strict';
 const app=document.getElementById('mx-app'),out=document.getElementById('mx-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('mx-rules');
-const PALETTE=[
- {key:'amber',de:'Goldgelb',en:'Amber',cup:'#d97706',cupDark:'#92400e',die:'#fbbf24',pip:'#1c1917'},
- {key:'emerald',de:'Smaragd',en:'Emerald',cup:'#059669',cupDark:'#065f46',die:'#34d399',pip:'#052e16'},
- {key:'crimson',de:'Rubinrot',en:'Crimson',cup:'#dc2626',cupDark:'#7f1d1d',die:'#f87171',pip:'#2a0606'},
- {key:'sky',de:'Himmelblau',en:'Sky Blue',cup:'#0284c7',cupDark:'#075985',die:'#38bdf8',pip:'#062438'},
- {key:'violet',de:'Violett',en:'Violet',cup:'#7c3aed',cupDark:'#4c1d95',die:'#a78bfa',pip:'#1e0b40'},
- {key:'coral',de:'Koralle',en:'Coral',cup:'#ea580c',cupDark:'#7c2d12',die:'#fb923c',pip:'#2c1104'}
-];
+const PALETTE=window.COLLECTION_PLAYER_PALETTE;
 let names=Array.from({length:12},(_,i)=>'Spieler '+(i+1)),edited=Array(12).fill(false),count=4,startLives=3,mode='lives',g=null,view='setup',rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
 let shakeEnabled=false,shakePermission='default',lastShakeAt=0,rollReadyAt=0,draftBid=null,hasRolledThisTurn=false;
-const L=(de,en,pd)=>window.gameLanguage==='en'?en:window.gameLanguage==='pd'?(pd!==undefined?pd:(window.translatePlatt?window.translatePlatt(de):de)):de;
+const L=window.collectionL;
 const drinking=()=>g?g.mode==='drinks':mode==='drinks';
 const esc=window.escapeHTML;
 function palOf(i){return PALETTE[i%PALETTE.length];}
-function buzz(pattern){try{if(typeof soundOn!=='undefined'&&!soundOn)return;if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+const buzz=window.PartygamesUI.buzz;
 function name(i){const raw=g?g.names[i]:names[i];return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw}
 const person=i=>'<span data-no-translate>'+esc(name(i))+'</span>';
 function button(label,action,primary=false){return '<button type="button" data-mx="'+action+'"'+(primary?' class="mx-primary"':'')+'>'+esc(label)+'</button>'}
@@ -6624,19 +6624,8 @@ if(typeof window!=='undefined'&&'DeviceMotionEvent' in window){
 }
 function label(value){return value===21?L('21 – Mäxchen','21 – Mia','21 – Mäxchen'):value%11===0?value+' – '+L('Pasch','double','Pasch'):String(value)}
 function shortLabel(value){return value===21?'21 ★':String(value)}
-function dieSVG(v,pal){
- const spots={1:[[50,50]],2:[[27,27],[73,73]],3:[[27,27],[50,50],[73,73]],4:[[27,27],[73,27],[27,73],[73,73]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[27,25],[73,25],[27,50],[73,50],[27,75],[73,75]]};
- const bg=pal?pal.die:'#fff7dd';
- const stroke=pal?pal.cupDark:'#c6a662';
- const fill=pal?pal.pip:'#1d2622';
- return '<svg class="mx-die" viewBox="0 0 100 100" role="img" aria-label="'+L('Würfel ','Die ','Wörpel ')+v+'"><rect x="3" y="3" width="94" height="94" rx="18" fill="'+bg+'" stroke="'+stroke+'" stroke-width="4"/>'+(spots[v]||[]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+fill+'"/>').join('')+'</svg>';
-}
-function hiddenDieSVG(pal){
- const bg=pal?pal.die:'#fff7dd';
- const stroke=pal?pal.cupDark:'#c6a662';
- const fill=pal?pal.pip:'#1d2622';
- return '<svg class="mx-die" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="3" y="3" width="94" height="94" rx="18" fill="'+bg+'" stroke="'+stroke+'" stroke-width="4"/><text x="50" y="65" text-anchor="middle" font-size="44" font-weight="900" fill="'+fill+'">?</text></svg>';
-}
+function dieSVG(v,pal){return window.PartygamesUI.dieSVG(v,{pal,className:'mx-die',inset:3,strokeWidth:4,pipRadius:8.5,ariaLabel:L('Würfel ','Die ','Wörpel ')+v});}
+function hiddenDieSVG(pal){return window.PartygamesUI.hiddenDieSVG({pal,className:'mx-die',inset:3,strokeWidth:4,textY:65});}
 function diceRowHTML(open=false,dice=null,wobbleHidden=false,pal=null){
  const vals=open&&Array.isArray(dice)&&dice.length===2?dice:[1,2];
  const borderStyle=pal?';border-color:'+pal.die:'';
@@ -6876,21 +6865,7 @@ window.addEventListener('focus',reconcileMenuLocks);
 reconcileMenuLocks();
 
 })();
-</script><script>(()=>{
-let promptEvent=null;
-const button=document.getElementById('pwa-install');
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function sync(){button.hidden=standalone()}
-sync();matchMedia('(display-mode: standalone)').addEventListener('change',sync);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;sync()});
-window.addEventListener('appinstalled',()=>{promptEvent=null;button.hidden=true});
-button.addEventListener('click',async()=>{
- if(promptEvent){const event=promptEvent;promptEvent=null;try{await event.prompt();await event.userChoice}catch(e){console.warn('Install prompt unavailable',e)}sync();return}
- const text=location.protocol==='file:'?'Für die App-Installation öffne die veröffentlichte HTTPS-Webseite, nicht die heruntergeladene HTML-Datei.':'Öffne die Seite im Browsermenü über „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf iPhone/iPad nutze das Teilen-Menü und „Zum Home-Bildschirm“.';
- (window.collectionAlert||window.alert)(text);
-});
-
-})();</script><script>(()=>{const hands=[[{"suit": "H", "rank": "B"}, {"suit": "S", "rank": "B"}, {"suit": "D", "rank": "7"}], [{"suit": "H", "rank": "8"}, {"suit": "S", "rank": "8"}, {"suit": "D", "rank": "8"}], [{"suit": "H", "rank": "7"}, {"suit": "H", "rank": "9"}, {"suit": "H", "rank": "D"}]];hands.forEach((hand,i)=>{document.getElementById('swim-example-'+i).innerHTML=hand.map(c=>'<span class="swim-example-card" aria-hidden="true">'+cardSvg400(c)+'</span>').join('')});})();</script><dialog id="update-dialog" aria-labelledby="update-title" data-no-translate>
+</script><dialog id="update-dialog" aria-labelledby="update-title" data-no-translate>
 <div class="updates-head"><h2 id="update-title"></h2><button type="button" id="update-close" autofocus></button></div>
 <div class="updates-body" id="update-body" tabindex="0" aria-labelledby="update-title">
 <p id="update-current"></p><p id="update-state" role="status" aria-live="polite"></p>
@@ -7122,13 +7097,13 @@ window.exitPartygames=function(){
  try{window.collectionConfirm=()=>true;for(const key of ['hs','ww','sh','mx','kn','pr','pk']){const app=document.getElementById(key+'-app');if(app&&!app.hidden)window.CollectionGameNav?.[key]?.leave('hide')}if(typeof leaveLobby==='function')leaveLobby();if(typeof stopWinnerCelebration==='function')stopWinnerCelebration();for(const d of document.querySelectorAll('dialog[open]'))d.close()}catch(e){console.warn('Exit cleanup',e)}finally{window.collectionConfirm=previous}
  try{window.close()}catch(e){console.warn('Window close unavailable',e)}setTimeout(()=>{if(!window.closed)fallback()},400);return true;
 };document.getElementById('app-exit-ack').onclick=()=>document.getElementById('app-exit-result').close();
-})();</script><script id="kniffeln-game">
+})();</script><script  id="kniffeln-game">
 (()=>{'use strict';
 const app=document.getElementById('kn-app'),out=document.getElementById('kn-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('kn-rules');
 if(!app||!out||!menu||!rules||!['kn-title','kn-rules-button','kn-exit','kn-rules-title','kn-rules-close','kn-rules-content'].every(id=>document.getElementById(id))){window.PartygamesHealth?.fail('Kniffeln DOM incomplete');return;}
-const L=(de,en,pd)=>window.gameLanguage==='en'?en:window.gameLanguage==='pd'?(pd!==undefined?pd:(window.translatePlatt?window.translatePlatt(de):de)):de;
+const L=window.collectionL;
 const esc=window.escapeHTML;
-function buzz(pattern){try{if(typeof soundOn!=='undefined'&&!soundOn)return;if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+const buzz=window.PartygamesUI.buzz;
 function randDie(){const a=new Uint32Array(1),lim=Math.floor(4294967296/6)*6;do{crypto.getRandomValues(a)}while(a[0]>=lim);return(a[0]%6)+1;}
 
 const UPPER=['ones','twos','threes','fours','fives','sixes'];
@@ -7610,10 +7585,7 @@ function createGame(playerNames,mode,ai){
  };
 }
 
-function dieSVG(v){
- const spots={1:[[50,50]],2:[[27,27],[73,73]],3:[[27,27],[50,50],[73,73]],4:[[27,27],[73,27],[27,73],[73,73]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[27,25],[73,25],[27,50],[73,50],[27,75],[73,75]]};
- return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff7dd" stroke="#c6a662" stroke-width="4"/>'+spots[v].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#1d2622"/>').join('')+'</svg>';
-}
+function dieSVG(v){return window.PartygamesUI.dieSVG(v,{inset:4,strokeWidth:4,pipRadius:9});}
 
 function canShakeNow(){return shakeEnabled&&!isAITurn()&&!document.hidden&&!document.querySelector('dialog[open]')&&!app.hidden&&!!g&&g.mode==='digital'&&!g.over&&!rolling&&g.rollsLeft>0;}
 async function requestMotionPermission(){
@@ -8224,6 +8196,13 @@ async function knJoinRoom(slot,pin,resume=null){
   if(!knOnline||knOnline.peer!==p)return;
   const conn=p.connect(KN_ROOM_PREFIX+knOnline.roomCode,{reliable:true});
   knOnline.conns=[conn];
+  if(window.PartygamesNet?.watchTransportFailure){
+   window.PartygamesNet.watchTransportFailure(conn,()=>{
+    if(knOnline!==session||session.peer!==p||conn.intentionalClose)return;
+    try{conn.close();}catch(_){}
+    if(session.resumeToken)knRetryGuest(session);
+   });
+  }
   conn.on('open',()=>{
    if(knOnline!==session||session.peer!==p)return;
    try{conn.send(resume?{type:'KN_RESUME',protocol:KN_PROTOCOL,token:session.resumeToken}:{type:'KN_JOIN',protocol:KN_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(_){if(resume)knRetryGuest(session);return;}
@@ -8807,54 +8786,18 @@ window.addEventListener('beforeunload',e=>{if((g&&!g.over||(knOnline&&(knOnline.
 window.PartygamesHealth?.ready('kniffeln');
 })();
 </script><dialog id="kn-start-error" data-no-translate aria-labelledby="kn-start-error-title"><h2 id="kn-start-error-title"></h2><p id="kn-start-error-text"></p><p id="kn-start-error-details"></p><button type="button" id="kn-start-error-update"></button><button type="button" id="kn-start-error-close" autofocus></button></dialog>
-<script id="kniffeln-dark-theme-sync">
-(()=>{
- const apply=()=>{
-  const dark=document.documentElement.getAttribute('data-theme')==='dark';
-  const btns=document.querySelectorAll('#screen-menu .collection-panel > button');
-  for(const b of btns){
-   if(dark){
-    b.style.setProperty('background','#222222','important');
-    b.style.setProperty('background-image','none','important');
-    b.style.setProperty('border-color','#666666','important');
-    b.style.setProperty('color','#f5f5f5','important');
-   }else{
-    b.style.removeProperty('background');
-    b.style.removeProperty('background-image');
-    b.style.removeProperty('border-color');
-    b.style.removeProperty('color');
-   }
-  }
- };
- document.addEventListener('DOMContentLoaded',apply);
- new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-})();
-</script>
 
-<script id="select-all-mouseup-guard">
-document.addEventListener('mouseup',e=>{
- const t=e.target;
- if(t&&t.matches&&t.matches('input[data-name],input[data-ww-name],input[data-sh-name],input[data-mx-name],input[data-kn-name],input[id="inet-online-player-name"],input[id^="input-p-"]')){
-  if(document.activeElement===t&&t.selectionStart===0&&t.selectionEnd===t.value.length)e.preventDefault();
- }
-});
-</script>
 
-<script id="perudo-game-module">
+
+
+<script  id="perudo-game-module">
 (()=>{
 'use strict';
 const app=document.getElementById('pr-app'),out=document.getElementById('pr-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('pr-rules');
 if(!app||!out||!menu||!rules)return;
-const L=(de,en,pd)=>window.gameLanguage==='en'?en:window.gameLanguage==='pd'?(pd!==undefined?pd:(window.translatePlatt?window.translatePlatt(de):de)):de;
+const L=window.collectionL;
 const esc=window.escapeHTML;
-const PALETTE=[
- {key:'amber',de:'Goldgelb',en:'Amber',cup:'#d97706',cupDark:'#92400e',die:'#fbbf24',pip:'#1c1917'},
- {key:'emerald',de:'Smaragd',en:'Emerald',cup:'#059669',cupDark:'#065f46',die:'#34d399',pip:'#052e16'},
- {key:'crimson',de:'Rubinrot',en:'Crimson',cup:'#dc2626',cupDark:'#7f1d1d',die:'#f87171',pip:'#2a0606'},
- {key:'sky',de:'Himmelblau',en:'Sky Blue',cup:'#0284c7',cupDark:'#075985',die:'#38bdf8',pip:'#062438'},
- {key:'violet',de:'Violett',en:'Violet',cup:'#7c3aed',cupDark:'#4c1d95',die:'#a78bfa',pip:'#1e0b40'},
- {key:'coral',de:'Koralle',en:'Coral',cup:'#ea580c',cupDark:'#7c2d12',die:'#fb923c',pip:'#2c1104'}
-];
+const PALETTE=window.COLLECTION_PLAYER_PALETTE.slice(0,6);
 const MAX_DICE=5;
 let names=PALETTE.map((_,i)=>'Spieler '+(i+1));
 let edited=Array(6).fill(false);
@@ -8887,7 +8830,7 @@ function pName(i){
  return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw;
 }
 const person=i=>'<span data-no-translate>'+esc(pName(i))+'</span>';
-function buzz(ms){try{if(typeof navigator.vibrate==='function')navigator.vibrate(ms);}catch(_){}}
+const buzz=window.PartygamesUI.buzz;
 
 function cancelRoll(){
  epoch++;
@@ -8897,32 +8840,9 @@ function cancelRoll(){
  app.classList.remove('pr-rolling');
 }
 
-function dieSVG(val,pal){
- const spots={
-  1:[[50,50]],
-  2:[[27,27],[73,73]],
-  3:[[27,27],[50,50],[73,73]],
-  4:[[27,27],[73,27],[27,73],[73,73]],
-  5:[[27,27],[73,27],[50,50],[27,73],[73,73]],
-  6:[[27,25],[73,25],[27,50],[73,50],[27,75],[73,75]]
- };
- const isOne=val===1;
- const bg=isOne?'#fffbeb':pal.die;
- const stroke=isOne?'#f59e0b':pal.cupDark;
- const fill=isOne?'#b45309':pal.pip;
- return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-  +'<rect x="4" y="4" width="92" height="92" rx="18" fill="'+bg+'" stroke="'+stroke+'" stroke-width="5"/>'
-  +(spots[val]||[]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(isOne?10.5:8.8)+'" fill="'+fill+'"/>').join('')
-  +(isOne?'<circle cx="50" cy="50" r="17" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="5 3"/>':'')
-  +'</svg>';
-}
+function dieSVG(val,pal){return window.PartygamesUI.dieSVG(val,{pal,highlightOne:true,inset:4,strokeWidth:5,pipRadius:8.8});}
 
-function hiddenDieSVG(pal){
- return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-  +'<rect x="4" y="4" width="92" height="92" rx="18" fill="'+pal.die+'" stroke="'+pal.cupDark+'" stroke-width="5"/>'
-  +'<text x="50" y="64" text-anchor="middle" font-size="44" font-weight="900" fill="'+pal.pip+'">?</text>'
-  +'</svg>';
-}
+function hiddenDieSVG(pal){return window.PartygamesUI.hiddenDieSVG({pal,inset:4,strokeWidth:5,textY:64});}
 
 function canRollNow(){
  return !!g&&!app.hidden&&!document.hidden&&!document.querySelector('dialog[open]')&&!rolling&&g.phase==='handoff'&&!g.roundRolled&&!g.currentBid&&g.current===g.starter;
@@ -9623,7 +9543,7 @@ const rules=document.getElementById('pk-rules');
 const rulesOut=document.getElementById('pk-rules-content');
 const menu=document.getElementById('screen-menu');
 
-const L=(de,en,pd)=>window.gameLanguage==='en'?en:window.gameLanguage==='pd'?(pd!==undefined?pd:(window.translatePlatt?window.translatePlatt(de):de)):de;
+const L=window.collectionL;
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pkPal=i=>window.collectionPlayerPalette(i);
 const pkColorName=(name,i)=>'<span data-no-translate style="color:'+pkPal(i).color+';font-weight:800">'+esc(name)+'</span>';
@@ -11784,5 +11704,210 @@ window.addEventListener('beforeunload',e=>{
 })();
 </script>
 <template id="pk-log-template"><h3>7.3.4 – Update-Prüfung: wartender Service Worker wird erkannt</h3><ul><li>Behoben: Die Update-Prüfung meldete trotz gleicher Seiten- und Serverversion fälschlich SERVER_WORKER_MISMATCH, obwohl bereits ein neuer Service Worker wartete. Er wird jetzt erkannt und lässt sich über „Jetzt aktualisieren“ aktivieren.</li></ul><h3>7.3.3 – Vollständige plattdeutsche Oberfläche (Emsland)</h3><ul><li>Plattdeutsch (Emsland) für Menüs, Spielregeln, Dialoge, Meldungen und Hinweise der Anwendung flächendeckend ergänzt; ältere Changelog-Einträge bleiben überwiegend deutsch.</li><li>Wortbasierter Plattdeutsch-Fallback statt Teilstring-Ersetzung, damit nicht hinterlegte Texte keine Mischwörter mehr erzeugen.</li></ul><h3>7.3.2 – Release 7.3.2</h3><ul><li>Neeje Release-Version 7.3.2 för een glatten Update-Afloop un düütliker Plattdüütsch.</li></ul><h3>7.3.1 – Saubere Release-Version (7.3.1)</h3><ul><li>Neeje Release-Version 7.3.1 för een glatten Update-Afloop.</li></ul><h3>7.3.0 – Plattdüütsch (DE / EN / PD)</h3><ul><li>Pokern un all de annern Spölen laat sik nu ok up Haselünner Plattdüütsch spölen.</li></ul><h3>7.2.7 – Skript-Tag-Parität 30/30</h3><ul><li>Verbliebene &lt;/script&gt;-Sequenzen in Strings maskiert; Release-Prüfung komplett fehlerfrei.</li></ul><h3>7.2.5 – Tag-Balance vollständig</h3><ul><li>Alle Skriptblöcke geprüft und Tag-Paare ausgeglichen.</li></ul><h3>7.2.4 – Tag-Balance &amp; Prüfskript</h3><ul><li>Skript-Tag-Balance in Vorlagen gesichert und Release-Prüfung ergänzt.</li></ul><h3>7.2.3 – Bereinigung doppelter Blöcke</h3><ul><li>Doppelte Blöcke am Ende von index.html entfernt.</li></ul><h3>7.2.2 – Doppelte Infozeile entfernt</h3><ul><li>Doppelte gelbe Raum-Infozeile unter „Online mit Freunden“ entfernt.</li></ul><h3>7.2.1 – Kompakte Raumleiste &amp; Aktiv-Zähler</h3><ul><li>„Räume (1–4)“ und „Code eingeben“ bleiben einzeilig ohne Umbruch; Aktiv-Zähler ist konsistent sichtbar.</li></ul><h3>7.2.0 – Konsolidierter Online-Netzwerk-Stack &amp; einheitliche Lobby-Texte</h3><ul><li>Online-Modus nutzt einheitlich den gemeinsamen PeerJS-/ICE-/Diagnose-Stack inklusive Transport-Watchdog; Lobby-Texte sind über Schwimmen, Kniffeln und Pokern abgeglichen.</li></ul><h3>7.1.10 – Online-Parität bei Endanimation &amp; Tisch-Journal</h3><ul><li>Siegesanimation beim Spielende auf dem Host auch nach Gast-Zügen ergänzt und Tisch-Journal beim Zurücksetzen geleert.</li></ul><h3>7.1.9 – KI-Duell-Buttons erst nach komplettem Ausscheiden<
+<script id="partygames-core">(() => {
+    'use strict';
+
+    // 1. Dynamic version sync (title + footer label)
+    function syncVersionLabels() {
+        const v = document.querySelector('meta[name="application-version"]')?.content;
+        if (!v) return;
+        document.title = document.title.replace(/\d+\.\d+\.\d+/, v);
+        const lbl = document.getElementById('collection-version-label');
+        if (lbl) lbl.textContent = lbl.textContent.replace(/\d+\.\d+\.\d+/, v);
+    }
+
+    // 2. Theme controller + Dark-mode menu button sync
+    function syncMenuDarkButtons() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const btns = document.querySelectorAll('#screen-menu .collection-panel > button');
+        for (const b of btns) {
+            if (dark) {
+                b.style.setProperty('background', '#222222', 'important');
+                b.style.setProperty('background-image', 'none', 'important');
+                b.style.setProperty('border-color', '#666666', 'important');
+                b.style.setProperty('color', '#f5f5f5', 'important');
+            } else {
+                b.style.removeProperty('background');
+                b.style.removeProperty('background-image');
+                b.style.removeProperty('border-color');
+                b.style.removeProperty('color');
+            }
+        }
+    }
+
+    window.setTheme = function (theme) {
+        if (theme !== 'default' && theme !== 'dark') return;
+        document.documentElement.setAttribute('data-theme', theme);
+        for (const option of ['default', 'dark']) {
+            const button = document.getElementById('theme-' + option);
+            if (button) button.setAttribute('aria-pressed', String(option === theme));
+        }
+        const color = document.querySelector('meta[name="theme-color"]');
+        if (color) color.content = theme === 'dark' ? '#141414' : '#073421';
+        try { localStorage.setItem('collection-theme', theme); } catch (_) {}
+        syncMenuDarkButtons();
+    };
+    window.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default');
+    new MutationObserver(syncMenuDarkButtons).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // 3. Visible game viewport height sync
+    let vpFrame = 0;
+    function updateGameViewport() {
+        vpFrame = 0;
+        const vv = window.visualViewport;
+        if (vv && Math.abs(vv.scale - 1) > 0.02) return;
+        const h = Math.floor(vv ? Math.min(vv.height, window.innerHeight) : window.innerHeight);
+        if (h > 0) document.documentElement.style.setProperty('--visible-game-height', h + 'px');
+    }
+    function scheduleViewport() { if (!vpFrame) vpFrame = requestAnimationFrame(updateGameViewport); }
+    window.addEventListener('resize', scheduleViewport);
+    window.addEventListener('orientationchange', scheduleViewport);
+    window.addEventListener('pageshow', scheduleViewport);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleViewport);
+    updateGameViewport();
+
+    // 4. Game tab click + keyboard navigation
+    function selectTab(tab, focus = false) {
+        if (!tab) return;
+        window.selectCollectionTab(tab.id);
+        if (focus) tab.focus();
+    }
+    document.addEventListener('click', e => {
+        const tab = e.target.closest?.('[data-game-tab]');
+        if (tab) selectTab(tab);
+    }, true);
+    document.addEventListener('keydown', e => {
+        const tab = e.target.closest?.('[data-game-tab]');
+        if (!tab) return;
+        const tabs = [...document.querySelectorAll('[data-game-tab]')];
+        const i = tabs.indexOf(tab);
+        if (i < 0) return;
+        let next;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        selectTab(tabs[next], true);
+    });
+
+    // 5. Hochstapler rules modal
+    const hsModal = document.getElementById('modal-hs-rules');
+    const menuEl = document.getElementById('screen-menu');
+    const hsApp = document.getElementById('hs-app');
+    const hsCloseBtn = document.getElementById('hs-rule-close');
+    if (hsModal && menuEl && hsCloseBtn) {
+        let prev, wasMenu, wasHs;
+        window.openHochstaplerRules = () => {
+            if (!hsModal.classList.contains('hidden')) return;
+            prev = document.activeElement;
+            wasMenu = menuEl.hasAttribute('inert');
+            wasHs = !!hsApp && hsApp.hasAttribute('inert');
+            menuEl.inert = true;
+            if (hsApp && !hsApp.hidden) hsApp.inert = true;
+            hsModal.classList.remove('hidden');
+            hsModal.querySelector('.rules-scroll').scrollTop = 0;
+            hsCloseBtn.focus();
+        };
+        const closeHsRules = () => {
+            if (hsModal.classList.contains('hidden')) return;
+            hsModal.classList.add('hidden');
+            menuEl.inert = wasMenu;
+            menuEl.toggleAttribute('inert', wasMenu);
+            if (hsApp) { hsApp.inert = wasHs; hsApp.toggleAttribute('inert', wasHs); }
+            prev?.focus();
+        };
+        hsCloseBtn.onclick = closeHsRules;
+        hsModal.onclick = e => { if (e.target === hsModal) closeHsRules(); };
+        hsModal.onkeydown = e => {
+            if (e.key === 'Escape') { e.preventDefault(); closeHsRules(); }
+            if (e.key === 'Tab') {
+                const last = hsModal.querySelector('[tabindex="0"]');
+                if (e.shiftKey && document.activeElement === hsCloseBtn) { e.preventDefault(); last?.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); hsCloseBtn.focus(); }
+            }
+        };
+    }
+
+    // 6. Collection hard-refresh button
+    function collectionRefreshUrl(href, stamp) {
+        const url = new URL(href);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+        url.searchParams.set('_collection_reload', String(stamp));
+        return url.href;
+    }
+    function refreshCollectionPage() {
+        const button = document.getElementById('collection-refresh');
+        if (!button || button.disabled) return;
+        if (!window.collectionConfirm('Partygames vollständig neu laden? Nicht gespeicherte Spielstände gehen verloren. Gespeicherte Einstellungen bleiben erhalten.')) return;
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        try {
+            const url = collectionRefreshUrl(window.location.href, Date.now());
+            if (url) window.location.replace(url);
+            else window.location.reload();
+        } catch (_) {
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+            window.collectionAlert('Die Seite konnte nicht neu geladen werden. Bitte nutze die Aktualisieren-Funktion des Browsers oder öffne die HTML-Datei erneut.');
+        }
+    }
+    window.collectionRefreshUrl = collectionRefreshUrl;
+    window.refreshCollectionPage = refreshCollectionPage;
+
+    // 7. PWA install button
+    const pwaBtn = document.getElementById('pwa-install');
+    if (pwaBtn) {
+        let promptEvent = null;
+        const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        const syncPwa = () => { pwaBtn.hidden = standalone(); };
+        syncPwa();
+        matchMedia('(display-mode: standalone)').addEventListener('change', syncPwa);
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent = e; syncPwa(); });
+        window.addEventListener('appinstalled', () => { promptEvent = null; pwaBtn.hidden = true; });
+        pwaBtn.addEventListener('click', async () => {
+            if (promptEvent) {
+                const event = promptEvent;
+                promptEvent = null;
+                try { await event.prompt(); await event.userChoice; } catch (e) { console.warn('Install prompt unavailable', e); }
+                syncPwa();
+                return;
+            }
+            const text = location.protocol === 'file:'
+                ? 'Für die App-Installation öffne die veröffentlichte HTTPS-Webseite, nicht die heruntergeladene HTML-Datei.'
+                : 'Öffne die Seite im Browsermenü über „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf iPhone/iPad nutze das Teilen-Menü und „Zum Home-Bildschirm“.';
+            (window.collectionAlert || window.alert)(text);
+        });
+    }
+
+    // 8. Schwimmen rules scoring example cards
+    if (typeof window.cardSvg400 === 'function') {
+        const hands = [
+            [{ suit: 'H', rank: 'B' }, { suit: 'S', rank: 'B' }, { suit: 'D', rank: '7' }],
+            [{ suit: 'H', rank: '8' }, { suit: 'S', rank: '8' }, { suit: 'D', rank: '8' }],
+            [{ suit: 'H', rank: '7' }, { suit: 'H', rank: '9' }, { suit: 'H', rank: 'D' }]
+        ];
+        hands.forEach((hand, i) => {
+            const el = document.getElementById('swim-example-' + i);
+            if (el) el.innerHTML = hand.map(c => '<span class="swim-example-card" aria-hidden="true">' + window.cardSvg400(c) + '</span>').join('');
+        });
+    }
+
+    // 9. Select-all mouseup guard for player name inputs
+    document.addEventListener('mouseup', e => {
+        const t = e.target;
+        if (t && t.matches && t.matches('input[data-name],input[data-ww-name],input[data-sh-name],input[data-mx-name],input[data-kn-name],input[id="inet-online-player-name"],input[id^="input-p-"]')) {
+            if (document.activeElement === t && t.selectionStart === 0 && t.selectionEnd === t.value.length) e.preventDefault();
+        }
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { syncVersionLabels(); syncMenuDarkButtons(); }, { once: true });
+    } else {
+        syncVersionLabels();
+        syncMenuDarkButtons();
+    }
+})();</script>
 </body>
 </html>

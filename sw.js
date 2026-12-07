@@ -1,6 +1,37 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.10",
+    "changes": {
+      "de": [
+        "Zehn verstreute Mini-Skripte (Theme-Steuerung, Viewport-Sync, Tab-Navigation, PWA-Installation, Hochstapler-Regelmodal, Reload-Button, Namens-Auswahlschutz und Schwimmen-Kartenbeispiele) in einen zentralen strict-mode-Block (#partygames-core) gebündelt – Skriptanzahl von 29 auf 20 reduziert.",
+        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) beim Gast-Beitritt ergänzt, sodass nun alle drei Online-Spiele (Schwimmen, Kniffeln, Pokern) denselben WebRTC-Ausfallschutz nutzen."
+      ],
+      "en": [
+        "Consolidated ten scattered mini-scripts (theme controller, viewport sync, tab navigation, PWA install, Impostor rules modal, reload button, name selection guard, and Thirty-One example cards) into a single strict-mode #partygames-core block — reducing script blocks from 29 to 20.",
+        "Yahtzee (Online): Added PartygamesNet.watchTransportFailure on guest join so all three online games (Thirty-One, Yahtzee, Poker) share the same WebRTC transport watchdog."
+      ],
+      "pd": [
+        "Teihn verstreute Mini-Skripte (Theme-Stüern, Viewport-Sync, Tab-Navigatschoon, PWA-Installatschoon, Hochstapler-Regelmodal, Reload-Knopp, Naam-Utwahlschutz un Swemmen-Kortenbispölen) in eenen zentralen strict-mode-Block (#partygames-core) bünnelt – Skripttahl vun 29 up 20 minner maakt.",
+        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) bi’n Gast-Bitritt ergänzt, dormit nu all dree Online-Spölen (Swemmen, Kniffeln, Pokern) densülvigen WebRTC-Utfallschutz bruukt."
+      ]
+    }
+  },
+  {
+    "version": "7.5.9",
+    "changes": {
+      "de": [
+        "Gemeinsame UI- und Sprachhelfer zentralisiert: window.collectionL ersetzt fünf doppelte Übersetzungshelfer, window.COLLECTION_PLAYER_PALETTE deckt nun auch alle Würfel-/Becherfarben ab (Werwolf, Meiern, Perudo) und window.PartygamesUI bündelt buzz() sowie die Würfel-SVG-Erzeugung für Meiern, Kniffeln und Perudo."
+      ],
+      "en": [
+        "Centralized shared UI and localization helpers: window.collectionL replaces five duplicate translation helpers, window.COLLECTION_PLAYER_PALETTE now also supplies dice/cup colors (Werewolf, Mia, Perudo), and window.PartygamesUI unifies buzz() and dice SVG rendering for Mia, Yahtzee, and Perudo."
+      ],
+      "pd": [
+        "Gemeensame UI- un Spraakhelper zentraliseert: window.collectionL ersett fief dubbelte Översettenshelper, window.COLLECTION_PLAYER_PALETTE deckt nu ok all Wörpel-/Bekerfarven af (Werwulv, Meiern, Perudo) un window.PartygamesUI bünnelt buzz() un de Wörpel-SVG-Erstellen för Meiern, Kniffeln un Perudo."
+      ]
+    }
+  },
+  {
     "version": "7.5.8",
     "changes": {
       "de": [
