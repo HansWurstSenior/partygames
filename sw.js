@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.0",
+    "changes": {
+      "de": [
+        "Architektur-Meilenstein abgeschlossen: Zehn verstreute Mini-Skripte sauber in #partygames-core gebündelt (29 → 20 Skriptblöcke) und einen alten ungeschlossenen <template>-Rest vor </body> entfernt.",
+        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) beim Gast-Beitritt ergänzt – alle drei Online-Spiele nutzen nun denselben WebRTC-Ausfallschutz.",
+        "release_check.py deutlich erweitert: Prüft jetzt zusätzlich HTML-Tag-Balance (inkl. <template>, <dialog>, <section>, <div>), abgeschnittene <-Fragmente, HTML-Inline-Handler-Exports, sw.js-RELEASE_HISTORY-JSON (DE/EN/PD) und alle JSON-Dateien im Release-ZIP."
+      ],
+      "en": [
+        "Completed architecture milestone: consolidated ten scattered mini-scripts into #partygames-core (29 → 20 script blocks) and removed a legacy unclosed <template> fragment before </body>.",
+        "Yahtzee (Online): Added PartygamesNet.watchTransportFailure on guest join so all three online games share the same WebRTC transport watchdog.",
+        "Significantly expanded release_check.py: now also verifies HTML tag balance (including <template>, <dialog>, <section>, <div>), stray truncated < fragments, HTML inline-handler exports, sw.js RELEASE_HISTORY JSON (DE/EN/PD), and all JSON files in the release ZIP."
+      ],
+      "pd": [
+        "Architektur-Mielensteen afslaten: Teihn verstreute Mini-Skripte sauber in #partygames-core bünnelt (29 → 20 Skriptblöcke) un eenen olen nich slatenen <template>-Rest vör </body> wegmaakt.",
+        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) bi’n Gast-Bitritt ergänzt – all dree Online-Spölen bruukt nu densülvigen WebRTC-Utfallschutz.",
+        "release_check.py düütlich utboot: Prööft nu tosätzlich HTML-Tag-Balance (inkl. <template>, <dialog>, <section>, <div>), afsnedene <-Fragmente, HTML-Inline-Handler-Exports, sw.js-RELEASE_HISTORY-JSON (DE/EN/PD) un all JSON-Dateien in’t Release-ZIP."
+      ]
+    }
+  },
+  {
     "version": "7.5.11",
     "changes": {
       "de": [

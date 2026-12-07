@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Release sanity & integrity check for Partygames PWA."""
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -10,6 +11,29 @@ from collections import Counter
 
 ALLOWED_MULTI_DEFS = {"render": 8}
 HAS_NODE = shutil.which("node") is not None
+STRUCTURAL_TAGS = [
+    "html", "head", "body", "template", "dialog", "section",
+    "nav", "header", "main", "div", "details", "ul", "ol", "table",
+]
+REQUIRED_SCRIPT_IDS = [
+    "theme-preload",
+    "collection-language-helpers",
+    "release-history-helper",
+    "partygames-health",
+    "partygames-net",
+    "schwimmen-game",
+    "mia-engine",
+    "mia-ui",
+    "kniffeln-game",
+    "perudo-game-module",
+    "partygames-core",
+]
+JSON_ZIP_FILES = [
+    "manifest.webmanifest",
+    "hochstapler-begriffe.json",
+    "i18n/en.json",
+    "i18n/pd.json",
+]
 
 
 def extract_function_body(code: str, fn_name: str) -> str:
@@ -52,14 +76,10 @@ def check_html(html_text: str) -> list[str]:
     if ver and f'id="collection-version-label">v{ver} ' not in html_text:
         errors.append(f"Version label does not match version {ver}")
 
-    stripped = re.sub(r'<(script|template)\b[^>]*>.*?</\1\s*>', '', html_text, flags=re.I | re.S)
-    ids = re.findall(r'\bid="([^"]+)"', stripped)
-    for elem_id, cnt in Counter(ids).items():
-        if cnt > 1:
-            errors.append(f'Duplicate static HTML id="{elem_id}" ({cnt} times)')
-
+    # 1. Script tag balance & syntax
     opens = list(re.finditer(r'<script\b[^>]*>', html_text, re.I))
     closes = list(re.finditer(r'</script\s*>', html_text, re.I))
+    script_bodies: list[str] = []
     if len(opens) != len(closes):
         errors.append(f"Unbalanced <script> tags: {len(opens)} open vs {len(closes)} close")
     else:
@@ -68,11 +88,64 @@ def check_html(html_text: str) -> list[str]:
                 errors.append(f"Misordered <script> pair #{i}")
                 break
             body = html_text[mo.end():mc.start()]
+            script_bodies.append(body)
             if body.strip() and HAS_NODE:
                 chk = subprocess.run(["node", "--check"], input=body, text=True, capture_output=True)
                 if chk.returncode != 0:
                     last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
                     errors.append(f"JS syntax error in script #{i}: {last_line}")
+
+    # 2. Required script IDs present
+    for sid in REQUIRED_SCRIPT_IDS:
+        if f'id="{sid}"' not in html_text:
+            errors.append(f'Missing required <script id="{sid}">')
+
+    # 3. Structural HTML tag balance (outside <script> and <style>)
+    no_script_style = re.sub(r'<(script|style)\b[^>]*>.*?</\1\s*>', '', html_text, flags=re.I | re.S)
+    for tag in STRUCTURAL_TAGS:
+        t_open = len(re.findall(rf'<{tag}\b[^>]*?(?<!/)>', no_script_style, re.I))
+        t_close = len(re.findall(rf'</{tag}\s*>', no_script_style, re.I))
+        if t_open != t_close:
+            errors.append(f"Unbalanced <{tag}> tags: {t_open} open vs {t_close} close")
+
+    # 4. Detect stray truncated '<' right before another tag (e.g. "foo<\n<script" or "foo<\n</body>")
+    stray = re.search(r'<\s*\n\s*<(?!/!)', no_script_style)
+    if stray:
+        snippet = no_script_style[max(0, stray.start() - 30):stray.end() + 30].replace("\n", "\\n")
+        errors.append(f"Stray unclosed '<' before tag: ...{snippet}...")
+
+    # 5. Ensure no <script> sits inside an unclosed/open <template>
+    for tm in re.finditer(r'<template\b[^>]*>.*?</template\s*>', html_text, flags=re.I | re.S):
+        if re.search(r'<script\b', tm.group(0), re.I):
+            errors.append("Found <script> inside <template> (will not execute)")
+
+    # 6. Duplicate static HTML IDs
+    stripped = re.sub(r'<(script|template)\b[^>]*>.*?</\1\s*>', '', html_text, flags=re.I | re.S)
+    ids = re.findall(r'\bid="([^"]+)"', stripped)
+    for elem_id, cnt in Counter(ids).items():
+        if cnt > 1:
+            errors.append(f'Duplicate static HTML id="{elem_id}" ({cnt} times)')
+
+    # 7. Verify HTML inline event handlers resolve to exported/global functions
+    all_js = "\n".join(script_bodies)
+    handlers = re.findall(r'\b(on[a-z]+)=["\']([^"\']+)["\']', stripped, flags=re.I)
+    called_fns: set[str] = set()
+    for _ev, code_str in handlers:
+        clean_h = re.sub(r"'[^']*'|\"[^\"]*\"", "", code_str)
+        # Skip method calls like CollectionNav.back() or this.querySelectorAll()
+        clean_h = re.sub(r'[A-Za-z_$][A-Za-z0-9_$]*\s*\.\s*[A-Za-z_$][A-Za-z0-9_$]*\s*\(', '(', clean_h)
+        for fm in re.finditer(r'\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(', clean_h):
+            fn = fm.group(1)
+            if fn not in ("if", "for", "while", "switch", "return"):
+                called_fns.add(fn)
+    for fn in sorted(called_fns):
+        found = (
+            re.search(rf'window\.{re.escape(fn)}\s*=', all_js)
+            or re.search(rf'Object\.assign\(window\s*,\s*\{{[^}}]*\b{re.escape(fn)}\b', all_js, flags=re.S)
+            or re.search(rf'^\s*function\s+{re.escape(fn)}\s*\(', all_js, flags=re.M)
+        )
+        if not found:
+            errors.append(f"Inline HTML handler calls '{fn}()', but no window/global export was found")
 
     if len(html_text) > 1_800_000:
         errors.append(f"index.html unexpectedly large ({len(html_text)} chars); check for duplicated blocks")
@@ -92,6 +165,29 @@ def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
     sw_m = re.search(r'\bconst\s+RELEASE_HISTORY\s*=\s*\[\s*\{\s*"version"\s*:\s*"([^"]+)"', sw_text)
     if ver_m and sw_m and ver_m.group(1) != sw_m.group(1):
         errors.append(f"Version mismatch: index.html has {ver_m.group(1)}, sw.js has {sw_m.group(1)}")
+
+    # Parse RELEASE_HISTORY JSON and validate de/en/pd + unique versions
+    hist_m = re.search(r'\bconst\s+RELEASE_HISTORY\s*=\s*(\[.*?\]);', sw_text, flags=re.S)
+    if not hist_m:
+        errors.append("Missing RELEASE_HISTORY array in sw.js")
+    else:
+        try:
+            history = json.loads(hist_m.group(1))
+            seen_vers: set[str] = set()
+            for idx, entry in enumerate(history):
+                v = entry.get("version")
+                if not isinstance(v, str) or not re.match(r'^\d+\.\d+\.\d+$', v):
+                    errors.append(f"Invalid version in RELEASE_HISTORY[{idx}]: {v!r}")
+                elif v in seen_vers:
+                    errors.append(f"Duplicate version in RELEASE_HISTORY: {v}")
+                else:
+                    seen_vers.add(v)
+                changes = entry.get("changes", {})
+                for lang in ("de", "en", "pd"):
+                    if not isinstance(changes.get(lang), list) or not changes[lang]:
+                        errors.append(f"RELEASE_HISTORY[{v}] missing non-empty '{lang}' changes")
+        except json.JSONDecodeError as exc:
+            errors.append(f"RELEASE_HISTORY in sw.js is not valid JSON: {exc}")
 
     html_parser = extract_function_body(html_text, "parseExtra")
     sw_parser = extract_function_body(sw_text, "parseExtra")
@@ -131,9 +227,19 @@ def main() -> int:
     if args.zip_path:
         with zipfile.ZipFile(args.zip_path, "r") as zf:
             names = zf.namelist()
-            for req in ["index.html", "sw.js", "manifest.webmanifest", "README.md", "assets/sh-fascist.webp", "assets/sh-liberal.webp", "assets/sh-roles.webp", "i18n/en.json", "i18n/pd.json"]:
+            for req in [
+                "index.html", "sw.js", "manifest.webmanifest", "README.md",
+                "assets/sh-fascist.webp", "assets/sh-liberal.webp", "assets/sh-roles.webp",
+                "i18n/en.json", "i18n/pd.json",
+            ]:
                 if req not in names:
                     errs.append(f"ZIP missing {req}")
+            for jf in JSON_ZIP_FILES:
+                if jf in names:
+                    try:
+                        json.loads(zf.read(jf).decode("utf-8"))
+                    except Exception as exc:
+                        errs.append(f"Invalid JSON in ZIP entry {jf}: {exc}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
                 errs.extend(check_html(zip_html))
