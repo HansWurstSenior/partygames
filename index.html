@@ -4,8 +4,8 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.5.5" name="application-version"/>
-<meta name="application-build" content="7.5.5-history-slim"/>
+<meta content="7.5.6" name="application-version"/>
+<meta name="application-build" content="7.5.6-net-iife"/>
 <script id="dynamic-version-sync">
 document.addEventListener('DOMContentLoaded', () => {
   const v = document.querySelector('meta[name="application-version"]')?.content;
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script><meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.5.5 · Acht Partyspiele</title>
+<title>Partygames 7.5.6 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1617,7 +1617,7 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.5 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.5.6 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -1955,7 +1955,459 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 </div>
 </div>
 <div aria-labelledby="match-stats-title" aria-modal="true" class="hidden fixed inset-0 bg-black/80 p-4" id="modal-match-stats" onkeydown="if(event.key==='Escape'){event.preventDefault();closeMatchStats();}if(event.key==='Tab'){const a=[...this.querySelectorAll('button,summary,[tabindex]')];if(event.shiftKey&amp;&amp;document.activeElement===a[0]){event.preventDefault();a[a.length-1].focus();}else if(!event.shiftKey&amp;&amp;document.activeElement===a[a.length-1]){event.preventDefault();a[0].focus();}}" role="dialog" style="z-index:85"><div style="max-width:680px;max-height:92dvh;margin:auto;display:flex;flex-direction:column;background:#063426;border:2px solid #e5bd62;border-radius:20px;padding:18px;color:white"><h2 id="match-stats-title">Match-Statistik</h2><div id="match-stats-content" style="overflow:auto;min-height:0;flex:1" tabindex="0"></div><button class="py-3 bg-amber-400 text-slate-950 rounded-xl" id="match-stats-close" onclick="closeMatchStats()">Zurück zum Gewinner</button></div></div>
-<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><script>
+<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><script id="partygames-net">(() => {
+    'use strict';
+
+    const DEFAULT_ICE_SERVERS = [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun.cloudflare.com:3478' },
+        { urls: 'stun:global.stun.twilio.com:3478' },
+        { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }
+    ];
+    const ICE_CFG = {
+        iceServers: DEFAULT_ICE_SERVERS.slice(),
+        iceTransportPolicy: 'all',
+        iceCandidatePoolSize: 0
+    };
+    const suppliedServers = Array.isArray(window.PARTYGAMES_ICE_SERVERS) && window.PARTYGAMES_ICE_SERVERS.length
+        ? window.PARTYGAMES_ICE_SERVERS
+        : (Array.isArray(window.SCHWIMMEN_ICE_SERVERS) && window.SCHWIMMEN_ICE_SERVERS.length ? window.SCHWIMMEN_ICE_SERVERS : null);
+    if (suppliedServers) {
+        if (suppliedServers.every(server => server && typeof server === 'object'
+            && (!('username' in server) || typeof server.username === 'string')
+            && (!('credential' in server) || typeof server.credential === 'string')
+            && (typeof server.urls === 'string' || (Array.isArray(server.urls) && server.urls.length))
+            && (Array.isArray(server.urls) ? server.urls : [server.urls]).every(url => typeof url === 'string' && /^(stun|stuns|turn|turns):/i.test(url)))) {
+            ICE_CFG.iceServers = suppliedServers;
+        } else {
+            console.warn('Invalid custom ICE_SERVERS; keeping defaults.');
+        }
+    }
+
+    const PEER_LIB_SOURCES = [
+        'https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js',
+        'https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js'
+    ];
+    const ROOM_SLOTS = ['1000', '1001', '1002', '1003'];
+    const KNOWN_PREFIXES = ['SCHW30-422-', 'KNIF66-423-', 'POKR70-423-', 'KNIF66-422-', 'POKR70-422-'];
+    const ONLINE_PROTOCOL = 422;
+    const NET_DIAG_LIMIT = 2000;
+    const NET_DISCONNECT_GRACE = 8000;
+
+    let peerLibPromise = null;
+    let netDiagnosticLog = [], netDiagSequence = 0, netDiagModalTimer = null, netDiagReturn = null, netDiagOverflow = '', netDiagInert = false;
+    const netSeenConnections = new WeakSet(), netSeenPCs = new WeakSet();
+
+    function netSafeWord(value) {
+        return typeof value === 'string' && /^[a-z0-9_-]{1,64}$/i.test(value) ? value : 'other';
+    }
+
+    function netLog(event, fields = {}) {
+        const allowed = ['source','reason','role','room','protocol','namespace','attempt','status','state','side','purpose','type','code','ms','found','localType','remoteType','transport','hidden','server','connection','rttMs','family','streak'];
+        const data = {};
+        for (const key of allowed) {
+            if (Object.prototype.hasOwnProperty.call(fields, key)) {
+                const value = fields[key];
+                if (typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))) data[key] = value;
+                else if (typeof value === 'string' && value.length <= 80 && /^[a-z0-9_.:-]*$/i.test(value)) data[key] = value;
+            }
+        }
+        netDiagnosticLog.push({ n: ++netDiagSequence, at: new Date().toISOString(), event: netSafeWord(String(event).replace(/\./g, '-')), data });
+        if (netDiagnosticLog.length > NET_DIAG_LIMIT) netDiagnosticLog.splice(0, netDiagnosticLog.length - NET_DIAG_LIMIT);
+    }
+
+    function netRoom(id) {
+        if (typeof id !== 'string') return 'unknown';
+        for (const prefix of KNOWN_PREFIXES) {
+            if (id.startsWith(prefix)) {
+                const tail = id.slice(prefix.length);
+                return ROOM_SLOTS.includes(tail) ? tail : 'unknown';
+            }
+        }
+        return ROOM_SLOTS.includes(id) ? id : 'unknown';
+    }
+
+    async function logSelectedRoute(pc, role, room) {
+        try {
+            const stats = await pc.getStats();
+            let pair;
+            stats.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = stats.get(r.selectedCandidatePairId); });
+            if (!pair) stats.forEach(r => { if (!pair && r.type === 'candidate-pair' && r.state === 'succeeded' && r.nominated) pair = r; });
+            if (!pair) { netLog('ice.no-selected-route', { role, room }); return; }
+            const local = stats.get(pair.localCandidateId), remote = stats.get(pair.remoteCandidateId);
+            netLog('ice.selected-route', {
+                role, room,
+                localType: netSafeWord(local?.candidateType),
+                remoteType: netSafeWord(remote?.candidateType),
+                transport: netSafeWord(local?.protocol),
+                rttMs: Number.isFinite(pair.currentRoundTripTime) ? Math.round(pair.currentRoundTripTime * 1000) : -1
+            });
+        } catch (_) {
+            netLog('ice.stats-unavailable', { role, room });
+        }
+    }
+
+    function observeRTC(pc, role, room) {
+        if (!pc || netSeenPCs.has(pc) || !pc.addEventListener) return;
+        netSeenPCs.add(pc);
+        const state = () => {
+            netLog('ice.state', { role, room, state: netSafeWord(pc.iceConnectionState) });
+            if (['connected', 'completed'].includes(pc.iceConnectionState)) logSelectedRoute(pc, role, room);
+        };
+        pc.addEventListener('iceconnectionstatechange', state);
+        pc.addEventListener('connectionstatechange', () => netLog('rtc.state', { role, room, state: netSafeWord(pc.connectionState) }));
+        pc.addEventListener('icegatheringstatechange', () => netLog('ice.gathering', { role, room, state: netSafeWord(pc.iceGatheringState) }));
+        pc.addEventListener('icecandidate', event => {
+            if (event.candidate) netLog('ice.candidate', { role, room, type: netSafeWord(event.candidate.type), transport: netSafeWord(event.candidate.protocol) });
+        });
+        pc.addEventListener('icecandidateerror', event => {
+            const url = String(event.url || '');
+            const servers = ICE_CFG.iceServers.flatMap(x => Array.isArray(x.urls) ? x.urls : [x.urls]);
+            const normalize = u => String(u).toLowerCase().replace(/\?.*$/, '').replace(/^(stuns?):\/\//, '$1:').replace(/:(3478|5349)$/, '');
+            const index = servers.findIndex(u => normalize(u) === normalize(url));
+            const text = String(event.errorText || '').toLowerCase(), code = Number(event.errorCode) || 0, addr = String(event.address || '');
+            const reason = /time.?out/.test(text) ? 'timeout' : /lookup|resolv|dns/.test(text) ? 'lookup' : (code === 401 || code === 438 || /unauthor|credential|auth/.test(text)) ? 'auth' : code === 701 ? 'unreachable' : text ? 'other' : 'none';
+            netLog('ice.server-error', { role, room, server: index >= 0 ? 'configured-' + index : 'unmapped', code, reason, family: addr.includes(':') ? 'ipv6' : addr.includes('.') ? 'ipv4' : 'none', source: url.startsWith('turns:') ? 'turns' : url.startsWith('turn:') ? 'turn' : url.startsWith('stun:') ? 'stun' : 'unknown' });
+        });
+        state();
+    }
+
+    function observeDataConnection(c, role, side) {
+        if (!c || netSeenConnections.has(c)) return c;
+        netSeenConnections.add(c);
+        const swimSnap = window.swimOnlineSnapshot?.() || null;
+        const remoteRoom = netRoom(c.peer);
+        const room = remoteRoom === 'unknown' && role.startsWith('host') ? netRoom(swimSnap?.room || '') : remoteRoom;
+        const started = Date.now();
+        let retries = 0, closed = false, watchTimer = null;
+        netLog('channel.start', { role, side, room });
+        const watch = () => {
+            if (closed) return;
+            if (c.peerConnection) observeRTC(c.peerConnection, role, room);
+            else if (retries++ < 50) watchTimer = setTimeout(watch, 100);
+        };
+        watch();
+        c.on('open', () => {
+            netLog('channel.open', { role, room, ms: Date.now() - started });
+            if (c.peerConnection) { observeRTC(c.peerConnection, role, room); logSelectedRoute(c.peerConnection, role, room); }
+        });
+        c.on('close', () => { closed = true; clearTimeout(watchTimer); netLog('channel.close', { role, room, ms: Date.now() - started }); });
+        c.on('error', e => netLog('channel.error', { role, room, type: netSafeWord(e?.type || e?.name) }));
+        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR'];
+        const record = (direction, d) => {
+            if (d && types.includes(d.type)) netLog('message.' + direction, { role, room, type: d.type, protocol: Number.isInteger(d.protocol) ? d.protocol : ONLINE_PROTOCOL });
+        };
+        c.on('data', d => record('received', d));
+        const send = c.send.bind(c);
+        c.send = d => {
+            try { const result = send(d); record('sent', d); return result; }
+            catch (e) { netLog('channel.send-failed', { role, room, type: netSafeWord(e?.name || e?.type) }); return false; }
+        };
+        return c;
+    }
+
+    function peerOptions() {
+        return { debug: 0, secure: true, pingInterval: 5000, config: ICE_CFG };
+    }
+
+    function createDiagnosticPeer(role, id, options) {
+        const opts = options || peerOptions();
+        netLog('signal.start', { role, room: netRoom(id), protocol: ONLINE_PROTOCOL });
+        const p = id ? new Peer(id, opts) : new Peer(opts);
+        const destroy = p.destroy.bind(p);
+        p.destroy = () => { netLog('signal.destroy-request', { role, reason: 'application-cleanup' }); return destroy(); };
+        p.on('open', () => netLog('signal.open', { role, room: netRoom(p.id) }));
+        p.on('disconnected', () => netLog('signal.disconnected', { role }));
+        p.on('close', () => netLog('signal.close', { role }));
+        p.on('error', e => netLog('signal.error', { role, type: netSafeWord(e?.type || e?.name) }));
+        p.on('connection', c => observeDataConnection(c, role, 'incoming'));
+        const connect = p.connect.bind(p);
+        p.connect = (target, settings) => observeDataConnection(connect(target, settings), role, 'outgoing');
+        return p;
+    }
+
+    function loadPeerLib() {
+        if (window.Peer) return Promise.resolve();
+        if (peerLibPromise) return peerLibPromise;
+        peerLibPromise = new Promise((resolve, reject) => {
+            const sourceName = index => ['unpkg', 'jsdelivr', 'cdnjs'][index] || 'unknown';
+            const attempt = index => {
+                if (index >= PEER_LIB_SOURCES.length) { peerLibPromise = null; netLog('library.failed'); reject(new Error('PeerJS nicht geladen')); return; }
+                netLog('library.start', { source: sourceName(index) });
+                const script = document.createElement('script');
+                let done = false;
+                const finish = reason => {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    script.onload = null;
+                    script.onerror = null;
+                    if (reason) { script.remove(); netLog('library.retry', { source: sourceName(index), reason }); attempt(index + 1); }
+                    else { netLog('library.ready', { source: sourceName(index) }); resolve(); }
+                };
+                const timer = setTimeout(() => finish('timeout'), 12000);
+                script.src = PEER_LIB_SOURCES[index];
+                script.async = true;
+                script.onload = () => finish(window.Peer ? '' : 'missing-api');
+                script.onerror = () => finish('load-error');
+                document.head.appendChild(script);
+            };
+            attempt(0);
+        });
+        const active = peerLibPromise;
+        active.catch(() => { if (peerLibPromise === active) peerLibPromise = null; });
+        return active;
+    }
+
+    function watchTransportFailure(c, onFailed, graceMs = NET_DISCONNECT_GRACE) {
+        let timer = null, grace = null, done = false, pc = null, tries = 0;
+        const clean = () => {
+            done = true;
+            clearTimeout(timer);
+            clearTimeout(grace);
+            grace = null;
+            if (pc) {
+                pc.removeEventListener('connectionstatechange', check);
+                pc.removeEventListener('iceconnectionstatechange', check);
+            }
+        };
+        const fail = reason => { if (done) return; clean(); netLog('transport.failed', { reason }); onFailed(); };
+        const bad = () => pc.connectionState === 'disconnected' || pc.iceConnectionState === 'disconnected';
+        const check = () => {
+            if (done) return;
+            if (pc.connectionState === 'failed' || pc.iceConnectionState === 'failed') { fail('rtc-failed'); return; }
+            if (bad()) {
+                if (!grace) {
+                    netLog('transport.disconnected');
+                    grace = setTimeout(() => { grace = null; if (!done && bad()) fail('disconnected-grace'); }, graceMs);
+                }
+            } else if (grace) {
+                clearTimeout(grace);
+                grace = null;
+                netLog('transport.recovered');
+            }
+        };
+        const attach = () => {
+            if (done) return;
+            pc = c.peerConnection;
+            if (!pc) { if (++tries < 350) timer = setTimeout(attach, 100); return; }
+            pc.addEventListener('connectionstatechange', check);
+            pc.addEventListener('iceconnectionstatechange', check);
+            check();
+        };
+        c.on('close', clean);
+        c.on('error', clean);
+        attach();
+    }
+
+    function networkDiagnosticText() {
+        const summary = { events: netDiagnosticLog.length, counts: {}, iceErrors: {}, routes: {}, openMsMedian: 0, wakeLock: {} };
+        const openTimes = [];
+        for (const e of netDiagnosticLog) {
+            summary.counts[e.event] = (summary.counts[e.event] || 0) + 1;
+            if (e.event === 'channel-open' && Number.isFinite(e.data.ms) && e.data.ms > 0) openTimes.push(e.data.ms);
+            if (e.event === 'wake-lock' && e.data.state) summary.wakeLock[e.data.state] = (summary.wakeLock[e.data.state] || 0) + 1;
+            if (e.event === 'ice-server-error') { const key = e.data.source + ':' + e.data.code + (e.data.reason ? ':' + e.data.reason : ''); summary.iceErrors[key] = (summary.iceErrors[key] || 0) + 1; }
+            if (e.event === 'ice-selected-route') { const key = e.data.localType + '-' + e.data.remoteType; summary.routes[key] = (summary.routes[key] || 0) + 1; }
+        }
+        if (openTimes.length) { openTimes.sort((a, b) => a - b); summary.openMsMedian = openTimes[Math.floor(openTimes.length / 2)]; }
+        const browser = /Firefox\//.test(navigator.userAgent) ? 'Firefox' : /Edg\//.test(navigator.userAgent) ? 'Edge' : /Chrome\//.test(navigator.userAgent) ? 'Chrome' : /Safari\//.test(navigator.userAgent) ? 'Safari-family' : 'embedded-or-other';
+        const isKnDiag = !document.getElementById('kn-app')?.hidden;
+        const isPkDiag = !document.getElementById('pk-app')?.hidden;
+        const swimSnap = window.swimOnlineSnapshot?.() || null;
+        const knSnap = window.knOnlineSnapshot?.() || null;
+        const pkSnap = window.pkOnlineSnapshot?.() || null;
+        const diagAppName = isPkDiag ? 'Pokern' : (isKnDiag ? 'Kniffeln' : 'Schwimmen');
+        const diagNamespace = isPkDiag ? 'POKR70-423-' : (isKnDiag ? 'KNIF66-423-' : 'SCHW30-422-');
+        const diagRole = isPkDiag ? (pkSnap?.isHost ? 'pk-host' : (pkSnap?.view === 'guest-wait' ? 'pk-guest' : 'none'))
+            : (isKnDiag ? (knSnap?.isHost ? 'kn-host' : (knSnap?.view === 'guest-wait' ? 'kn-guest' : 'none'))
+            : (swimSnap?.mode === 'online' ? (swimSnap?.isHost ? 'host' : 'guest') : 'none'));
+        const diagPhase = isPkDiag ? (pkSnap?.inGame ? 'playing' : (pkSnap?.view || 'lobby'))
+            : (isKnDiag ? (knSnap?.inGame ? 'playing' : (knSnap?.view || 'lobby'))
+            : (swimSnap?.gamePhase || 'lobby'));
+        const environment = {
+            app: diagAppName,
+            version: document.querySelector('meta[name="application-version"]')?.content || '',
+            protocol: isPkDiag || isKnDiag ? 423 : ONLINE_PROTOCOL,
+            namespace: diagNamespace,
+            browser,
+            scheme: location.protocol,
+            embedded: window.self !== window.top,
+            secure: window.isSecureContext,
+            onlineHint: navigator.onLine,
+            webRTC: typeof RTCPeerConnection !== 'undefined',
+            peerLibrary: typeof window.Peer === 'function',
+            role: diagRole,
+            phase: diagPhase,
+            swimOnline: swimSnap,
+            knOnline: knSnap,
+            pkOnline: pkSnap,
+            registered: !!swimSnap?.registered,
+            reloadProtection: !!swimSnap?.reloadProtection,
+            overscrollProtection: document.documentElement.getAttribute('data-app-screen') !== 'screen-menu' && typeof CSS !== 'undefined' && CSS.supports('overscroll-behavior-y', 'none'),
+            room: netRoom(swimSnap?.room || ''),
+            hidden: document.hidden,
+            fileShareAPI: typeof navigator.share === 'function',
+            fileShareCheck: typeof navigator.canShare === 'function',
+            clipboardAPI: !!navigator.clipboard,
+            wakeLockAPI: 'wakeLock' in navigator,
+            wakeLockActive: !!swimSnap?.wakeLockActive,
+            connectionHint: netSafeWord(navigator.connection?.effectiveType || 'unknown')
+        };
+        return JSON.stringify({
+            environment,
+            summary,
+            privacy: 'Memory-only ring log. No PINs, names, tokens, hands, SDP, candidates or IP addresses. Browser family and timestamps included.',
+            log: netDiagnosticLog
+        }, null, 2);
+    }
+
+    function renderNetDiagnostics() {
+        const field = document.getElementById('net-diagnostic-text');
+        if (field && document.activeElement !== field) field.value = networkDiagnosticText();
+    }
+
+    function openNetDiagnostics() {
+        const modal = document.getElementById('modal-net-diagnostics');
+        if (!modal || !modal.classList.contains('hidden')) return;
+        netDiagReturn = document.activeElement;
+        netDiagOverflow = document.body.style.overflow;
+        const app = document.getElementById('app');
+        netDiagInert = !!app?.hasAttribute('inert');
+        app?.setAttribute('inert', '');
+        document.body.style.overflow = 'hidden';
+        modal.classList.remove('hidden');
+        renderNetDiagnostics();
+        netDiagModalTimer = setInterval(renderNetDiagnostics, 1500);
+        document.getElementById('btn-net-diag-close')?.focus();
+    }
+
+    function closeNetDiagnostics() {
+        const modal = document.getElementById('modal-net-diagnostics');
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        clearInterval(netDiagModalTimer);
+        netDiagModalTimer = null;
+        if (!netDiagInert) document.getElementById('app')?.removeAttribute('inert');
+        document.body.style.overflow = netDiagOverflow;
+        if (netDiagReturn?.isConnected) netDiagReturn.focus();
+        netDiagReturn = null;
+    }
+
+    function handleNetDiagnosticKeys(event) {
+        if (event.key === 'Escape') { event.preventDefault(); closeNetDiagnostics(); return; }
+        if (event.key !== 'Tab') return;
+        const items = [...document.getElementById('modal-net-diagnostics').querySelectorAll('button,textarea')].filter(el => !el.disabled);
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+
+    async function copyNetDiagnostics() {
+        const text = networkDiagnosticText();
+        try {
+            await navigator.clipboard.writeText(text);
+            document.getElementById('net-diag-feedback').textContent = 'Protokoll kopiert.';
+        } catch (_) {
+            const field = document.getElementById('net-diagnostic-text');
+            field.value = text;
+            field.focus();
+            field.select();
+            field.setSelectionRange(0, field.value.length);
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (_) {}
+            document.getElementById('net-diag-feedback').textContent = ok ? 'Protokoll kopiert.' : 'Text markiert – über das Auswahlmenü kopieren.';
+        }
+    }
+
+    function diagnosticExportFallback(message) {
+        const field = document.getElementById('net-diagnostic-text');
+        field.value = networkDiagnosticText();
+        field.focus();
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        document.getElementById('net-diag-feedback').textContent = message;
+    }
+
+    async function downloadNetDiagnostics() {
+        const feedback = document.getElementById('net-diag-feedback');
+        const text = networkDiagnosticText();
+        const diagApp = (!document.getElementById('pk-app')?.hidden) ? 'Pokern' : ((!document.getElementById('kn-app')?.hidden) ? 'Kniffeln' : 'Schwimmen');
+        const name = diagApp + '-Netzwerkdiagnose-' + (document.querySelector('meta[name="application-version"]')?.content || '') + '-' + new Date().toISOString().replace(/[:.]/g, '-') + '.txt';
+        const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let file = null, shareable = false;
+        try { file = new File([text], name, { type: 'text/plain' }); shareable = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+        if (shareable) {
+            try {
+                await navigator.share({ files: [file] });
+                feedback.textContent = 'Datei an das Teilen-Menü übergeben. Zum Speichern „In Dateien sichern“ wählen; nicht die Webseiten-URL teilen.';
+                return;
+            } catch (error) {
+                if (error && error.name === 'AbortError') { feedback.textContent = 'Teilen abgebrochen. Das Protokoll bleibt hier verfügbar.'; return; }
+                if (ios) { diagnosticExportFallback('Datei-Teilen nicht verfügbar. Bitte „Kopieren“ verwenden und den Protokolltext senden – nicht die Webseiten-URL.'); return; }
+            }
+        }
+        if (ios) { diagnosticExportFallback('Dieser Browser unterstützt hier kein Datei-Teilen. Bitte „Kopieren“ verwenden und den Protokolltext senden – nicht die Webseiten-URL.'); return; }
+        let url = null, a = null;
+        try {
+            url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+            a = document.createElement('a');
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            feedback.textContent = 'Download angefordert. Falls keine Datei erscheint: „Kopieren“ verwenden.';
+        } catch (_) {
+            diagnosticExportFallback('Download nicht möglich. Bitte „Kopieren“ verwenden.');
+        } finally {
+            if (a) a.remove();
+            if (url) setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+    }
+
+    function clearNetDiagnostics() {
+        netDiagnosticLog = [];
+        netLog('log.cleared');
+        renderNetDiagnostics();
+    }
+
+    window.addEventListener('online', () => netLog('environment.online'));
+    window.addEventListener('offline', () => netLog('environment.offline'));
+    document.addEventListener('visibilitychange', () => netLog('environment.visibility', { hidden: document.hidden }));
+    netLog('app.start', { protocol: ONLINE_PROTOCOL, namespace: 'PARTYGAMES' });
+
+    window.PartygamesNet = Object.freeze({
+        ICE_CFG,
+        ROOM_SLOTS,
+        peerOptions,
+        loadPeerLib,
+        createDiagnosticPeer,
+        watchTransportFailure,
+        log: netLog,
+        safeWord: netSafeWord,
+        roomOf: netRoom,
+        diagnosticText: networkDiagnosticText,
+        openDiagnostics: openNetDiagnostics,
+        closeDiagnostics: closeNetDiagnostics,
+        handleDiagnosticKeys: handleNetDiagnosticKeys,
+        copyDiagnostics: copyNetDiagnostics,
+        downloadDiagnostics: downloadNetDiagnostics,
+        clearDiagnostics: clearNetDiagnostics
+    });
+
+    Object.assign(window, {
+        openNetDiagnostics,
+        closeNetDiagnostics,
+        handleNetDiagnosticKeys,
+        copyNetDiagnostics,
+        downloadNetDiagnostics,
+        clearNetDiagnostics
+    });
+})();</script>
+<script id="schwimmen-game">(() => {
+'use strict';
+
         var localAITypes=new Map(),swimAITimer=null,swimAIObserver=0,swimAIPublic=[];
 function loadSwimLocalSetup(){
  try{
@@ -2284,19 +2736,7 @@ function startLocalGame() {
         
 
         /* ===== ONLINE MIT INTERNET (PeerJS-Cloud, Raum-Code, Lobby-Suche) ===== */
-const ICE_CFG = { iceServers: [
-            { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun.cloudflare.com:3478' },
-            { urls: 'stun:global.stun.twilio.com:3478' },
-            { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
-
-        ], iceTransportPolicy: 'all', iceCandidatePoolSize: 0 }; // Best effort: public signaling and PeerJS relays; no connectivity guarantee.
-        // Optional TURN deployment configuration; credentials should be short-lived.
-        if(Array.isArray(window.SCHWIMMEN_ICE_SERVERS)&&window.SCHWIMMEN_ICE_SERVERS.length){
-            const supplied=window.SCHWIMMEN_ICE_SERVERS;
-            if(supplied.every(server=>server&&typeof server==='object'&&(!('username' in server)||typeof server.username==='string')&&(!('credential' in server)||typeof server.credential==='string')&&(typeof server.urls==='string'||(Array.isArray(server.urls)&&server.urls.length))&&(Array.isArray(server.urls)?server.urls:[server.urls]).every(url=>typeof url==='string'&&/^(stun|stuns|turn|turns):/i.test(url))))ICE_CFG.iceServers=supplied;
-            else console.warn('Invalid SCHWIMMEN_ICE_SERVERS; keeping defaults.');
-        }
+const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnosticPeer, watchTransportFailure, log: netLog, safeWord: netSafeWord } = window.PartygamesNet;
         const PEER_LIB_URL = 'https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js';
         const ROOM_SLOTS = ['1000','1001','1002','1003'];
         const ROOM_PREFIX = 'SCHW30-422-';
@@ -2321,68 +2761,7 @@ const ICE_CFG = { iceServers: [
 
         // v4.5.4: public-service networking; no privately operated server.
 
-        /* 4.5.4 privacy-limited in-memory diagnostics. No payloads, PINs, tokens, SDP or addresses. */
-        const NET_DIAG_LIMIT=2000;
-        let netDiagnosticLog=[], netDiagSequence=0, netDiagModalTimer=null, netDiagReturn=null, netDiagOverflow='', netDiagInert=false;
-        const netSeenConnections=new WeakSet(),netSeenPCs=new WeakSet();
-        function netSafeWord(value) { return typeof value==='string'&&/^[a-z0-9_-]{1,64}$/i.test(value)?value:'other'; }
-        function netLog(event,fields={}) {
-            const allowed=['source','reason','role','room','protocol','namespace','attempt','status','state','side','purpose','type','code','ms','found','localType','remoteType','transport','hidden','server','connection','rttMs','family','streak'];
-            const data={};for(const key of allowed)if(Object.prototype.hasOwnProperty.call(fields,key)){
-                const value=fields[key];if(typeof value==='boolean'||(typeof value==='number'&&Number.isFinite(value)))data[key]=value;
-                else if(typeof value==='string'&&value.length<=80&&/^[a-z0-9_.:-]*$/i.test(value))data[key]=value;
-            }
-            netDiagnosticLog.push({n:++netDiagSequence,at:new Date().toISOString(),event:netSafeWord(event.replace(/\./g,'-')),data});
-            if(netDiagnosticLog.length>NET_DIAG_LIMIT)netDiagnosticLog.splice(0,netDiagnosticLog.length-NET_DIAG_LIMIT);
-        }
-        function netRoom(id) { const tail=typeof id==='string'&&id.startsWith(ROOM_PREFIX)?id.slice(ROOM_PREFIX.length):'';return ROOM_SLOTS.includes(tail)?tail:'unknown'; }
-        async function logSelectedRoute(pc,role,room) {
-            try{
-                const stats=await pc.getStats();let pair;
-                stats.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pair=stats.get(r.selectedCandidatePairId);});
-                if(!pair)stats.forEach(r=>{if(!pair&&r.type==='candidate-pair'&&r.state==='succeeded'&&r.nominated)pair=r;});
-                if(!pair){netLog('ice.no-selected-route',{role,room});return;}
-                const local=stats.get(pair.localCandidateId),remote=stats.get(pair.remoteCandidateId);
-                netLog('ice.selected-route',{role,room,localType:netSafeWord(local?.candidateType),remoteType:netSafeWord(remote?.candidateType),transport:netSafeWord(local?.protocol),rttMs:Number.isFinite(pair.currentRoundTripTime)?Math.round(pair.currentRoundTripTime*1000):-1});
-            }catch(_){netLog('ice.stats-unavailable',{role,room});}
-        }
-        function observeRTC(pc,role,room) {
-            if(!pc||netSeenPCs.has(pc)||!pc.addEventListener)return;netSeenPCs.add(pc);
-            const state=()=>{netLog('ice.state',{role,room,state:netSafeWord(pc.iceConnectionState)});if(['connected','completed'].includes(pc.iceConnectionState))logSelectedRoute(pc,role,room);};
-            pc.addEventListener('iceconnectionstatechange',state);
-            pc.addEventListener('connectionstatechange',()=>netLog('rtc.state',{role,room,state:netSafeWord(pc.connectionState)}));
-            pc.addEventListener('icegatheringstatechange',()=>netLog('ice.gathering',{role,room,state:netSafeWord(pc.iceGatheringState)}));
-            pc.addEventListener('icecandidate',event=>{if(event.candidate)netLog('ice.candidate',{role,room,type:netSafeWord(event.candidate.type),transport:netSafeWord(event.candidate.protocol)});});
-            pc.addEventListener('icecandidateerror',event=>{const url=String(event.url||'');const servers=ICE_CFG.iceServers.flatMap(x=>Array.isArray(x.urls)?x.urls:[x.urls]);const normalize=u=>String(u).toLowerCase().replace(/\?.*$/,'').replace(/^(stuns?):\/\//,'$1:').replace(/:(3478|5349)$/,'');const index=servers.findIndex(u=>normalize(u)===normalize(url));const text=String(event.errorText||'').toLowerCase(),code=Number(event.errorCode)||0,addr=String(event.address||'');const reason=/time.?out/.test(text)?'timeout':/lookup|resolv|dns/.test(text)?'lookup':(code===401||code===438||/unauthor|credential|auth/.test(text))?'auth':code===701?'unreachable':text?'other':'none';netLog('ice.server-error',{role,room,server:index>=0?'configured-'+index:'unmapped',code,reason,family:addr.includes(':')?'ipv6':addr.includes('.')?'ipv4':'none',source:url.startsWith('turns:')?'turns':url.startsWith('turn:')?'turn':url.startsWith('stun:')?'stun':'unknown'});});
-            state();
-        }
-        function observeDataConnection(c,role,side) {
-            if(!c||netSeenConnections.has(c))return c;netSeenConnections.add(c);
-            const remoteRoom=netRoom(c.peer),room=remoteRoom==='unknown'&&role.startsWith('host')?netRoom(ROOM_PREFIX+currentRoomCode):remoteRoom,started=Date.now();let retries=0,closed=false,watchTimer=null;
-            netLog('channel.start',{role,side,room});
-            const watch=()=>{if(closed)return;if(c.peerConnection)observeRTC(c.peerConnection,role,room);else if(retries++<50)watchTimer=setTimeout(watch,100);};watch();
-            c.on('open',()=>{netLog('channel.open',{role,room,ms:Date.now()-started});if(c.peerConnection){observeRTC(c.peerConnection,role,room);logSelectedRoute(c.peerConnection,role,room);}});
-            c.on('close',()=>{closed=true;clearTimeout(watchTimer);netLog('channel.close',{role,room,ms:Date.now()-started});});
-            c.on('error',e=>netLog('channel.error',{role,room,type:netSafeWord(e?.type||e?.name)}));
-            const types=['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','ERROR'];
-            const record=(direction,d)=>{if(d&&types.includes(d.type))netLog('message.'+direction,{role,room,type:d.type,protocol:Number.isInteger(d.protocol)?d.protocol:ONLINE_PROTOCOL});};
-            c.on('data',d=>record('received',d));
-            const send=c.send.bind(c);c.send=d=>{try{const result=send(d);record('sent',d);return result;}catch(e){netLog('channel.send-failed',{role,room,type:netSafeWord(e?.name||e?.type)});return false;}};return c;
-        }
-        function createDiagnosticPeer(role,id,options) {
-            netLog('signal.start',{role,room:netRoom(id),protocol:ONLINE_PROTOCOL});
-            const p=id?new Peer(id,options):new Peer(options);
-            const destroy=p.destroy.bind(p);p.destroy=()=>{netLog('signal.destroy-request',{role,reason:'application-cleanup'});return destroy();};
-            p.on('open',()=>netLog('signal.open',{role,room:netRoom(p.id)}));
-            p.on('disconnected',()=>netLog('signal.disconnected',{role}));
-            p.on('close',()=>netLog('signal.close',{role}));
-            p.on('error',e=>netLog('signal.error',{role,type:netSafeWord(e?.type||e?.name)}));
-            p.on('connection',c=>observeDataConnection(c,role,'incoming'));
-            const connect=p.connect.bind(p);p.connect=(target,settings)=>observeDataConnection(connect(target,settings),role,'outgoing');
-            return p;
-        }
-
-        // 4.5.4: best-effort browser reload warning. No transport teardown here:
+                // 4.5.4: best-effort browser reload warning. No transport teardown here:
         // the user may cancel the browser dialog and continue the same session.
         function shouldProtectReload() {
             if (mode === 'online') {
@@ -2398,71 +2777,8 @@ const ICE_CFG = { iceServers: [
         }
         window.addEventListener('beforeunload', handleProtectedReload);
 
-        function networkDiagnosticText() {
-            const summary={events:netDiagnosticLog.length,counts:{},iceErrors:{},routes:{},openMsMedian:0,wakeLock:{}};const openTimes=[];
-            for(const e of netDiagnosticLog){summary.counts[e.event]=(summary.counts[e.event]||0)+1;if(e.event==='channel-open'&&Number.isFinite(e.data.ms)&&e.data.ms>0)openTimes.push(e.data.ms);if(e.event==='wake-lock'&&e.data.state)summary.wakeLock[e.data.state]=(summary.wakeLock[e.data.state]||0)+1;if(e.event==='ice-server-error'){const key=e.data.source+':'+e.data.code+(e.data.reason?':'+e.data.reason:'');summary.iceErrors[key]=(summary.iceErrors[key]||0)+1;}if(e.event==='ice-selected-route'){const key=e.data.localType+'-'+e.data.remoteType;summary.routes[key]=(summary.routes[key]||0)+1;}}
-            if(openTimes.length){openTimes.sort((a,b)=>a-b);summary.openMsMedian=openTimes[Math.floor(openTimes.length/2)];}
-            const browser=/Firefox\//.test(navigator.userAgent)?'Firefox':/Edg\//.test(navigator.userAgent)?'Edge':/Chrome\//.test(navigator.userAgent)?'Chrome':/Safari\//.test(navigator.userAgent)?'Safari-family':'embedded-or-other';
-            const isKnDiag=!document.getElementById('kn-app')?.hidden;const isPkDiag=!document.getElementById('pk-app')?.hidden;const knSnap=window.knOnlineSnapshot?.()||null;const pkSnap=window.pkOnlineSnapshot?.()||null;const diagAppName=isPkDiag?'Pokern':(isKnDiag?'Kniffeln':'Schwimmen');const diagNamespace=isPkDiag?'POKR70-422-':(isKnDiag?'KNIF66-422-':ROOM_PREFIX);const diagRole=isPkDiag?(pkSnap?.isHost?'pk-host':(pkSnap?.view==='guest-wait'?'pk-guest':'none')):(isKnDiag?(knSnap?.isHost?'kn-host':(knSnap?.view==='guest-wait'?'kn-guest':'none')):(mode==='online'?(isHost?'host':'guest'):'none'));const diagPhase=isPkDiag?(pkSnap?.inGame?'playing':(pkSnap?.view||'lobby')):(isKnDiag?(knSnap?.inGame?'playing':(knSnap?.view||'lobby')):gamePhase);const environment={app:diagAppName,version:document.querySelector('meta[name="application-version"]').content,protocol:isPkDiag||isKnDiag?422:ONLINE_PROTOCOL,namespace:diagNamespace,browser,scheme:location.protocol,embedded:window.self!==window.top,secure:window.isSecureContext,onlineHint:navigator.onLine,webRTC:typeof RTCPeerConnection!=='undefined',peerLibrary:typeof window.Peer==='function',role:diagRole,phase:diagPhase,knOnline:knSnap,pkOnline:pkSnap,registered:!!peer?.open,reloadProtection:shouldProtectReload(),overscrollProtection:document.documentElement.getAttribute('data-app-screen')!=='screen-menu'&&typeof CSS!=='undefined'&&CSS.supports('overscroll-behavior-y','none'),room:netRoom(ROOM_PREFIX+currentRoomCode),hidden:document.hidden,fileShareAPI:typeof navigator.share==='function',fileShareCheck:typeof navigator.canShare==='function',clipboardAPI:!!navigator.clipboard,wakeLockAPI:'wakeLock' in navigator,wakeLockActive:!!netWakeLock,connectionHint:netSafeWord(navigator.connection?.effectiveType||'unknown')};
-            return JSON.stringify({environment,summary,privacy:'Memory-only ring log. No PINs, names, tokens, hands, SDP, candidates or IP addresses. Browser family and timestamps included.',log:netDiagnosticLog},null,2);
-        }
-        function renderNetDiagnostics(){const field=document.getElementById('net-diagnostic-text');if(field&&document.activeElement!==field)field.value=networkDiagnosticText();}
-        function openNetDiagnostics(){
-            const modal=document.getElementById('modal-net-diagnostics');if(!modal.classList.contains('hidden'))return;
-            netDiagReturn=document.activeElement;netDiagOverflow=document.body.style.overflow;const app=document.getElementById('app');netDiagInert=app.hasAttribute('inert');app.setAttribute('inert','');document.body.style.overflow='hidden';
-            modal.classList.remove('hidden');renderNetDiagnostics();netDiagModalTimer=setInterval(renderNetDiagnostics,1500);document.getElementById('btn-net-diag-close')?.focus();
-        }
-        function closeNetDiagnostics(){
-            const modal=document.getElementById('modal-net-diagnostics');if(modal.classList.contains('hidden'))return;
-            modal.classList.add('hidden');clearInterval(netDiagModalTimer);netDiagModalTimer=null;if(!netDiagInert)document.getElementById('app').removeAttribute('inert');document.body.style.overflow=netDiagOverflow;if(netDiagReturn?.isConnected)netDiagReturn.focus();netDiagReturn=null;
-        }
-        function handleNetDiagnosticKeys(event){
-            if(event.key==='Escape'){event.preventDefault();closeNetDiagnostics();return;}if(event.key!=='Tab')return;
-            const items=[...document.getElementById('modal-net-diagnostics').querySelectorAll('button,textarea')].filter(el=>!el.disabled);const first=items[0],last=items[items.length-1];
-            if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-        }
-        async function copyNetDiagnostics(){
-            const text=networkDiagnosticText();try{await navigator.clipboard.writeText(text);document.getElementById('net-diag-feedback').textContent='Protokoll kopiert.';}
-            catch(_){const field=document.getElementById('net-diagnostic-text');field.value=text;field.focus();field.select();field.setSelectionRange(0,field.value.length);let ok=false;try{ok=document.execCommand('copy');}catch(_){}document.getElementById('net-diag-feedback').textContent=ok?'Protokoll kopiert.':'Text markiert – über das Auswahlmenü kopieren.';}
-        }
-        function diagnosticExportFallback(message){
-            const field=document.getElementById('net-diagnostic-text');
-            field.value=networkDiagnosticText();field.focus();field.select();field.setSelectionRange(0,field.value.length);
-            document.getElementById('net-diag-feedback').textContent=message;
-        }
-        async function downloadNetDiagnostics(){
-            const feedback=document.getElementById('net-diag-feedback');
-            const text=networkDiagnosticText(),diagApp=(!document.getElementById('pk-app')?.hidden)?'Pokern':((!document.getElementById('kn-app')?.hidden)?'Kniffeln':'Schwimmen'),name=diagApp+'-Netzwerkdiagnose-'+document.querySelector('meta[name="application-version"]').content+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';
-            const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-            let file=null,shareable=false;
-            try{file=new File([text],name,{type:'text/plain'});shareable=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));}catch(_){}
-            if(shareable){
-                try{
-                    await navigator.share({files:[file]});
-                    feedback.textContent='Datei an das Teilen-Menü übergeben. Zum Speichern „In Dateien sichern“ wählen; nicht die Webseiten-URL teilen.';
-                    return;
-                }catch(error){
-                    if(error&&error.name==='AbortError'){feedback.textContent='Teilen abgebrochen. Das Protokoll bleibt hier verfügbar.';return;}
-                    if(ios){diagnosticExportFallback('Datei-Teilen nicht verfügbar. Bitte „Kopieren“ verwenden und den Protokolltext senden – nicht die Webseiten-URL.');return;}
-                }
-            }
-            if(ios){diagnosticExportFallback('Dieser Browser unterstützt hier kein Datei-Teilen. Bitte „Kopieren“ verwenden und den Protokolltext senden – nicht die Webseiten-URL.');return;}
-            let url=null,a=null;
-            try{
-                url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-                a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();
-                feedback.textContent='Download angefordert. Falls keine Datei erscheint: „Kopieren“ verwenden.';
-            }catch(_){diagnosticExportFallback('Download nicht möglich. Bitte „Kopieren“ verwenden.');}
-            finally{if(a)a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);}
-        }
-        function clearNetDiagnostics(){netDiagnosticLog=[];netLog('log.cleared');renderNetDiagnostics();}
-        window.addEventListener('online',()=>netLog('environment.online'));
-        window.addEventListener('offline',()=>netLog('environment.offline'));
-        document.addEventListener('visibilitychange',()=>netLog('environment.visibility',{hidden:document.hidden}));
-        netLog('app.start',{protocol:ONLINE_PROTOCOL,namespace:ROOM_PREFIX});
 
-        function internetPeerOptions(debug = 0) { return {debug:0, secure:true, pingInterval:5000, config:ICE_CFG}; }
-        function networkLater(callback, ms) {
+                function networkLater(callback, ms) {
             const t=setTimeout(()=>{networkTimers.delete(t);callback();},ms);networkTimers.add(t);return t;
         }
         function cancelNetworkTimer(t) { clearTimeout(t);networkTimers.delete(t); }
@@ -2511,30 +2827,6 @@ const ICE_CFG = { iceServers: [
         function rejectJoin(conn, msg) {
             conn.send({ type: 'ERROR', msg: msg });
             setTimeout(() => { try { conn.close(); } catch (e) {} }, 400);
-        }
-
-        function loadPeerLib() {
-            if(window.Peer)return Promise.resolve();
-            if(peerLibPromise)return peerLibPromise;
-            peerLibPromise=new Promise((resolve,reject)=>{
-                const sources=[PEER_LIB_URL,'https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js'];
-                const sourceName=index=>['unpkg','jsdelivr','cdnjs'][index]||'unknown';
-                const attempt=index=>{
-                    if(index>=sources.length){peerLibPromise=null;netLog('library.failed');reject(new Error('PeerJS nicht geladen'));return;}
-                    netLog('library.start',{source:sourceName(index)});
-                    const script=document.createElement('script');let done=false;
-                    const finish=reason=>{
-                        if(done)return;done=true;clearTimeout(timer);script.onload=null;script.onerror=null;
-                        if(reason){script.remove();netLog('library.retry',{source:sourceName(index),reason});attempt(index+1);}
-                        else{netLog('library.ready',{source:sourceName(index)});resolve();}
-                    };
-                    const timer=setTimeout(()=>finish('timeout'),12000);
-                    script.src=sources[index];script.async=true;
-                    script.onload=()=>finish(window.Peer?'':'missing-api');script.onerror=()=>finish('load-error');
-                    document.head.appendChild(script);
-                };attempt(0);
-            });
-            const active=peerLibPromise;active.catch(()=>{if(peerLibPromise===active)peerLibPromise=null;});return active;
         }
 
         function setInternetStatus(msg) {
@@ -4286,34 +4578,24 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             if (wasHidden) document.getElementById('btn-hand-789-draw')?.focus({preventScroll:true});
         }
 
-        window.onload = function() {
+        function initSchwimmenUI() {
             loadSwimLocalSetup();
             prefillOnlineNames();
             document.querySelectorAll('input[id*="name"], input[id^="input-p-"]').forEach(el => el.maxLength = 40);
             setPlayerCount(playerCount);
             updateSoundButtons();
-        };
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSchwimmenUI, { once: true });
+        } else {
+            initSchwimmenUI();
+        }
     
         /* v4.5.4: resumable Internet sessions. Tokens never enter public player data. */
         const NET_DISCONNECT_GRACE = 8000;
         const NET_GRACE = 180000, NET_STORE = 'schwimmen-session-422';
         let netSession = null, netPaused = false, lastRoundPayload = null, lastWinnerName = '';
         let netTickAt = Date.now();
-        function watchTransportFailure(c,onFailed) {
-            let timer=null,grace=null,done=false,pc=null,tries=0;
-            const clean=()=>{done=true;clearTimeout(timer);clearTimeout(grace);grace=null;if(pc){pc.removeEventListener('connectionstatechange',check);pc.removeEventListener('iceconnectionstatechange',check);}};
-            const fail=reason=>{if(done)return;clean();netLog('transport.failed',{reason});onFailed();};
-            const bad=()=>pc.connectionState==='disconnected'||pc.iceConnectionState==='disconnected';
-            const check=()=>{
-                if(done)return;
-                if(pc.connectionState==='failed'||pc.iceConnectionState==='failed'){fail('rtc-failed');return;}
-                if(bad()){
-                    if(!grace){netLog('transport.disconnected');grace=setTimeout(()=>{grace=null;if(!done&&bad())fail('disconnected-grace');},NET_DISCONNECT_GRACE);}
-                }else if(grace){clearTimeout(grace);grace=null;netLog('transport.recovered');}
-            };
-            const attach=()=>{if(done)return;pc=c.peerConnection;if(!pc){if(++tries<350)timer=setTimeout(attach,100);return;}pc.addEventListener('connectionstatechange',check);pc.addEventListener('iceconnectionstatechange',check);check();};
-            c.on('close',clean);c.on('error',clean);attach();
-        }
         function netToken() {
             const bytes = new Uint8Array(24); crypto.getRandomValues(bytes);
             return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
@@ -4941,7 +5223,91 @@ function saveManualName(input){
                 event.preventDefault();event.stopPropagation();closeFirstTurnKnockInfo();
             }
         });
-</script>
+
+        function swimmingReturnToMenu() {
+            if (shouldProtectReload() && !collectionConfirm('Schwimmen verlassen? Eine laufende Sitzung wird beendet.')) return;
+            leaveLobby();
+        }
+
+        function swimRenderOutcome() {
+            if (gamePhase !== 'gameOver') return;
+            const en = window.gameLanguage === 'en', pd = window.gameLanguage === 'pd';
+            const draw = players.length > 0 && players.every(p => p.isOut), humansOut = !draw && swimHumansOut();
+            document.getElementById('winner-heading').textContent = draw ? (en ? 'Draw' : pd ? 'Unentscheeden' : 'Unentschieden') : humansOut ? (en ? 'GAME OVER' : pd ? 'SPÖL VORBI' : 'PARTIE BEENDET') : (en ? 'WINNER!' : pd ? 'WINNER!' : 'GEWINNER!');
+            document.getElementById('winner-summary').textContent = draw ? (en ? 'All remaining players were eliminated at the same time.' : pd ? 'All de letzten Spelers sünd togliek utscheeden.' : 'Alle letzten Spieler sind gleichzeitig ausgeschieden.') : humansOut ? (en ? 'All human players have been eliminated. The AI opponents do not play on without you.' : pd ? 'All de Minschen sünd utscheeden. De KI-Gegners spölt ahn jo nich wieder.' : 'Alle menschlichen Spieler sind ausgeschieden. Die KI-Gegner spielen nicht ohne euch weiter.') : (en ? 'All other players have been eliminated!' : pd ? 'All de annern Spelers sünd utscheeden!' : 'Alle anderen Spieler sind ausgeschieden!');
+            if (draw) document.getElementById('winner-name').textContent = en ? 'Draw' : pd ? 'Unentscheeden' : 'Unentschieden';
+            else if (humansOut && players.filter(p => !p.isOut).length > 1) document.getElementById('winner-name').textContent = en ? 'AI opponents' : pd ? 'KI-Gegners' : 'KI-Gegner';
+            const crown = document.querySelector('#modal-game-over .winner-crown');
+            if (crown) crown.textContent = humansOut ? '🤖' : '👑';
+        }
+        window.addEventListener('collection-languagechange', swimRenderOutcome);
+
+        window.CollectionNameSources = window.CollectionNameSources || [];
+        window.CollectionNameSources.push(() => Array.isArray(players) ? players.map(p => p?.name).filter(Boolean) : []);
+
+        window.swimOnlineSnapshot = () => ({
+            mode,
+            isHost,
+            gamePhase,
+            registered: !!peer?.open,
+            room: currentRoomCode,
+            reloadProtection: shouldProtectReload(),
+            wakeLockActive: !!netWakeLock
+        });
+
+        Object.defineProperty(window, 'soundOn', {
+            get: () => soundOn,
+            configurable: true
+        });
+
+        Object.assign(window, {
+            escapeHTML,
+            showScreen,
+            setPlayerCount,
+            startLocalGame,
+            leaveLobby,
+            initInternetHost,
+            showInternetJoin,
+            refreshPublicRooms,
+            openDirectPinModal,
+            closePinModal,
+            submitPin,
+            copyRoomInvitation,
+            startOnlineGame,
+            restoreNetSession,
+            retryNetNow,
+            revealHand,
+            chooseStarter,
+            chooseHand789,
+            actionSwap789,
+            handleSmartSwapClick,
+            closeConfirmModal,
+            confirmSwapAllAction,
+            actionPass,
+            actionKnock,
+            toggleSound,
+            playKnock,
+            triggerNextRound,
+            resetGameToSetup,
+            toggleLivesModal,
+            restartSameRoom,
+            openMatchStats,
+            closeMatchStats,
+            stopWinnerCelebration,
+            openGameRules,
+            closeGameRules,
+            handleRulesKeys,
+            openChangelog,
+            closeChangelog,
+            handleChangelogKeys,
+            closeFirstTurnKnockInfo,
+            shouldProtectReload,
+            cardSvg400,
+            swimmingReturnToMenu,
+            swimRenderOutcome
+        });
+
+})();</script>
 <div aria-live="polite" class="hidden fixed top-0 left-0 right-0 z-[200] bg-amber-200 text-slate-950 p-3 text-center text-xs shadow-xl" id="net-recovery-banner" role="status">
 <span id="net-recovery-text"></span>
 <button class="ml-2 underline font-bold" onclick="retryNetNow()">Erneut verbinden</button>
@@ -6329,7 +6695,7 @@ window.addEventListener('focus',reconcileMenuLocks);
 reconcileMenuLocks();
 
 })();
-</script><script>function swimmingReturnToMenu(){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen verlassen? Eine laufende Sitzung wird beendet.'))return;leaveLobby();}</script><script>(()=>{
+</script><script>(()=>{
 let promptEvent=null;
 const button=document.getElementById('pwa-install');
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -6560,16 +6926,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){discover(
 window.addEventListener('online',()=>check());
 for(const id of ['lang-de','lang-en','lang-pd'])$(id)?.addEventListener('click',()=>queueMicrotask(render));
 render();queueMicrotask(()=>check());
-})();</script><script>function swimRenderOutcome(){
- if(typeof gamePhase==='undefined'||gamePhase!=='gameOver')return;
- const en=window.gameLanguage==='en',pd=window.gameLanguage==='pd',draw=players.length>0&&players.every(p=>p.isOut),humansOut=!draw&&swimHumansOut();
- document.getElementById('winner-heading').textContent=draw?(en?'Draw':pd?'Unentscheeden':'Unentschieden'):humansOut?(en?'GAME OVER':pd?'SPÖL VORBI':'PARTIE BEENDET'):(en?'WINNER!':pd?'WINNER!':'GEWINNER!');
- document.getElementById('winner-summary').textContent=draw?(en?'All remaining players were eliminated at the same time.':pd?'All de letzten Spelers sünd togliek utscheeden.':'Alle letzten Spieler sind gleichzeitig ausgeschieden.'):humansOut?(en?'All human players have been eliminated. The AI opponents do not play on without you.':pd?'All de Minschen sünd utscheeden. De KI-Gegners spölt ahn jo nich wieder.':'Alle menschlichen Spieler sind ausgeschieden. Die KI-Gegner spielen nicht ohne euch weiter.'):(en?'All other players have been eliminated!':pd?'All de annern Spelers sünd utscheeden!':'Alle anderen Spieler sind ausgeschieden!');
- if(draw)document.getElementById('winner-name').textContent=en?'Draw':pd?'Unentscheeden':'Unentschieden';
- else if(humansOut&&players.filter(p=>!p.isOut).length>1)document.getElementById('winner-name').textContent=en?'AI opponents':pd?'KI-Gegners':'KI-Gegner';
- const crown=document.querySelector('#modal-game-over .winner-crown');if(crown)crown.textContent=humansOut?'🤖':'👑';
-}
-(()=>{const previous=window.setLanguage;window.setLanguage=function(lang){previous(lang);swimRenderOutcome()}})();</script><dialog aria-labelledby="app-exit-title" data-no-translate="" id="app-exit-result"><h2 id="app-exit-title"></h2><p id="app-exit-text"></p><button autofocus="" id="app-exit-ack" type="button"></button></dialog><script>(()=>{
+})();</script><dialog aria-labelledby="app-exit-title" data-no-translate="" id="app-exit-result"><h2 id="app-exit-title"></h2><p id="app-exit-text"></p><button autofocus="" id="app-exit-ack" type="button"></button></dialog><script>(()=>{
 let requesting=false;
 function fallback(){
  window.partygamesExitApproved=false;requesting=false;const en=window.gameLanguage==='en',pd=window.gameLanguage==='pd',d=document.getElementById('app-exit-result');
@@ -7355,15 +7712,13 @@ function renderScoreSheet(){
 function motionControl(){return '<label class="kn-motion-option" for="kn-shake"><input type="checkbox" id="kn-shake"'+(shakeEnabled?' checked':'')+'>'+esc(L('Schütteln zum Würfeln (optional, falls unterstützt)','Shake to roll (optional, if supported)','Schütteln zum Wörpeln (optional, falls unterstützt)'))+'</label>'}
 
 function knIceConfig(){
- if(typeof ICE_CFG!=='undefined'&&ICE_CFG&&Array.isArray(ICE_CFG.iceServers))return ICE_CFG;
- return {iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],iceTransportPolicy:'all',iceCandidatePoolSize:0};
+ return window.PartygamesNet?.ICE_CFG||{iceServers:[{urls:'stun:stun.l.google.com:19302'}],iceTransportPolicy:'all',iceCandidatePoolSize:0};
 }
 function knPeerOpts(){
- if(typeof internetPeerOptions==='function')return internetPeerOptions(1);
- return {debug:0,secure:true,pingInterval:5000,config:knIceConfig()};
+ return window.PartygamesNet?.peerOptions?window.PartygamesNet.peerOptions():{debug:0,secure:true,pingInterval:5000,config:knIceConfig()};
 }
 function knMakePeer(role,id){
- if(typeof createDiagnosticPeer==='function')return createDiagnosticPeer(role,id,knPeerOpts());
+ if(window.PartygamesNet?.createDiagnosticPeer)return window.PartygamesNet.createDiagnosticPeer(role,id,knPeerOpts());
  return id?new Peer(id,knPeerOpts()):new Peer(knPeerOpts());
 }
 function knLater(fn,ms){
@@ -7468,7 +7823,7 @@ async function knCreateRoom(){
  knOnline.status=L('Verbinde mit Vermittlungsdienst …','Connecting to signaling service …','Verbinde mit Vermittlungsdienst …');
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   knOnline.status=L('Online-Bibliothek konnte nicht geladen werden. Internetverbindung prüfen.','Online library could not load. Check internet connection.','Online-Bibliothek konnte nich laden warrt. Internetverbindung prüfen.');
@@ -7604,7 +7959,7 @@ async function knScanRooms(){
  knOnline.status=L('Prüfe Räume 1–4 (max. 2 parallel, mit Wiederholungsversuch) …','Checking rooms 1–4 (max. 2 parallel, with retry) …','Prüfe Rüüm 1–4 (max. 2 parallel, mit Wiederholungsversuch) …');
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   knOnline.scanning=false;
@@ -7714,7 +8069,7 @@ async function knJoinRoom(slot,pin,resume=null){
  knOnline.status=L('Verbinde mit Raum ','Connecting to room ','Verbinde mit Ruum ')+(Number(slot)-999)+' …';
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   if(knOnline!==session)return;
@@ -9426,16 +9781,14 @@ function pkResetOnline(destroyPeer=true){
 pkResetOnline(false);
 
 function pkIceConfig(){
- if(typeof ICE_CFG!=='undefined'&&ICE_CFG&&Array.isArray(ICE_CFG.iceServers))return ICE_CFG;
- return {iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],iceTransportPolicy:'all',iceCandidatePoolSize:0};
+ return window.PartygamesNet?.ICE_CFG||{iceServers:[{urls:'stun:stun.l.google.com:19302'}],iceTransportPolicy:'all',iceCandidatePoolSize:0};
 }
 function pkPeerOpts(){
- if(typeof internetPeerOptions==='function')return internetPeerOptions(1);
- return {debug:0,secure:true,pingInterval:5000,config:pkIceConfig()};
+ return window.PartygamesNet?.peerOptions?window.PartygamesNet.peerOptions():{debug:0,secure:true,pingInterval:5000,config:pkIceConfig()};
 }
 function pkMakePeer(role,id){
- const opts=typeof internetPeerOptions==='function'?internetPeerOptions(1):pkPeerOpts();
- if(typeof createDiagnosticPeer==='function')return createDiagnosticPeer(role,id,opts);
+ const opts=pkPeerOpts();
+ if(window.PartygamesNet?.createDiagnosticPeer)return window.PartygamesNet.createDiagnosticPeer(role,id,opts);
  return id?new Peer(id,opts):new Peer(opts);
 }
 function pkLater(fn,ms){
@@ -10198,7 +10551,7 @@ async function pkCreateRoom(){
  pkOnline.status=L('Verbinde mit Vermittlungsdienst …','Connecting to signaling service …','Verbinde mit Vermittlungsdienst …');
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   pkOnline.status=L('Online-Bibliothek konnte nicht geladen werden. Internetverbindung prüfen.','Online library could not load. Check internet connection.','Online-Bibliothek konnte nich laden warrt. Internetverbindung prüfen.');
@@ -10364,7 +10717,7 @@ async function pkScanRooms(){
  pkOnline.status=L('Prüfe Räume 1–4 (max. 2 parallel, mit Wiederholungsversuch) …','Checking rooms 1–4 (max. 2 parallel, with retry) …','Prüfe Rüüm 1–4 (max. 2 parallel, mit Wiederholungsversuch) …');
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   pkOnline.scanning=false;
@@ -10476,7 +10829,7 @@ async function pkJoinRoom(slot,pin,resume=null){
  pkOnline.status=L('Verbinde mit Raum ','Connecting to room ','Verbinde mit Ruum ')+(Number(slot)-999)+' …';
  render();
  try{
-  if(typeof loadPeerLib==='function')await loadPeerLib();
+  if(window.PartygamesNet?.loadPeerLib)await window.PartygamesNet.loadPeerLib();
   if(typeof window.Peer!=='function')throw new Error('PeerJS missing');
  }catch(_){
   if(pkOnline!==session)return;
@@ -10493,8 +10846,8 @@ async function pkJoinRoom(slot,pin,resume=null){
   if(!pkOnline||pkOnline.peer!==p)return;
   const conn=p.connect(PK_ROOM_PREFIX+pkOnline.roomCode,{reliable:true});
   pkOnline.conns=[conn];
-  if(typeof watchTransportFailure==='function'){
-   watchTransportFailure(conn,()=>{
+  if(window.PartygamesNet?.watchTransportFailure){
+   window.PartygamesNet.watchTransportFailure(conn,()=>{
     if(pkOnline!==session||session.peer!==p||conn.intentionalClose)return;
     if(!joined&&session.resumeToken)pkRetryGuest(session);
    });

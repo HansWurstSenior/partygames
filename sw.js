@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.5.6",
+    "changes": {
+      "de": [
+        "Schwimmen vollständig in eine strict-mode-IIFE gekapselt (inkl. CollectionNameSources, DOMContentLoaded und gezielten window-Exports) – keine globalen Spielvariablen mehr.",
+        "Gemeinsamen Online-/Netzwerk-Kern (window.PartygamesNet) für PeerJS-Loader, ICE-Konfiguration, Transport-Watchdog und Netzwerkdiagnose extrahiert und in Schwimmen, Kniffeln und Pokern eingebunden."
+      ],
+      "en": [
+        "Encapsulated Thirty-One in a strict-mode IIFE (including CollectionNameSources, DOMContentLoaded, and explicit window exports), eliminating global game-state leaks.",
+        "Extracted a shared online networking core (window.PartygamesNet) for the PeerJS loader, ICE config, transport watchdog, and diagnostics, wired across Thirty-One, Yahtzee, and Poker."
+      ],
+      "pd": [
+        "Swemmen vullstännig in eene strict-mode-IIFE kapselt (inkl. CollectionNameSources, DOMContentLoaded un gezielte window-Exports) – keen globale Spölvariablen mehr.",
+        "Gemeensamen Online-/Nettwark-Kearn (window.PartygamesNet) för PeerJS-Loader, ICE-Konfiguratschoon, Transport-Watchdog un Nettwarkdiagnose rutnahmen un in Swemmen, Kniffeln un Pokern inbunnen."
+      ]
+    }
+  },
+  {
     "version": "7.5.5",
     "changes": {
       "de": [
