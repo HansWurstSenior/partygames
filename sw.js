@@ -1,19 +1,16 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
-    "version": "7.5.10",
+    "version": "7.5.11",
     "changes": {
       "de": [
-        "Zehn verstreute Mini-Skripte (Theme-Steuerung, Viewport-Sync, Tab-Navigation, PWA-Installation, Hochstapler-Regelmodal, Reload-Button, Namens-Auswahlschutz und Schwimmen-Kartenbeispiele) in einen zentralen strict-mode-Block (#partygames-core) gebündelt – Skriptanzahl von 29 auf 20 reduziert.",
-        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) beim Gast-Beitritt ergänzt, sodass nun alle drei Online-Spiele (Schwimmen, Kniffeln, Pokern) denselben WebRTC-Ausfallschutz nutzen."
+        "Rollback auf den stabilen Stand von 7.5.9 (inkl. zentraler UI-/Sprachhelfer, Dark-Mode-Vereinheitlichung und PartygamesNet), um den Fehler aus 7.5.10 (nicht ausgeführter #partygames-core-Block) sofort zu beheben."
       ],
       "en": [
-        "Consolidated ten scattered mini-scripts (theme controller, viewport sync, tab navigation, PWA install, Impostor rules modal, reload button, name selection guard, and Thirty-One example cards) into a single strict-mode #partygames-core block — reducing script blocks from 29 to 20.",
-        "Yahtzee (Online): Added PartygamesNet.watchTransportFailure on guest join so all three online games (Thirty-One, Yahtzee, Poker) share the same WebRTC transport watchdog."
+        "Rolled back to the stable 7.5.9 baseline (including shared UI/localization helpers, unified Dark Mode, and PartygamesNet) to immediately fix the 7.5.10 regression where #partygames-core failed to execute."
       ],
       "pd": [
-        "Teihn verstreute Mini-Skripte (Theme-Stüern, Viewport-Sync, Tab-Navigatschoon, PWA-Installatschoon, Hochstapler-Regelmodal, Reload-Knopp, Naam-Utwahlschutz un Swemmen-Kortenbispölen) in eenen zentralen strict-mode-Block (#partygames-core) bünnelt – Skripttahl vun 29 up 20 minner maakt.",
-        "Kniffeln (Online): Transport-Watchdog (PartygamesNet.watchTransportFailure) bi’n Gast-Bitritt ergänzt, dormit nu all dree Online-Spölen (Swemmen, Kniffeln, Pokern) densülvigen WebRTC-Utfallschutz bruukt."
+        "Rollback up den stabilen Stand vun 7.5.9 (inkl. zentrale UI-/Spraakhelper, Dark-Mode-Eenheitlichkeit un PartygamesNet), um den Fehler ut 7.5.10 (nich utföhrten #partygames-core-Block) foorts to beheven."
       ]
     }
   },
