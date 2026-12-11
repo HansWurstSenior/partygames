@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.3",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Schwimmen, Kniffeln & Pokern): Einladungs-Buttons einheitlich in „Code teilen & einladen“ umbenannt und mit dem Teilen-Symbol vor dem Text versehen."
+      ],
+      "en": [
+        "Online lobbies (Thirty-One, Yahtzee & Poker): Renamed share buttons consistently to “Share code & invite” with the share icon placed before the label."
+      ],
+      "pd": [
+        "Online-Lobbys (Swemmen, Kniffeln & Pokern): Inladungs-Knöpp eenheitlich in „Code delen & inladen“ ümbenöömt un mit dat Delen-Symbol vör den Text versehn."
+      ]
+    }
+  },
+  {
     "version": "7.6.2",
     "changes": {
       "de": [
