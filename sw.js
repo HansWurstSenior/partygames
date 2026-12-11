@@ -1,6 +1,37 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.5",
+    "changes": {
+      "de": [
+        "Wörterbücher bereinigt: Verwaiste Alt-Einträge aus i18n/en.json und i18n/pd.json entfernt (~140 KB kleiner im Offline-Cache).",
+        "SVG-Sprite aufgeräumt: Teilen-Symbol zentral als #fa-share eingebunden (statt 7× inline) und 8 ungenutzte Alt-Symbole entfernt."
+      ],
+      "en": [
+        "Cleaned up localization dictionaries: removed orphaned legacy entries from i18n/en.json and i18n/pd.json (~140 KB smaller offline cache).",
+        "Cleaned up SVG sprite: centralized the share icon as #fa-share (instead of 7 inline copies) and removed 8 unused legacy symbols."
+      ],
+      "pd": [
+        "Wöörböker upröömt: Ole nich mehr bruukte Indrääg ut i18n/en.json un i18n/pd.json wegmaakt (~140 KB lütter in’n Offline-Cache).",
+        "SVG-Sprite upröömt: Delen-Symbol zentral as #fa-share inbunnen (statt 7× inline) un 8 unbruukte Alt-Symbole wegmaakt."
+      ]
+    }
+  },
+  {
+    "version": "7.6.4",
+    "changes": {
+      "de": [
+        "Startseite für kompaktere Smartphone-Displays optimiert: Versteckte Spiel-Panels reservieren keine unsichtbare Höhe mehr, und bei geringerer Bildschirmhöhe (≤ 760 px) werden Abstände und Button-Höhen automatisch kompakter, sodass das Hauptmenü ohne Scrollen vollständig sichtbar bleibt."
+      ],
+      "en": [
+        "Optimized the home screen for shorter smartphone displays: hidden game panels no longer reserve invisible height, and spacing/button heights adapt automatically on compact screens (≤ 760 px) so the menu fits without scrolling."
+      ],
+      "pd": [
+        "Startsiet för lüttere Smartphone-Displays optimiert: Versteckte Spöl-Panels reserveert keen unsichtbore Höögd mehr, un bi lüttere Bildschirmhöögd (≤ 760 px) warrt Afstänn un Knopp-Höögd automatisch kompakter, dormit dat Hööftmenü ohn Scrollen kumplett to sehn blifft."
+      ]
+    }
+  },
+  {
     "version": "7.6.3",
     "changes": {
       "de": [
