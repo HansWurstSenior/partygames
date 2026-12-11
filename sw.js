@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.10",
+    "changes": {
+      "de": [
+        "Kniffeln (Online CSV-Import): Fehlertolerante Namenszuordnung erweitert – Klammerzusätze wie „Mieke (KI, stark)“ werden beim Abgleich mit „Mieke“ automatisch erkannt (dreistufig: exakt → Basisname ohne Klammerzusatz → Wortanfang)."
+      ],
+      "en": [
+        "Yahtzee (Online CSV import): Enhanced tolerant player name matching — parenthetical suffixes like “Mieke (AI, hard)” automatically match “Mieke” (three-tier matching: exact → base name without parentheses → word prefix)."
+      ],
+      "pd": [
+        "Kniffeln (Online CSV-Import): Fehlertolerante Naamtoordnung utboot – Klammertoosätz as „Mieke (KI, stark)“ warrt bi’n Afgliek mit „Mieke“ automatisch erkennt (dreestufig: exakt → Basisnaam ohn Klammern → Woortanfang)."
+      ]
+    }
+  },
+  {
+    "version": "7.6.9",
+    "changes": {
+      "de": [
+        "Kniffeln (Online CSV-Import): Spieler werden beim Fortsetzen einer Online-Partie jetzt anhand ihres Namens zugeordnet. Ist derselbe Host aktiv, werden die verbundenen Gäste automatisch in die exakte Reihenfolge der CSV umsortiert (inkl. automatischer Index-Synchronisation per KN_STATE), sodass jeder Spieler mit seinen eigenen Werten und in der ursprünglichen Zugreihenfolge weiterspielt."
+      ],
+      "en": [
+        "Yahtzee (Online CSV import): Players are now matched by name when resuming an online match. When the same host is active, connected guests are automatically reordered to match the exact CSV turn order (with automatic index sync via KN_STATE) so everyone continues with their own scores."
+      ],
+      "pd": [
+        "Kniffeln (Online CSV-Import): Spelers warrt bi’t Wieterspölen vun eene Online-Partie nu an’n Naam toordnet. Is desülvige Host aktiv, warrt de verbunnen Gäste automatisch in de exakte Reeg vun de CSV ümsorteert (inkl. automatische Index-Synchronisatschoon över KN_STATE), dormit jeder Speler mit siene egen Weerten un in de oorsprüngliche Toogreeg wieterspölt."
+      ]
+    }
+  },
+  {
     "version": "7.6.8",
     "changes": {
       "de": [

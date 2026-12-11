@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.6.8" name="application-version"/>
-<meta name="application-build" content="7.6.8-rooms-bar-fit"/>
+<meta content="7.6.10" name="application-version"/>
+<meta name="application-build" content="7.6.10-csv-name-match"/>
 <meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.6.8 · Acht Partyspiele</title>
+<title>Partygames 7.6.10 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1664,7 +1664,7 @@ html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !impo
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.8 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.10 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -7579,15 +7579,67 @@ function importKniffelnCSVText(text,overrideMode){
  for(let i=0;i<pCount;i++){names[i]=playerNames[i];edited[i]=true;}
  saveSetup();
  const prevTurnId=Number.isInteger(g?.turnId)?g.turnId:0;
- const effectiveNames=targetMode==='online'?knOnline.players.map((p,i)=>p.name||playerNames[i]):playerNames;
+ let effectiveNames=playerNames;
+ let finalSheets=sheets;
+ let finalCurrent=nextCurrent;
+ if(targetMode==='online'&&knOnline?.isHost){
+  const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+  const baseNorm=s=>norm(String(s||'').replace(/(?:\s*\([^)]*\))+\s*$/g,''));
+  const wordPrefix=(a,b)=>{
+   if(!a||!b)return false;
+   const [sh,lo]=a.length<=b.length?[a,b]:[b,a];
+   return sh.length>=2&&(lo===sh||lo.startsWith(sh+' ')||lo.startsWith(sh+'-')||lo.startsWith(sh+'_'));
+  };
+  const nameScore=(a,b)=>{
+   const na=norm(a),nb=norm(b);
+   if(!na||!nb)return 0;
+   if(na===nb)return 3;
+   const ba=baseNorm(a),bb=baseNorm(b);
+   if(ba&&bb&&ba===bb)return 2;
+   if(wordPrefix(ba,bb))return 1;
+   return 0;
+  };
+  const hostName=knOnline.players[0]?.name||'';
+  if(nameScore(hostName,playerNames[0])>=2){
+   // Same host as CSV player 0: reorder lobby guests & connections to match exact CSV turn order
+   const guestEntries=knOnline.players.slice(1).map((pl,idx)=>({pl,conn:knOnline.conns[idx],name:pl?.name||'',used:false}));
+   const orderedGuests=Array(pCount-1).fill(null);
+   for(const minScore of [3,2,1,0]){
+    for(let ci=1;ci<pCount;ci++){
+     if(orderedGuests[ci-1])continue;
+     const match=guestEntries.find(e=>!e.used&&nameScore(e.name,playerNames[ci])>=minScore);
+     if(match){match.used=true;orderedGuests[ci-1]=match;}
+    }
+   }
+   knOnline.players=[knOnline.players[0],...orderedGuests.map(e=>e.pl)];
+   knOnline.conns=orderedGuests.map(e=>e.conn);
+   effectiveNames=knOnline.players.map((p,i)=>p.name||playerNames[i]);
+  }else{
+   // Different host: keep host at index 0, match each lobby player to their own CSV sheet by name
+   const usedCsv=new Set();
+   const mappedIdx=Array(pCount).fill(-1);
+   for(const minScore of [3,2,1,0]){
+    for(let li=0;li<pCount;li++){
+     if(mappedIdx[li]>=0)continue;
+     const lName=knOnline.players[li]?.name||'';
+     const ci=playerNames.findIndex((cName,idx)=>!usedCsv.has(idx)&&nameScore(lName,cName)>=minScore);
+     if(ci>=0){usedCsv.add(ci);mappedIdx[li]=ci;}
+    }
+   }
+   effectiveNames=knOnline.players.map((p,i)=>p.name||playerNames[i]);
+   finalSheets=mappedIdx.map(ci=>sheets[ci]);
+   const curPos=mappedIdx.indexOf(nextCurrent);
+   finalCurrent=curPos>=0?curPos:0;
+  }
+ }
  g={
   turnId:prevTurnId+1,manualBonusAdded:false,
   mode:targetMode,multiRule:importedRule,
   potholeStraightOpt:importedPothole,entryOrder:importedOrder,
   names:effectiveNames,
   ai:effectiveNames.map(()=>false),aiNote:null,
-  sheets,
-  current:nextCurrent,
+  sheets:finalSheets,
+  current:finalCurrent,
   round,
   rollsLeft:3,
   dice:[1,2,3,4,5],
@@ -7921,9 +7973,9 @@ function knSendToHost(payload){
 function knBroadcastState(){
  if(!knOnline||!knOnline.isHost||!g)return;
  const snap=JSON.parse(JSON.stringify({...g,history:[]}));
- for(const c of knOnline.conns){
-  if(c&&c.open){try{c.send({type:'KN_STATE',protocol:KN_PROTOCOL,state:snap});}catch(_){}}
- }
+ knOnline.conns.forEach((c,i)=>{
+  if(c&&c.open){try{c.send({type:'KN_STATE',protocol:KN_PROTOCOL,idx:i+1,state:snap});}catch(_){}}
+ });
 }
  function knBroadcastRollStart(heldMask,excludeConn=null){
   if(!knOnline||!knOnline.isHost||!g)return;
@@ -8289,6 +8341,7 @@ async function knJoinRoom(slot,pin,resume=null){
      return;
     }
     if(d.type==='KN_STATE'&&d.state){
+     if(Number.isInteger(d.idx)&&d.idx>=1)knOnline.myIdx=d.idx;
      const wasOver=!!g?.over;
      const prevTurn=g?.turnId;
      joined=true;if(joinTimer)clearTimeout(joinTimer);
