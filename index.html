@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.6.5" name="application-version"/>
-<meta name="application-build" content="7.6.5-i18n-svg-clean"/>
+<meta content="7.6.6" name="application-version"/>
+<meta name="application-build" content="7.6.6-css-history"/>
 <meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.6.5 · Acht Partyspiele</title>
+<title>Partygames 7.6.6 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -177,8 +177,6 @@ input, textarea{-webkit-user-select:text;user-select:text}
 .round-result-top > div:last-child{flex-shrink:0}
 .round-player-name{min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .round-hand-352{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.round-mini-352{display:inline-flex;flex-direction:column;align-items:center;justify-content:space-between;width:38px;height:54px;box-sizing:border-box;padding:4px;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-size:16px;font-weight:600;line-height:1.1;box-shadow:0 1px 2px #0003}
-.round-mini-352.red{color:#be123c}
 .round-inactive-352{padding:8px;border:1px solid #065f46;border-radius:8px;color:#a7f3d0;font-size:11px}
 .name-editor-352{display:flex;gap:7px;align-items:center;width:100%;min-width:0}
 .name-editor-352 input{flex:1;min-width:0;font-size:16px !important;user-select:text !important;-webkit-user-select:text !important;touch-action:manipulation}
@@ -231,10 +229,6 @@ input, textarea{-webkit-user-select:text;user-select:text}
 #own-score-field{flex-direction:column;justify-content:center;text-align:center !important;min-width:58px;padding:2px 7px;flex-shrink:0;margin-left:6px;display:flex;align-items:center;gap:5px}
 #own-score-field > span{display:block;width:100%;text-align:center}
 #curr-player-score{line-height:1.1;font-variant-numeric:tabular-nums;font-size:21px}
-#screen-menu .menu-info-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:8px;align-items:stretch;width:100%}
-#screen-menu .menu-info-row > button{margin:0;min-width:0;width:100%;min-height:44px;box-sizing:border-box}
-#screen-menu .menu-info-row #btn-game-rules{padding:12px 14px;text-align:left}
-#screen-menu .menu-info-row #btn-changelog{padding:12px 5px;text-align:center;font-size:12px;line-height:1.25;font-weight:800;white-space:nowrap}
 .changelog-footer{padding:12px 16px;border-top:1px solid #047857;flex-shrink:0}
 .changelog-footer button{width:100%}
 #modal-changelog .rules-panel{min-height:0}
@@ -588,7 +582,6 @@ html[data-app-screen="screen-menu"], html[data-app-screen="screen-menu"] body{ov
 #screen-menu button[onclick^="showScreen"]>svg{width:32px;height:36px;font-size:32px}
 #screen-menu button[onclick^="showScreen"] .text-left>div:first-child{font-size:19px;line-height:1.25;font-weight:800}
 #screen-menu button[onclick^="showScreen"] .text-left>div:last-child{font-size:14px;line-height:1.5;margin-top:6px;opacity:1}
-#screen-menu .menu-info-row button{font-size:14px;min-height:44px}
 #screen-menu>p{font-size:12px;line-height:1.5;margin-top:18px}
 #screen-menu h1{font-size:clamp(27px,8.3vw,38px);letter-spacing:.04em}
 #screen-menu>.my-auto{width:100%;max-width:540px;margin-left:auto;margin-right:auto;margin-top:0 !important;margin-bottom:0 !important;gap:16px !important;padding-top:10px !important;padding-bottom:10px !important}
@@ -724,18 +717,12 @@ html[data-theme="dark"] #hs-app .hs-card{background:#1e293b}
 #screen-menu>p:last-child{margin-top:20px;padding-bottom:12px}
 .collection-panels{display:grid;align-items:stretch}
 .collection-panels>.collection-panel{grid-area:1/1;min-width:0;visibility:visible;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:auto !important;grid-auto-rows:auto !important;align-content:start !important;align-items:stretch !important;gap:11px !important}
-.collection-panels>.collection-panel[hidden]{display:none !important;visibility:hidden !important;pointer-events:none !important}
 .collection-panel>h2{grid-row:1;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif !important;font-size:22px !important;font-weight:800 !important;line-height:1.25 !important;color:#fcd34d !important;margin:0 !important;min-height:0 !important}
 .collection-panel>.collection-description{grid-row:2;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif !important;font-size:13px !important;line-height:1.35 !important;color:#b8d8c5 !important;margin:0 !important;min-height:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
 .collection-panel>button{min-height:76px}
 .collection-panel>#btn-game-rules,.collection-panel>.hs-menu-rules{min-height:40px;padding:10px 18px;text-align:center}
 .collection-panel #btn-hochstapler{grid-template-columns:24px minmax(0,1fr);gap:14px}
-.collection-panel .hs-menu-guide{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:16px 18px 16px 22px;background:#047857;color:white;border:1px solid #10b981;border-radius:16px;text-align:left;font:inherit;cursor:pointer}
-.hs-menu-guide svg{width:24px;height:24px}
-.hs-menu-guide strong{font-size:16px;font-weight:900;display:block}
-.hs-menu-guide small{display:block;font-size:10px;color:#a7f3d0;margin-top:4px}
-.hs-menu-guide:focus-visible,.hs-menu-rules:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
-.collection-panels>.collection-panel,.collection-panels>.collection-panel[hidden]{display:grid !important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-content:start;align-items:start}
+.collection-panels>.collection-panel{display:grid !important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-content:start;align-items:start}
 .collection-panel>button:first-of-type{grid-row:3}
 .collection-panel>button:nth-of-type(2){grid-row:4}
 .collection-panel>.game-info-actions{grid-row:5;align-self:end}
@@ -911,7 +898,6 @@ html[data-theme="dark"] #ww-app .ww-stepper{background:#171717 !important;border
 html[data-theme="dark"] #ww-app .ww-stepper button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] #ww-app .ww-stepper output{color:#fff !important}
 html[data-theme="dark"] #ww-app .ww-stepper button:disabled{opacity:.3 !important}
-#screen-menu .collection-footer{display:flex;align-items:center;gap:12px;width:100%;max-width:540px;margin:20px auto 0;padding-bottom:12px;justify-content:center}
 #screen-menu .collection-footer p{font:11px/1.4 system-ui;color:#90b6a0;margin:0}
 #collection-refresh{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 12px;border:1px solid #56836b;border-radius:11px;background:#0a3820;color:#d1fae5;font:700 12px/1.3 system-ui;cursor:pointer;white-space:nowrap}
 #collection-refresh svg{width:18px;height:18px;flex:none}
@@ -1526,8 +1512,7 @@ html[data-theme="dark"] #kn-start-error{background:#202020}
 #screen-setup-internet .kn-box{padding:18px;border:1px solid #438261;border-radius:20px;background:#0a3820;margin:12px 0}
 #screen-setup-internet .kn-box .kn-note{font-size:13px;color:#bee4cc}
 #screen-setup-internet .kn-box input,#screen-setup-internet .kn-box select{width:100%;min-height:46px;border-radius:10px;border:1px solid #689d7d;padding:10px;background:#06331f;color:#f7fff9;font:16px/1.3 system-ui}
-#screen-setup-internet .kn-box input{user-select:text;-webkit-user-select:text}
-#screen-setup-internet .kn-box input{min-width:0}
+#screen-setup-internet .kn-box input{user-select:text;-webkit-user-select:text;min-width:0}
 #screen-setup-internet .kn-primary > div{color:inherit}
 @media(min-width:620px){#screen-setup-internet > .kn-box{padding:24px}}
 @media(max-width:420px){#screen-setup-internet .flex:has(> #inet-join-pin){flex-wrap:wrap}#screen-setup-internet #inet-join-pin,#screen-setup-internet #inet-join-room-code{flex:1}#screen-setup-internet #inet-join-pin + button{flex-basis:100%}}
@@ -1551,7 +1536,7 @@ html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !impo
 .pg-share-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:7px !important}
 .pg-share-btn svg{width:15px !important;height:15px !important;flex:none !important}
 .collection-panels>.collection-panel[hidden]{display:none !important}
-#screen-menu .collection-footer{margin-top:auto !important;padding-top:14px !important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px)) !important}
+#screen-menu .collection-footer{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:540px;margin:auto auto 0 !important;padding-top:14px !important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px)) !important}
 @media(max-height:760px){#screen-menu{padding-top:10px !important;padding-bottom:max(10px,env(safe-area-inset-bottom,0px)) !important}#screen-menu>.my-auto{gap:10px !important;padding-top:4px !important;padding-bottom:4px !important}#screen-menu .collection-brand p{margin-top:4px !important}.collection-tabs{gap:5px !important;padding:4px !important}.collection-tabs button{min-height:54px !important;padding:6px 2px !important}.collection-panels>.collection-panel{gap:8px !important}#screen-menu .collection-panel>button.pg-menu-action{min-height:62px !important;padding:10px 14px 10px 16px !important}#screen-menu .collection-footer{padding-top:10px !important}}</style>
 <script id="partygames-health">
 (()=>{
@@ -1679,7 +1664,7 @@ html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !impo
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.5 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.6 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
