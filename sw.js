@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.2",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Schwimmen, Kniffeln & Pokern): Beim Teilen/Kopieren des Zugangscodes wird auf unterstützten Geräten jetzt direkt das native Teilen-Menü (navigator.share) geöffnet; ohne Teilen-API bleibt der automatische Zwischenablage-Fallback aktiv."
+      ],
+      "en": [
+        "Online lobbies (Thirty-One, Yahtzee & Poker): Sharing the access code now opens the native share sheet (navigator.share) on supported devices, with automatic clipboard fallback where unavailable."
+      ],
+      "pd": [
+        "Online-Lobbys (Swemmen, Kniffeln & Pokern): Bi’t Delen/Kopeeren vun den Togangscode warrt up ünnerstütt Geräte nu direkt dat native Delen-Menü (navigator.share) apenmaakt; ohn Delen-API blifft de automatische Twüschenaflaag-Fallback aktiv."
+      ]
+    }
+  },
+  {
     "version": "7.6.1",
     "changes": {
       "de": [
