@@ -1,6 +1,49 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.1",
+    "changes": {
+      "de": [
+        "Schach – Übersetzungen & Dark-Mode-Feinschliff: Plattdeutsche Spielregeln ergänzt, Dark-Mode-Kontraste für Hinweistexte, Zugliste, Umwandlungs-Buttons und Zielpunkte auf dunklen Feldern optimiert.",
+        "Startseite: Einladungstext von „Freunde einladen“ um Schach ergänzt."
+      ],
+      "en": [
+        "Chess — Localization & Dark Mode polish: Added Low German (PD) rules and refined Dark Mode contrast for notes, move list, promotion buttons, and legal-move dots on dark squares.",
+        "Home screen: Updated the “Invite friends” share text to include Chess."
+      ],
+      "pd": [
+        "Schach – Översetten & Dark-Mode-Fiensliep: Plattdüütsche Spölregeln ergänzt, Dark-Mode-Kontrasten för Henwiestexten, Tooglist, Ümwanneln-Knöpp un Teelpunkte up dunkle Feller optimiert.",
+        "Startsiet: Inladungstext vun „Frünnen inladen“ üm Schach ergänzt."
+      ]
+    }
+  },
+  {
+    "version": "7.7.0",
+    "changes": {
+      "de": [
+        "Neues 9. Spiel – Schach (Online & Offline): Vollständig spielbare Schach-Engine mit allen Regeln (Rochade, En passant, Bauernumwandlung, Schach/Schachmatt, Patt, 50-Züge-Regel, 3× Stellungswiederholung, Remis-Angebot, Aufgabe, Zugliste & geschlagene Figuren).",
+        "Schach Online-Modus: Nutzt den zentralen PartygamesNet-Stack (Räume 1–4, 4-stelliger Code, Teilen-Link, Reconnect-Watchdog, Netzwerkdiagnose) inklusive Farbwahl (Zufällig/Weiß/Schwarz) und automatischer Brettausrichtung.",
+        "Schach CSV-Export & -Import: Laufende Partien können als CSV gespeichert und später offline oder direkt als Online-Host (inkl. automatischer Namens- & Farbzuordnung) fortgesetzt werden.",
+        "Offline Tisch-Modus („Gegenüber am Tisch“): Das Handy liegt flach zwischen beiden Spielern – schwarze Figuren und die obere Spielerleiste sind 180° gedreht, sodass beide dauerhaft richtig herum aufs Brett schauen.",
+        "Hauptmenü auf kompaktes 5×2-Raster umgestellt (oben 5 Lokal-Spiele inkl. Perudo, unten die Online-Spiele inkl. Schach)."
+      ],
+      "en": [
+        "New 9th game — Chess (Online & Offline): Full chess rules engine (castling, en passant, pawn promotion, check/checkmate, stalemate, 50-move rule, threefold repetition, draw offers, resign, move list & captured pieces).",
+        "Chess Online mode: Powered by PartygamesNet (rooms 1–4, 4-digit code, invite share link, reconnect watchdog, network diagnostics) with host color selection and automatic board orientation.",
+        "Chess CSV export & import: Save ongoing games to CSV and resume them later offline or directly as the online host (with automatic name & color matching).",
+        "Offline Tabletop mode (Face-to-face): Place the phone flat between both players — Black's pieces and top status bar rotate 180° so both players view the board upright continuously.",
+        "Upgraded home screen grid to a compact 5×2 layout (5 local games on top, online games including Chess on the bottom row)."
+      ],
+      "pd": [
+        "Nieget 9. Spöl – Schach (Online & Offline): Vullstännig spölbore Schach-Engine mit all Regeln (Rochade, En passant, Buernümwanneln, Schach/Schachmatt, Patt, 50-Töög-Regel, 3× Stellungswedderhalen, Remis-Anbott, Upgaav, Tooglist & slagene Figuren).",
+        "Schach Online-Modus: Bruukt den zentralen PartygamesNet-Stack (Rüüm 1–4, 4-stelligen Code, Delen-Link, Reconnect-Watchdog, Nettwarkdiagnose) inkl. Farvwahl un automatische Brettutrichtung.",
+        "Schach CSV-Export & -Import: Lopen Partien köönt as CSV spiekert un later offline oder direkt as Online-Host (inkl. automatische Naam- & Farvtoordnung) wieterspölt warrn.",
+        "Offline Disch-Modus („Gegenöver an’n Disch“): Dat Handy liggt flach twüschen beide Spelers – swatte Figuren un de bövere Spelerliest sünd 180° dreiht, dormit beide duerhaft richtig rüm up’t Brett kiekt.",
+        "Hööftmenü up kompaktes 5×2-Raster ümstellt (baven 5 Lokal-Spölen inkl. Perudo, ünnen de Online-Spölen inkl. Schach)."
+      ]
+    }
+  },
+  {
     "version": "7.6.10",
     "changes": {
       "de": [

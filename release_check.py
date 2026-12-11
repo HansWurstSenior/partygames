@@ -26,6 +26,7 @@ REQUIRED_SCRIPT_IDS = [
     "mia-ui",
     "kniffeln-game",
     "perudo-game-module",
+    "schach-game",
     "partygames-core",
 ]
 JSON_ZIP_FILES = [
@@ -155,6 +156,42 @@ def check_html(html_text: str) -> list[str]:
         limit = ALLOWED_MULTI_DEFS.get(fn, 4)
         if cnt > limit:
             errors.append(f"Function {fn} appears {cnt} times (limit {limit})")
+
+
+    # 8. SVG sprite integrity: every <use href="#..."> must match a <symbol id="...">
+    symbols = set(re.findall(r'<symbol\b[^>]*\bid="([^"]+)"', html_text, flags=re.I))
+    use_refs = set(re.findall(r'<use\b[^>]*\b(?:xlink:)?href="#([^"]+)"', html_text, flags=re.I))
+    for ref in sorted(use_refs):
+        if "${" in ref:
+            continue
+        if ref not in symbols:
+            errors.append(f'SVG <use href="#{ref}"> has no matching <symbol id="{ref}">')
+
+    # 9. Tab & Navigation parity: every [data-game-tab] has its aria-controls panel,
+    #    and every <section id="XX-app"> is registered in CollectionHistory & CollectionGameNav
+    for tm in re.finditer(r'<button\b[^>]*\bdata-game-tab="([^"]+)"[^>]*>', stripped, flags=re.I):
+        tab_tag = tm.group(0)
+        ctrl_m = re.search(r'\baria-controls="([^"]+)"', tab_tag, flags=re.I)
+        if not ctrl_m:
+            errors.append(f'Tab data-game-tab="{tm.group(1)}" missing aria-controls')
+        elif f'id="{ctrl_m.group(1)}"' not in stripped:
+            errors.append(f'Tab data-game-tab="{tm.group(1)}" references missing panel id="{ctrl_m.group(1)}"')
+
+    app_sections = re.findall(r'<section\b[^>]*\bid="([a-z0-9]+)-app"', stripped, flags=re.I)
+    for prefix in sorted(set(app_sections)):
+        if f"{prefix}:'{prefix}-app'" not in all_js and f'{prefix}:"{prefix}-app"' not in all_js:
+            errors.append(f'Game section #{prefix}-app missing in CollectionHistory apps map')
+        if f"CollectionGameNav.{prefix}" not in all_js:
+            errors.append(f'Game section #{prefix}-app missing CollectionGameNav.{prefix} registration')
+
+    # 10. Diagnostics coverage: all online game snapshots must be wired into PartygamesNet
+    net_m = re.search(r'<script\b[^>]*\bid="partygames-net"[^>]*>(.*?)</script\s*>', html_text, flags=re.I | re.S)
+    net_js = net_m.group(1) if net_m else ""
+    for snap_fn in ("swimOnlineSnapshot", "knOnlineSnapshot", "pkOnlineSnapshot", "chOnlineSnapshot"):
+        if f"window.{snap_fn}" not in all_js:
+            errors.append(f"Missing global export window.{snap_fn}")
+        if snap_fn not in net_js:
+            errors.append(f"PartygamesNet diagnostics missing reference to {snap_fn}")
 
     return errors
 
