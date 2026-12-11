@@ -1,6 +1,40 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.8",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Schwimmen, Kniffeln & Pokern): Überlauf des „Aktualisieren“-Buttons in der Zeile „Räume (1–4)“ auf schmalen Displays behoben (kompaktere Button-Abstände und sauberer Umbruch innerhalb des Rahmens)."
+      ],
+      "en": [
+        "Online lobbies (Thirty-One, Yahtzee & Poker): Fixed the “Refresh” button overflowing the “Rooms (1–4)” header box on narrow screens (more compact spacing and clean wrapping inside the card)."
+      ],
+      "pd": [
+        "Online-Lobbys (Swemmen, Kniffeln & Pokern): Överloop vun den „Aktualisieren“-Knopp in de Reeg „Rüüm (1–4)“ up smale Displays utbessert (kompaktere Knopp-Afstänn un saubern Ümbruch binnen den Rahmen)."
+      ]
+    }
+  },
+  {
+    "version": "7.6.7",
+    "changes": {
+      "de": [
+        "Kniffeln (Online): Absturz nach vielen Zügen / Folge-Kniffel behoben – der lokale Undo-Verlauf (history) wird bei KN_STATE-Updates nicht mehr über WebRTC mitgesendet, sodass kein RangeError mehr entsteht.",
+        "Kniffeln (CSV-Import): Der Host kann eine gesicherte CSV nun direkt in einer aktiven Online-Partie laden und sofort an alle Gäste synchronisieren; außerhalb einer Online-Sitzung wechselt der Import sicher in den lokalen Modus (keine gesperrte Eingabe mehr).",
+        "Netzwerkdiagnose verbessert: Loggt bei Sendefehlern nun Nachrichtentyp und Byte-Größe, zeigt für Kniffeln/Pokern-Hosts die echte Raumnummer an und drosselt wiederholte Hintergrund-Netzwerkfehler."
+      ],
+      "en": [
+        "Yahtzee (Online): Fixed crash after many turns / bonus Yahtzee — local undo history is no longer included in KN_STATE broadcasts over WebRTC, preventing RangeError send failures.",
+        "Yahtzee (CSV import): The host can now load a saved CSV directly into an active online match and broadcast it immediately to all guests; outside an active online session, import safely uses local mode instead of locking input.",
+        "Improved network diagnostics: send failures now log message type and byte size, Yahtzee/Poker host rooms report their actual room slot, and rapid background network-error bursts are throttled."
+      ],
+      "pd": [
+        "Kniffeln (Online): Afstört na vele Töög / Följe-Kniffel utbessert – de lokale Undo-Verlöp (history) warrt bi KN_STATE-Updates nich mehr över WebRTC mitschickt, dormit keen RangeError mehr kummt.",
+        "Kniffeln (CSV-Import): De Host kann eene spiekert CSV nu direkt in eene aktive Online-Partie laden un foorts an all Gäste synchroniseren; buten eene Online-Sitzung wesselt de Import seker in den lokalen Modus (keen sperrte Ingaav mehr).",
+        "Nettwarkdiagnose verbetert: Schrifft bi Sendefehlern nu Nahrichtentyp un Byte-Grött mit, wiest för Kniffeln/Pokern-Hosts de echte Ruumnummer un drosselt wedderholte Achtergrund-Nettwarkfehler."
+      ]
+    }
+  },
+  {
     "version": "7.6.6",
     "changes": {
       "de": [
