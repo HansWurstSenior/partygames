@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.2",
+    "changes": {
+      "de": [
+        "Schach – Figuren in Vogelperspektive: Alle sechs Figurentypen (Bauer, Turm, Springer, Läufer, Dame, König) als kontrastreiche Draufsicht-Figuren mit feinem Tiefenschatten und Größenabstufung neu gezeichnet – ideal für den Tisch-Modus („Gegenüber am Tisch“) und Online-Partien."
+      ],
+      "en": [
+        "Chess — Top-down bird's-eye pieces: Redesigned all six piece types (Pawn, Rook, Knight, Bishop, Queen, King) as high-contrast top-down tokens with subtle depth shadows and size hierarchy — ideal for tabletop and online play."
+      ],
+      "pd": [
+        "Schach – Figuren ut de Vagelperspektiv: All söss Figurentypen (Buer, Toorn, Springer, Löper, Dame, König) as kontrastrieke Upblick-Figuren mit fienen Deepdenschatten un Gröttenafstufung nieg tekent – ideal för den Disch-Modus („Gegenöver an’n Disch“) un Online-Partien."
+      ]
+    }
+  },
+  {
     "version": "7.7.1",
     "changes": {
       "de": [
