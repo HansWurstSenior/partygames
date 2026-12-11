@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.6.0" name="application-version"/>
-<meta name="application-build" content="7.6.0-architecture"/>
+<meta content="7.6.1" name="application-version"/>
+<meta name="application-build" content="7.6.1-invite-share"/>
 <meta name="description" content="Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em). Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.6.0 · Acht Partyspiele</title>
+<title>Partygames 7.6.1 · Acht Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1540,7 +1540,14 @@ html[data-theme="dark"] #screen-setup-internet .kn-box{background:#202020 !impor
 html[data-theme="dark"] #screen-setup-internet .kn-box :is(input,select){background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] #screen-setup-internet .kn-box button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#screen-setup-local .kn-box button.kn-primary,#kn-app button.kn-primary,#pk-app button.pk-primary,#pk-app button.pk-raise,#hs-app button.hs-primary,#ww-app button.ww-primary,#sh-app button.sh-primary,#mx-app button.mx-primary,#pr-app button.pr-primary){background:#fbbf24 !important;background-image:none !important;border-color:#fde68a !important;color:#10251b !important}
-html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#screen-setup-local .kn-box button.kn-primary,#kn-app button.kn-primary,#pk-app button.pk-primary,#pk-app button.pk-raise,#hs-app button.hs-primary,#ww-app button.ww-primary,#sh-app button.sh-primary,#mx-app button.mx-primary,#pr-app button.pr-primary) :is(div,span,svg,strong,small){color:#10251b !important}</style>
+html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#screen-setup-local .kn-box button.kn-primary,#kn-app button.kn-primary,#pk-app button.pk-primary,#pk-app button.pk-raise,#hs-app button.hs-primary,#ww-app button.ww-primary,#sh-app button.sh-primary,#mx-app button.mx-primary,#pr-app button.pr-primary) :is(div,span,svg,strong,small){color:#10251b !important}
+.collection-brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.collection-invite-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 11px;border:1px solid #5c9c79;border-radius:11px;background:#10482e;color:#fde68a;font:700 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;flex-shrink:0;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .12s ease,filter .12s ease}
+.collection-invite-btn:active{transform:scale(.97)}
+.collection-invite-btn:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+.collection-invite-btn svg{width:15px;height:15px;flex:none}
+html[data-theme="dark"] .collection-invite-btn{background:#252525 !important;border-color:#777 !important;color:#fbbf24 !important;box-shadow:none !important}
+html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !important}</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -1654,7 +1661,7 @@ html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#sc
 <!-- ================= 1. HAUPTMENÜ ================= -->
 <div class="h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-menu">
 <div class="my-auto text-center space-y-6">
-<div class="collection-brand"><h1>Partygames</h1><p>Zusammen spielen · gemeinsam Spaß haben</p></div>
+<div class="collection-brand"><div class="collection-brand-row"><h1>Partygames</h1><button class="collection-invite-btn" id="btn-invite-friends" onclick="inviteFriends()" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span id="btn-invite-friends-label">Freunde einladen</span></button></div><p>Zusammen spielen · gemeinsam Spaß haben</p></div>
 <div aria-label="Spiel auswählen" class="collection-tabs" role="tablist">
 <button aria-controls="panel-hochstapler" aria-selected="true" data-game-tab="hochstapler" id="tab-hochstapler" role="tab" tabindex="0" type="button"><svg aria-hidden="true" class="collection-icon" fill="currentColor" viewbox="0 0 24 24"><path d="M5 8a7 7 0 0 1 14 0v1h2v3H3V9h2V8Zm3 0v1h8V8a4 4 0 0 0-8 0Z"></path><path d="M3 14c3-2 5-1 9 0 4-1 6-2 9 0l-1 5c-3 2-5 1-8-1-3 2-5 3-8 1l-1-5Zm3 1 1 2h3l-1-2H6Zm9 0-1 2h3l1-2h-3Z"></path></svg><span>Hochstapler</span></button><button aria-controls="panel-werwolf" aria-selected="false" data-game-tab="werwolf" id="tab-werwolf" role="tab" tabindex="-1" type="button"><svg aria-hidden="true" class="collection-icon" fill="currentColor" viewbox="0 0 24 24"><path d="m3 2 7 5h4l7-5-1 12-5 7H9l-5-7L3 2Zm4 8 2 4 2-2-4-2Zm10 0-4 2 2 2 2-4Zm-7 6 2 3 2-3h-4Z"></path></svg><span>Werwolf</span></button><button aria-controls="panel-secret-hitler" aria-selected="false" data-game-tab="secret-hitler" id="tab-secret-hitler" role="tab" tabindex="-1" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 21h18M5 21V10h14v11M3 10l9-7 9 7H3Zm5 3v5m4-5v5m4-5v5"></path></svg><span>Secret Hitler</span></button><button type="button" id="tab-meiern" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-meiern" data-game-tab="meiern"><svg class="collection-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/></svg><span>Meiern</span></button><button type="button" id="tab-perudo" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-perudo" data-game-tab="perudo"><svg class="collection-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg><span>Perudo</span></button><button aria-controls="panel-schwimmen" aria-selected="false" data-game-tab="schwimmen" data-online-tab="true" id="tab-schwimmen" role="tab" tabindex="-1" type="button"><svg aria-hidden="true" class="online-globe-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><svg aria-hidden="true" class="collection-icon" fill="currentColor" viewbox="0 0 24 24"><path d="M8 3h8v3h-3v4l5 3-2 3-6-4V6H8V3ZM2 18c2-2 4-2 6 0 2-2 4-2 6 0 2-2 4-2 8 0v3c-4-2-6-2-8 0-2-2-4-2-6 0-2-2-4-2-6 0v-3Z"></path></svg><span>Schwimmen</span></button><button type="button" id="tab-kniffeln" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-kniffeln" data-game-tab="kniffeln" data-online-tab="true"><svg aria-hidden="true" class="online-globe-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><svg class="collection-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg><span>Kniffeln</span></button><button type="button" id="tab-pokern" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-pokern" data-game-tab="pokern" data-online-tab="true"><svg aria-hidden="true" class="online-globe-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><span>Pokern</span></button></div>
 <div class="collection-panels">
@@ -1667,7 +1674,7 @@ html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#sc
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.0 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.6.1 · Acht Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2630,7 +2637,10 @@ html[data-theme="dark"] :is(#screen-setup-internet .kn-box button.kn-primary,#sc
         return controller;
     }
 
+    const APP_URL = 'https://t1p.de/partygames';
+
     window.PartygamesNet = Object.freeze({
+        APP_URL,
         ICE_CFG,
         ROOM_SLOTS,
         peerOptions,
@@ -4870,8 +4880,11 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const roomLabel=before?'':`Raum${roomNumber(currentRoomCode)}`;
             const heading=before?`Schwimmen · Host ${hostName} · Zugangscode ${pin}. Den Raum öffne ich gleich.`:`Schwimmen · ${roomLabel} · Zugangscode ${pin}`;
             const selectRoom=before?`Sobald mein Raum geöffnet ist, wähle in der Raumliste den Host „${hostName}“ aus`:`Wähle ${roomLabel} aus`;
-            let text=heading+`\n\nAnleitung: Öffne die Spiel-Datei → „Online mit Freunden spielen“ → „Lobby beitreten“. ${selectRoom}, gib den Code ${pin} ein und warte, bis der Host das Spiel startet.`;
-            text=window.translateGameText?window.translateGameText(text):text;
+            const appUrl=window.PartygamesNet.APP_URL;
+            let body=`Anleitung: Öffne Partygames → „Online mit Freunden“ → „Lobby beitreten“. ${selectRoom}, gib den Code ${pin} ein und warte, bis der Host das Spiel startet.`;
+            const translatedHeading=window.translateGameText?window.translateGameText(heading):heading;
+            const translatedBody=window.translateGameText?window.translateGameText(body):body;
+            const text=translatedHeading+'\n'+appUrl+'\n\n'+translatedBody;
             const ok=await window.PartygamesNet.copyText(text);
             setInternetStatus(ok?'Einladung in Zwischenablage kopiert ✓':'Automatisches Kopieren nicht möglich. Einladung wird zum Markieren angezeigt.');
             if(!ok)showNotice('Einladung kopieren',text);
@@ -8324,7 +8337,7 @@ async function knCopyOnlineCode(fromHostRoom=false){
  const hostName=knRequireOnlineName();
  if(!hostName)return;
  const roomLabel=fromHostRoom&&knOnline?.roomCode?(L('Raum ','Room ','Ruum ')+(Number(knOnline.roomCode)-999)):L('Raum 1–4','Room 1–4','Ruum 1–4');
- const text=L('Kniffeln · ','Yahtzee · ','Kniffeln · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'. '+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
+ const text=L('Kniffeln · ','Yahtzee · ','Kniffeln · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'\n'+window.PartygamesNet.APP_URL+'\n'+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
  const ok=await window.PartygamesNet.copyText(text);
  if(knOnline){knOnline.status=ok?L('Zugangscode & Einladung in Zwischenablage kopiert ✓','Access code & invite copied to clipboard ✓','Togangscode & Einladung in Zwischenablage kopiert ✓'):text;render();}
 }
@@ -10981,7 +10994,7 @@ async function pkCopyOnlineCode(fromHostRoom=false){
  const hostName=pkRequireOnlineName();
  if(!hostName)return;
  const roomLabel=fromHostRoom&&pkOnline?.roomCode?(L('Raum ','Room ','Ruum ')+(Number(pkOnline.roomCode)-999)):L('Raum 1–4','Room 1–4','Ruum 1–4');
- const text=L('Pokern (Texas Hold’em) · ','Poker (Texas Hold’em) · ','Pokern (Texas Hold’em) · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'. '+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
+ const text=L('Pokern (Texas Hold’em) · ','Poker (Texas Hold’em) · ','Pokern (Texas Hold’em) · ')+hostName+' · '+roomLabel+' · '+L('Zugangscode ','Access code ','Togangscode ')+pin+'\n'+window.PartygamesNet.APP_URL+'\n'+L('Code in der Lobby eingeben und beitreten.','Enter the code in the lobby and join.','Code in der Lobby eingeben un beitreten.');
  const ok=await window.PartygamesNet.copyText(text);
  if(pkOnline){pkOnline.status=ok?L('Zugangscode & Einladung in Zwischenablage kopiert ✓','Access code & invite copied to clipboard ✓','Togangscode & Einladung in Zwischenablage kopiert ✓'):text;render();}
 }
@@ -11900,6 +11913,37 @@ window.addEventListener('beforeunload',e=>{
             if (document.activeElement === t && t.selectionStart === 0 && t.selectionEnd === t.value.length) e.preventDefault();
         }
     });
+
+    // 10. Start page "Freunde einladen" share / copy button
+    let inviteFeedbackTimer = null;
+    window.inviteFriends = async function () {
+        const appUrl = window.PartygamesNet?.APP_URL || 'https://t1p.de/partygames';
+        const L = window.collectionL || (de => de);
+        const text = L(
+            'Spiele Schwimmen, Kniffeln oder Poker mit mir auf ' + appUrl,
+            'Play Thirty-One, Yahtzee, or Poker with me at ' + appUrl,
+            'Spöl Swemmen, Kniffeln oder Poker mit mi up ' + appUrl
+        );
+        if (typeof navigator.share === 'function') {
+            try {
+                await navigator.share({ title: 'Partygames', text });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+        const ok = window.PartygamesNet?.copyText ? await window.PartygamesNet.copyText(text) : false;
+        const lbl = document.getElementById('btn-invite-friends-label');
+        if (ok && lbl) {
+            clearTimeout(inviteFeedbackTimer);
+            lbl.textContent = L('Einladung kopiert ✓', 'Invite copied ✓', 'Inladung kopeert ✓');
+            inviteFeedbackTimer = setTimeout(() => {
+                lbl.textContent = L('Freunde einladen', 'Invite friends', 'Frünnen inladen');
+            }, 2200);
+        } else if (!ok) {
+            (window.collectionAlert || window.alert)(text);
+        }
+    };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => { syncVersionLabels(); syncMenuDarkButtons(); }, { once: true });

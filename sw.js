@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.6.1",
+    "changes": {
+      "de": [
+        "Startseite: Neuer Button „Freunde einladen“ mit Teilen-Symbol oben rechts neben „Partygames“ (nutzt das Teilen-Menü oder kopiert den Einladungstext mit https://t1p.de/partygames).",
+        "Online-Lobbys (Schwimmen, Kniffeln & Pokern): Der Teilen-/Kopiertext für den Zugangscode enthält nun ebenfalls direkt den Link https://t1p.de/partygames."
+      ],
+      "en": [
+        "Home screen: Added an “Invite friends” button with share icon next to “Partygames” (uses the native share sheet or copies the invitation text with https://t1p.de/partygames).",
+        "Online lobbies (Thirty-One, Yahtzee & Poker): Copying the access code / lobby invitation now also includes the link https://t1p.de/partygames."
+      ],
+      "pd": [
+        "Startsiet: Neejen Knopp „Frünnen inladen“ mit Delen-Symbol baven rechts blangen „Partygames“ (bruukt dat Delen-Menü oder kopeert den Inladungstext mit https://t1p.de/partygames).",
+        "Online-Lobbys (Swemmen, Kniffeln & Pokern): De Delen-/Kopeertext för den Togangscode hett nu ok direkt den Link https://t1p.de/partygames dorbi."
+      ]
+    }
+  },
+  {
     "version": "7.6.0",
     "changes": {
       "de": [
