@@ -1,6 +1,43 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.10",
+    "changes": {
+      "de": [
+        "Schach lernen – Fortgeschrittenen-Tutorial auf 20 Lektionen verdoppelt: 10 neue taktische & strategische Spielsituationen ergänzt (Bauerngabel, Doppelschach-Matt, Verteidiger ausschalten, Turm auf der 7. Reihe, Arabisches Matt, Treppenmatt, Boden-Matt, Läufergabel, Bauerndurchbruch und Endspiel-Quadratregel)."
+      ],
+      "en": [
+        "Learn Chess — Advanced Tutorial doubled to 20 lessons: Added 10 new tactical & strategic situations (pawn fork, double-check mate, removing the defender, rook on the 7th rank, Arabian mate, ladder mate, Boden’s mate, bishop fork, pawn breakthrough, and endgame rule of the square)."
+      ],
+      "pd": [
+        "Schach lehren – Fortschreden-Tutorial up 20 Lektschoonen verdubbelt: 10 neeje taktische & strategische Spölsituatschoonen ergänzt (Buerngavel, Dubbelschach-Matt, Verdeediger utschalten, Toorn up de 7. Reeg, Arabisches Matt, Treppenmatt, Boden-Matt, Löpergavel, Buerndörchbrook un Endspöl-Quadratregel)."
+      ]
+    }
+  },
+  {
+    "version": "7.7.9",
+    "changes": {
+      "de": [
+        "Schach lernen – Neues Untermenü mit drei Lernmodi:",
+        "• Einsteiger-Tutorial: Die 10 Grundlagen-Übungen mit Zielstern und Fortschrittsanzeige.",
+        "• Fortgeschrittenen-Tutorial (neu): 10 realistische Spielsituationen & Taktiken (Springergabel, Fesselung, Spieß, Abzugsschach, En passant, Doppelangriff, Ersticktes Matt, Dame+Läufer-Matt, Umwandlungstaktik, Endspiel-Opposition) mit Einordnung, ohne Zielstern und mit Tipp-Funktion.",
+        "• Übungspartie mit Coach (neu): Komplette Partie gegen die 10-Stufen-KI mit „Tipp vorab“ (markiert den empfohlenen Zug) und automatischer Zugbewertung nach jedem eigenen Zug inkl. Hinweis auf bessere Alternativen."
+      ],
+      "en": [
+        "Learn Chess — New submenu with three learning modes:",
+        "• Beginner Tutorial: The 10 foundational exercises with target star and progress tracker.",
+        "• Advanced Tutorial (new): 10 realistic tactical & endgame situations (knight fork, pin, skewer, discovered check, en passant, queen fork, smothered mate, battery mate, tactical promotion, endgame opposition) with context, no target star, and optional hints.",
+        "• Coached Practice Match (new): Full game against the 10-level AI with pre-move hints and automatic post-move evaluation highlighting stronger alternatives."
+      ],
+      "pd": [
+        "Schach lehren – Neejet Ünnermenü mit dree Lehrmodi:",
+        "• Instieger-Tutorial: De 10 Grundlagen-Öven mit Teelstern un Fortschrittsanwiesung.",
+        "• Fortschreden-Tutorial (nieg): 10 realistische Spölsituatschoonen & Taktiken (Springergavel, Fesseln, Speet, Aftoogschach, En passant, Dubbelangreep, Ersticktet Matt, Dame+Löper-Matt, Ümwanneln-Taktik, Endspöl-Oppositschoon) mit Inordnung, ohn Teelstern un mit Tipp-Funktschoon.",
+        "• Övenspartie mit Coach (nieg): Komplette Partie gegen de 10-Stufen-KI mit „Tipp vöraf“ un automatische Toogbewerten na jeden egen Toog inkl. Henwies up betere Alternativen."
+      ]
+    }
+  },
+  {
     "version": "7.7.8",
     "changes": {
       "de": [

@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.7.8" name="application-version"/>
-<meta name="application-build" content="7.7.8-chess-tutorial"/>
+<meta content="7.7.10" name="application-version"/>
+<meta name="application-build" content="7.7.10-chess-adv-20"/>
 <meta name="description" content="Neun Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern und Schach. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.7.8 · Neun Partyspiele</title>
+<title>Partygames 7.7.10 · Neun Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1660,7 +1660,30 @@ html[data-theme="dark"] #ch-app .ch-tut-dot.cur{background:#302916 !important;bo
 html[data-theme="dark"] #ch-app .ch-tut-dot.done{background:#173524 !important;border-color:#4ade80 !important;color:#dcfce7 !important}
 html[data-theme="dark"] #ch-app .ch-tut-card{background:#1d1d1d !important;border-color:#555 !important}
 html[data-theme="dark"] #ch-app .ch-tut-card.ok{border-color:#4ade80 !important;background:#132a1d !important}
-html[data-theme="dark"] #ch-app .ch-tut-card.err{border-color:#f87171 !important;background:#361616 !important}</style>
+html[data-theme="dark"] #ch-app .ch-tut-card.err{border-color:#f87171 !important;background:#361616 !important}
+#ch-app .ch-learn-list{display:grid;gap:10px;margin-top:10px}
+#ch-app .ch-learn-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid #438261;background:#08331e;color:#ecfdf5}
+#ch-app .ch-learn-btn.ch-learn-primary{background:#fbbf24 !important;border-color:#fde68a !important;color:#10251b !important}
+#ch-app .ch-learn-btn.ch-learn-primary .ch-learn-sub{color:#293c2f !important}
+#ch-app .ch-learn-btn.ch-learn-primary .ch-tut-prog{background:#10251b !important;color:#fde68a !important;border-color:#10251b !important}
+#ch-app .ch-learn-title{font-weight:900;font-size:15.5px;line-height:1.25}
+#ch-app .ch-learn-sub{font-size:12.5px;font-weight:600;color:#bee4cc;margin-top:2px;line-height:1.3}
+#ch-app .ch-coach-box{padding:10px 12px;border-radius:14px;background:#08331e;border:1.5px solid #5c9c79;margin:6px 0}
+#ch-app .ch-coach-box.good{border-color:#4ade80;background:#0c4024}
+#ch-app .ch-coach-box.inacc{border-color:#fbbf24;background:#3a3010}
+#ch-app .ch-coach-box.mistake{border-color:#fb923c;background:#442310}
+#ch-app .ch-coach-box.blunder{border-color:#f87171;background:#4a1616}
+#ch-app .ch-coach-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ch-app .ch-coach-title{font-weight:900;font-size:13.5px;color:#fde68a}
+#ch-app .ch-coach-text{font-size:13px;margin:4px 0 0;line-height:1.35}
+html[data-theme="dark"] #ch-app .ch-learn-btn{background:#222 !important;border-color:#555 !important;color:#fff !important}
+html[data-theme="dark"] #ch-app .ch-learn-btn.ch-learn-primary{background:#fbbf24 !important;border-color:#fde68a !important;color:#10251b !important}
+html[data-theme="dark"] #ch-app .ch-learn-sub{color:#c9c9c9 !important}
+html[data-theme="dark"] #ch-app .ch-coach-box{background:#1b1b1b !important;border-color:#666 !important;color:#fff !important}
+html[data-theme="dark"] #ch-app .ch-coach-box.good{border-color:#4ade80 !important;background:#132a1d !important}
+html[data-theme="dark"] #ch-app .ch-coach-box.inacc{border-color:#fbbf24 !important;background:#2e2612 !important}
+html[data-theme="dark"] #ch-app .ch-coach-box.mistake{border-color:#fb923c !important;background:#331e12 !important}
+html[data-theme="dark"] #ch-app .ch-coach-box.blunder{border-color:#f87171 !important;background:#381616 !important}</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -1786,9 +1809,9 @@ html[data-theme="dark"] #ch-app .ch-tut-card.err{border-color:#f87171 !important
 <div aria-labelledby="tab-schwimmen" class="collection-panel" hidden="" id="panel-schwimmen" inert="" role="tabpanel"><h2>Schwimmen</h2><p class="collection-description">2–6 Spieler · ein/eigene Geräte · Kartenspiel (31)</p><button class="pg-menu-action pg-action-primary" id="btn-schwimmen-local" onclick="showScreen('screen-setup-local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2.5" width="13" x="5.5" y="3"></rect><path d="M12 8.5c-1.4-1.4-3.5-.4-3.5 1.4 0 1.8 3.5 4.1 3.5 4.1s3.5-2.3 3.5-4.1c0-1.8-2.1-2.8-3.5-1.4Z" fill="currentColor" stroke="none"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schwimmen-online" onclick="showScreen('screen-setup-internet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button aria-controls="modal-game-rules" aria-haspopup="dialog" class="rules-menu-button" id="btn-game-rules" onclick="openGameRules()" type="button">Spielregeln</button><button aria-controls="modal-changelog" aria-haspopup="dialog" class="rules-menu-button" id="btn-changelog" onclick="openChangelog('schwimmen')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
-<div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen (Tutorial)</div><div>10 interaktive Übungen für Einsteiger</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
+<div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.8 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.10 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -12290,13 +12313,20 @@ function buildSAN(st, mv, nextSt, nextMoves) {
 // ============================================================================
 // State & Persistence
 // ============================================================================
-let chMode = 'online'; // 'online' | 'local' | 'tutorial'
+let chMode = 'online'; // 'online' | 'local' | 'learn-menu' | 'tutorial' | 'practice'
+let tutTrack = 'beginner'; // 'beginner' | 'advanced'
 let tutIdx = 0;
 let tutSolved = false;
 let tutShowHint = false;
 let tutFeedback = '';
 let tutFeedbackType = ''; // '' | 'ok' | 'err'
-let tutDone = window.PartygamesChessTutorial ? window.PartygamesChessTutorial.loadDone() : [];
+let tutDoneBeg = window.PartygamesChessTutorial ? window.PartygamesChessTutorial.loadDone('beginner') : [];
+let tutDoneAdv = window.PartygamesChessTutorial ? window.PartygamesChessTutorial.loadDone('advanced') : [];
+let practiceColor = 'w'; // 'w' | 'b'
+let practiceAiLevel = 4; // 1..10
+let coachHintMove = null; // { fr, fc, tr, tc, san, tags }
+let coachFeedback = null; // { cls, title, text }
+let coachBusy = false;
 let localNames = { w: 'Weiß', b: 'Schwarz' };
 let localLayout = 'classic'; // 'classic' | 'tabletop' | 'autoflip'
 let localOpponent = 'human'; // 'human' | 'ai-b' | 'ai-w'
@@ -12324,12 +12354,23 @@ function chCelebrateWin() {
 function chStopCelebration() {
  if (window.PartygamesCelebration) window.PartygamesCelebration.stop();
 }
-function chLoadTutorialLesson(idx) {
+function chGetTrackLessons(track = tutTrack) {
  const api = window.PartygamesChessTutorial;
- if (!api || !api.LESSONS.length) return;
+ if (!api) return [];
+ return track === 'advanced' ? (api.ADVANCED_LESSONS || []) : (api.BEGINNER_LESSONS || api.LESSONS || []);
+}
+function chGetTrackDone(track = tutTrack) {
+ return track === 'advanced' ? tutDoneAdv : tutDoneBeg;
+}
+function chLoadTutorialLesson(idx, track = tutTrack) {
+ const api = window.PartygamesChessTutorial;
+ tutTrack = track === 'advanced' ? 'advanced' : 'beginner';
+ const lessons = chGetTrackLessons(tutTrack);
+ if (!api || !lessons.length) return;
  chStopCelebration();
- tutIdx = Math.max(0, Math.min(api.LESSONS.length - 1, idx));
- const les = api.LESSONS[tutIdx];
+ chMode = 'tutorial';
+ tutIdx = Math.max(0, Math.min(lessons.length - 1, idx));
+ const les = lessons[tutIdx];
  tutSolved = false;
  tutShowHint = false;
  tutFeedback = '';
@@ -12342,7 +12383,8 @@ function chLoadTutorialLesson(idx) {
 }
 function chHandleTutorialMove(mv) {
  const api = window.PartygamesChessTutorial;
- const les = api?.LESSONS?.[tutIdx];
+ const lessons = chGetTrackLessons(tutTrack);
+ const les = lessons[tutIdx];
  if (!g || !les || tutSolved) return;
  const legal = legalMovesForSquare(g, mv.fr, mv.fc).find(m => m.tr === mv.tr && m.tc === mv.tc && (m.promo || '') === (mv.promo || ''));
  if (!legal) return;
@@ -12364,12 +12406,13 @@ function chHandleTutorialMove(mv) {
   tutSolved = true;
   tutFeedbackType = 'ok';
   tutFeedback = L(les.success.de, les.success.en, les.success.pd);
-  if (!tutDone.includes(les.id)) {
-   tutDone.push(les.id);
-   api.saveDone(tutDone);
+  const doneArr = chGetTrackDone(tutTrack);
+  if (!doneArr.includes(les.id)) {
+   doneArr.push(les.id);
+   api.saveDone(doneArr, tutTrack);
   }
   buzz([30, 40, 60]);
-  if (tutIdx === api.LESSONS.length - 1) chCelebrateWin();
+  if (tutIdx === lessons.length - 1) chCelebrateWin();
   chRender();
  } else {
   selectedSq = null; legalTargets = []; pendingPromo = null;
@@ -12378,6 +12421,106 @@ function chHandleTutorialMove(mv) {
   buzz(15);
   chRender();
  }
+}
+function chFormatTagReason(tags) {
+ if (!Array.isArray(tags) || !tags.length) return '';
+ if (tags.includes('mate')) return L('setzt Schachmatt!', 'delivers checkmate!', 'sett Schachmatt!');
+ if (tags.includes('promo')) return L('Bauernumwandlung', 'pawn promotion', 'Buernümwanneln');
+ if (tags.includes('check') && tags.includes('capture')) return L('Schach & Figur gewinnen', 'check & capture', 'Schach & Figur winnen');
+ if (tags.includes('check')) return L('gibt Schach', 'gives check', 'gifft Schach');
+ if (tags.includes('capture')) return L('schlägt Material', 'captures material', 'sleiht Material');
+ if (tags.includes('castle')) return L('bringt den König in Sicherheit', 'castles king to safety', 'bringt den König in Sekerheit');
+ if (tags.includes('develop')) return L('entwickelt eine Figur', 'develops a piece', 'entwickelt eene Figur');
+ if (tags.includes('center')) return L('stärkt das Zentrum', 'strengthens the center', 'stärkt dat Zentrum');
+ return L('verbessert deine Stellung', 'improves your position', 'verbetert diene Stellung');
+}
+function chSanForFenMove(fen, mvObj) {
+ try {
+  const st = fromFEN(fen);
+  const leg = legalMovesForSquare(st, mvObj.fr, mvObj.fc).find(m => m.tr === mvObj.tr && m.tc === mvObj.tc && (m.promo || '') === (mvObj.promo || ''));
+  if (!leg) return sqName(mvObj.fr, mvObj.fc) + '→' + sqName(mvObj.tr, mvObj.tc);
+  const next = applyRawMove(st, leg);
+  return buildSAN(st, leg, next, allLegalMoves(next));
+ } catch (_) {
+  return sqName(mvObj.fr, mvObj.fc) + '→' + sqName(mvObj.tr, mvObj.tc);
+ }
+}
+function chRequestPracticeHint() {
+ if (!g || g.mode !== 'practice' || g.status !== 'playing' || chIsAiTurn() || coachBusy) return;
+ if (!window.PartygamesChessAI?.analyzeAsync) return;
+ coachBusy = true;
+ coachHintMove = null;
+ chRender();
+ const fenSnap = toFEN(g);
+ const expectedTurn = g.turnId;
+ window.PartygamesChessAI.analyzeAsync(fenSnap, null, res => {
+  coachBusy = false;
+  if (!g || g.mode !== 'practice' || g.turnId !== expectedTurn || !res?.best) { chRender(); return; }
+  const b = res.best;
+  const san = chSanForFenMove(fenSnap, b);
+  const reason = chFormatTagReason(b.tags);
+  coachHintMove = { fr: b.fr, fc: b.fc, tr: b.tr, tc: b.tc, san, reason };
+  coachFeedback = {
+   cls: 'good',
+   title: '💡 ' + L('Tipp vorab: ', 'Pre-move hint: ', 'Tipp vöraf: ') + san,
+   text: sqName(b.fr, b.fc) + ' → ' + sqName(b.tr, b.tc) + (reason ? ' · ' + reason : '')
+  };
+  chRender();
+ });
+}
+function chEvaluatePracticeMove(fenBefore, uciPlayed, sanPlayed) {
+ if (!window.PartygamesChessAI?.analyzeAsync) return;
+ coachBusy = true;
+ coachFeedback = {
+  cls: '',
+  title: '🔍 ' + L('Coach prüft deinen Zug ', 'Coach analyzing your move ', 'Coach pröövt dienen Toog ') + sanPlayed + ' …',
+  text: ''
+ };
+ chRender();
+ window.PartygamesChessAI.analyzeAsync(fenBefore, uciPlayed, res => {
+  coachBusy = false;
+  if (!g || g.mode !== 'practice' || !res?.best) { chRender(); return; }
+  const best = res.best;
+  const bestSan = chSanForFenMove(fenBefore, best);
+  const bestReason = chFormatTagReason(best.tags);
+  const pl = res.played;
+  const loss = pl ? pl.cpLoss : 0;
+  const isBest = !pl || pl.rank === 1 || best.uci === uciPlayed || loss <= 15;
+  const pawns = (loss / 100).toFixed(1).replace('.', window.gameLanguage === 'en' ? '.' : ',');
+
+  if (isBest) {
+   coachFeedback = {
+    cls: 'good',
+    title: '🌟 ' + L('Starker Zug! (', 'Strong move! (', 'Starken Toog! (') + sanPlayed + ')',
+    text: L('Das war der beste Zug in dieser Stellung.', 'That was the best move in this position.', 'Dat weer de beste Toog in disse Stellung.')
+   };
+  } else if (loss <= 45) {
+   coachFeedback = {
+    cls: 'good',
+    title: '✅ ' + L('Guter Zug (', 'Good move (', 'Gooden Toog (') + sanPlayed + ')',
+    text: L('Knappe Alternative war ', 'Close alternative was ', 'Knappe Alternative weer ') + bestSan + (bestReason ? ' (' + bestReason + ').' : '.')
+   };
+  } else if (loss <= 115) {
+   coachFeedback = {
+    cls: 'inacc',
+    title: '🟡 ' + L('Ungenauigkeit (', 'Inaccuracy (', 'Ungenauigkeit (') + sanPlayed + ')',
+    text: L('Besser war ', 'Better was ', 'Beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + (bestReason ? ', ' + bestReason : '') + ').'
+   };
+  } else if (loss <= 260) {
+   coachFeedback = {
+    cls: 'mistake',
+    title: '🟠 ' + L('Fehler (', 'Mistake (', 'Fehler (') + sanPlayed + ')',
+    text: L('Besser war ', 'Better was ', 'Beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + ') · ' + L('ca. ', 'approx. ', 'ca. ') + pawns + ' ' + L('Bauerneinheiten verschenkt.', 'pawns lost.', 'Buern-Eenheiten verschenkt.')
+   };
+  } else {
+   coachFeedback = {
+    cls: 'blunder',
+    title: '🔴 ' + L('Grober Patzer! (', 'Blunder! (', 'Groven Patzer! (') + sanPlayed + ')',
+    text: L('Deutlich besser war ', 'Much better was ', 'Düütlich beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + (bestReason ? ', ' + bestReason : '') + '). ' + L('Mit „Zurück“ kannst du es direkt neu versuchen.', 'Use “Undo” to try again right away.', 'Mit „Trügg“ kannst du dat direkt nochmaal versöken.')
+   };
+  }
+  chRender();
+ });
 }
 const CH_AI_LEVELS_META = [
  null,
@@ -12412,7 +12555,7 @@ function chAiLevelFullText(lvl) {
  return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + title + ' (' + elo + ')';
 }
 function chIsAiTurn() {
- return !!(g && g.mode === 'local' && g.status === 'playing' && g.aiColor && g.turn === g.aiColor);
+ return !!(g && (g.mode === 'local' || g.mode === 'practice') && g.status === 'playing' && g.aiColor && g.turn === g.aiColor);
 }
 function chScheduleAiMove() {
  chClearAiTimer();
@@ -12468,8 +12611,8 @@ function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null
   drawOffer: drawOffer || null,
   posCounts,
   turnId,
-  aiColor: mode === 'local' ? aiColor : null,
-  aiLevel: mode === 'local' ? chNormalizeAiLevel(aiLevel) : 5,
+  aiColor: (mode === 'local' || mode === 'practice') ? aiColor : null,
+  aiLevel: (mode === 'local' || mode === 'practice') ? chNormalizeAiLevel(aiLevel) : 5,
   history: []
  };
 }
@@ -12498,7 +12641,7 @@ function executeMove(mv, skipBroadcast = false) {
  const legal = legalMovesForSquare(g, mv.fr, mv.fc).find(m => m.tr === mv.tr && m.tc === mv.tc && (m.promo || '') === (mv.promo || ''));
  if (!legal) return false;
 
- if (g.mode === 'local') {
+ if (g.mode === 'local' || g.mode === 'practice') {
   g.history.push({ fen: toFEN(g), moves: g.moves.slice(), lastMove: g.lastMove, status: g.status, winner: g.winner, posCounts: { ...g.posCounts } });
   if (g.history.length > 150) g.history.shift();
  }
@@ -12534,7 +12677,8 @@ function executeMove(mv, skipBroadcast = false) {
 }
 
 function undoLocalMove() {
- if (!g || g.mode !== 'local' || !g.history.length) return;
+ if (!g || (g.mode !== 'local' && g.mode !== 'practice') || !g.history.length) return;
+ coachHintMove = null; coachFeedback = null; coachBusy = false;
  chClearAiTimer();
  chStopCelebration();
  let steps = 1;
@@ -13245,6 +13389,17 @@ function handleSquareClick(r, c) {
 
 function submitMove(mv) {
  if (g.mode === 'tutorial') { chHandleTutorialMove(mv); return; }
+ if (g.mode === 'practice') {
+  const fenBefore = toFEN(g);
+  const leg = legalMovesForSquare(g, mv.fr, mv.fc).find(m => m.tr === mv.tr && m.tc === mv.tc && (m.promo || '') === (mv.promo || ''));
+  if (!leg) return;
+  const uciPlayed = sqName(leg.fr, leg.fc) + sqName(leg.tr, leg.tc) + (leg.promo ? leg.promo.toLowerCase() : '');
+  const nextPreview = applyRawMove(g, leg);
+  const sanPlayed = buildSAN(g, leg, nextPreview, allLegalMoves(nextPreview));
+  coachHintMove = null;
+  if (executeMove(mv)) chEvaluatePracticeMove(fenBefore, uciPlayed, sanPlayed);
+  return;
+ }
  if (g.mode === 'online' && !chOnline.isHost) {
   selectedSq = null; legalTargets = []; pendingPromo = null;
   chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, promo: mv.promo || '' });
@@ -13462,6 +13617,10 @@ function renderGameBoard() {
    if (isLastTo) cls.push('last-to');
    if (isSel) cls.push('selected');
    if (isCheckSq) cls.push('in-check');
+   if (g.mode === 'practice' && coachHintMove) {
+    if (coachHintMove.fr === r && coachHintMove.fc === c) cls.push('tut-hint-from');
+    if (coachHintMove.tr === r && coachHintMove.tc === c) cls.push('tut-hint-to');
+   }
    const rotPiece = isTabletop && piece && piece[0] === 'b';
    sqHtml += `<button type="button" class="${cls.join(' ')}" data-ch="sq" data-r="${r}" data-c="${c}" aria-label="${sqName(r, c)}">`
     + (vc === 0 ? `<span class="ch-coord ch-coord-rank">${8 - r}</span>` : '')
@@ -13494,11 +13653,22 @@ function renderGameBoard() {
  const canResign = g.status === 'playing';
  const canCsvImport = !isOnline || (chOnline?.isHost);
 
+ const isPractice = g.mode === 'practice';
+ const canHintNow = isPractice && g.status === 'playing' && !chIsAiTurn() && !coachBusy;
+ const coachHtml = isPractice
+  ? `<div class="ch-coach-box${coachFeedback?.cls ? ' ' + coachFeedback.cls : ''}">`
+    + `<div class="ch-coach-head"><span class="ch-coach-title">${esc(coachFeedback?.title || L('🎓 Schach-Coach bereit', '🎓 Chess Coach ready', '🎓 Schach-Coach klaar'))}</span>`
+    + `<button type="button" class="ch-primary" data-ch="practice-hint" style="min-height:32px;padding:4px 10px;font-size:12px"${canHintNow ? '' : ' disabled'}>💡 ${esc(L('Tipp vorab', 'Pre-move hint', 'Tipp vöraf'))}</button></div>`
+    + `<p class="ch-coach-text">${esc(coachFeedback?.text || L('Ziehe selbst oder hol dir vorab einen Tipp. Nach jedem eigenen Zug bewertet der Coach deinen Zug.', 'Make a move or ask for a hint first. After every move, the coach rates your play.', 'Teeh sülvst oder haal di vöraf eenen Tipp. Na jeden egen Toog bewertet de Coach dienen Toog.'))}</p></div>`
+  : '';
+
  return statusBannerHTML()
+  + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
   + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
   + renderPlayerBar(botColor, false)
   + `<div class="ch-actions-row">`
+  + (isPractice ? `<button type="button" data-ch="learn-back">← ${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</button>` : '')
   + (!isOnline ? `<button type="button" data-ch="undo"${g.history.length ? '' : ' disabled'}>↩️ ${esc(L('Zurück', 'Undo', 'Trügg'))}</button>` : '')
   + (g.status === 'playing'
    ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
@@ -13515,17 +13685,61 @@ function renderGameBoard() {
   + `<input type="file" id="ch-csv-file" accept=".csv,text/csv" hidden/>`;
 }
 
+function renderLearnMenu() {
+ const begLessons = chGetTrackLessons('beginner');
+ const advLessons = chGetTrackLessons('advanced');
+ const begDone = begLessons.filter(l => tutDoneBeg.includes(l.id)).length;
+ const advDone = advLessons.filter(l => tutDoneAdv.includes(l.id)).length;
+
+ return `<div class="ch-box"><h2>${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</h2>`
+  + `<p class="ch-note">${esc(L('Wähle deinen Lernmodus – von den Grundregeln bis zur begleiteten Übungspartie mit Coach.', 'Choose your learning mode — from core rules to a coached practice game.', 'Wähl dienen Lehrmodus – vun de Grundregeln bet to de begleite Övenspartie mit Coach.'))}</p>`
+  + `<div class="ch-learn-list">`
+  + `<button type="button" class="ch-learn-btn ch-learn-primary" data-ch="learn-open-beg">`
+  + `<div><div class="ch-learn-title">🎓 ${esc(L('Einsteiger-Tutorial', 'Beginner Tutorial', 'Instieger-Tutorial'))}</div>`
+  + `<div class="ch-learn-sub">${esc(L('10 Grundlagen-Übungen · Figuren, Rochade & Matt (mit Zielstern)', '10 foundational exercises · Pieces, castling & mate (with target star)', '10 Grundlagen-Öven · Figuren, Rochade & Matt (mit Teelstern)'))}</div></div>`
+  + `<span class="ch-tut-prog">${begDone} / ${begLessons.length}</span></button>`
+  + `<button type="button" class="ch-learn-btn" data-ch="learn-open-adv">`
+  + `<div><div class="ch-learn-title">🧠 ${esc(L('Fortgeschrittenen-Tutorial', 'Advanced Tutorial', 'Fortschreden-Tutorial'))}</div>`
+  + `<div class="ch-learn-sub">${esc(L('20 Spielsituationen & Taktiken · ohne Zielstern, mit Tipps', '20 game situations & tactics · no target star, with hints', '20 Spölsituatschoonen & Taktiken · ohn Teelstern, mit Tipps'))}</div></div>`
+  + `<span class="ch-tut-prog">${advDone} / ${advLessons.length}</span></button>`
+  + `<button type="button" class="ch-learn-btn" data-ch="learn-open-practice">`
+  + `<div><div class="ch-learn-title">♟️ ${esc(L('Übungspartie (mit Coach)', 'Practice Match (with Coach)', 'Övenspartie (mit Coach)'))}</div>`
+  + `<div class="ch-learn-sub">${esc(L('Komplette Partie gegen KI · Vorab-Tipp & Zugbewertung nach jedem Zug', 'Full game vs. AI · pre-move hints & feedback after every move', 'Komplette Partie gegen KI · Tipp vöraf & Toogbewerten na jeden Toog'))}</div></div>`
+  + `<span class="ch-tut-prog">Coach</span></button>`
+  + `</div></div>`;
+}
+
+function renderPracticeSetup() {
+ return `<div class="ch-box"><h2>♟️ ${esc(L('Übungspartie mit Coach', 'Coached Practice Match', 'Övenspartie mit Coach'))}</h2>`
+  + `<p class="ch-note">${esc(L('Spiele eine komplette Partie gegen die KI. Vor jedem eigenen Zug kannst du dir einen Tipp holen, und nach jedem Zug bewertet der Coach, ob dein Zug stark war oder ob es bessere Alternativen gab.', 'Play a full game against the AI. Request a hint before any move, and after each move the coach rates your play and shows better alternatives.', 'Spöl eene komplette Partie gegen de KI. Vör jeden egen Toog kannst du di eenen Tipp halen, un na jeden Toog bewertet de Coach dienen Toog un wiest betere Alternativen.'))}</p>`
+  + `<label for="ch-practice-color">${esc(L('Deine Farbe', 'Your color', 'Diene Farv'))}</label>`
+  + `<select id="ch-practice-color">`
+  + `<option value="w"${practiceColor==='w'?' selected':''}>${esc(L('Weiß (du ziehst zuerst)', 'White (you move first)', 'Witt (du tühst toeerst)'))}</option>`
+  + `<option value="b"${practiceColor==='b'?' selected':''}>${esc(L('Schwarz (KI zieht zuerst)', 'Black (AI moves first)', 'Swatt (KI tüht toeerst)'))}</option>`
+  + `</select>`
+  + `<div class="ch-ai-slider-box">`
+  + `<div class="ch-ai-slider-head"><label for="ch-practice-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
+  + `<span id="ch-practice-level-readout" class="ch-ai-slider-val">${esc(chAiLevelFullText(practiceAiLevel))}</span></div>`
+  + `<input type="range" id="ch-practice-ai-level" min="1" max="10" step="1" value="${practiceAiLevel}"/>`
+  + `<div class="ch-ai-slider-scale"><span>1 · ~450</span><span>5 · ~1.050</span><span>10 · ~1.750+</span></div>`
+  + `</div>`
+  + `<div style="display:grid;gap:8px;margin-top:12px">`
+  + `<button type="button" class="ch-primary" data-ch="practice-start">${esc(L('Übungspartie starten', 'Start practice match', 'Övenspartie starten'))}</button>`
+  + `<button type="button" data-ch="learn-back">← ${esc(L('Zurück zu Schach lernen', 'Back to Learn Chess', 'Trügg to Schach lehren'))}</button>`
+  + `</div></div>`;
+}
+
 function renderTutorial() {
- const api = window.PartygamesChessTutorial;
- if (!api || !api.LESSONS.length || !g) return `<div class="ch-box"><p>${esc(L('Tutorial nicht verfügbar.', 'Tutorial unavailable.', 'Tutorial nich verföögbor.'))}</p></div>`;
- const lessons = api.LESSONS;
+ const lessons = chGetTrackLessons(tutTrack);
+ const doneArr = chGetTrackDone(tutTrack);
+ if (!lessons.length || !g) return `<div class="ch-box"><p>${esc(L('Tutorial nicht verfügbar.', 'Tutorial unavailable.', 'Tutorial nich verföögbor.'))}</p></div>`;
  const les = lessons[tutIdx];
- const doneCount = lessons.filter(l => tutDone.includes(l.id)).length;
+ const doneCount = lessons.filter(l => doneArr.includes(l.id)).length;
  const targetMap = new Map();
  for (const m of legalTargets) targetMap.set(`${m.tr},${m.tc}`, m);
  const hintFrom = tutShowHint ? parseSq(les.highlightFrom) : null;
  const hintTo = tutShowHint ? parseSq(les.highlightTo) : null;
- const starSq = !tutSolved ? parseSq(les.highlightTo) : null;
+ const starSq = (!tutSolved && les.showStar !== false) ? parseSq(les.highlightTo) : null;
 
  let sqHtml = '';
  for (let r = 0; r < 8; r++) {
@@ -13563,7 +13777,7 @@ function renderTutorial() {
  }
 
  const dotsHtml = lessons.map((l, i) => {
-  const isDone = tutDone.includes(l.id);
+  const isDone = doneArr.includes(l.id);
   const isCur = i === tutIdx;
   return `<button type="button" class="ch-tut-dot${isCur ? ' cur' : ''}${isDone ? ' done' : ''}" data-ch="tut-jump" data-idx="${i}">${i + 1}${isDone ? '✓' : ''}</button>`;
  }).join('');
@@ -13581,6 +13795,7 @@ function renderTutorial() {
   + `</div>`
   + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
   + `<div class="ch-actions-row">`
+  + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
   + `<button type="button" data-ch="tut-prev"${tutIdx > 0 ? '' : ' disabled'}>◀ ${esc(L('Zurück', 'Prev', 'Trügg'))}</button>`
   + (!tutSolved ? `<button type="button" data-ch="tut-hint">💡 ${esc(L('Tipp', 'Hint', 'Tipp'))}</button>` : '')
   + `<button type="button" data-ch="tut-reset">↺ ${esc(L('Neu', 'Reset', 'Nieg'))}</button>`
@@ -13591,13 +13806,17 @@ function renderTutorial() {
 }
 
 function chRender() {
- document.getElementById('ch-title').textContent = chMode === 'tutorial'
+ document.getElementById('ch-title').textContent = (chMode === 'learn-menu' || chMode === 'tutorial' || chMode === 'practice')
   ? L('Schach lernen', 'Learn Chess', 'Schach lehren')
   : L('Schach', 'Chess', 'Schach');
  document.getElementById('ch-rules-button').textContent = L('Spielregeln', 'Rules', 'Spölregeln');
  document.getElementById('ch-exit').textContent = L('Zum Menü', 'Main menu', 'To’n Menü');
- if (chMode === 'tutorial') {
+ if (chMode === 'learn-menu') {
+  out.innerHTML = renderLearnMenu();
+ } else if (chMode === 'tutorial') {
   out.innerHTML = renderTutorial();
+ } else if (chMode === 'practice' && !g) {
+  out.innerHTML = renderPracticeSetup();
  } else if (g) {
   out.innerHTML = renderGameBoard();
  } else if (chMode === 'online') {
@@ -13626,10 +13845,42 @@ out.addEventListener('click', e => {
  if (!btn) return;
  const act = btn.dataset.ch;
  if (act === 'sq') { handleSquareClick(Number(btn.dataset.r), Number(btn.dataset.c)); return; }
- if (act === 'tut-jump') { chLoadTutorialLesson(Number(btn.dataset.idx)); return; }
- if (act === 'tut-prev') { chLoadTutorialLesson(tutIdx - 1); return; }
- if (act === 'tut-next') { chLoadTutorialLesson(tutIdx + 1); return; }
- if (act === 'tut-reset') { chLoadTutorialLesson(tutIdx); return; }
+ if (act === 'learn-back') {
+  chClearAiTimer(); chStopCelebration();
+  g = null; coachHintMove = null; coachFeedback = null; coachBusy = false;
+  chMode = 'learn-menu'; chRender(); return;
+ }
+ if (act === 'learn-open-beg') {
+  const ls = chGetTrackLessons('beginner');
+  const firstOpen = ls.findIndex(l => !tutDoneBeg.includes(l.id));
+  chLoadTutorialLesson(firstOpen >= 0 ? firstOpen : 0, 'beginner'); return;
+ }
+ if (act === 'learn-open-adv') {
+  const ls = chGetTrackLessons('advanced');
+  const firstOpen = ls.findIndex(l => !tutDoneAdv.includes(l.id));
+  chLoadTutorialLesson(firstOpen >= 0 ? firstOpen : 0, 'advanced'); return;
+ }
+ if (act === 'learn-open-practice') {
+  chClearAiTimer(); chStopCelebration();
+  g = null; coachHintMove = null; coachFeedback = null; coachBusy = false;
+  chMode = 'practice'; chRender(); return;
+ }
+ if (act === 'practice-start') {
+  chClearAiTimer(); chStopCelebration();
+  coachHintMove = null; coachFeedback = null; coachBusy = false;
+  const aiCol = practiceColor === 'w' ? 'b' : 'w';
+  const aiLabel = 'KI (' + chAiLevelLabel(practiceAiLevel) + ')';
+  const pNames = practiceColor === 'w' ? { w: L('Du', 'You', 'Du'), b: aiLabel } : { w: aiLabel, b: L('Du', 'You', 'Du') };
+  g = makeNewGame({ mode: 'practice', names: pNames, aiColor: aiCol, aiLevel: practiceAiLevel });
+  chRender();
+  if (chIsAiTurn()) chScheduleAiMove();
+  return;
+ }
+ if (act === 'practice-hint') { chRequestPracticeHint(); return; }
+ if (act === 'tut-jump') { chLoadTutorialLesson(Number(btn.dataset.idx), tutTrack); return; }
+ if (act === 'tut-prev') { chLoadTutorialLesson(tutIdx - 1, tutTrack); return; }
+ if (act === 'tut-next') { chLoadTutorialLesson(tutIdx + 1, tutTrack); return; }
+ if (act === 'tut-reset') { chLoadTutorialLesson(tutIdx, tutTrack); return; }
  if (act === 'tut-hint') { tutShowHint = true; chRender(); return; }
  if (act === 'promo' && pendingPromo) {
   submitMove({ fr: pendingPromo.fr, fc: pendingPromo.fc, tr: pendingPromo.tr, tc: pendingPromo.tc, promo: btn.dataset.p });
@@ -13690,8 +13941,10 @@ out.addEventListener('click', e => {
   } else {
    chClearAiTimer();
    chStopCelebration();
+   coachHintMove = null; coachFeedback = null; coachBusy = false;
    const nextAiCol = g.aiColor ? (g.aiColor === 'w' ? 'b' : 'w') : null;
-   g = makeNewGame({ mode: 'local', names: { w: g.names.b, b: g.names.w }, aiColor: nextAiCol, aiLevel: g.aiLevel || localAiLevel });
+   const keepMode = g.mode === 'practice' ? 'practice' : 'local';
+   g = makeNewGame({ mode: keepMode, names: { w: g.names.b, b: g.names.w }, aiColor: nextAiCol, aiLevel: g.aiLevel || localAiLevel });
    chRender();
    if (chIsAiTurn()) chScheduleAiMove();
   }
@@ -13733,6 +13986,14 @@ out.addEventListener('focusin', e => {
 out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'ch-local-opponent') { localOpponent = t.value; saveCfg(); chRender(); return; }
+ if (t.id === 'ch-practice-color') { practiceColor = t.value === 'b' ? 'b' : 'w'; return; }
+ if (t.id === 'ch-practice-ai-level') { practiceAiLevel = chNormalizeAiLevel(t.value); return; }
+ if (t.id === 'ch-practice-ai-level') {
+  practiceAiLevel = chNormalizeAiLevel(t.value);
+  const ro = document.getElementById('ch-practice-level-readout');
+  if (ro) ro.textContent = chAiLevelFullText(practiceAiLevel);
+  return;
+ }
  if (t.id === 'ch-local-ai-level') { localAiLevel = chNormalizeAiLevel(t.value); saveCfg(); return; }
  if (t.id === 'ch-local-layout') { localLayout = t.value; saveCfg(); return; }
  if (t.id === 'ch-host-color') { hostColorPref = t.value; saveCfg(); return; }
@@ -13785,19 +14046,14 @@ function chLeave(mode = 'hide') {
 window.openSchach = (mode = 'online') => {
  chClearAiTimer();
  chStopCelebration();
- chMode = mode === 'local' ? 'local' : (mode === 'tutorial' ? 'tutorial' : 'online');
+ chMode = mode === 'local' ? 'local' : (mode === 'tutorial' ? 'learn-menu' : 'online');
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
+ coachHintMove = null; coachFeedback = null; coachBusy = false;
  if (chMode === 'online') chResetOnline(true);
  previousFocus = document.activeElement;
  app.hidden = false;
  menu.inert = true;
- if (chMode === 'tutorial') {
-  const api = window.PartygamesChessTutorial;
-  const firstOpen = api ? api.LESSONS.findIndex(l => !tutDone.includes(l.id)) : 0;
-  chLoadTutorialLesson(firstOpen >= 0 ? firstOpen : 0);
- } else {
-  chRender();
- }
+ chRender();
  window.CollectionNav?.sync();
 };
 
