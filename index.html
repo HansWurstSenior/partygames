@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.7.7" name="application-version"/>
-<meta name="application-build" content="7.7.7-chess-ai-slider"/>
+<meta content="7.7.8" name="application-version"/>
+<meta name="application-build" content="7.7.8-chess-tutorial"/>
 <meta name="description" content="Neun Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern und Schach. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.7.7 · Neun Partyspiele</title>
+<title>Partygames 7.7.8 · Neun Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1641,7 +1641,26 @@ html[data-theme="dark"] #ch-app .ch-sq.light .ch-dot{background:rgba(24,24,27,.4
 #ch-app input[type="range"]{width:100%;padding:0 !important;min-height:30px !important;accent-color:#fbbf24;background:transparent !important;border:0 !important;cursor:pointer}
 #ch-app .ch-ai-slider-scale{display:flex;justify-content:space-between;font-size:11px;color:#bee4cc;margin-top:2px;font-variant-numeric:tabular-nums}
 html[data-theme="dark"] #ch-app .ch-ai-slider-box{background:#181818 !important;border-color:#555 !important}
-html[data-theme="dark"] #ch-app .ch-ai-slider-scale{color:#b8b8b8 !important}</style>
+html[data-theme="dark"] #ch-app .ch-ai-slider-scale{color:#b8b8b8 !important}
+#ch-app .ch-tut-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#ch-app .ch-tut-prog{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#134e35;border:1px solid #5c9c79;color:#fde68a}
+#ch-app .ch-tut-dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+#ch-app .ch-tut-dot{min-height:30px !important;min-width:30px;padding:3px 7px !important;font-size:12px !important;border-radius:8px !important;background:#062d1b;border:1px solid #438261;color:#bee4cc}
+#ch-app .ch-tut-dot.cur{border-color:#fbbf24 !important;background:#10482e !important;color:#fde68a !important;box-shadow:0 0 0 1.5px #fbbf24}
+#ch-app .ch-tut-dot.done{background:#155e3b !important;border-color:#4ade80 !important;color:#dcfce7 !important}
+#ch-app .ch-tut-card{padding:11px 13px;border-radius:14px;background:#0a3820;border:1.5px solid #438261;margin:6px 0}
+#ch-app .ch-tut-card.ok{border-color:#4ade80;background:#0d4628}
+#ch-app .ch-tut-card.err{border-color:#f87171;background:#451818}
+#ch-app .ch-sq.tut-hint-from{box-shadow:inset 0 0 0 3px #38bdf8,inset 0 0 0 999px rgba(56,189,248,.28)}
+#ch-app .ch-sq.tut-hint-to{box-shadow:inset 0 0 0 3px #fbbf24,inset 0 0 0 999px rgba(251,191,36,.35)}
+#ch-app .ch-sq .ch-tut-star{position:absolute;top:2px;right:3px;font-size:12px;line-height:1;pointer-events:none;text-shadow:0 1px 2px #000}
+html[data-theme="dark"] #ch-app .ch-tut-prog{background:#262626 !important;border-color:#666 !important;color:#fde68a !important}
+html[data-theme="dark"] #ch-app .ch-tut-dot{background:#1d1d1d !important;border-color:#555 !important;color:#d4d4d4 !important}
+html[data-theme="dark"] #ch-app .ch-tut-dot.cur{background:#302916 !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #ch-app .ch-tut-dot.done{background:#173524 !important;border-color:#4ade80 !important;color:#dcfce7 !important}
+html[data-theme="dark"] #ch-app .ch-tut-card{background:#1d1d1d !important;border-color:#555 !important}
+html[data-theme="dark"] #ch-app .ch-tut-card.ok{border-color:#4ade80 !important;background:#132a1d !important}
+html[data-theme="dark"] #ch-app .ch-tut-card.err{border-color:#f87171 !important;background:#361616 !important}</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -1767,9 +1786,9 @@ html[data-theme="dark"] #ch-app .ch-ai-slider-scale{color:#b8b8b8 !important}</s
 <div aria-labelledby="tab-schwimmen" class="collection-panel" hidden="" id="panel-schwimmen" inert="" role="tabpanel"><h2>Schwimmen</h2><p class="collection-description">2–6 Spieler · ein/eigene Geräte · Kartenspiel (31)</p><button class="pg-menu-action pg-action-primary" id="btn-schwimmen-local" onclick="showScreen('screen-setup-local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2.5" width="13" x="5.5" y="3"></rect><path d="M12 8.5c-1.4-1.4-3.5-.4-3.5 1.4 0 1.8 3.5 4.1 3.5 4.1s3.5-2.3 3.5-4.1c0-1.8-2.1-2.8-3.5-1.4Z" fill="currentColor" stroke="none"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schwimmen-online" onclick="showScreen('screen-setup-internet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button aria-controls="modal-game-rules" aria-haspopup="dialog" class="rules-menu-button" id="btn-game-rules" onclick="openGameRules()" type="button">Spielregeln</button><button aria-controls="modal-changelog" aria-haspopup="dialog" class="rules-menu-button" id="btn-changelog" onclick="openChangelog('schwimmen')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-kniffeln" class="collection-panel kn-panel-with-bottom-rules" hidden="" id="panel-kniffeln" inert="" role="tabpanel"><h2>Kniffeln</h2><p class="collection-description">1–8 Spieler · ein/eigene Geräte · Würfelklassiker</p><button class="pg-menu-action pg-action-primary" id="btn-kniffeln-digital" onclick="openKniffeln('digital')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><circle cx="8" cy="8" fill="currentColor" r="1.3"></circle><circle cx="16" cy="8" fill="currentColor" r="1.3"></circle><circle cx="12" cy="12" fill="currentColor" r="1.3"></circle><circle cx="8" cy="16" fill="currentColor" r="1.3"></circle><circle cx="16" cy="16" fill="currentColor" r="1.3"></circle></svg><div class="text-left"><div>Auf einem Gerät</div><div>Handy weitergeben oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-kniffeln-online" onclick="openKniffeln('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-kniffeln-sheet" onclick="openKniffeln('sheet')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><div class="text-left"><div>Mit eigenen Würfeln (Kniffel-Block)</div><div>Echte Würfel am Tisch · Punkte direkt im Block eintragen</div></div></button><div class="game-info-actions"><button class="rules-menu-button kn-menu-rules" onclick="openKniffelnRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('kniffeln')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
-<div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>Gegenüber am Tisch oder klassisch · ohne Internet</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
+<div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen (Tutorial)</div><div>10 interaktive Übungen für Einsteiger</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.7 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.8 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -11920,6 +11939,7 @@ window.addEventListener('beforeunload',e=>{
 })();
 </script>
 <script src="./js/chess-ai.js"></script>
+<script src="./js/chess-tutorial.js"></script>
 <script id="schach-game">
 (() => {
 'use strict';
@@ -12270,7 +12290,13 @@ function buildSAN(st, mv, nextSt, nextMoves) {
 // ============================================================================
 // State & Persistence
 // ============================================================================
-let chMode = 'online'; // 'online' | 'local'
+let chMode = 'online'; // 'online' | 'local' | 'tutorial'
+let tutIdx = 0;
+let tutSolved = false;
+let tutShowHint = false;
+let tutFeedback = '';
+let tutFeedbackType = ''; // '' | 'ok' | 'err'
+let tutDone = window.PartygamesChessTutorial ? window.PartygamesChessTutorial.loadDone() : [];
 let localNames = { w: 'Weiß', b: 'Schwarz' };
 let localLayout = 'classic'; // 'classic' | 'tabletop' | 'autoflip'
 let localOpponent = 'human'; // 'human' | 'ai-b' | 'ai-w'
@@ -12297,6 +12323,61 @@ function chCelebrateWin() {
 }
 function chStopCelebration() {
  if (window.PartygamesCelebration) window.PartygamesCelebration.stop();
+}
+function chLoadTutorialLesson(idx) {
+ const api = window.PartygamesChessTutorial;
+ if (!api || !api.LESSONS.length) return;
+ chStopCelebration();
+ tutIdx = Math.max(0, Math.min(api.LESSONS.length - 1, idx));
+ const les = api.LESSONS[tutIdx];
+ tutSolved = false;
+ tutShowHint = false;
+ tutFeedback = '';
+ tutFeedbackType = '';
+ selectedSq = null;
+ legalTargets = [];
+ pendingPromo = null;
+ g = makeNewGame({ mode: 'tutorial', names: { w: L('Du', 'You', 'Du'), b: 'Tutorial' }, fen: les.fen });
+ chRender();
+}
+function chHandleTutorialMove(mv) {
+ const api = window.PartygamesChessTutorial;
+ const les = api?.LESSONS?.[tutIdx];
+ if (!g || !les || tutSolved) return;
+ const legal = legalMovesForSquare(g, mv.fr, mv.fc).find(m => m.tr === mv.tr && m.tc === mv.tc && (m.promo || '') === (mv.promo || ''));
+ if (!legal) return;
+ const uci = sqName(legal.fr, legal.fc) + sqName(legal.tr, legal.tc) + (legal.promo ? legal.promo.toLowerCase() : '');
+ const next = applyRawMove(g, legal);
+ const nextMoves = allLegalMoves(next);
+ let ok = false;
+ if (les.checkMode === 'anyLegal') ok = true;
+ else if (les.checkMode === 'mate') ok = nextMoves.length === 0 && isInCheck(next.board, next.turn);
+ else if (Array.isArray(les.accept)) ok = les.accept.includes(uci);
+
+ if (ok) {
+  g.board = next.board;
+  g.turn = next.turn;
+  g.castling = next.castling;
+  g.ep = next.ep;
+  g.lastMove = { fr: legal.fr, fc: legal.fc, tr: legal.tr, tc: legal.tc };
+  selectedSq = null; legalTargets = []; pendingPromo = null;
+  tutSolved = true;
+  tutFeedbackType = 'ok';
+  tutFeedback = L(les.success.de, les.success.en, les.success.pd);
+  if (!tutDone.includes(les.id)) {
+   tutDone.push(les.id);
+   api.saveDone(tutDone);
+  }
+  buzz([30, 40, 60]);
+  if (tutIdx === api.LESSONS.length - 1) chCelebrateWin();
+  chRender();
+ } else {
+  selectedSq = null; legalTargets = []; pendingPromo = null;
+  tutFeedbackType = 'err';
+  tutFeedback = L('Noch nicht ganz – probiere einen anderen Zug oder tippe auf „Tipp“.', 'Not quite — try another move or tap “Hint”.', 'Noch nich ganz – prööv eenen annern Toog oder tipp up „Tipp“.');
+  buzz(15);
+  chRender();
+ }
 }
 const CH_AI_LEVELS_META = [
  null,
@@ -13126,6 +13207,7 @@ window.chOnlineSnapshot = () => chOnline ? {
 // ============================================================================
 function canInteractNow() {
  if (!g || g.status !== 'playing' || pendingPromo || aiThinking) return false;
+ if (g.mode === 'tutorial') return !tutSolved;
  if (g.mode === 'online') return !!chOnline && g.turn === chOnline.myColor;
  if (g.aiColor && g.turn === g.aiColor) return false;
  return true;
@@ -13162,6 +13244,7 @@ function handleSquareClick(r, c) {
 }
 
 function submitMove(mv) {
+ if (g.mode === 'tutorial') { chHandleTutorialMove(mv); return; }
  if (g.mode === 'online' && !chOnline.isHost) {
   selectedSq = null; legalTargets = []; pendingPromo = null;
   chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, promo: mv.promo || '' });
@@ -13432,11 +13515,90 @@ function renderGameBoard() {
   + `<input type="file" id="ch-csv-file" accept=".csv,text/csv" hidden/>`;
 }
 
+function renderTutorial() {
+ const api = window.PartygamesChessTutorial;
+ if (!api || !api.LESSONS.length || !g) return `<div class="ch-box"><p>${esc(L('Tutorial nicht verfügbar.', 'Tutorial unavailable.', 'Tutorial nich verföögbor.'))}</p></div>`;
+ const lessons = api.LESSONS;
+ const les = lessons[tutIdx];
+ const doneCount = lessons.filter(l => tutDone.includes(l.id)).length;
+ const targetMap = new Map();
+ for (const m of legalTargets) targetMap.set(`${m.tr},${m.tc}`, m);
+ const hintFrom = tutShowHint ? parseSq(les.highlightFrom) : null;
+ const hintTo = tutShowHint ? parseSq(les.highlightTo) : null;
+ const starSq = !tutSolved ? parseSq(les.highlightTo) : null;
+
+ let sqHtml = '';
+ for (let r = 0; r < 8; r++) {
+  for (let c = 0; c < 8; c++) {
+   const isLight = (r + c) % 2 === 0;
+   const piece = g.board[r][c];
+   const isSel = selectedSq && selectedSq.r === r && selectedSq.c === c;
+   const isLastFrom = g.lastMove && g.lastMove.fr === r && g.lastMove.fc === c;
+   const isLastTo = g.lastMove && g.lastMove.tr === r && g.lastMove.tc === c;
+   const tgt = targetMap.get(`${r},${c}`);
+   const cls = ['ch-sq', isLight ? 'light' : 'dark'];
+   if (isLastFrom) cls.push('last-from');
+   if (isLastTo) cls.push('last-to');
+   if (isSel) cls.push('selected');
+   if (hintFrom && hintFrom.r === r && hintFrom.c === c) cls.push('tut-hint-from');
+   if (hintTo && hintTo.r === r && hintTo.c === c) cls.push('tut-hint-to');
+   const showStar = starSq && starSq.r === r && starSq.c === c;
+   sqHtml += `<button type="button" class="${cls.join(' ')}" data-ch="sq" data-r="${r}" data-c="${c}" aria-label="${sqName(r, c)}">`
+    + (c === 0 ? `<span class="ch-coord ch-coord-rank">${8 - r}</span>` : '')
+    + (r === 7 ? `<span class="ch-coord ch-coord-file">${FILES[c]}</span>` : '')
+    + (showStar ? '<span class="ch-tut-star" aria-hidden="true">⭐</span>' : '')
+    + (piece ? pieceSVG(piece, false) : '')
+    + (tgt ? (tgt.capture ? '<span class="ch-ring"></span>' : '<span class="ch-dot"></span>') : '')
+    + `</button>`;
+  }
+ }
+
+ let promoHtml = '';
+ if (pendingPromo) {
+  promoHtml = `<div class="ch-promo-overlay"><div class="ch-promo-card">`
+   + `<strong>${esc(L('Bauernumwandlung wählen', 'Choose promotion piece', 'Buernümwanneln utwählen'))}</strong>`
+   + `<div class="ch-promo-grid">`
+   + ['Q','R','B','N'].map(pr => `<button type="button" class="ch-promo-btn" data-ch="promo" data-p="${pr}">${pieceSVG('w' + pr, false, '')}</button>`).join('')
+   + `</div></div></div>`;
+ }
+
+ const dotsHtml = lessons.map((l, i) => {
+  const isDone = tutDone.includes(l.id);
+  const isCur = i === tutIdx;
+  return `<button type="button" class="ch-tut-dot${isCur ? ' cur' : ''}${isDone ? ' done' : ''}" data-ch="tut-jump" data-idx="${i}">${i + 1}${isDone ? '✓' : ''}</button>`;
+ }).join('');
+
+ const hasNext = tutIdx < lessons.length - 1;
+ const cardCls = 'ch-tut-card' + (tutFeedbackType ? ' ' + tutFeedbackType : '');
+
+ return `<div class="ch-box" style="padding:12px">`
+  + `<div class="ch-tut-head"><h2 style="margin:0;font-size:19px">${esc(L(les.title.de, les.title.en, les.title.pd))}</h2>`
+  + `<span class="ch-tut-prog">${doneCount} / ${lessons.length} ${esc(L('gelöst', 'done', 'löst'))}</span></div>`
+  + `<div class="ch-tut-dots">${dotsHtml}</div>`
+  + `<div class="${cardCls}"><p style="margin:0;font-size:14px">${esc(L(les.desc.de, les.desc.en, les.desc.pd))}</p>`
+  + (tutShowHint && !tutSolved ? `<p class="ch-note" style="margin:6px 0 0;color:#fde68a">💡 ${esc(L(les.hint.de, les.hint.en, les.hint.pd))}</p>` : '')
+  + (tutFeedback ? `<p style="margin:6px 0 0;font-weight:800;font-size:13.5px">${tutFeedbackType === 'ok' ? '✅ ' : '⚠️ '}${esc(tutFeedback)}</p>` : '')
+  + `</div>`
+  + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
+  + `<div class="ch-actions-row">`
+  + `<button type="button" data-ch="tut-prev"${tutIdx > 0 ? '' : ' disabled'}>◀ ${esc(L('Zurück', 'Prev', 'Trügg'))}</button>`
+  + (!tutSolved ? `<button type="button" data-ch="tut-hint">💡 ${esc(L('Tipp', 'Hint', 'Tipp'))}</button>` : '')
+  + `<button type="button" data-ch="tut-reset">↺ ${esc(L('Neu', 'Reset', 'Nieg'))}</button>`
+  + (tutSolved && hasNext
+   ? `<button type="button" class="ch-primary" data-ch="tut-next">${esc(L('Nächste Lektion ▶', 'Next lesson ▶', 'Nächste Lektschoon ▶'))}</button>`
+   : `<button type="button" data-ch="tut-next"${hasNext ? '' : ' disabled'}>${esc(L('Weiter', 'Next', 'Wieter'))} ▶</button>`)
+  + `</div></div>`;
+}
+
 function chRender() {
- document.getElementById('ch-title').textContent = L('Schach', 'Chess', 'Schach');
+ document.getElementById('ch-title').textContent = chMode === 'tutorial'
+  ? L('Schach lernen', 'Learn Chess', 'Schach lehren')
+  : L('Schach', 'Chess', 'Schach');
  document.getElementById('ch-rules-button').textContent = L('Spielregeln', 'Rules', 'Spölregeln');
  document.getElementById('ch-exit').textContent = L('Zum Menü', 'Main menu', 'To’n Menü');
- if (g) {
+ if (chMode === 'tutorial') {
+  out.innerHTML = renderTutorial();
+ } else if (g) {
   out.innerHTML = renderGameBoard();
  } else if (chMode === 'online') {
   if (!chOnline) chResetOnline(false);
@@ -13464,6 +13626,11 @@ out.addEventListener('click', e => {
  if (!btn) return;
  const act = btn.dataset.ch;
  if (act === 'sq') { handleSquareClick(Number(btn.dataset.r), Number(btn.dataset.c)); return; }
+ if (act === 'tut-jump') { chLoadTutorialLesson(Number(btn.dataset.idx)); return; }
+ if (act === 'tut-prev') { chLoadTutorialLesson(tutIdx - 1); return; }
+ if (act === 'tut-next') { chLoadTutorialLesson(tutIdx + 1); return; }
+ if (act === 'tut-reset') { chLoadTutorialLesson(tutIdx); return; }
+ if (act === 'tut-hint') { tutShowHint = true; chRender(); return; }
  if (act === 'promo' && pendingPromo) {
   submitMove({ fr: pendingPromo.fr, fc: pendingPromo.fc, tr: pendingPromo.tr, tc: pendingPromo.tc, promo: btn.dataset.p });
   return;
@@ -13603,7 +13770,7 @@ out.addEventListener('input', e => {
 function chLeave(mode = 'hide') {
  chClearAiTimer();
  chStopCelebration();
- if (g && g.status === 'playing' && mode !== 'force') {
+ if (g && g.mode !== 'tutorial' && g.status === 'playing' && mode !== 'force') {
   if (!window.collectionConfirm(L('Laufende Schach-Partie verlassen?', 'Leave the current chess match?', 'Lopen Schach-Partie verlaten?'))) return false;
  }
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
@@ -13618,13 +13785,19 @@ function chLeave(mode = 'hide') {
 window.openSchach = (mode = 'online') => {
  chClearAiTimer();
  chStopCelebration();
- chMode = mode === 'local' ? 'local' : 'online';
+ chMode = mode === 'local' ? 'local' : (mode === 'tutorial' ? 'tutorial' : 'online');
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
  if (chMode === 'online') chResetOnline(true);
  previousFocus = document.activeElement;
  app.hidden = false;
  menu.inert = true;
- chRender();
+ if (chMode === 'tutorial') {
+  const api = window.PartygamesChessTutorial;
+  const firstOpen = api ? api.LESSONS.findIndex(l => !tutDone.includes(l.id)) : 0;
+  chLoadTutorialLesson(firstOpen >= 0 ? firstOpen : 0);
+ } else {
+  chRender();
+ }
  window.CollectionNav?.sync();
 };
 

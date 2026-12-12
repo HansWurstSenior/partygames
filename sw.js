@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.8",
+    "changes": {
+      "de": [
+        "Schach – Interaktives Anfänger-Tutorial: Neuer Menüpunkt „Schach lernen (Tutorial)“ mit 10 interaktiven Übungen (Turm, Läufer, Dame, Springer, Bauernumwandlung, König, Schach abwehren, Rochade, Grundreihen-Matt, Damen-Matt) inkl. Tipp-Funktion, Zielmarkierung und lokal gespeichertem Fortschritt (./js/chess-tutorial.js).",
+        "Schach-Hauptmenü: Untertitel von „Auf einem Gerät“ auf „An einem Gerät oder gegen Computer“ angepasst."
+      ],
+      "en": [
+        "Chess — Interactive beginner tutorial: New “Learn Chess (Tutorial)” menu button with 10 interactive exercises (Rook, Bishop, Queen, Knight, Pawn Promotion, King, Escaping Check, Castling, Back-Rank Mate, Queen Checkmate) including hints, target markers, and saved progress (./js/chess-tutorial.js).",
+        "Chess main menu: Updated the “On one device” subtitle to “On one device or against the computer”."
+      ],
+      "pd": [
+        "Schach – Interaktivet Anfänger-Tutorial: Neejen Menüpunkt „Schach lehren (Tutorial)“ mit 10 interaktive Öven (Toorn, Löper, Dame, Springer, Buernümwanneln, König, Schach afwehren, Rochade, Grundregen-Matt, Damen-Matt) inkl. Tipp-Funktschoon, Teelmarkeren un lokal spiekerten Fortschritt (./js/chess-tutorial.js).",
+        "Schach-Hööftmenü: Ünnertitel vun „Up een Gerät“ up „An een Gerät oder gegen Computer“ anpasst."
+      ]
+    }
+  },
+  {
     "version": "7.7.7",
     "changes": {
       "de": [
@@ -385,7 +402,7 @@ const SHELL = [
     './assets/sh-fascist.webp', './assets/sh-liberal.webp', './assets/sh-roles.webp'
 ,
     './i18n/en.json', './i18n/pd.json',
-    './js/chess-ai.js'
+    './js/chess-ai.js', './js/chess-tutorial.js'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;
