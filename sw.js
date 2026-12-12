@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.4",
+    "changes": {
+      "de": [
+        "Schach (Offline) – KI-Gegner in 3 Spielstärken (Leicht, Mittel, Stark): Ausgelagert in ./js/chess-ai.js (Alpha-Beta-Suche, Ruhesuche & Positionsbewertung, komplett offline im Browser spielbar, wahlweise als Weiß oder Schwarz inkl. automatischer Brettausrichtung und 2-Zug-Undo).",
+        "Schach – Namensfelder: Eingabefelder für Weiß, Schwarz und Online-Namen werden beim Antippen jetzt vollständig markiert."
+      ],
+      "en": [
+        "Chess (Offline) — 3-level AI opponent (Easy, Medium, Hard): Extracted into ./js/chess-ai.js (alpha-beta search, quiescence search & piece-square evaluation, 100% offline, playable as White or Black with automatic board orientation and 2-ply undo).",
+        "Chess — Name inputs: White, Black, and online player name fields now auto-select all text on focus."
+      ],
+      "pd": [
+        "Schach (Offline) – KI-Gegner in 3 Spölstärken (Licht, Middel, Stark): Utlagert in ./js/chess-ai.js (Alpha-Beta-Söök, Rohsöök & Positionsbewerten, komplett offline in’n Browser spölbor, as Witt oder Swatt inkl. automatische Brettutrichtung un 2-Toog-Undo).",
+        "Schach – Naamfeller: Ingaavfeller för Witt, Swatt un Online-Naam warrt bi’n Antippen nu komplett markeert."
+      ]
+    }
+  },
+  {
     "version": "7.7.3",
     "changes": {
       "de": [
@@ -322,7 +339,8 @@ const SHELL = [
 ,
     './assets/sh-fascist.webp', './assets/sh-liberal.webp', './assets/sh-roles.webp'
 ,
-    './i18n/en.json', './i18n/pd.json'
+    './i18n/en.json', './i18n/pd.json',
+    './js/chess-ai.js'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;
