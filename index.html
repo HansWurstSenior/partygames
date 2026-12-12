@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.7.4" name="application-version"/>
-<meta name="application-build" content="7.7.4-chess-ai"/>
+<meta content="7.7.7" name="application-version"/>
+<meta name="application-build" content="7.7.7-chess-ai-slider"/>
 <meta name="description" content="Neun Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern und Schach. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.7.4 · Neun Partyspiele</title>
+<title>Partygames 7.7.7 · Neun Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1633,7 +1633,15 @@ html[data-theme="dark"] #ch-app .ch-note,html[data-theme="dark"] #ch-app .ch-cap
 html[data-theme="dark"] #ch-app .ch-moves-list{color:#e5e5e5 !important;border-top-color:rgba(255,255,255,.14) !important}
 html[data-theme="dark"] #ch-app .ch-promo-btn{background:#d4d4d8 !important;border-color:#fbbf24 !important}
 html[data-theme="dark"] #ch-app .ch-sq.dark .ch-dot{background:rgba(251,191,36,.62)}
-html[data-theme="dark"] #ch-app .ch-sq.light .ch-dot{background:rgba(24,24,27,.42)}</style>
+html[data-theme="dark"] #ch-app .ch-sq.light .ch-dot{background:rgba(24,24,27,.42)}
+#ch-app .ch-ai-slider-box{margin-top:8px;padding:10px 12px;border-radius:12px;background:#062d1b;border:1px solid #438261}
+#ch-app .ch-ai-slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+#ch-app .ch-ai-slider-head label{margin:0;font-size:12.5px;font-weight:700}
+#ch-app .ch-ai-slider-val{font-size:13px;font-weight:800;color:#fde68a}
+#ch-app input[type="range"]{width:100%;padding:0 !important;min-height:30px !important;accent-color:#fbbf24;background:transparent !important;border:0 !important;cursor:pointer}
+#ch-app .ch-ai-slider-scale{display:flex;justify-content:space-between;font-size:11px;color:#bee4cc;margin-top:2px;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] #ch-app .ch-ai-slider-box{background:#181818 !important;border-color:#555 !important}
+html[data-theme="dark"] #ch-app .ch-ai-slider-scale{color:#b8b8b8 !important}</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -1761,7 +1769,7 @@ html[data-theme="dark"] #ch-app .ch-sq.light .ch-dot{background:rgba(24,24,27,.4
 <div aria-labelledby="tab-pokern" class="collection-panel" hidden="" id="panel-pokern" inert="" role="tabpanel"><h2>Pokern</h2><p class="collection-description">2–8 Spieler · ein/eigene Geräte · Texas Hold’em</p><button class="pg-menu-action pg-action-primary" id="btn-pokern-local" onclick="openPokern('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse><path d="M4.5 14.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><path d="M4.5 11.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"></path><ellipse cx="12" cy="8.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".24"></ellipse><circle cx="12" cy="8.5" r="2.2"></circle><path d="M12 5.5v.8M12 10.7v.8M5.8 8.5h1.2M17 8.5h1.2"></path></svg><div class="text-left"><div>Auf einem Gerät</div><div>Solo gegen KI-Gegner · kein Gerätewechsel</div></div></button><button class="pg-menu-action pg-action-online" id="btn-pokern-online" onclick="openPokern('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Texas Hold’em · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button pk-menu-rules" onclick="openPokernRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('pokern')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>Gegenüber am Tisch oder klassisch · ohne Internet</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.4 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.7.7 · Neun Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -12266,7 +12274,7 @@ let chMode = 'online'; // 'online' | 'local'
 let localNames = { w: 'Weiß', b: 'Schwarz' };
 let localLayout = 'classic'; // 'classic' | 'tabletop' | 'autoflip'
 let localOpponent = 'human'; // 'human' | 'ai-b' | 'ai-w'
-let localAiLevel = 'medium'; // 'easy' | 'medium' | 'hard'
+let localAiLevel = 5; // 1..10
 let hostColorPref = 'random'; // 'random' | 'w' | 'b'
 let g = null;
 let selectedSq = null;
@@ -12281,12 +12289,46 @@ let aiThinking = false;
 
 function chClearAiTimer() {
  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+ window.PartygamesChessAI?.cancelAsync?.();
  aiThinking = false;
 }
+function chCelebrateWin() {
+ if (window.PartygamesCelebration) window.PartygamesCelebration.celebrate(app, ['♔', '♕', '★', '🏆']);
+}
+function chStopCelebration() {
+ if (window.PartygamesCelebration) window.PartygamesCelebration.stop();
+}
+const CH_AI_LEVELS_META = [
+ null,
+ { de: 'Anfänger',      en: 'Beginner',     pd: 'Anfänger',      eloDe: '~450 Elo',    eloEn: '~450 Elo' },
+ { de: 'Einsteiger',    en: 'Novice',       pd: 'Instieger',     eloDe: '~600 Elo',    eloEn: '~600 Elo' },
+ { de: 'Locker',        en: 'Casual',       pd: 'Locker',        eloDe: '~750 Elo',    eloEn: '~750 Elo' },
+ { de: 'Gelegenheit',   en: 'Occasional',   pd: 'Gelegenheit',   eloDe: '~900 Elo',    eloEn: '~900 Elo' },
+ { de: 'Solide',        en: 'Solid',        pd: 'Solide',        eloDe: '~1.050 Elo',  eloEn: '~1,050 Elo' },
+ { de: 'Fortgeschritten', en: 'Intermediate', pd: 'Fortschreden', eloDe: '~1.200 Elo', eloEn: '~1,200 Elo' },
+ { de: 'Verein',        en: 'Club',         pd: 'Vereen',        eloDe: '~1.350 Elo',  eloEn: '~1,350 Elo' },
+ { de: 'Stark',         en: 'Strong',       pd: 'Stark',         eloDe: '~1.500 Elo',  eloEn: '~1,500 Elo' },
+ { de: 'Experte',       en: 'Expert',       pd: 'Experte',       eloDe: '~1.650 Elo',  eloEn: '~1,650 Elo' },
+ { de: 'Meister',       en: 'Master',       pd: 'Meester',       eloDe: '~1.750+ Elo', eloEn: '~1,750+ Elo' }
+];
+function chNormalizeAiLevel(val) {
+ if (val === 'easy') return 2;
+ if (val === 'medium') return 5;
+ if (val === 'hard') return 7;
+ if (val === 'master') return 10;
+ const n = Math.round(Number(val));
+ return Number.isFinite(n) ? Math.max(1, Math.min(10, n)) : 5;
+}
 function chAiLevelLabel(lvl) {
- if (lvl === 'easy') return L('Leicht', 'Easy', 'Licht');
- if (lvl === 'hard') return L('Stark', 'Hard', 'Stark');
- return L('Mittel', 'Medium', 'Middel');
+ const n = chNormalizeAiLevel(lvl);
+ return L('Stufe ', 'Lvl ', 'Stufe ') + n;
+}
+function chAiLevelFullText(lvl) {
+ const n = chNormalizeAiLevel(lvl);
+ const m = CH_AI_LEVELS_META[n];
+ const title = L(m.de, m.en, m.pd);
+ const elo = window.gameLanguage === 'en' ? m.eloEn : m.eloDe;
+ return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + title + ' (' + elo + ')';
 }
 function chIsAiTurn() {
  return !!(g && g.mode === 'local' && g.status === 'playing' && g.aiColor && g.turn === g.aiColor);
@@ -12294,20 +12336,22 @@ function chIsAiTurn() {
 function chScheduleAiMove() {
  chClearAiTimer();
  if (!chIsAiTurn()) return;
- if (!window.PartygamesChessAI?.chooseMove) return;
+ if (!window.PartygamesChessAI?.chooseMoveAsync) return;
  aiThinking = true;
  chRender();
  const expectedTurnId = g.turnId;
+ const fenSnap = toFEN(g);
+ const lvlSnap = g.aiLevel || localAiLevel;
  aiTimer = setTimeout(() => {
   aiTimer = null;
   if (!g || g.turnId !== expectedTurnId || !chIsAiTurn()) { aiThinking = false; return; }
-  const mv = window.PartygamesChessAI.chooseMove(g, g.aiLevel || localAiLevel, {
-   allLegalMoves, applyRawMove, isInCheck, isInsufficientMaterial, posKeyFromState
+  window.PartygamesChessAI.chooseMoveAsync(fenSnap, lvlSnap, mv => {
+   if (!g || g.turnId !== expectedTurnId || !chIsAiTurn()) { aiThinking = false; return; }
+   aiThinking = false;
+   if (mv) executeMove(mv);
+   else chRender();
   });
-  aiThinking = false;
-  if (mv) executeMove(mv);
-  else chRender();
- }, 320);
+ }, 260);
 }
 
 function loadCfg() {
@@ -12318,7 +12362,7 @@ function loadCfg() {
    if (raw.b) localNames.b = String(raw.b).slice(0, 24);
    if (['tabletop','classic','autoflip'].includes(raw.layout)) localLayout = raw.layout;
    if (['human','ai-b','ai-w'].includes(raw.opponent)) localOpponent = raw.opponent;
-   if (['easy','medium','hard'].includes(raw.aiLevel)) localAiLevel = raw.aiLevel;
+   if (raw.aiLevel !== undefined) localAiLevel = chNormalizeAiLevel(raw.aiLevel);
    if (['random','w','b'].includes(raw.hostColorPref)) hostColorPref = raw.hostColorPref;
   }
  } catch (_) {}
@@ -12328,7 +12372,7 @@ function saveCfg() {
 }
 loadCfg();
 
-function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, turnId = 1, aiColor = null, aiLevel = 'medium' }) {
+function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, turnId = 1, aiColor = null, aiLevel = 5 }) {
  const st = fromFEN(fen);
  const posCounts = {};
  posCounts[posKeyFromState(st)] = 1;
@@ -12344,7 +12388,7 @@ function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null
   posCounts,
   turnId,
   aiColor: mode === 'local' ? aiColor : null,
-  aiLevel: mode === 'local' ? aiLevel : 'medium',
+  aiLevel: mode === 'local' ? chNormalizeAiLevel(aiLevel) : 5,
   history: []
  };
 }
@@ -12400,6 +12444,7 @@ function executeMove(mv, skipBroadcast = false) {
  legalTargets = [];
  pendingPromo = null;
  buzz(g.status !== 'playing' ? [45, 50, 75] : (legal.capture ? 32 : 16));
+ if (g.status === 'checkmate' && g.winner) chCelebrateWin();
 
  if (!skipBroadcast && g.mode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
@@ -12410,6 +12455,7 @@ function executeMove(mv, skipBroadcast = false) {
 function undoLocalMove() {
  if (!g || g.mode !== 'local' || !g.history.length) return;
  chClearAiTimer();
+ chStopCelebration();
  let steps = 1;
  if (g.aiColor && g.turn !== g.aiColor && g.history.length >= 2) steps = 2;
  let prev = null;
@@ -12573,6 +12619,7 @@ function importChessCSVText(text) {
   drawOffer: savedDrawOffer,
   turnId: prevTurnId + 1
  });
+ chStopCelebration();
  selectedSq = null; legalTargets = []; pendingPromo = null;
  csvFeedback = L('CSV importiert – weiter am Zug: ', 'CSV imported — to move: ', 'CSV importeert – wieter an’n Toog: ') + (g.turn === 'w' ? g.names.w : g.names.b);
  if (targetMode === 'online' && chOnline?.isHost) chBroadcastState();
@@ -12692,6 +12739,7 @@ function chSendToHost(msg) {
 
 function chApplyStateFromHost(state, myColor) {
  if (!state || !state.fen) return;
+ const prevStatus = g?.status || 'playing';
  if (myColor === 'w' || myColor === 'b') chOnline.myColor = myColor;
  const st = fromFEN(state.fen);
  g = {
@@ -12708,6 +12756,8 @@ function chApplyStateFromHost(state, myColor) {
   history: []
  };
  selectedSq = null; legalTargets = []; pendingPromo = null;
+ if (prevStatus === 'playing' && (g.status === 'checkmate' || g.status === 'resigned') && g.winner) chCelebrateWin();
+ else if (g.status === 'playing') chStopCelebration();
  chRender();
 }
 
@@ -12732,6 +12782,7 @@ function chApplyRemoteAction(msg, guestColor) {
  }
  if (msg.action === 'resign' && g.status === 'playing') {
   g.status = 'resigned'; g.winner = guestColor === 'w' ? 'b' : 'w'; g.drawOffer = null;
+  chCelebrateWin();
   chBroadcastState(); chRender(); return;
  }
  if (msg.action === 'rematch' && g.status !== 'playing') {
@@ -12741,6 +12792,7 @@ function chApplyRemoteAction(msg, guestColor) {
 
 function chStartOnlineMatch(swapColors = false) {
  if (!chOnline?.isHost || chOnline.players.length < 2) return;
+ chStopCelebration();
  let hostCol;
  if (swapColors) {
   hostCol = chOnline.myColor === 'w' ? 'b' : 'w';
@@ -13259,12 +13311,12 @@ function renderLocalSetup() {
   + `<option value="ai-w"${localOpponent==='ai-w'?' selected':''}>${esc(L('Gegen KI (Du spielst Schwarz)', 'Vs. AI (You play Black)', 'Gegen KI (Du spölst Swatt)'))}</option>`
   + `</select>`
   + (vsAi
-   ? `<label for="ch-local-ai-level" style="margin-top:8px">${esc(L('KI-Spielstärke', 'AI difficulty', 'KI-Spölstärk'))}</label>`
-     + `<select id="ch-local-ai-level">`
-     + `<option value="easy"${localAiLevel==='easy'?' selected':''}>${esc(L('Leicht (entspannt)', 'Easy (casual)', 'Licht (entspannt)'))}</option>`
-     + `<option value="medium"${localAiLevel==='medium'?' selected':''}>${esc(L('Mittel (solide)', 'Medium (solid)', 'Middel (solide)'))}</option>`
-     + `<option value="hard"${localAiLevel==='hard'?' selected':''}>${esc(L('Stark (taktisch)', 'Hard (tactical)', 'Stark (taktisch)'))}</option>`
-     + `</select>`
+   ? `<div class="ch-ai-slider-box">`
+     + `<div class="ch-ai-slider-head"><label for="ch-local-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
+     + `<span id="ch-ai-level-readout" class="ch-ai-slider-val">${esc(chAiLevelFullText(localAiLevel))}</span></div>`
+     + `<input type="range" id="ch-local-ai-level" min="1" max="10" step="1" value="${localAiLevel}" aria-label="${esc(L('KI-Spielstärke (1 bis 10)', 'AI strength (1 to 10)', 'KI-Spölstärk (1 bet 10)'))}"/>`
+     + `<div class="ch-ai-slider-scale"><span>1 · ~450</span><span>5 · ~1.050</span><span>10 · ~1.750+</span></div>`
+     + `</div>`
    : '')
   + `<div class="ch-setup-grid" style="margin-top:8px">`
   + `<div><label for="ch-local-w">${esc(L('Weiß (zieht zuerst)', 'White (moves first)', 'Witt (tüht toeerst)'))}</label><input id="ch-local-w" maxlength="24" value="${esc(wVal)}"${wDisabled}/></div>`
@@ -13418,6 +13470,7 @@ out.addEventListener('click', e => {
  }
  if (act === 'local-start') {
   chClearAiTimer();
+  chStopCelebration();
   const wEl = document.getElementById('ch-local-w');
   const bEl = document.getElementById('ch-local-b');
   if (localOpponent !== 'ai-w' && wEl) localNames.w = wEl.value.trim().slice(0, 24) || 'Weiß';
@@ -13459,6 +13512,7 @@ out.addEventListener('click', e => {
   if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'resign' }); return; }
   const loser = g.mode === 'online' ? chOnline.myColor : g.turn;
   g.status = 'resigned'; g.winner = loser === 'w' ? 'b' : 'w'; g.drawOffer = null;
+  chCelebrateWin();
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
@@ -13468,6 +13522,7 @@ out.addEventListener('click', e => {
    else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'rematch' });
   } else {
    chClearAiTimer();
+   chStopCelebration();
    const nextAiCol = g.aiColor ? (g.aiColor === 'w' ? 'b' : 'w') : null;
    g = makeNewGame({ mode: 'local', names: { w: g.names.b, b: g.names.w }, aiColor: nextAiCol, aiLevel: g.aiLevel || localAiLevel });
    chRender();
@@ -13498,7 +13553,7 @@ out.addEventListener('click', e => {
   const pin = document.getElementById('ch-join-pin')?.value.trim() || '';
   chJoinRoom(slot, pin); return;
  }
- if (act === 'online-leave') { g = null; chResetOnline(true); chRender(); return; }
+ if (act === 'online-leave') { chStopCelebration(); g = null; chResetOnline(true); chRender(); return; }
 });
 
 out.addEventListener('focusin', e => {
@@ -13511,7 +13566,7 @@ out.addEventListener('focusin', e => {
 out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'ch-local-opponent') { localOpponent = t.value; saveCfg(); chRender(); return; }
- if (t.id === 'ch-local-ai-level') { localAiLevel = t.value; saveCfg(); chRender(); return; }
+ if (t.id === 'ch-local-ai-level') { localAiLevel = chNormalizeAiLevel(t.value); saveCfg(); return; }
  if (t.id === 'ch-local-layout') { localLayout = t.value; saveCfg(); return; }
  if (t.id === 'ch-host-color') { hostColorPref = t.value; saveCfg(); return; }
  if (t.id === 'ch-csv-file') {
@@ -13529,6 +13584,14 @@ out.addEventListener('change', e => {
 
 out.addEventListener('input', e => {
  const t = e.target;
+ if (t.id === 'ch-local-ai-level') {
+  localAiLevel = chNormalizeAiLevel(t.value);
+  const ro = document.getElementById('ch-ai-level-readout');
+  if (ro) ro.textContent = chAiLevelFullText(localAiLevel);
+  const aiInp = document.getElementById(localOpponent === 'ai-w' ? 'ch-local-w' : 'ch-local-b');
+  if (aiInp && aiInp.disabled) aiInp.value = 'KI (' + chAiLevelLabel(localAiLevel) + ')';
+  return;
+ }
  if (t.id === 'ch-online-name' && chOnline) {
   chOnline.onlineName = t.value.slice(0, 24);
   if (t.value.trim()) window.PartygamesNet.setOnlineName(t.value, 24);
@@ -13539,6 +13602,7 @@ out.addEventListener('input', e => {
 
 function chLeave(mode = 'hide') {
  chClearAiTimer();
+ chStopCelebration();
  if (g && g.status === 'playing' && mode !== 'force') {
   if (!window.collectionConfirm(L('Laufende Schach-Partie verlassen?', 'Leave the current chess match?', 'Lopen Schach-Partie verlaten?'))) return false;
  }
@@ -13553,6 +13617,7 @@ function chLeave(mode = 'hide') {
 
 window.openSchach = (mode = 'online') => {
  chClearAiTimer();
+ chStopCelebration();
  chMode = mode === 'local' ? 'local' : 'online';
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
  if (chMode === 'online') chResetOnline(true);

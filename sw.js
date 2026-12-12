@@ -1,6 +1,51 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.7.7",
+    "changes": {
+      "de": [
+        "Schach (Offline) – 10-Stufen-KI-Schieberegler: Die Schach-KI in ./js/chess-ai.js ist jetzt modular in 10 fein abgestuften Spielstärken (Stufe 1 Anfänger ~450 Elo bis Stufe 10 Meister ~1.750+ Elo) über einen Live-Schieberegler einstellbar. Alte gespeicherte Stufen werden automatisch übernommen."
+      ],
+      "en": [
+        "Chess (Offline) — 10-level AI slider: Modularized the chess engine in ./js/chess-ai.js into 10 finely graded levels (Level 1 Beginner ~450 Elo up to Level 10 Master ~1,750+ Elo) controlled via a live range slider. Previously saved settings migrate automatically."
+      ],
+      "pd": [
+        "Schach (Offline) – 10-Stufen-KI-Schuuvregler: De Schach-KI in ./js/chess-ai.js is nu modular in 10 fien afstufte Spölstärken (Stufe 1 Anfänger ~450 Elo bet Stufe 10 Meester ~1.750+ Elo) över eenen Live-Schuuvregler instellbor. Ole spiekert Stufen warrt automatisch övernahmen."
+      ]
+    }
+  },
+  {
+    "version": "7.7.6",
+    "changes": {
+      "de": [
+        "Schach (Offline) – Neue 4. KI-Stufe „Meister“ (~1.550–1.800 Elo): Erweiterte Schach-Engine in ./js/chess-ai.js mit kompaktem Eröffnungsbuch, Zobrist-Transpositionstabelle, Killer-Move-Sortierung, tieferer Suche + Ruhesuche, Freibauern-/Königssicherheits-Bewertung und Web-Worker-Unterstützung für flüssige Bedienung ohne Ruckeln."
+      ],
+      "en": [
+        "Chess (Offline) — New 4th AI level “Master” (~1,550–1,800 Elo): Upgraded chess engine in ./js/chess-ai.js with compact opening book, Zobrist transposition table, killer-move ordering, deeper search + quiescence, passed-pawn & king-safety evaluation, and Web Worker execution for smooth UI responsiveness."
+      ],
+      "pd": [
+        "Schach (Offline) – Neeje 4. KI-Stufe „Meester“ (~1.550–1.800 Elo): Utboote Schach-Engine in ./js/chess-ai.js mit kompaktem Eröffnungsbook, Zobrist-Transpositionstabelle, Killer-Move-Sorteren, deeper Söök + Rohsöök, Friebuern-/Königssekerheits-Bewerten un Web-Worker för flüssige Bedienung ohn Ruckeln."
+      ]
+    }
+  },
+  {
+    "version": "7.7.5",
+    "changes": {
+      "de": [
+        "Schach – Gewinnanimation: Bei Schachmatt und Aufgabe startet jetzt die Partygames-Gewinnanimation (Konfetti mit Schach-Symbolen & Siegermelodie) sowohl offline als auch online auf beiden Geräten.",
+        "Schach – KI-Auswahl: Zeigt nun die geschätzten Elo-Bereiche direkt im Auswahlmenü an (Leicht ~500–750 Elo, Mittel ~850–1.100 Elo, Stark ~1.200–1.450 Elo)."
+      ],
+      "en": [
+        "Chess — Victory celebration: Checkmate and resignation now trigger the Partygames celebration (chess-themed confetti & victory melody) both offline and online on both devices.",
+        "Chess — AI difficulty selector: Now displays estimated Elo ratings directly in the dropdown (Easy ~500–750 Elo, Medium ~850–1,100 Elo, Hard ~1,200–1,450 Elo)."
+      ],
+      "pd": [
+        "Schach – Gewinnanimatschoon: Bi Schachmatt un Upgaav start nu de Partygames-Gewinnanimatschoon (Konfetti mit Schach-Symbolen & Siegermelodie) offline un online up beide Geräte.",
+        "Schach – KI-Utwahl: Wiest nu de schätzten Elo-Weerten direkt in dat Utwahlmenü an (Licht ~500–750 Elo, Middel ~850–1.100 Elo, Stark ~1.200–1.450 Elo)."
+      ]
+    }
+  },
+  {
     "version": "7.7.4",
     "changes": {
       "de": [
