@@ -859,36 +859,231 @@ function searchBestMove(fen, level) {
  return toMoveObj(scoredMoves[0].mv);
 }
 
+function moveToUci(mv) {
+ const o = toMoveObj(mv);
+ return FILES[o.fc] + String(8 - o.fr) + FILES[o.tc] + String(8 - o.tr) + (o.promo ? o.promo.toLowerCase() : '');
+}
+
+function describeMoveTags(pos, mv) {
+ const tags = [];
+ const flags = mvFlags(mv);
+ const promo = mvPromo(mv);
+ const piece = Math.abs(pos.b[mvFrom(mv)]);
+ if (flags === 4 || flags === 5) tags.push('castle');
+ if (flags === 1 || flags === 2) tags.push('capture');
+ if (promo) tags.push('promo');
+ const undo = makeMove(pos, mv);
+ const oppK = findKingSq(pos.b, pos.turn);
+ const givesCheck = oppK >= 0 && isAttacked(pos.b, oppK, -pos.turn);
+ if (givesCheck) {
+  const oppMoves = generateLegalMoves(pos, false);
+  tags.push(oppMoves.length === 0 ? 'mate' : 'check');
+ }
+ unmakeMove(pos, undo);
+ if (!tags.length) {
+  const tr = mvTo(mv) >>> 3, tc = mvTo(mv) & 7;
+  if ((piece === 2 || piece === 3) && (tr >= 2 && tr <= 5)) tags.push('develop');
+  else if (tr >= 3 && tr <= 4 && tc >= 2 && tc <= 5) tags.push('center');
+  else tags.push('position');
+ }
+ return tags;
+}
+
+function analyzePosition(fen, playedUci) {
+ const pos = parseFEN(fen);
+ const rootMoves = generateLegalMoves(pos, false);
+ if (!rootMoves.length) return null;
+
+ const detailedEval = true;
+ const qMaxDepth = 3;
+ const maxDepth = 3;
+ const timeLimitMs = 560;
+ clearTT();
+ const killers = Array.from({ length: 16 }, () => [0, 0]);
+ const startMs = Date.now();
+ let timedOut = false;
+ let nodes = 0;
+
+ function scoreMoveA(mv, ttBest, ply) {
+  if (mv === ttBest) return 1000000;
+  const flags = mvFlags(mv), promo = mvPromo(mv);
+  let s = 0;
+  if (flags === 1 || flags === 2) {
+   const vic = flags === 2 ? 1 : Math.abs(pos.b[mvTo(mv)]);
+   const att = Math.abs(pos.b[mvFrom(mv)]);
+   s += 100000 + VAL[vic] * 10 - VAL[att];
+  }
+  if (promo) s += 80000 + VAL[promo] * 8;
+  if (s === 0 && ply < 16) {
+   if (killers[ply][0] === mv) return 50000;
+   if (killers[ply][1] === mv) return 45000;
+  }
+  return s;
+ }
+ function sortMovesA(moves, ttBest, ply) {
+  const sc = new Int32Array(moves.length);
+  for (let i = 0; i < moves.length; i++) sc[i] = scoreMoveA(moves[i], ttBest, ply);
+  for (let i = 1; i < moves.length; i++) {
+   const m = moves[i], v = sc[i]; let j = i - 1;
+   while (j >= 0 && sc[j] < v) { moves[j + 1] = moves[j]; sc[j + 1] = sc[j]; j--; }
+   moves[j + 1] = m; sc[j + 1] = v;
+  }
+ }
+ function quiesceA(alpha, beta, qd) {
+  nodes++;
+  if ((nodes & 511) === 0 && Date.now() - startMs > timeLimitMs) { timedOut = true; return 0; }
+  const sp = evaluate(pos, detailedEval);
+  if (sp >= beta) return beta;
+  if (sp > alpha) alpha = sp;
+  if (qd <= 0) return alpha;
+  const caps = generateLegalMoves(pos, true);
+  if (!caps.length) return alpha;
+  sortMovesA(caps, 0, 15);
+  for (let i = 0; i < caps.length; i++) {
+   const u = makeMove(pos, caps[i]);
+   const s = -quiesceA(-beta, -alpha, qd - 1);
+   unmakeMove(pos, u);
+   if (timedOut) return alpha;
+   if (s >= beta) return beta;
+   if (s > alpha) alpha = s;
+  }
+  return alpha;
+ }
+ function negamaxA(depth, alpha, beta, ply) {
+  nodes++;
+  if ((nodes & 511) === 0 && Date.now() - startMs > timeLimitMs) { timedOut = true; return 0; }
+  if (pos.halfmove >= 100 || isInsufficient(pos.b)) return 0;
+  const alphaOrig = alpha;
+  let ttBest = 0;
+  const ttIdx = pos.keyLo & TT_MASK;
+  if (ttFlag[ttIdx] !== 0 && ttKeyHi[ttIdx] === pos.keyHi && ttKeyLo[ttIdx] === pos.keyLo) {
+   ttBest = ttMove[ttIdx];
+   if (ttDepth[ttIdx] >= depth) {
+    const fl = ttFlag[ttIdx], sc = ttScore[ttIdx];
+    if (fl === 1) return sc;
+    if (fl === 2 && sc > alpha) alpha = sc;
+    else if (fl === 3 && sc < beta) beta = sc;
+    if (alpha >= beta) return sc;
+   }
+  }
+  const legal = generateLegalMoves(pos, false);
+  if (!legal.length) {
+   const kSq = findKingSq(pos.b, pos.turn);
+   return (kSq >= 0 && isAttacked(pos.b, kSq, -pos.turn)) ? (-100000 + ply) : 0;
+  }
+  if (depth <= 0) return quiesceA(alpha, beta, qMaxDepth);
+  sortMovesA(legal, ttBest, ply);
+  let best = -Infinity, bestMv = legal[0];
+  for (let i = 0; i < legal.length; i++) {
+   const mv = legal[i];
+   const u = makeMove(pos, mv);
+   const sc = -negamaxA(depth - 1, -beta, -alpha, ply + 1);
+   unmakeMove(pos, u);
+   if (timedOut) return best === -Infinity ? evaluate(pos, detailedEval) : best;
+   if (sc > best) { best = sc; bestMv = mv; }
+   if (sc > alpha) alpha = sc;
+   if (alpha >= beta) {
+    if (mvFlags(mv) === 0 && !mvPromo(mv) && ply < 16 && killers[ply][0] !== mv) {
+     killers[ply][1] = killers[ply][0]; killers[ply][0] = mv;
+    }
+    break;
+   }
+  }
+  if (!timedOut) {
+   ttKeyHi[ttIdx] = pos.keyHi; ttKeyLo[ttIdx] = pos.keyLo;
+   ttDepth[ttIdx] = depth; ttScore[ttIdx] = best; ttMove[ttIdx] = bestMv;
+   ttFlag[ttIdx] = best <= alphaOrig ? 3 : (best >= beta ? 2 : 1);
+  }
+  return best;
+ }
+
+ // Evaluate EVERY root move at depth d so we have accurate cpLoss for playedUci
+ sortMovesA(rootMoves, 0, 0);
+ let scored = [];
+ let completedDepth = 0;
+ for (let d = 1; d <= maxDepth; d++) {
+  timedOut = false;
+  const cur = [];
+  for (let i = 0; i < rootMoves.length; i++) {
+   const mv = rootMoves[i];
+   const u = makeMove(pos, mv);
+   const sc = -negamaxA(d - 1, -150000, 150000, 1);
+   unmakeMove(pos, u);
+   if (timedOut && d > 1) break;
+   cur.push({ mv, score: sc });
+  }
+  if (!timedOut || d === 1) {
+   scored = cur;
+   completedDepth = d;
+   scored.sort((a, b) => b.score - a.score);
+   rootMoves.length = 0;
+   for (let i = 0; i < scored.length; i++) rootMoves.push(scored[i].mv);
+  }
+  if (Date.now() - startMs > timeLimitMs * 0.65) break;
+ }
+
+ if (!scored.length) return null;
+ scored.sort((a, b) => b.score - a.score);
+ const top = scored[0];
+ const bestObj = {
+  ...toMoveObj(top.mv),
+  uci: moveToUci(top.mv),
+  score: top.score,
+  tags: describeMoveTags(pos, top.mv)
+ };
+
+ let played = null;
+ if (playedUci) {
+  const normUci = String(playedUci).toLowerCase();
+  const idx = scored.findIndex(x => moveToUci(x.mv) === normUci);
+  if (idx >= 0) {
+   const pScore = scored[idx].score;
+   played = {
+    uci: normUci,
+    score: pScore,
+    rank: idx + 1,
+    cpLoss: Math.max(0, top.score - pScore)
+   };
+  }
+ }
+ return { best: bestObj, played, depth: completedDepth };
+}
+
 // ============================================================================
 // Dual-Mode Bootstrap: Web Worker vs. Window Global
 // ============================================================================
 if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.postMessage === 'function') {
  self.onmessage = e => {
-  const { id, fen, level } = e.data || {};
+  const { id, cmd, fen, level, playedUci } = e.data || {};
   try {
-   const move = searchBestMove(fen, level);
-   self.postMessage({ id, move });
+   if (cmd === 'analyze') {
+    const analysis = analyzePosition(fen, playedUci || null);
+    self.postMessage({ id, cmd: 'analyze', analysis });
+   } else {
+    const move = searchBestMove(fen, level);
+    self.postMessage({ id, cmd: 'move', move });
+   }
   } catch (_) {
-   self.postMessage({ id, move: null });
+   self.postMessage({ id, cmd: cmd || 'move', move: null, analysis: null });
   }
  };
  return;
 }
 
-// Main-thread API with automatic Web Worker offloading
+// Main-thread API with automatic Web Worker offloading & concurrent request map
 let worker = null;
 let workerDisabled = false;
 let pendingId = 0;
-let pendingReq = null;
+const pendingMap = new Map();
 
 function runMainThreadFallback(req) {
  setTimeout(() => {
-  if (!pendingReq || pendingReq.id !== req.id) return;
-  const move = searchBestMove(req.fen, req.level);
-  if (pendingReq && pendingReq.id === req.id) {
-   const fn = pendingReq.cb;
-   pendingReq = null;
-   fn(move);
+  if (!pendingMap.has(req.id)) return;
+  pendingMap.delete(req.id);
+  if (req.cmd === 'analyze') {
+   req.cb(analyzePosition(req.fen, req.playedUci || null));
+  } else {
+   req.cb(searchBestMove(req.fen, req.level));
   }
  }, 40);
 }
@@ -899,18 +1094,17 @@ function ensureWorker() {
  try {
   worker = new Worker('./js/chess-ai.js');
   worker.onmessage = e => {
-   const { id, move } = e.data || {};
-   if (pendingReq && pendingReq.id === id) {
-    const fn = pendingReq.cb;
-    pendingReq = null;
-    fn(move);
-   }
+   const { id, cmd, move, analysis } = e.data || {};
+   const req = pendingMap.get(id);
+   if (!req) return;
+   pendingMap.delete(id);
+   req.cb(cmd === 'analyze' ? analysis : move);
   };
   worker.onerror = () => {
    workerDisabled = true;
    try { worker?.terminate(); } catch (_) {}
    worker = null;
-   if (pendingReq) runMainThreadFallback(pendingReq);
+   for (const req of Array.from(pendingMap.values())) runMainThreadFallback(req);
   };
   return worker;
  } catch (_) {
@@ -919,15 +1113,13 @@ function ensureWorker() {
  }
 }
 
-function chooseMoveAsync(fen, level, cb) {
- const id = ++pendingId;
- const req = { id, fen, level, cb };
- pendingReq = req;
+function dispatchWorker(req) {
+ pendingMap.set(req.id, req);
  const w = ensureWorker();
  if (w) {
   try {
-   w.postMessage({ id, fen, level });
-   return id;
+   w.postMessage({ id: req.id, cmd: req.cmd, fen: req.fen, level: req.level, playedUci: req.playedUci });
+   return req.id;
   } catch (_) {
    workerDisabled = true;
    try { w.terminate(); } catch (_) {}
@@ -935,19 +1127,27 @@ function chooseMoveAsync(fen, level, cb) {
   }
  }
  runMainThreadFallback(req);
- return id;
+ return req.id;
+}
+
+function chooseMoveAsync(fen, level, cb) {
+ // Cancel any stale 'move' requests only (leave analysis running if needed)
+ for (const [k, v] of pendingMap.entries()) { if (v.cmd === 'move') pendingMap.delete(k); }
+ return dispatchWorker({ id: ++pendingId, cmd: 'move', fen, level, cb });
+}
+
+function analyzeAsync(fen, playedUci, cb) {
+ return dispatchWorker({ id: ++pendingId, cmd: 'analyze', fen, playedUci: playedUci || null, cb });
 }
 
 function cancelAsync() {
- pendingId++;
- pendingReq = null;
+ pendingMap.clear();
 }
 
-// Backwards-compatible sync entry point
 function chooseMove(stOrFen, level) {
  const fen = typeof stOrFen === 'string' ? stOrFen : null;
  return fen ? searchBestMove(fen, level) : null;
 }
 
-window.PartygamesChessAI = Object.freeze({ chooseMove, chooseMoveAsync, cancelAsync });
+window.PartygamesChessAI = Object.freeze({ chooseMove, chooseMoveAsync, analyzeAsync, cancelAsync });
 })();
