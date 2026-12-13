@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.0.3" name="application-version"/>
-<meta name="application-build" content="8.0.3-online-polish"/>
+<meta content="8.0.4" name="application-version"/>
+<meta name="application-build" content="8.0.4-online-pokern-sync"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.0.3 · Zehn Partyspiele</title>
+<title>Partygames 8.0.4 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1878,7 +1878,23 @@ html[data-theme="dark"] #bg-app .bg-coach-box.blunder{border-color:#f87171 !impo
 #kn-app h2,#pk-app h2,#ch-app h2,#bg-app h2{font-size:21px !important;line-height:1.3 !important}
 #kn-app .kn-note,#pk-app .pk-note,#ch-app .ch-note,#bg-app .bg-note{font-size:13px !important}
 #kn-app .kn-online-box button,#pk-app .pk-online-box button,#ch-app .ch-online-box button,#bg-app .bg-online-box button{font-size:14px !important}
-#kn-app .kn-code-box,#pk-app .pk-code-box,#ch-app .ch-code-box,#bg-app .bg-code-box{font-size:28px !important;letter-spacing:.18em !important}</style>
+#kn-app .kn-code-box,#pk-app .pk-code-box,#ch-app .ch-code-box,#bg-app .bg-code-box{font-size:28px !important;letter-spacing:.18em !important}
+/* Unified Online Lobby Layout, Buttons & Spacings (v8.0.4, Pokern reference) */
+.pg-lobby-box{padding:14px;border:1px solid #438261;border-radius:16px;background:#062d1b;margin:10px 0 0}
+html[data-theme="dark"] .pg-lobby-box{background:#181818 !important;border-color:#555 !important}
+.pg-lobby-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg-lobby-action-btn{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:2px !important;text-align:left !important;padding:9px 11px !important;min-height:56px !important;border-radius:11px !important;width:100% !important}
+.pg-lobby-action-title{display:inline-flex !important;align-items:center !important;gap:6px !important;font-weight:900 !important;font-size:14px !important;line-height:1.25 !important;color:inherit !important;white-space:nowrap}
+.pg-lobby-action-title svg{color:inherit !important}
+.pg-lobby-action-sub{font-size:11px !important;font-weight:500 !important;opacity:.85 !important;line-height:1.25 !important;color:inherit !important}
+#screen-setup-internet .kn-box,#kn-app .kn-box,#pk-app .pk-box,#ch-app .ch-box,#bg-app .bg-box{padding:14px !important;border-radius:18px !important;margin:8px 0 !important}
+#kn-app .kn-online-box,#pk-app .pk-online-box,#ch-app .ch-online-box,#bg-app .bg-online-box{padding:14px !important;border-radius:16px !important;margin:10px 0 !important}
+#screen-setup-internet .kn-box h2{font-size:21px !important;line-height:1.3 !important;margin:0 0 8px !important}
+#screen-setup-internet > .swim-setup-wrap > p.kn-note{font-size:13px !important;color:#bee4cc;margin:4px 0 8px !important}
+#screen-setup-internet .kn-box .space-y-4,#screen-setup-internet .kn-box.space-y-4{--tw-space-y-reverse:0}
+#screen-setup-internet .kn-box.space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:8px !important}
+html[data-theme="dark"] #screen-setup-internet > .swim-setup-wrap > p.kn-note{color:#c9c9c9 !important}
+</style>
 <script id="partygames-health">
 (()=>{
  const state={ready:false,error:''};let lastError='';
@@ -2007,7 +2023,7 @@ html[data-theme="dark"] #bg-app .bg-coach-box.blunder{border-color:#f87171 !impo
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.0.3 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.0.4 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2072,17 +2088,17 @@ html[data-theme="dark"] #bg-app .bg-coach-box.blunder{border-color:#f87171 !impo
 </div>
 <button class="pg-share-btn w-full py-2.5 px-3 bg-emerald-800 hover:bg-emerald-700 rounded-xl text-xs font-bold border border-emerald-600" id="inet-copy-config" onclick="copyRoomInvitation(true)" type="button"><svg aria-hidden="true"><use href="#fa-share"></use></svg><span>Code teilen &amp; einladen</span></button>
 <button class="hidden w-full py-2 bg-amber-400 text-slate-950 rounded-xl text-xs font-bold" id="inet-restore-session" onclick="restoreNetSession()">Letzte Sitzung wiederherstellen</button>
-<div class="grid grid-cols-2 gap-3 pt-1" id="inet-lobby-mode-selection">
-<button class="kn-primary p-3.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 rounded-2xl text-left space-y-1 active:scale-95 transition" id="inet-btn-create-lobby" onclick="initInternetHost()">
-<svg class="fa-ic text-amber-400 text-xl"><use href="#fa-circle-plus"></use></svg>
-<div class="font-black text-sm text-white">Lobby Erstellen</div>
-<div class="text-[10px] text-emerald-300 leading-tight">Du wirst Host</div>
+<div class="pg-lobby-box" id="inet-lobby-mode-selection">
+<div class="pg-lobby-actions">
+<button class="kn-primary pg-lobby-action-btn" id="inet-btn-create-lobby" onclick="initInternetHost()" type="button">
+<span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>Lobby Erstellen</span></span>
+<span class="pg-lobby-action-sub">Du wirst Host</span>
 </button>
-<button class="p-3.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 rounded-2xl text-left space-y-1 active:scale-95 transition" onclick="showInternetJoin()">
-<svg class="fa-ic text-amber-400 text-xl"><use href="#fa-right-to-bracket"></use></svg>
-<div class="font-black text-sm text-white">Lobby beitreten</div>
-<div class="text-[10px] text-emerald-300 leading-tight">Raum1 bis Raum4 anzeigen</div>
+<button class="pg-lobby-action-btn" onclick="showInternetJoin()" type="button">
+<span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>Lobby beitreten</span></span>
+<span class="pg-lobby-action-sub">Raum1 bis Raum4 anzeigen</span>
 </button>
+</div>
 </div>
 <!-- LOBBY DISCOVERY & JOIN CODE BOX -->
 <div class="kn-box hidden bg-emerald-900/90 border border-amber-400/50 rounded-2xl p-4 space-y-3" id="inet-join-code-box">
@@ -8859,8 +8875,8 @@ function renderOnlineSetup(){
    +'</select></div></div>'
    +'<div style="margin-top:8px"><label class="kn-motion-option" for="kn-pothole-online" style="margin:0"><input type="checkbox" id="kn-pothole-online" data-kn-setting="pothole"'+(potholeStraightOpt?' checked':'')+'>'+esc(L('Kleine Straße mit Schlagloch (+20)','Pothole small straight (+20)','Lütte Straße mit Schlagloch (+20)'))+'</label></div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
-   +'<button type="button" data-kn="online-create" class="kn-primary" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left"><span style="font-weight:900;display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-circle-plus"></use></svg>'+esc(L('Lobby Erstellen','Create lobby','Lobby Erstellen'))+'</span><span style="font-size:11px;font-weight:500;opacity:.85">'+esc(L('Du wirst Host','You become host','Du wirst Host'))+'</span></button>'
-   +'<button type="button" data-kn="online-join-menu" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:900"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-right-to-bracket"></use></svg><span>'+esc(L('Lobby beitreten','Join lobby','Lobby beitreten'))+'</span></span><span style="font-size:11px;font-weight:500;opacity:.85">'+esc(L('Raum1 bis Raum4 anzeigen','Show Room1 to Room4','Raum1 bis Raum4 anzeigen'))+'</span></button>'
+   +'<button type="button" data-kn="online-create" class="kn-primary pg-lobby-action-btn"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>'+esc(L('Lobby Erstellen','Create lobby','Lobby Erstellen'))+'</span></span><span class="pg-lobby-action-sub">'+esc(L('Du wirst Host','You become host','Du wirst Host'))+'</span></button>'
+   +'<button type="button" data-kn="online-join-menu" class="pg-lobby-action-btn"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>'+esc(L('Lobby beitreten','Join lobby','Lobby beitreten'))+'</span></span><span class="pg-lobby-action-sub">'+esc(L('Raum1 bis Raum4 anzeigen','Show Room1 to Room4','Raum1 bis Raum4 anzeigen'))+'</span></button>'
    +'</div>'
    +joinPanel
    +pinModalHtml
@@ -8878,7 +8894,7 @@ function renderOnlineSetup(){
   +'</div>'
   +'<button type="button" data-kn="online-diag" class="online-inline-diag-btn">'+esc(L('Netzwerkdiagnose','Network diagnostics','Nettwarkdiagnose'))+'</button>'
   +'</div>'
-  +(o.view==='lobby'?'<button type="button" class="pg-share-btn" data-kn="online-copy-code" style="width:100%;margin-top:10px"><svg aria-hidden="true"><use href="#fa-share"></use></svg><span>'+esc(L('Code teilen & einladen','Share code & invite','Code delen & inladen'))+'</span></button>':'')
+  +(o.view==='lobby'?'<button type="button" class="pg-share-btn" data-kn="online-copy-code" style="width:100%;margin-top:8px"><svg aria-hidden="true"><use href="#fa-share"></use></svg><span>'+esc(L('Code teilen & einladen','Share code & invite','Code delen & inladen'))+'</span></button>':'')
   +body
   +'</div>';
 }
@@ -11600,8 +11616,8 @@ function renderLobby(){
    +'<option value="8"'+(cfgBlindIncrease===8?' selected':'')+'>'+esc(L('Verdopplung alle 8 Hände','Double every 8 hands','Verdopplung all 8 Hände'))+'</option>'
    +'</select></div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
-   +'<button type="button" data-pk="online-create" class="pk-primary" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left"><span style="font-weight:900;display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-circle-plus"></use></svg>'+esc(L('Lobby Erstellen','Create lobby','Lobby Erstellen'))+'</span><span style="font-size:11px;font-weight:500;opacity:.85">'+esc(L('Du wirst Host','You become host','Du wirst Host'))+'</span></button>'
-   +'<button type="button" data-pk="online-join-menu" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:900"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-right-to-bracket"></use></svg><span>'+esc(L('Lobby beitreten','Join lobby','Lobby beitreten'))+'</span></span><span style="font-size:11px;font-weight:500;opacity:.85">'+esc(L('Raum1 bis Raum4 anzeigen','Show Room1 to Room4','Raum1 bis Raum4 anzeigen'))+'</span></button>'
+   +'<button type="button" data-pk="online-create" class="pk-primary pg-lobby-action-btn"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>'+esc(L('Lobby Erstellen','Create lobby','Lobby Erstellen'))+'</span></span><span class="pg-lobby-action-sub">'+esc(L('Du wirst Host','You become host','Du wirst Host'))+'</span></button>'
+   +'<button type="button" data-pk="online-join-menu" class="pg-lobby-action-btn"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>'+esc(L('Lobby beitreten','Join lobby','Lobby beitreten'))+'</span></span><span class="pg-lobby-action-sub">'+esc(L('Raum1 bis Raum4 anzeigen','Show Room1 to Room4','Raum1 bis Raum4 anzeigen'))+'</span></button>'
    +'</div>'
    +joinPanel
    +pinModalHtml
@@ -13716,9 +13732,9 @@ function renderOnlineLobby() {
    + `</div></div>` : '';
 
   body = `<div class="ch-online-box">`
-   + `<div class="ch-setup-grid">`
-   + `<button type="button" class="ch-primary" data-ch="online-create" style="text-align:left"><div style="display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-circle-plus"></use></svg>${esc(L('Lobby Erstellen', 'Create Lobby', 'Lobby erstellen'))}</div><div style="font-size:11.5px;font-weight:600;opacity:.85">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</div></button>`
-   + `<button type="button" data-ch="online-join-menu" style="text-align:left"><div style="display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-right-to-bracket"></use></svg>${esc(L('Lobby beitreten', 'Join Lobby', 'Lobby bitreden'))}</div><div class="ch-note" style="font-size:11.5px">${esc(L('Raum 1 bis Raum 4 anzeigen', 'Show rooms 1 to 4', 'Ruum 1 bet Ruum 4 wiesen'))}</div></button>`
+   + `<div class="pg-lobby-actions">`
+   + `<button type="button" class="ch-primary pg-lobby-action-btn" data-ch="online-create"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>${esc(L('Lobby Erstellen', 'Create lobby', 'Lobby erstellen'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</span></button>`
+   + `<button type="button" class="pg-lobby-action-btn" data-ch="online-join-menu"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>${esc(L('Lobby beitreten', 'Join lobby', 'Lobby bitreden'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Raum1 bis Raum4 anzeigen', 'Show Room1 to Room4', 'Ruum1 bet Ruum4 wiesen'))}</span></button>`
    + `</div>${modalHtml}${roomsHtml}</div>`;
  }
 
@@ -13727,12 +13743,12 @@ function renderOnlineLobby() {
   + (o.status ? `<p role="status" aria-live="polite" style="text-align:center;font-size:12.5px;font-weight:700;color:#bee4cc;margin:2px 0 8px">${esc(o.status)}</p>` : '')
   + `<label for="ch-online-name">${esc(L('Dein Name', 'Your name', 'Dien Naam'))}</label>`
   + `<input id="ch-online-name" maxlength="24" value="${esc(o.onlineName)}" placeholder="${esc(L('Name eingeben', 'Enter name', 'Naam ingeven'))}"/>`
-  + `<div style="display:flex;align-items:flex-end;gap:10px;margin-top:6px">`
-  + `<div style="flex:1"><label for="ch-pin-input">${esc(L('Zugangscode (4 Ziffern)', 'Access code (4 digits)', 'Togangscode (4 Ziffern)'))}</label>`
-  + `<input id="ch-pin-input" inputmode="numeric" maxlength="4" value="${esc(o.pin)}"/></div>`
-  + `<button type="button" data-ch="online-diag">${esc(L('Netzwerkdiagnose', 'Network diagnostics', 'Nettwarkdiagnose'))}</button>`
+  + `<div class="online-pin-diag-row">`
+  + `<div class="online-pin-field-wrap"><label for="ch-pin-input">${esc(L('Zugangscode (4 Ziffern)', 'Access code (4 digits)', 'Togangscode (4 Ziffern)'))}</label>`
+  + `<input id="ch-pin-input" class="online-pin-input" type="text" inputmode="numeric" maxlength="4" value="${esc(o.pin)}" placeholder="1111" autocomplete="off"/></div>`
+  + `<button type="button" data-ch="online-diag" class="online-inline-diag-btn">${esc(L('Netzwerkdiagnose', 'Network diagnostics', 'Nettwarkdiagnose'))}</button>`
   + `</div>`
-  + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-ch="online-share-pre" style="width:100%;margin-top:10px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
+  + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-ch="online-share-pre" style="width:100%;margin-top:8px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
   + body
   + `<input type="file" id="ch-csv-file" accept=".csv,text/csv" hidden/></div>`;
 }
@@ -15800,9 +15816,9 @@ function renderOnlineLobby() {
    + `</div></div>` : '';
 
   body = `<div class="bg-online-box">`
-   + `<div class="bg-setup-grid">`
-   + `<button type="button" class="bg-primary" data-bg="online-create" style="text-align:left"><div style="display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-circle-plus"></use></svg>${esc(L('Lobby Erstellen', 'Create Lobby', 'Lobby erstellen'))}</div><div style="font-size:11.5px;font-weight:600;opacity:.85">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</div></button>`
-   + `<button type="button" data-bg="online-join-menu" style="text-align:left"><div style="display:inline-flex;align-items:center"><svg aria-hidden="true" style="width:15px;height:15px;flex:none;vertical-align:-2px;margin-right:5px"><use href="#fa-right-to-bracket"></use></svg>${esc(L('Lobby beitreten', 'Join Lobby', 'Lobby bitreden'))}</div><div class="bg-note" style="font-size:11.5px">${esc(L('Raum 1 bis Raum 4 anzeigen', 'Show rooms 1 to 4', 'Ruum 1 bet Ruum 4 wiesen'))}</div></button>`
+   + `<div class="pg-lobby-actions">`
+   + `<button type="button" class="bg-primary pg-lobby-action-btn" data-bg="online-create"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>${esc(L('Lobby Erstellen', 'Create lobby', 'Lobby erstellen'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</span></button>`
+   + `<button type="button" class="pg-lobby-action-btn" data-bg="online-join-menu"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>${esc(L('Lobby beitreten', 'Join lobby', 'Lobby bitreden'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Raum1 bis Raum4 anzeigen', 'Show Room1 to Room4', 'Ruum1 bet Ruum4 wiesen'))}</span></button>`
    + `</div>${modalHtml}${roomsHtml}</div>`;
  }
 
@@ -15811,12 +15827,12 @@ function renderOnlineLobby() {
   + (o.status ? `<p role="status" aria-live="polite" style="text-align:center;font-size:12.5px;font-weight:700;color:#bee4cc;margin:2px 0 8px">${esc(o.status)}</p>` : '')
   + `<label for="bg-online-name">${esc(L('Dein Name', 'Your name', 'Dien Naam'))}</label>`
   + `<input id="bg-online-name" maxlength="24" value="${esc(o.onlineName)}" placeholder="${esc(L('Name eingeben', 'Enter name', 'Naam ingeven'))}"/>`
-  + `<div style="display:flex;align-items:flex-end;gap:10px;margin-top:6px">`
-  + `<div style="flex:1"><label for="bg-pin-input">${esc(L('Zugangscode (4 Ziffern)', 'Access code (4 digits)', 'Togangscode (4 Ziffern)'))}</label>`
-  + `<input id="bg-pin-input" inputmode="numeric" maxlength="4" value="${esc(o.pin)}"/></div>`
-  + `<button type="button" data-bg="online-diag">${esc(L('Netzwerkdiagnose', 'Network diagnostics', 'Nettwarkdiagnose'))}</button>`
+  + `<div class="online-pin-diag-row">`
+  + `<div class="online-pin-field-wrap"><label for="bg-pin-input">${esc(L('Zugangscode (4 Ziffern)', 'Access code (4 digits)', 'Togangscode (4 Ziffern)'))}</label>`
+  + `<input id="bg-pin-input" class="online-pin-input" type="text" inputmode="numeric" maxlength="4" value="${esc(o.pin)}" placeholder="1111" autocomplete="off"/></div>`
+  + `<button type="button" data-bg="online-diag" class="online-inline-diag-btn">${esc(L('Netzwerkdiagnose', 'Network diagnostics', 'Nettwarkdiagnose'))}</button>`
   + `</div>`
-  + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-bg="online-share-pre" style="width:100%;margin-top:10px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
+  + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-bg="online-share-pre" style="width:100%;margin-top:8px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
   + body
   + `<input type="file" id="bg-csv-file" accept=".csv,text/csv" hidden/></div>`;
 }

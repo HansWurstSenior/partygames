@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.0.4",
+    "changes": {
+      "de": [
+        "Online-Lobbys pixelgenau an Pokern angeglichen (Schwimmen, Kniffeln, Pokern, Schach & Backgammon): Einheitliche „Lobby Erstellen“- und „Lobby beitreten“-Buttons mit Inline-Icons (inkl. sichtbarem „+“-Icon auf dem gelben Button in Schwimmen), identische Schriftgrößen (14 px / 11 px), einheitliche Abstände & Karten-Paddings (14 px) sowie kompakte zentrierte 4-Ziffern-Codebox in Schach und Backgammon."
+      ],
+      "en": [
+        "Online Lobbies pixel-aligned to Poker (Thirty-One, Yahtzee, Poker, Chess & Backgammon): Identical “Create lobby” and “Join lobby” buttons with inline icons (fixing the hidden “+” icon on Thirty-One’s yellow button), uniform font sizes (14px / 11px), consistent card paddings & spacing (14px), and the compact centered 4-digit PIN box in Chess and Backgammon."
+      ],
+      "pd": [
+        "Online-Lobbys pixelgenau an Pokern anpasst (Swemmen, Kniffeln, Pokern, Schach & Backgammon): Identische „Lobby Erstellen“- un „Lobby bitreden“-Knöpp mit Inline-Icons (inkl. sichtboret „+“-Icon up den gelen Knoop in Swemmen), eenheitliche Schriftgrötten (14 px / 11 px), glieke Afstänn & Korten-Paddings (14 px) un de kompakte zentreerte 4-Ziffern-Codebox in Schach un Backgammon."
+      ]
+    }
+  },
+  {
     "version": "8.0.3",
     "changes": {
       "de": [
