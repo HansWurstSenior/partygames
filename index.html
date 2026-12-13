@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="7.8.0" name="application-version"/>
-<meta name="application-build" content="7.8.0-backgammon"/>
+<meta content="7.8.1" name="application-version"/>
+<meta name="application-build" content="7.8.1-backgammon-fix"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 7.8.0 · Zehn Partyspiele</title>
+<title>Partygames 7.8.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1690,8 +1690,8 @@ html[data-theme="dark"] #ch-app .ch-coach-box.blunder{border-color:#f87171 !impo
 #bg-app *{box-sizing:border-box}
 #bg-app .bg-wrap{max-width:660px;margin:auto}
 #bg-app header{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;gap:8px;margin-bottom:8px}
-#bg-app header h1{font-family:Georgia,'Times New Roman',serif !important;font-size:clamp(21px,5.6vw,29px) !important;font-weight:900 !important;color:#fcd34d;margin:0;white-space:nowrap !important}
-#bg-app .bg-header-actions{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-end !important;gap:5px !important}
+#bg-app header h1{font-family:Georgia,'Times New Roman',serif !important;font-size:clamp(16px,4.4vw,25px) !important;font-weight:900 !important;color:#fcd34d;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap !important}
+#bg-app .bg-header-actions{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-end !important;gap:5px !important;flex-shrink:0 !important}
 #bg-app .bg-header-actions button{width:auto !important;min-height:36px !important;padding:6px 9px !important;border-radius:9px !important;white-space:nowrap !important;font-size:13px !important}
 #bg-app button,#bg-rules button{min-height:40px;padding:8px 11px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13.5px/1.3 system-ui;cursor:pointer}
 #bg-app button:focus-visible,#bg-app input:focus-visible,#bg-app select:focus-visible,#bg-rules :focus-visible{outline:3px solid #fde68a;outline-offset:3px}
@@ -1779,11 +1779,21 @@ html[data-theme="dark"] #bg-app{background:#111 !important;color:#fff !important
 html[data-theme="dark"] #bg-app .bg-box,html[data-theme="dark"] #bg-app .bg-online-box,html[data-theme="dark"] #bg-rules,html[data-theme="dark"] #bg-app .bg-ai-slider-box{background:#1d1d1d !important;border-color:#555 !important;color:#fff !important}
 html[data-theme="dark"] #bg-app .bg-player-bar,html[data-theme="dark"] #bg-app .bg-banner,html[data-theme="dark"] #bg-app .bg-mid-strip{background:#181818 !important;border-color:#555 !important;color:#fff !important}
 html[data-theme="dark"] #bg-app .bg-player-bar.bg-active{border-color:#fbbf24 !important;background:#262318 !important}
-html[data-theme="dark"] #bg-app .bg-board-shell{background:#1c1c1e !important;border-color:#52525b !important}
-html[data-theme="dark"] #bg-app .bg-board-grid{background:#27272a !important;border-color:#52525b !important}
-html[data-theme="dark"] #bg-app .bg-pt.tri-a .bg-tri{background:#a1a1aa}
-html[data-theme="dark"] #bg-app .bg-pt.tri-b .bg-tri{background:#52525b}
-html[data-theme="dark"] #bg-app .bg-bar-col{background:#18181b !important;border-color:#52525b !important}
+html[data-theme="dark"] #bg-app .bg-board-shell{background:#2d1c10 !important;border-color:#785334 !important}
+html[data-theme="dark"] #bg-app .bg-board-grid{background:#163826 !important;border-color:#593b23 !important}
+html[data-theme="dark"] #bg-app .bg-pt{background:transparent !important;border-color:transparent !important}
+html[data-theme="dark"] #bg-app .bg-pt.tri-a .bg-tri{background:#c9a675 !important}
+html[data-theme="dark"] #bg-app .bg-pt.tri-b .bg-tri{background:#7c3e26 !important}
+html[data-theme="dark"] #bg-app .bg-pt.sel{background:rgba(251,191,36,.22) !important}
+html[data-theme="dark"] #bg-app .bg-pt.tgt{background:rgba(74,222,128,.26) !important}
+html[data-theme="dark"] #bg-app .bg-pt.hint-from{background:rgba(56,189,248,.24) !important}
+html[data-theme="dark"] #bg-app .bg-pt.hint-to{background:rgba(251,191,36,.28) !important}
+html[data-theme="dark"] #bg-app .bg-bar-col{background:#3a2414 !important;border-color:#6b472b !important}
+html[data-theme="dark"] #bg-app .bg-chk.w{background:radial-gradient(circle at 35% 30%,#ffffff,#e7dec8) !important;border-color:#78350f !important;color:#1c1917 !important}
+html[data-theme="dark"] #bg-app .bg-chk.b{background:radial-gradient(circle at 35% 30%,#3f3f46,#18181b) !important;border-color:#d4d4d8 !important;color:#fafafa !important}
+html[data-theme="dark"] #bg-app .bg-dot.w{background:#fffbeb !important;border-color:#d97706 !important}
+html[data-theme="dark"] #bg-app .bg-dot.b{background:#18181b !important;border-color:#a1a1aa !important}
+html[data-theme="dark"] #bg-app .bg-pill.turn{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
 html[data-theme="dark"] #bg-app .bg-note,html[data-theme="dark"] #bg-app .bg-ai-slider-scale{color:#c9c9c9 !important}
 html[data-theme="dark"] #bg-app :is(button,input,select),html[data-theme="dark"] #bg-rules button{background:#303030;color:#fff;border-color:#888}
 html[data-theme="dark"] #bg-app button.bg-primary{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
@@ -1921,7 +1931,7 @@ html[data-theme="dark"] #bg-app .bg-tut-card.err{border-color:#f87171 !important
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>6 interaktive Übungen für Einsteiger</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.8.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v7.8.1 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -15450,7 +15460,7 @@ function bgHandlePointOrBarClick(pos) {
 // Rendering
 // ============================================================================
 function bgDieHTML(val, used = false) {
- const pal = { bg: '#fffdf7', border: '#d97706', pip: '#1c1917' };
+ const pal = { die: '#fffdf7', cupDark: '#d97706', pip: '#1c1917' };
  return `<span class="bg-die-wrap${used ? ' used' : ''}">${window.PartygamesUI.dieSVG(val, { pal, inset: 4, strokeWidth: 4, pipRadius: 9 })}</span>`;
 }
 

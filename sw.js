@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.8.1",
+    "changes": {
+      "de": [
+        "Backgammon – Würfelanzeige behoben: Würfel werden jetzt in beiden Farbvarianten kontrastreich und klar sichtbar dargestellt.",
+        "Backgammon – Dark Mode: Brett, Spitzen und weiße/schwarze Spielsteine behalten jetzt auch im Dark Mode ihre klassischen Farbakzente und vollen Kontrast.",
+        "Backgammon lernen – Kopfzeile: Überschrift skaliert auf schmalen Displays sauber, sodass „Spielregeln“ und „Zum Menü“ komplett auf den Bildschirm passen."
+      ],
+      "en": [
+        "Backgammon — Fixed dice rendering: Dice are now clearly visible with high contrast in both themes.",
+        "Backgammon — Dark Mode: The board, points, and white/black checkers now keep their classic color accents and crisp contrast in Dark Mode.",
+        "Learn Backgammon — Header layout: Title scales cleanly on narrow screens so “Rules” and “Main menu” always fit."
+      ],
+      "pd": [
+        "Backgammon – Wörpelanwiesung fixt: Wörpels warrt nu in beide Farvvarianten klaar un kontrastriek wiest.",
+        "Backgammon – Dark Mode: Brett, Spitzen un witte/swatte Spölstenen behollt nu ok in’n Dark Mode ehre klassischen Farvakzenten un vullen Kontrast.",
+        "Backgammon lehren – Koppzeil: Överschrift skaleert up smale Displays sauber, so dat „Spölregeln“ un „To’n Menü“ komplett up den Bildschirm passt."
+      ]
+    }
+  },
+  {
     "version": "7.8.0",
     "changes": {
       "de": [

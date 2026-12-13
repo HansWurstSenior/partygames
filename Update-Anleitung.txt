@@ -1,28 +1,29 @@
-Partygames – Veröffentlichung und Updates
+Update-Anleitung für Partygames (10 Spiele)
+===========================================
 
-Diese Datei beschreibt die Veröffentlichung. Die README enthält die allgemeine Projektbeschreibung für alle acht Spiele und drei Sprachen (Deutsch, Englisch, Plattdeutsch).
+1. Dateien auf GitHub aktualisieren
+-----------------------------------
+Entpacke das neue Release-ZIP und lade die geänderten Dateien in dein Repository hoch.
+Achte darauf, dass die Ordnerstruktur unverändert bleibt:
 
-Veröffentlichen:
-- index.html und sw.js gemeinsam ersetzen, möglichst in einem GitHub-Commit.
-- README.md beziehungsweise README.txt bei Bedarf aktualisieren.
-- Vorhandenes Manifest und den Ordner icons beibehalten, sofern das Update dafür keine neuen Dateien enthält.
-- Ein Update-ZIP enthält nur die vorgesehenen Projektdateien; bestehende zusätzliche Dateien nicht versehentlich entfernen.
+- index.html                  (Haupt-App)
+- sw.js                       (Service Worker & Cache-Version)
+- manifest.webmanifest        (PWA-Konfiguration)
+- update.html                 (Update-Hilfsseite)
+- hochstapler-begriffe.json   (Zusatzbegriffe für Hochstapler)
+- i18n/                       (en.json, pd.json – Übersetzungen)
+- js/                         (chess-ai.js, chess-tutorial.js, backgammon-ai.js, backgammon-tutorial.js)
+- assets/                     (Grafiken, z. B. Secret Hitler)
+- icons/                      (App-Icons)
 
-Versionspflege:
-- Die application-version in index.html und der erste Eintrag in RELEASE_HISTORY in sw.js müssen übereinstimmen.
-- Neue Release-Einträge mit Änderungen auf Deutsch, Englisch und Plattdeutsch (de, en, pd) oben ergänzen; bestehende Historie beibehalten.
-- RELEASE.version und die Cache-Version werden daraus abgeleitet.
-- Live-Versionsanzeigen der Oberfläche werden aus den Anwendungsmetadaten erzeugt. Alte Changelog-Überschriften nicht umnummerieren.
+Hinweis: `release_check.py` ist ein lokales Prüfskript und muss nicht zwingend auf GitHub Pages ausgeliefert werden.
 
-Nach der Veröffentlichung:
-- Erfolgreiche Veröffentlichung bei GitHub Pages abwarten.
-- Glocke öffnen und auf Updates prüfen. Ein gefundener Serverstand ist noch nicht zwingend vollständig installationsbereit.
-- Erst ein vollständig bereitstehendes Update nach Bestätigung aktivieren. Dabei geht die laufende Partie verloren; gespeicherte Einstellungen bleiben normalerweise erhalten.
-- Wenn die PWA weiter einen alten Stand anzeigt, die Versions- und Fehlerangaben in der Glocke prüfen.
-- update.html ist die separate Update-Hilfsseite. Sie ist kein Spiel und benötigt eine Online-Verbindung für neue Downloads.
-- Andere offene App-Fenster können noch auf einem älteren Seitenstand laufen, bis sie neu geladen werden.
+2. Update auf dem Smartphone einspielen
+---------------------------------------
+- GitHub Pages benötigt nach dem Upload oft 1 bis 10 Minuten, bis die neuen Dateien ausgeliefert werden.
+- Öffne danach die App und tippe oben in der Kopfzeile auf die Update-Glocke.
+- Bestätige das Update – der Service Worker lädt die neue Version für alle zehn Spiele inkl. Offline-Cache und startet die App neu.
 
-Offline:
-- Eine neue Serverversion lässt sich offline nicht prüfen oder herunterladen.
-- Eine zuvor vollständig gespeicherte App bleibt lokal nutzbar, solange der Browser ihre Daten nicht entfernt.
-- Laufende Partien und geheime Informationen werden nicht als wiederherstellbare Spielstände gespeichert.
+3. Falls das Update hängt
+-------------------------
+- Öffne `update.html` (oder leere den Browser-Cache für die Seite) und lade die App danach einmal mit Internetverbindung neu.
