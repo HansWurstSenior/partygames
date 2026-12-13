@@ -1,6 +1,29 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.8.0",
+    "changes": {
+      "de": [
+        "Neues 10. Spiel – Backgammon (komplettiert das 5×2-Hauptmenü): Vollständig spielbare Backgammon-Engine mit exakter Zugpflicht (Bar-Vorrang, maximale Würfelzahl, höhere Zahl bei Teilzug, korrektes Abtragen), Teilzug-Undo, Pip-Count, Gammon (×2), Backgammon (×3), Match-Modus (1 / 3 / 5 Punkte) und optionalem Dopplerwürfel.",
+        "Backgammon Offline & KI: Spielbar zu zweit an einem Gerät oder gegen die ausgelagerte 5-Stufen-KI (./js/backgammon-ai.js) mit Schieberegler.",
+        "Backgammon Online & CSV: Nutzt den zentralen PartygamesNet-Stack (Räume 1–4, Code teilen, Reconnect, Netzwerkdiagnose) inklusive CSV-Export & -Import zum Zwischenspeichern und Fortsetzen.",
+        "Backgammon lernen (Tutorial): 6 interaktive Einsteiger-Übungen (./js/backgammon-tutorial.js) zu Grundbewegung, Schlagen, Bar-Wiedereinstieg, Blockade, Pasch und Abtragen."
+      ],
+      "en": [
+        "New 10th game — Backgammon (completing the 5×2 main grid): Full Backgammon engine with strict legal-move enforcement (bar priority, max dice, higher-die rule, exact bear-off), partial-move undo, pip counts, Gammon (×2), Backgammon (×3), match mode (1 / 3 / 5 pts), and optional Doubling Cube.",
+        "Backgammon Offline & AI: Play 2-player locally or against the modular 5-level AI (./js/backgammon-ai.js) via slider.",
+        "Backgammon Online & CSV: Powered by PartygamesNet (rooms 1–4, invite share, reconnect, diagnostics) plus CSV save/resume.",
+        "Learn Backgammon (Tutorial): 6 interactive beginner lessons (./js/backgammon-tutorial.js) covering movement, hitting, bar entry, safe points, doubles, and bearing off."
+      ],
+      "pd": [
+        "Nieget 10. Spöl – Backgammon (maakt dat 5×2-Hööftmenü vull): Vullstännige Backgammon-Engine mit exakte Toogpflicht (Bar-Vörrang, maximale Wörpeltall, högere Tall, korrektes Afdragen), Deeltoog-Undo, Pip-Count, Gammon (×2), Backgammon (×3), Match-Modus (1 / 3 / 5 Punkte) un optionalem Verdubbel-Wörpel.",
+        "Backgammon Offline & KI: Spölbor to tweet an een Gerät oder gegen de utlagerte 5-Stufen-KI (./js/backgammon-ai.js) mit Schuuvregler.",
+        "Backgammon Online & CSV: Bruukt PartygamesNet (Rüüm 1–4, Code delen, Reconnect, Nettwarkdiagnose) inkl. CSV-Export & -Import.",
+        "Backgammon lehren (Tutorial): 6 interaktive Instieger-Öven (./js/backgammon-tutorial.js) to Grundbewegung, Slahn, Bar-Instieg, Blockade, Pasch un Afdragen."
+      ]
+    }
+  },
+  {
     "version": "7.7.10",
     "changes": {
       "de": [
@@ -439,7 +462,8 @@ const SHELL = [
     './assets/sh-fascist.webp', './assets/sh-liberal.webp', './assets/sh-roles.webp'
 ,
     './i18n/en.json', './i18n/pd.json',
-    './js/chess-ai.js', './js/chess-tutorial.js'
+    './js/chess-ai.js', './js/chess-tutorial.js',
+    './js/backgammon-ai.js', './js/backgammon-tutorial.js'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;

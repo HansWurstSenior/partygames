@@ -27,6 +27,7 @@ REQUIRED_SCRIPT_IDS = [
     "kniffeln-game",
     "perudo-game-module",
     "schach-game",
+    "backgammon-game",
     "partygames-core",
 ]
 JSON_ZIP_FILES = [
@@ -187,7 +188,7 @@ def check_html(html_text: str) -> list[str]:
     # 10. Diagnostics coverage: all online game snapshots must be wired into PartygamesNet
     net_m = re.search(r'<script\b[^>]*\bid="partygames-net"[^>]*>(.*?)</script\s*>', html_text, flags=re.I | re.S)
     net_js = net_m.group(1) if net_m else ""
-    for snap_fn in ("swimOnlineSnapshot", "knOnlineSnapshot", "pkOnlineSnapshot", "chOnlineSnapshot"):
+    for snap_fn in ("swimOnlineSnapshot", "knOnlineSnapshot", "pkOnlineSnapshot", "chOnlineSnapshot", "bgOnlineSnapshot"):
         if f"window.{snap_fn}" not in all_js:
             errors.append(f"Missing global export window.{snap_fn}")
         if snap_fn not in net_js:
