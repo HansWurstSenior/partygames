@@ -123,7 +123,6 @@
   "Verbinde mit dem öffentlichen Vermittlungsdienst …": "Connecting to the public signalling service …",
   "Alle vier Raumplätze sind belegt. Bitte später erneut versuchen.": "All four room slots are occupied. Please try again later.",
   "Zeitüberschreitung beim Vermittlungsdienst. Bitte erneut versuchen.": "The signalling service timed out. Please retry.",
-  "Raum beim Vermittlungsdienst registriert. Erreichbarkeit durch andere Geräte noch nicht bestätigt. Datei geöffnet lassen.": "Room registered with the signalling service. Reachability from other devices is not yet confirmed. Keep the file open.",
   "Der Code besteht aus 4 Ziffern.": "The code must contain 4 digits.",
   "Der Zugangscode besteht aus 4 Ziffern.": "The access code must contain 4 digits.",
   "Der Zugangscode muss aus genau 4 Ziffern bestehen.": "The access code must contain exactly 4 digits.",
@@ -727,5 +726,6 @@
   "Zehn Partyspiele": "Ten party games",
   "Backgammon": "Backgammon",
   "2 Spieler · ein/eigene Geräte · Klassisches Brettspiel": "2 players · one/own devices · Classic board game",
-  "Backgammon lernen": "Learn Backgammon"
+  "Backgammon lernen": "Learn Backgammon",
+  "Raum bereit. Code an Freunde weitergeben. Seite geöffnet lassen.": "Room ready. Share code with friends. Keep page open."
 }
