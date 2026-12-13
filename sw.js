@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.0.2",
+    "changes": {
+      "de": [
+        "Versionsverlauf aufgeräumt: Alle Entwicklungsstände der 7er-Reihe (7.0.0–7.9.x) wurden zu einer kompakten Übersicht zusammengefasst."
+      ],
+      "en": [
+        "Changelog cleaned up: Compacted all 7.x releases (7.0.0–7.9.x) into a single concise summary."
+      ],
+      "pd": [
+        "Versionsverloop uprüümt: All Stänn ut de 7er-Reeg (7.0.0–7.9.x) wöörn to eene kompakte Översicht tosamenfaat."
+      ]
+    }
+  },
+  {
+    "version": "8.0.1",
+    "changes": {
+      "de": [
+        "Online-Lobbys vereinheitlicht (Schwimmen, Kniffeln, Pokern, Schach & Backgammon): Einheitlicher, klarer Statushinweis oben direkt unter „Online mit Freunden“ („Raum bereit. Code an Freunde weitergeben. Seite geöffnet lassen.“), doppelte Statuszeile bei Kniffeln entfernt, Untertitel bei Schach & Backgammon ergänzt und das „+“-Symbol am „Lobby Erstellen“-Button in alle fünf Online-Spiele übernommen."
+      ],
+      "en": [
+        "Unified Online Lobbies (Thirty-One, Yahtzee, Poker, Chess & Backgammon): Consistent, clear status banner directly under “Online with friends” (“Room ready. Share code with friends. Keep page open.”), removed duplicate bottom status in Yahtzee, added subtitles to Chess & Backgammon, and added the “+” icon to the “Create Lobby” button across all five online games."
+      ],
+      "pd": [
+        "Online-Lobbys eenheitlich maakt (Swemmen, Kniffeln, Pokern, Schach & Backgammon): Eenheitlichen, klaaren Statushenwies baven direkt ünner „Online mit Frünnen“ („Ruum bereit. Code an Frünnen wietergeven. Siet apen laten.“), dubbelte Statuszeil bi Kniffeln wegmaakt, Ünnertitel bi Schach & Backgammon ergänzt un dat „+“-Symbol bi’n „Lobby Erstellen“-Knoop in all fief Online-Spölen övernahmen."
+      ]
+    }
+  },
+  {
     "version": "8.0.0",
     "changes": {
       "de": [
@@ -30,33 +58,13 @@ const RELEASE_HISTORY=[
     "version": "7.9.0",
     "changes": {
       "de": [
-        "Backgammon – Manueller Querformat-Umschalter & optimiertes Querformat-Layout: Neuer Button „📱 Quer / Hoch“ in der Backgammon-Kopfzeile. Im Querformat füllt das Brett links die volle Höhe (ohne abgeschnittene Steine), während rechts beide Spielerleisten, Würfel, Coach und Buttons komplett ohne Scrollen sichtbar sind.",
-        "PWA-Ausrichtung: Die App bleibt im Manifest („orientation: portrait“) standardmäßig konsequent im Hochformat – nur beim aktiven Umschalten in Backgammon wechselt die Ansicht ins Querformat und beim Verlassen automatisch zurück ins Hochformat.",
-        "Versionsverlauf aufgeräumt: Die Entwicklungsstände 7.0.0–7.8.3 wurden kompakt zusammengefasst."
+        "Zusammenfassung 7.0.0–7.9.x: Sammlung auf 10 Spiele im 5×2-Raster ausgebaut – neu hinzugekommen sind Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schieberegler, 10 Einsteiger- & 20 Fortgeschrittenen-Lektionen, Coach-Übungspartie, CSV) und Backgammon (Offline/Online, 5-Stufen-KI, Match/Dopplerwürfel, Einsteiger-/Fortgeschrittenen-Tutorial, Coach-Übungspartie, CSV, manueller Querformat-Umschalter). Dazu kamen Plattdeutsch (Emsland) als 3. Sprache, der zentrale Online-Stack (PartygamesNet) inkl. Netzwerkdiagnose, Dark-Mode-Feinschliff und aktualisierte Dokumentation."
       ],
       "en": [
-        "Backgammon — Manual landscape toggle & no-scroll landscape layout: New “📱 Land. / Port.” button in Backgammon’s header. In landscape mode the board fills the left height with zero clipped checkers while player bars, dice, coach, and buttons sit cleanly on the right without scrolling.",
-        "PWA orientation: Locked the app to portrait by default in manifest.webmanifest (“orientation: portrait”); landscape activates only via the Backgammon toggle and automatically restores portrait on exit.",
-        "Changelog cleaned up: Compacted releases 7.0.0–7.8.3 into a concise summary."
+        "Summary 7.0.0–7.9.x: Expanded the collection to 10 games in a 5×2 grid — added Texas Hold’em Poker (offline AI & online), Chess (offline/online, 10-level AI slider, 10 beginner & 20 advanced lessons, coached practice match, CSV), and Backgammon (offline/online, 5-level AI, match/doubling cube, beginner/advanced tutorials, coached practice match, CSV, manual landscape toggle). Also added Low German (Emsland) as a 3rd language, the unified PartygamesNet online stack with diagnostics, dark-mode polish, and updated docs."
       ],
       "pd": [
-        "Backgammon – Manuellen Dweerformat-Ümschalter & optimiertet Dweerformat-Layout: Neejen Knoop „📱 Dweer / Hooch“ in de Backgammon-Koppzeil. In’t Dweerformat füllt dat Brett links de vulle Höcht (ohn afsnedene Stenen), wiel rechts beide Spelerliesten, Wörpels, Coach un Knöpp ohn Scrollen to sehn sünd.",
-        "PWA-Utrichtung: De App blifft in’t Manifest („orientation: portrait“) standardmäßig in’t Hoochformat – blots över den Ümschalter in Backgammon wesselt de Ansicht in’t Dweerformat un bi’t Verlaten automatisch trügg.",
-        "Versionsverloop uprüümt: De Stänn 7.0.0–7.8.3 wöörn kompakt tosamenfaat."
-      ]
-    }
-  },
-  {
-    "version": "7.8.3",
-    "changes": {
-      "de": [
-        "Zusammenfassung 7.0.0–7.8.3: Sammlung auf 10 Spiele im 5×2-Raster ausgebaut – neu hinzugekommen sind Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schieberegler, 10 Einsteiger- & 20 Fortgeschrittenen-Lektionen, Coach-Übungspartie, CSV) und Backgammon (Offline/Online, 5-Stufen-KI, Match/Dopplerwürfel, Einsteiger-/Fortgeschrittenen-Tutorial, Coach-Übungspartie, CSV). Dazu kamen Plattdeutsch (Emsland) als 3. Sprache, der zentrale Online-Stack (PartygamesNet) inkl. Netzwerkdiagnose, Dark-Mode-Feinschliff und aktualisierte Dokumentation."
-      ],
-      "en": [
-        "Summary 7.0.0–7.8.3: Expanded the collection to 10 games in a 5×2 grid — added Texas Hold’em Poker (offline AI & online), Chess (offline/online, 10-level AI slider, 10 beginner & 20 advanced lessons, coached practice match, CSV), and Backgammon (offline/online, 5-level AI, match/doubling cube, beginner/advanced tutorials, coached practice match, CSV). Also added Low German (Emsland) as a 3rd language, the unified PartygamesNet online stack with diagnostics, dark-mode polish, and updated docs."
-      ],
-      "pd": [
-        "Tosamenfaten 7.0.0–7.8.3: Sammlung up 10 Spölen in’t 5×2-Raster utboot – nieg dortokamen sünd Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schuuvregler, 10 Instieger- & 20 Fortschreden-Lektschoonen, Coach-Övenspartie, CSV) un Backgammon (Offline/Online, 5-Stufen-KI, Match/Verdubbel-Wörpel, Tutorials, Coach-Övenspartie, CSV). Dorto kemen Plattdüütsch (Emsland) as 3. Spraak, de zentrale Online-Stack (PartygamesNet) inkl. Nettwarkdiagnose, Dark-Mode-Fiensliep un aktualiseerte Dokumentatschoon."
+        "Tosamenfaten 7.0.0–7.9.x: Sammlung up 10 Spölen in’t 5×2-Raster utboot – nieg dortokamen sünd Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schuuvregler, 10 Instieger- & 20 Fortschreden-Lektschoonen, Coach-Övenspartie, CSV) un Backgammon (Offline/Online, 5-Stufen-KI, Match/Verdubbel-Wörpel, Tutorials, Coach-Övenspartie, CSV, manuellen Dweerformat-Ümschalter). Dorto kemen Plattdüütsch (Emsland) as 3. Spraak, de zentrale Online-Stack (PartygamesNet) inkl. Nettwarkdiagnose, Dark-Mode-Fiensliep un aktualiseerte Dokumentatschoon."
       ]
     }
   },
