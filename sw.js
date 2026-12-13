@@ -1,6 +1,32 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.0.0",
+    "changes": {
+      "de": [
+        "Major-Release 8.0.0 – Vollständige 10-Spiele-Sammlung: Abschließende Code- & Strukturprüfung durchgeführt.",
+        "Impressum integriert: Neue Seite impressum.html (§ 5 DDG) mit Spam-geschützter Canvas-Darstellung, automatischer Theme-/Sprachübernahme und direktem Link im Hauptmenü-Footer (offlinefähig im Cache).",
+        "Konsequentes Hochformat: Globale Ausrichtungssperre (manifest portrait-primary + aktiver JS-Orientation-Lock + Hochformat-Schutz bei ungewolltem Kippen) – Querformat ist ausschließlich gezielt über den „📱 Quer“-Umschalter in Backgammon aktiv.",
+        "Backgammon Querformat – Kamera-Ausschnitt: Großzügiger Seitenrand (min. 42 px bzw. safe-area-inset) auf beiden Seiten im Querformat, sodass Frontkamera-Punchholes das Brett nicht mehr verdecken.",
+        "Code-Pflege: Veraltete Sprachschlüssel in en.json/pd.json bereinigt und Hintergrund-Ping-Guard (app.hidden) in Schach und Backgammon ergänzt."
+      ],
+      "en": [
+        "Major Release 8.0.0 — Complete 10-game suite: Final full audit and polish completed.",
+        "Legal Notice added: New impressum.html with spam-protected canvas rendering, automatic theme/language sync, and direct link in the main menu footer (cached offline).",
+        "Strict portrait mode: Global portrait lock (manifest portrait-primary + active JS orientation lock + portrait guard overlay on unintended tilt) — landscape activates exclusively via Backgammon’s “📱 Land.” toggle.",
+        "Backgammon landscape safe margin: Added generous left/right horizontal safe padding (min 42px / safe-area-inset) so front-camera punch-holes never cover the board.",
+        "Maintenance: Removed stale translation keys in en.json/pd.json and added app.hidden heartbeat guards in Chess and Backgammon."
+      ],
+      "pd": [
+        "Major-Release 8.0.0 – Vullstännige 10-Spölen-Sammlung: Afsluten Code- & Strukturpröven dörchföhrt.",
+        "Impressum inboot: Neeje Siet impressum.html (§ 5 DDG) mit Spam-schützte Canvas-Anwiesung, automatische Theme-/Spraakövernahm un direkten Link in’n Hööftmenü-Footer (ok offline in’n Cache).",
+        "Konsequentet Hoochformat: Globale Utrichtungssperr (manifest portrait-primary + aktive JS-Sperr + Hoochformat-Schuul bi ungewolltet Kippen) – Dweerformat geiht blots gezielt över den „📱 Dweer“-Ümschalter in Backgammon an.",
+        "Backgammon Dweerformat – Kamera-Rand: Grootzügigen Siedenrand (min. 42 px bzw. safe-area-inset) up beide Sieden in’t Dweerformat, so dat Frontkamera-Punchholes dat Brett nich mehr verdeckt.",
+        "Code-Pleeg: Ole Spraakschlötels in en.json/pd.json uprüümt un Achtergrund-Ping-Guard (app.hidden) in Schach un Backgammon ergänzt."
+      ]
+    }
+  },
+  {
     "version": "7.9.0",
     "changes": {
       "de": [
@@ -119,7 +145,7 @@ const BASE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'partygames-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = CACHE_PREFIX + RELEASE.version;
 const SHELL = [
-    './index.html', './update.html', './manifest.webmanifest',
+    './index.html', './update.html', './impressum.html', './manifest.webmanifest',
     './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
 ,
     './assets/sh-fascist.webp', './assets/sh-liberal.webp', './assets/sh-roles.webp'
