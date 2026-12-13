@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.0.3",
+    "changes": {
+      "de": [
+        "Online-Lobbys Feinschliff: Alle Verlassen-/Schließen-Buttons in Kniffeln, Pokern, Schach und Backgammon einheitlich auf „Raum verlassen“ umgestellt, das „Lobby beitreten“-Symbol aus Schwimmen (#fa-right-to-bracket) in alle Online-Modi übernommen und Überschriften-, Hinweis-, Code- und Button-Schriftgrößen angeglichen."
+      ],
+      "en": [
+        "Online Lobbies polish: Unified all leave/close room buttons across Yahtzee, Poker, Chess, and Backgammon to “Leave room”, adopted Thirty-One’s “Join lobby” icon (#fa-right-to-bracket) across all online modes, and harmonized heading, note, code, and button font sizes."
+      ],
+      "pd": [
+        "Online-Lobbys Fiensliep: All Verlaten-/Tomaken-Knöpp in Kniffeln, Pokern, Schach un Backgammon eenheitlich up „Ruum verlaten“ ümstellt, dat „Lobby bitreden“-Symbol ut Swemmen (#fa-right-to-bracket) in all Online-Modi övernahmen un Schriftgrötten eenheitlich maakt."
+      ]
+    }
+  },
+  {
     "version": "8.0.2",
     "changes": {
       "de": [
