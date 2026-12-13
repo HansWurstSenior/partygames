@@ -1,7 +1,7 @@
 {
   "name": "Partygames",
   "short_name": "Partygames",
-  "description": "Acht Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo und Pokern (Texas Hold’em).",
+  "description": "Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -24,5 +24,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "orientation": "portrait"
 }
