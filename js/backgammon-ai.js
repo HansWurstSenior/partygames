@@ -172,10 +172,44 @@ function shouldAcceptDouble(state, side, level) {
  return score > -135;
 }
 
+function stateSig(st) {
+ return st.points.join(',') + '|' + st.bar.w + ',' + st.bar.b + '|' + st.off.w + ',' + st.off.b;
+}
+
+function evaluateTurn(afterState, side, legalTurns) {
+ if (!Array.isArray(legalTurns) || !legalTurns.length) return null;
+ const cfg = LEVEL_CFG[5]; // Master evaluation for Coach
+ const scored = legalTurns.map(t => ({
+  moves: t.moves,
+  sig: stateSig(t.endState),
+  score: evaluateBoard(t.endState, side, cfg)
+ }));
+ scored.sort((a, b) => b.score - a.score);
+ const best = scored[0];
+ const targetSig = stateSig(afterState);
+ const idx = scored.findIndex(x => x.sig === targetSig);
+ const playedScore = idx >= 0 ? scored[idx].score : evaluateBoard(afterState, side, cfg);
+ const loss = Math.max(0, best.score - playedScore);
+ return {
+  bestMoves: best.moves,
+  bestScore: best.score,
+  playedScore,
+  loss,
+  rank: idx >= 0 ? idx + 1 : scored.length,
+  totalOptions: scored.length
+ };
+}
+
+function getHintTurn(state, side, legalTurns) {
+ return chooseTurn(state, side, legalTurns, 5);
+}
+
 window.PartygamesBackgammonAI = Object.freeze({
  chooseTurn,
  shouldOfferDouble,
  shouldAcceptDouble,
- pipCount
+ pipCount,
+ evaluateTurn,
+ getHintTurn
 });
 })();
