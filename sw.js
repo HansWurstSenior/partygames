@@ -1,6 +1,40 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "7.8.3",
+    "changes": {
+      "de": [
+        "Backgammon – Brett-Optik & Lesbarkeit: Deutlich höhere Brettfelder, sodass 5er-Stapel ohne Abschneiden in der Mitte passen; Punktzahlen (1–24) sitzen jetzt kontrastreich in eigenen Holz-Randleisten oben und unten.",
+        "Backgammon – Würfel & Querformat: Größere 46-px-Würfel mit Zitter-Wurfanimation sowie automatisches 2-Spalten-Querformat-Layout beim Drehen des Smartphones.",
+        "Backgammon lernen – Neues Untermenü mit 3 Lernmodi: Einsteiger-Tutorial (6 Übungen), neues Fortgeschrittenen-Tutorial (10 taktische Spielsituationen mit Einordnung & Tipps) sowie neue Übungspartie mit Coach (Vorab-Tipp & automatische Zugbewertung nach jedem Zug)."
+      ],
+      "en": [
+        "Backgammon — Board polish & readability: Taller board points so 5-checker stacks never clip in the middle; point numbers (1–24) now sit in high-contrast wood border strips at the top and bottom.",
+        "Backgammon — Dice & landscape mode: Larger 46px dice with shake-roll animation plus automatic 2-column landscape layout when rotating your phone.",
+        "Learn Backgammon — New submenu with 3 modes: Beginner Tutorial (6 lessons), new Advanced Tutorial (10 tactical situations with context & hints), and Coached Practice Match (pre-move hints & automatic turn rating)."
+      ],
+      "pd": [
+        "Backgammon – Brett-Optik & Lesborkeit: Düütlich högere Brettfeller, so dat 5er-Stapels ohn Afsnieden in de Midd passt; Punkttallen (1–24) sitt nu kontrastriek in egen Holt-Randliesten baven un ünnen.",
+        "Backgammon – Wörpels & Dweerformat: Grötere 46-px-Wörpels mit Zitter-Worpanimatschoon un automatisches 2-Spalten-Dweerformat bi’n Dreihn vun’t Handy.",
+        "Backgammon lehren – Neejet Ünnermenü mit 3 Lehrmodi: Instieger-Tutorial (6 Öven), nieget Fortschreden-Tutorial (10 taktische Spölsituatschoonen mit Tipps) un neeje Övenspartie mit Coach (Tipp vöraf & automatische Toogbewerten)."
+      ]
+    }
+  },
+  {
+    "version": "7.8.2",
+    "changes": {
+      "de": [
+        "Dokumentation aktualisiert: README.md um Schach, Backgammon, den Online-Modus von Kniffeln sowie die neuen CSV- und Lernfunktionen erweitert; Update-Anleitung.txt auf zehn Spiele und die neuen Modulordner (js/, i18n/, assets/) angepasst."
+      ],
+      "en": [
+        "Documentation updated: Expanded README.md with Chess, Backgammon, Yahtzee Online, and CSV/learning features; updated Update-Anleitung.txt for ten games and the js/, i18n/, and assets/ directories."
+      ],
+      "pd": [
+        "Dokumentatschoon aktualiseert: README.md üm Schach, Backgammon, den Online-Modus vun Kniffeln un de neejen CSV- un Lehrfunktschoonen utwiet; Update-Anleitung.txt up teihn Spölen un de neejen Modulordners (js/, i18n/, assets/) anpasst."
+      ]
+    }
+  },
+  {
     "version": "7.8.1",
     "changes": {
       "de": [
