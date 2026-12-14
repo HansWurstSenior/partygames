@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.8",
+    "changes": {
+      "de": [
+        "Backgammon-KI (Stufe 5 & 6) geschärft (js/backgammon-ai.js): Erweitertes 2-Ply-Suchfenster für Pasch-Züge (topN 12 / 450 ms auf Stufe 5) und stärkere Bewertung zusammenhängender Blockaden/Primes auf Basis echter Partie-Analysen.",
+        "Klarer Hinweis bei Stein auf der Bar & Klick-Log in BG-Diagnose: Wenn noch ein Stein auf der Bar liegt und ein anderes Feld angetippt wird, erscheint jetzt sofort ein deutlicher Hinweis; außerdem protokolliert „🩺 BG-Diagnose“ blockierte Klickversuche mit."
+      ],
+      "en": [
+        "Backgammon AI (Levels 5 & 6) tuned (js/backgammon-ai.js): Expanded 2-ply candidate window on doubles (topN 12 / 450ms on Level 5) and stronger contiguous blockade/prime scoring derived from real match logs.",
+        "Clear Bar-entry prompt & tap log in BG Diagnostics: Tapping another point while a checker is still on the bar now shows an immediate reminder, and “🩺 BG Diagnostics” also logs blocked taps."
+      ],
+      "pd": [
+        "Backgammon-KI (Stufe 5 & 6) schärpt (js/backgammon-ai.js): Grötteret 2-Ply-Söökfinster bi Pasch un betere Blockaden-Bewertung ut echte Partien.",
+        "Klaren Henwies bi Steen up de Bar & Klick-Log in BG-Diagnose: Wenn noch een Steen up de Bar liggt, warrt dat nu direktemang anwiest."
+      ]
+    }
+  },
+  {
     "version": "8.3.7",
     "changes": {
       "de": [
