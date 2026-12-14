@@ -241,6 +241,60 @@ def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
     return errors
 
 
+
+def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | None = None) -> list[str]:
+    errors: list[str] = []
+
+    # A. Regression guards for previously fixed runtime pitfalls
+    bg_m = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html_text, re.S)
+    if bg_m:
+        bg_body = bg_m.group(1)
+        if re.search(r'\bisTurn\b', bg_body):
+            errors.append("Regression guard: stray 'isTurn' identifier in #backgammon-game")
+        # Guard against using `precomputed` outside `bgEvaluatePracticeTurn` parameter scope
+        for m_pre in re.finditer(r'\bprecomputed\b', bg_body):
+            fn_start = bg_body.rfind("function ", 0, m_pre.start())
+            fn_hdr = bg_body[fn_start:m_pre.start()] if fn_start != -1 else ""
+            if "function bgEvaluatePracticeTurn" not in fn_hdr:
+                errors.append("Regression guard: out-of-scope 'precomputed' identifier in #backgammon-game")
+
+    for req_id in ["bg-stats-modal", "pg-stats-modal", "partygames-stats"]:
+        if f'id="{req_id}"' not in html_text:
+            errors.append(f"Missing statistics element/module: {req_id}")
+
+    # B. Button wiring checks (data-bg, data-ch, data-kn, data-pk, data-pr)
+    wiring_pairs = [
+        ("data-bg", "backgammon-game"),
+        ("data-ch", "schach-game"),
+        ("data-kn", "kniffeln-game"),
+        ("data-pk", None),
+        ("data-pr", "perudo-game-module"),
+    ]
+    for attr, sid in wiring_pairs:
+        vals = sorted(set(re.findall(rf'\b{re.escape(attr)}="([^"]+)"', html_text)))
+        if not vals:
+            continue
+        if sid:
+            sm = re.search(rf'<script\b[^>]*id="{re.escape(sid)}"[^>]*>(.*?)</script>', html_text, re.S)
+            scope = sm.group(1) if sm else html_text
+        else:
+            pm = re.search(r'<script>\s*\(\(\)=>\{\s*\'use strict\';\s*const app=document\.getElementById\(\'pk-app\'\);(.*?)</script>', html_text, re.S)
+            scope = pm.group(1) if pm else html_text
+        for v in vals:
+            if f"'{v}'" not in scope and f'"{v}"' not in scope:
+                errors.append(f"Unwired button action {attr}=\"{v}\"")
+
+    # C. Service Worker cache coverage for non-HTML local assets
+    if sw_text and zip_names:
+        for name in zip_names:
+            if name in ("index.html", "sw.js", "release_check.py", "Update-Anleitung.txt", "README.md"):
+                continue
+            leaf = name.split("/")[-1]
+            if name not in sw_text and f"./{name}" not in sw_text and leaf not in sw_text:
+                errors.append(f"Asset '{name}' not referenced in sw.js")
+
+    return errors
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify Partygames release build.")
     parser.add_argument("--zip", dest="zip_path", help="Optional release ZIP to inspect")
@@ -284,6 +338,16 @@ def main() -> int:
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
                     errs.extend(check_sw_sync(zip_html, zip_sw))
+
+    zip_name_list: list[str] | None = None
+    if args.zip_path:
+        with zipfile.ZipFile(args.zip_path, "r") as zf_ext:
+            zip_name_list = zf_ext.namelist()
+    try:
+        sw_for_ext = sw_text
+    except NameError:
+        sw_for_ext = ""
+    errs.extend(check_extended_quality(html_text, sw_for_ext, zip_name_list))
 
     if errs:
         for e in errs:

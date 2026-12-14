@@ -1,6 +1,40 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.4",
+    "changes": {
+      "de": [
+        "Einheitliche Setup-Überschrift & Statistik-Button oben rechts: In allen Spielen mit Setup-Karte (Backgammon, Schach, Kniffeln, Meiern, Perudo, Texas Hold’em Poker und Schwimmen) lautet die Überschrift jetzt einheitlich „Auf einem Gerät spielen“ mit dem „📊 Statistik“-Button direkt rechts daneben.",
+        "Sauberes Statistik-Modal in allen Spielen: Das gemeinsame Statistik-Modal (#pg-stats-modal) wurde mit sauberem Dialog-Layout, Top-Layer-Darstellung, 2-spaltigem KPI-Raster auf dem Handy und Default-/Dark-Mode-Styling angeglichen."
+      ],
+      "en": [
+        "Unified setup heading & top-right Stats button: All competitive game setup cards (Backgammon, Chess, Yahtzee, Mia, Perudo, Texas Hold’em Poker, and Thirty-One) now consistently display “Play on one device” with the “📊 Stats” button right beside it.",
+        "Polished shared Statistics modal: Styled #pg-stats-modal with clean dialog framing, top-layer z-index, responsive 2-column mobile KPI grid, and Default/Dark mode parity."
+      ],
+      "pd": [
+        "Eenheitliche Setup-Överschrift & Statistik-Knoop baven rechts: In all Spölen heet dat nu eenheitlich „Up een Gerät spölen“ mit den „📊 Statistik“-Knoop direktemang rechts dorblangen.",
+        "Sauberes Statistik-Finster in all Spölen: #pg-stats-modal hett nu een klares Layout mit 2-Spalten-Kacheln un Dark-Mode-Anpassung."
+      ]
+    }
+  },
+  {
+    "version": "8.3.3",
+    "changes": {
+      "de": [
+        "Erweiterte Release-Prüfungen (release_check.py): Prüft jetzt zusätzlich auf Regressions-Variablen (isTurn, precomputed), Statistik-Modale, verdrahtete Button-Aktionen (data-*) und Service-Worker-Dateibezüge.",
+        "Neue automatisierte Browser-/UI-Testsuite (ui_test.py): Deckt mit Playwright Theme-/Sprachwechsel, alle 10 Spielkarten, Backgammon-Ablauf & Brett-Layout (inkl. Kollisionsprüfung Würfelfeld/Overlay und Dark-Mode-Abrundung) sowie die Statistik-Buttons aller kompetitiven Spiele ab und fängt console.error / pageerror zuverlässig ab."
+      ],
+      "en": [
+        "Expanded release checks (release_check.py): Now also checks regression guards (isTurn, precomputed), statistics modals, button data-* action wiring, and Service Worker asset references.",
+        "New automated browser/UI test suite (ui_test.py): Uses Playwright to test theme/language toggles, all 10 game panels, Backgammon flow & board layout (dice vs. quick-confirm overlap and dark-mode border radius), and top-right stats triggers while failing on any console.error or pageerror."
+      ],
+      "pd": [
+        "Utbaute Release-Pröven (release_check.py): Pröövt nu ok up ole Fehler-Variablen, Statistik-Finster, Knöpp un Service-Worker-Dateien.",
+        "Nieje Browser-/UI-Testsuite (ui_test.py): Pröövt mit Playwright Theme, Spraak, all 10 Spölen, Backgammon-Layout un Statistik-Knöpp un mellt elkeen Skriptfehler."
+      ]
+    }
+  },
+  {
     "version": "8.3.2",
     "changes": {
       "de": [
