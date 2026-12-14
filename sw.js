@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.2",
+    "changes": {
+      "de": [
+        "Backgammon – Automatisches Abtragen (Bear-Off): Wenn alle eigenen Steine im Heimfeld stehen und es nur noch eine einzige legale Zugfolge gibt, bei der ausschließlich abgetragen wird, führt das Spiel den Zug nach kurzem Moment automatisch aus und beendet ihn – für maximal flüssiges Endspiel mit minimalen Klicks."
+      ],
+      "en": [
+        "Backgammon — Automatic forced Bear-Off: When all your checkers are in your home board and there is only a single legal bear-off sequence available, the game automatically plays and confirms it after a brief beat for a smoother endgame."
+      ],
+      "pd": [
+        "Backgammon – Automatisch Afdragen (Bear-Off): Wenn all egen Stenen in’t Heimfeld staht un dat blots noch eene eenzige legale Afdrag-Folge gifft, föhrt dat Spöl den Toog automatisch ut un beennt em."
+      ]
+    }
+  },
+  {
     "version": "8.1.1",
     "changes": {
       "de": [
