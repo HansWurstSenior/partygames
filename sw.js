@@ -1,5 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+{
+  "version": "8.4.3",
+  "changes": {
+    "de": [
+      "Backgammon: Stufe 6 heißt Experte; Stufe 7 (Großmeister) berechnet kleine Auswürfel-Endspiele exakt. Meiern und Perudo lassen sich wieder öffnen."
+    ],
+    "en": [
+      "Backgammon: Level 6 is Expert; level 7 (Grandmaster) solves small bear-off endgames exactly. Mia and Perudo open again."
+    ],
+    "pd": [
+      "Backgammon: Stufe 6 heet Expert; Stufe 7 (Grootmeester) reekt lütte Utwörpel-Endspölen exakt ut. Meiern un Perudo gaht wedder op."
+    ]
+  }
+},
   {
     "version": "8.4.2",
     "changes": {

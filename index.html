@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.4.2" name="application-version"/>
-<meta name="application-build" content="8.4.2-pwa-rollout-fix-dice-icons-history"/>
+<meta content="8.4.3" name="application-version"/>
+<meta name="application-build" content="8.4.3-backgammon-7-dice-launch"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.4.2 · Zehn Partyspiele</title>
+<title>Partygames 8.4.3 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2184,7 +2184,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.4.2 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.4.3 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -7625,7 +7625,7 @@ function render(focus=false){
  document.getElementById('mx-rules-button').textContent=L('Spielregeln','Rules','Spölregeln');document.getElementById('mx-exit').textContent=L('Zum Menü','Main menu','Zum Menü');
  app.dataset.navPage=g?'play':'setup';
  if(!g){
-  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open(\'meiern\')">▤ '+L('Statistik','Stats','Statistik')+'</button></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spielmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Trinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Nur för Volljährige: Wer die Runn verliert, muss eenen trinken. Freiwillig un auch alkoholfrei möglich. Keen Ausscheiden, auch bi Mäxchen nur eene Trinkaufforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spieleranzahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+motionControl()+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Speler & Würfelfarben'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);return '<div class="mx-player-setup"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><label for="mx-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Nur menschliche Mitspieler. Offline an eenen Gerät – keene echten Wörpel nötig.')+'</p></div>';
+  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open(\'meiern\')">▤ '+L('Statistik','Stats','Statistik')+'</button></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spielmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Trinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Nur för Volljährige: Wer die Runn verliert, muss eenen trinken. Freiwillig un auch alkoholfrei möglich. Keen Ausscheiden, auch bi Mäxchen nur eene Trinkaufforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spieleranzahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Speler & Würfelfarben'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);return '<div class="mx-player-setup"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><label for="mx-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Nur menschliche Mitspieler. Offline an eenen Gerät – keene echten Wörpel nötig.')+'</p></div>';
  }
  else if(view==='handoff'){
   const pal=palOf(g.current);
@@ -7775,7 +7775,7 @@ function rulesHTML(){return L(
 `<p>Known in German as Meiern, Mäxchen, Mäxle or Lügenmax. Offline for 2–12 human players on one device. No AI. Choose lives mode or the optional adults-only drinking mode.</p>
 <h3>1. Setup</h3><p>Enter names in seating order. Play clockwise, skipping eliminated players. In lives mode, choose 3, 5 or 6 lives each (default: 3). Drinking mode has no lives or elimination. The starting player is chosen at random.</p>
 <h3>2. Ranking – low to high</h3><p class="mx-rank">31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65 · 11, 22, 33, 44, 55, 66 · 21</p><p>The higher die is the tens digit: 5 and 3 make 53. Doubles beat ordinary rolls; 21 (Mia) beats everything. There is no special “little Mia” rule for 31.</p>
-<h3>3. Handoff, roll and bid</h3><p>After passing the device and tapping “Continue”, roll (via “Roll dice” or shaking). Challenging is disabled once you roll; dice stay hidden first until you tap “Reveal dice”, while you choose your bid right below.</p>
+<h3>3. Handoff, roll and bid</h3><p>After passing the device and tapping “Continue”, roll (tap “Roll dice”). Challenging is disabled once you roll; dice stay hidden first until you tap “Reveal dice”, while you choose your bid right below.</p>
 <h3>4. Believe, bid blind or challenge</h3><p>After tapping “Continue”, you can believe and reroll, bid blind directly, or challenge and reveal (only before rolling yourself). On a challenge: actual roll at least as high as the bid → challenger loses; lower → bidder loses. Understating is allowed.</p>
 <h3>5. Mia and round end</h3><p>In lives mode: 21 cannot be beaten. Accept without looking and lose one life, or challenge: a real 21 costs the challenger two lives; a false Mia costs the bidder two lives. Lives never fall below zero.</p>
 <h3>6. Drinking mode (18+)</h3><p>Whoever loses the round takes a drink. This also applies to Mia: accepting, a caught bluff or a failed challenge triggers exactly one drinking prompt, never a double penalty. There are no lives, eliminations or automatic overall winner. The losing player starts the next round. End the game yourself using “End game” or “Main menu”. The scoreboard counts rounds lost, not drink quantities.</p>
@@ -9837,7 +9837,6 @@ try{
  if(st&&typeof st.rulePalifico==='boolean')rulePalifico=st.rulePalifico;
  if(st&&typeof st.ruleCalza==='boolean')ruleCalza=st.ruleCalza;
  if(st&&typeof st.ruleWildOnes==='boolean')ruleWildOnes=st.ruleWildOnes;
- if(st&&typeof st.shakeEnabled==='boolean')shakeEnabled=st.shakeEnabled;
 }catch(_){}
 let g=null,previousFocus=null,rulesFocus=null,rolling=false,rollTimer=null,epoch=0;
 
@@ -10183,7 +10182,7 @@ function renderSetup(){
   +'<option value="0"'+(!ruleCalza?' selected':'')+'>'+esc(L('Aus','Disabled','Ut'))+'</option>'
   +'</select></div>'
   +'</div>'
-  +motionControl()
+  
   +'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Speler & Würfelfarben'))+'</h3>'
   +Array.from({length:count},(_,i)=>{
    const pal=PALETTE[i%PALETTE.length];
@@ -10221,11 +10220,6 @@ function renderPlay(){
   g.palificoActive?L('⚡ PALIFICO (1er normal, Zahl fix)','⚡ PALIFICO (1s not wild, face locked)','⚡ PALIFICO (1er normal, Tall fix)'):''
  ].filter(Boolean).join(' · ');
 
- const shakeHint=('DeviceMotionEvent' in window&&shakeEnabled&&canRollNow())
-  ?(typeof DeviceMotionEvent.requestPermission==='function'&&shakePermission!=='granted'
-    ?'<button type="button" data-pr="enable-shake" style="width:100%;margin-top:8px;font-size:12px;min-height:38px">'+esc(L('📱 Schütteln zum Würfeln aktivieren','📱 Enable shake to roll','📱 Schütteln zum Wörpeln aktivieren'))+'</button>'
-    :'<p class="pr-note" style="text-align:center;margin:6px 0 0">'+esc(L('📱 Tipp: Smartphone schütteln würfelt direkt','📱 Tip: Shake phone to roll','📱 Tipp: Smartphone schütteln wörpelt direkt'))+'</p>')
-  :'';
 
  if(g.phase==='pass'){
   const prevBidLine=g.currentBid
@@ -10260,7 +10254,7 @@ function renderPlay(){
    +'<button type="button" data-pr="roll" class="pr-primary" style="width:100%"'+(rolling?' disabled':'')+'>'+esc(L('Alle Würfel der Runde werfen','Roll all dice for this round','All Wörpel der Runn werfen'))+'</button>'
    
    +'</div>'
-   +motionControl();
+   ;
   return;
  }
 
@@ -10456,7 +10450,6 @@ out.addEventListener('focusin',e=>{
 out.addEventListener('change',e=>{
  const t=e.target;
  if(!t)return;
- if(t.id==='pr-shake'){shakeEnabled=!!t.checked;savePerudoSetup();render();document.getElementById('pr-shake')?.focus();return;}
  if(t.id==='pr-count'){const n=Number(t.value);if(n>=2&&n<=6){count=n;savePerudoSetup();render();}}
  else if(t.id==='pr-wild'){ruleWildOnes=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-palifico'){rulePalifico=t.value==='1';savePerudoSetup();render();}
@@ -10470,7 +10463,6 @@ out.addEventListener('click',async e=>{
  if(act==='setup'){cancelRoll();g=null;render(true);return;}
  if(act==='rematch'){startNewMatch();return;}
  if(!g)return;
- if(act==='enable-shake'){const ticket=epoch,snap=g;await requestMotionPermission();if(ticket===epoch&&g===snap&&!app.hidden)render();return;}
  if(act==='ready-to-roll'&&g.phase==='pass'){
   g.phase=g.roundRolled?'turn':'handoff';
   g.revealed=false;
@@ -14925,6 +14917,7 @@ const BG_AI_META = [
  { de: 'Solide',      en: 'Solid',       pd: 'Solide' },
  { de: 'Stark',       en: 'Strong',      pd: 'Stark' },
  { de: 'Meister',     en: 'Master',      pd: 'Meester' },
+ { de: 'Experte', en: 'Expert', pd: 'Expert' },
  { de: 'Großmeister', en: 'Grandmaster', pd: 'Grootmeester' }
 ];
 
@@ -15316,7 +15309,7 @@ function bgLoadCfg() {
    if (raw.w) localNames.w = String(raw.w).slice(0, 24);
    if (raw.b) localNames.b = String(raw.b).slice(0, 24);
    if (['human','ai-b','ai-w'].includes(raw.opponent)) localOpponent = raw.opponent;
-   if (Number.isFinite(Number(raw.aiLevel))) localAiLevel = Math.max(1, Math.min(6, Math.round(Number(raw.aiLevel))));
+   if (Number.isFinite(Number(raw.aiLevel))) localAiLevel = Math.max(1, Math.min(7, Math.round(Number(raw.aiLevel))));
    if ([1,3,5].includes(Number(raw.matchTarget))) cfgMatchTarget = Number(raw.matchTarget);
    if (typeof raw.useCube === 'boolean') cfgUseCube = raw.useCube;
    if (typeof raw.oneClick === 'boolean') cfgOneClick = raw.oneClick;
@@ -15415,7 +15408,7 @@ function bgLoadStats() {
    base.history = raw.history.slice(0, 40).map(h => ({
     ts: String(h.ts || ''),
     mode: String(h.mode || 'ai'),
-    aiLevel: Math.max(0, Math.min(6, Math.round(Number(h.aiLevel) || 0))),
+    aiLevel: Math.max(0, Math.min(7, Math.round(Number(h.aiLevel) || 0))),
     opponent: String(h.opponent || '').slice(0, 32),
     won: !!h.won,
     scoreW: Math.max(0, Math.round(Number(h.scoreW) || 0)),
@@ -15522,11 +15515,11 @@ function bgRecordFinishedGame(game) {
   modeTag = 'online';
  } else if (game.mode === 'practice') {
   modeTag = 'practice';
-  aiLvl = Math.max(1, Math.min(6, Math.round(Number(game.aiLevel) || 3)));
+  aiLvl = Math.max(1, Math.min(7, Math.round(Number(game.aiLevel) || 3)));
   oppLabel = 'Coach · KI (' + bgAiShortLabel(aiLvl) + ')';
  } else if (game.aiColor) {
   modeTag = 'ai';
-  aiLvl = Math.max(1, Math.min(6, Math.round(Number(game.aiLevel) || 3)));
+  aiLvl = Math.max(1, Math.min(7, Math.round(Number(game.aiLevel) || 3)));
   oppLabel = 'KI (' + bgAiShortLabel(aiLvl) + ')';
  } else {
   modeTag = 'local-2p';
@@ -15684,7 +15677,7 @@ function bgImportStatsCSVText(text) {
    st.history.push({
     ts: String(r[1] || ''),
     mode: String(r[2] || 'ai'),
-    aiLevel: Math.max(0, Math.min(6, Math.round(Number(r[3]) || 0))),
+    aiLevel: Math.max(0, Math.min(7, Math.round(Number(r[3]) || 0))),
     opponent: String(r[4] || '').slice(0, 32),
     won: r[5] === '1',
     scoreW: Math.max(0, Math.round(Number(r[6]) || 0)),
@@ -15914,12 +15907,12 @@ function bgUpdateOrientBtn() {
  ob.classList.toggle('bg-primary', bgLandscapeMode);
 }
 function bgAiLevelText(lvl) {
- const n = Math.max(1, Math.min(6, Math.round(Number(lvl)) || 3));
+ const n = Math.max(1, Math.min(7, Math.round(Number(lvl)) || 3));
  const m = BG_AI_META[n];
  return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + L(m.de, m.en, m.pd);
 }
 function bgAiShortLabel(lvl) {
- const n = Math.max(1, Math.min(6, Math.round(Number(lvl)) || 3));
+ const n = Math.max(1, Math.min(7, Math.round(Number(lvl)) || 3));
  return L('Stufe ', 'Lvl ', 'Stufe ') + n;
 }
 
@@ -17398,8 +17391,8 @@ function renderLocalSetup() {
    ? `<div class="bg-ai-slider-box">`
      + `<div class="bg-ai-slider-head"><label for="bg-local-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
      + `<span id="bg-ai-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(localAiLevel))}</span></div>`
-     + `<input type="range" id="bg-local-ai-level" min="1" max="6" step="1" value="${localAiLevel}"/>`
-     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>6 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
+     + `<input type="range" id="bg-local-ai-level" min="1" max="7" step="1" value="${localAiLevel}"/>`
+     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
      + `</div>`
    : '')
   + `<div class="bg-setup-grid" style="margin-top:8px">`
@@ -17461,8 +17454,8 @@ function renderPracticeSetup() {
   + `<div class="bg-ai-slider-box">`
   + `<div class="bg-ai-slider-head"><label for="bg-practice-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
   + `<span id="bg-practice-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(practiceAiLevel))}</span></div>`
-  + `<input type="range" id="bg-practice-ai-level" min="1" max="6" step="1" value="${practiceAiLevel}"/>`
-  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>6 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
+  + `<input type="range" id="bg-practice-ai-level" min="1" max="7" step="1" value="${practiceAiLevel}"/>`
+  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
   + `</div>`
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="practice-start">${esc(L('Übungspartie starten', 'Start practice match', 'Övenspartie starten'))}</button>`
@@ -17850,14 +17843,14 @@ out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'bg-local-opponent') { localOpponent = t.value; bgSaveCfg(); bgRender(); return; }
  if (t.id === 'bg-practice-color') { practiceColor = t.value === 'b' ? 'b' : 'w'; return; }
- if (t.id === 'bg-practice-ai-level') { practiceAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3)); return; }
+ if (t.id === 'bg-practice-ai-level') { practiceAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3)); return; }
  if (t.id === 'bg-practice-ai-level') {
-  practiceAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3));
+  practiceAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3));
   const ro = document.getElementById('bg-practice-level-readout');
   if (ro) ro.textContent = bgAiLevelText(practiceAiLevel);
   return;
  }
- if (t.id === 'bg-local-ai-level') { localAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3)); bgSaveCfg(); return; }
+ if (t.id === 'bg-local-ai-level') { localAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3)); bgSaveCfg(); return; }
  if (t.id === 'bg-match-target') { cfgMatchTarget = [1,3,5].includes(Number(t.value)) ? Number(t.value) : 1; bgSaveCfg(); return; }
  if (t.id === 'bg-use-cube') { cfgUseCube = t.value === '1'; bgSaveCfg(); return; }
  if (t.id === 'bg-time-limit') { cfgTimeLimitSec = [0,60,180,300].includes(Number(t.value)) ? Number(t.value) : 0; bgSaveCfg(); return; }
@@ -17880,7 +17873,7 @@ out.addEventListener('change', e => {
 out.addEventListener('input', e => {
  const t = e.target;
  if (t.id === 'bg-local-ai-level') {
-  localAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3));
+  localAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3));
   const ro = document.getElementById('bg-ai-level-readout');
   if (ro) ro.textContent = bgAiLevelText(localAiLevel);
   const aiInp = document.getElementById(localOpponent === 'ai-w' ? 'bg-local-w' : 'bg-local-b');
