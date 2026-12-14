@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.4.5",
+  "changes": {
+    "de": [
+      "Backgammon: Stufe 7 erhält bis zu 300 ms für die Endspielanalyse."
+    ],
+    "en": [
+      "Backgammon: Level 7 gets up to 300 ms for endgame analysis."
+    ],
+    "pd": [
+      "Backgammon: Stufe 7 kriggt bet to 300 ms för de Endspööl-Analyse."
+    ]
+  }
+},
+{
+  "version": "8.4.4",
+  "changes": {
+    "de": [
+      "Backgammon: Stufe 7 berücksichtigt Gammons in kontaktlosen Auswürfelrennen."
+    ],
+    "en": [
+      "Backgammon: Level 7 considers gammons in contact-free bear-off races."
+    ],
+    "pd": [
+      "Backgammon: Stufe 7 reekt Gammons in kontaktlose Utwörpelrennen mit."
+    ]
+  }
+},
+{
   "version": "8.4.3",
   "changes": {
     "de": [
