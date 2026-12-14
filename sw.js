@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.9",
+    "changes": {
+      "de": [
+        "Backgammon – 10-Sekunden-Zugbonus (Delay-Uhr): Vor jedem Zug laufen jetzt erst 10 Sekunden Bonuszeit (+10s) herunter; erst danach zählt die Hauptuhr des Spielers weiter (wie bei Turnier-Uhren / Backgammon Galaxy).",
+        "Backgammon – Pip Count auf der Bar: Der Pip Count beider Spieler steht jetzt übersichtlich direkt auf der Bar (oben/unten passend zur Bretthälfte) und macht die Spielerleisten noch aufgeräumter.",
+        "Backgammon – Größere Steine im Querformat: Die Checker sind im Querformat jetzt deutlich größer und nutzen die volle Spitzenhöhe aus."
+      ],
+      "en": [
+        "Backgammon — 10-second per-turn delay clock: Each turn now starts with a 10-second move bonus (+10s) before the player’s main clock begins counting down.",
+        "Backgammon — Pip Count on the Bar: Both players’ pip counts are now displayed directly on the center bar (top/bottom matching each side) for cleaner player bars.",
+        "Backgammon — Larger checkers in landscape: Checkers are now noticeably larger in landscape mode while staying unclipped."
+      ],
+      "pd": [
+        "Backgammon – 10-Sekunnen-Toogbonus (Delay-Klock): Vör jeden Toog loopt nu toeerst 10 Sekunnen Bonus (+10s) af; eerst dorna tellt de Hööftklock wieder.",
+        "Backgammon – Pip Count up de Bar: De Pip Count vun beide Spelers steiht nu direkt up de Bar (baven/ünnen).",
+        "Backgammon – Grötere Stenen in’t Dweerformat: De Checker sünd in’t Dweerformat nu düütlich gröter."
+      ]
+    }
+  },
+  {
     "version": "8.1.8",
     "changes": {
       "de": [
