@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.7",
+    "changes": {
+      "de": [
+        "Backgammon – Neue Steuerungsoption „1-Klick (Turbo / Auto-Ende)“: Unter „Steuerung“ kann jetzt optional das manuelle „✓ Zug beenden“ übersprungen werden. Sobald alle Würfel bzw. legalen Züge gespielt sind, wird der Zug automatisch abgeschlossen (offline, Coach-Modus & online)."
+      ],
+      "en": [
+        "Backgammon — New “1-Click (Turbo / Auto-end)” control option: Under “Controls”, you can now skip manually tapping “✓ Confirm turn”. Once all dice or legal moves are played, the turn automatically completes (offline, Coach mode & online)."
+      ],
+      "pd": [
+        "Backgammon – Neeje Stüer-Optschon „1-Klick (Turbo / Auto-Enn)“: Ünner „Stüern“ kann nu dat manuelle „✓ Toog beennen“ översprungen warrn. Sobald all Wörpels spölt sünd, warrt de Toog automatisch afslaten."
+      ]
+    }
+  },
+  {
+    "version": "8.1.6",
+    "changes": {
+      "de": [
+        "Backgammon – Feste Button-Plätze ohne Springen: Alle Spiel- und Partie-Buttons (Würfeln, Zug zurück, Zug beenden, Aufgeben, CSV speichern, CSV laden sowie ggf. Verdoppeln / Abtragen) bleiben jetzt dauerhaft im festen 3er-Raster an ihrem Platz und werden einfach ausgegraut, wenn sie gerade nicht aktiv sind."
+      ],
+      "en": [
+        "Backgammon — Fixed button slots without jumping: All game and match buttons (Roll, Undo, Confirm turn, Resign, Save CSV, Load CSV, plus Double / Bear off when active) now stay in fixed 3-column grid positions and simply appear disabled when not applicable."
+      ],
+      "pd": [
+        "Backgammon – Faste Knoop-Plätz ohn Springen: All Spöl- un Partie-Knöpp (Wörpeln, Toog trügg, Toog beennen, Upgeven, CSV spiekern, CSV laden) blievt nu fast an ehren Platz in’t 3er-Raster un warrt eenfach utgraut, wenn se geraad nich aktiv sünd."
+      ]
+    }
+  },
+  {
     "version": "8.1.5",
     "changes": {
       "de": [
