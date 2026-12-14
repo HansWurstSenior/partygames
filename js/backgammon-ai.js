@@ -551,25 +551,26 @@ function stateSig(st) {
 }
 
 const BEAROFF_MAX_CHECKERS = 4;
+const LEVEL_7_ENDGAME_BUDGET_MS = 300;
 const BEAROFF_CACHE_LIMIT = 50000;
 const bearoffCache = new Map();
 const BEAROFF_TIMEOUT = Symbol('bearoff timeout');
 
-function encodeHome(st, side) {
+function encodeHome(st, side, base = 5) {
  let code = 0;
  let factor = 1;
  for (let i = 0; i < 6; i++) {
   const n = Math.max(0, st.points[side === 1 ? i : 23 - i] * side);
   code += n * factor;
-  factor *= 5;
+  factor *= base;
  }
  return code;
 }
 
 // Normalized board: index 0 is the 1-point, base-5 digits are checker counts.
-function bearoffChildren(code, dice) {
- const counts = Array.from({ length: 6 }, (_, i) => Math.floor(code / (5 ** i)) % 5);
- const powers = [1, 5, 25, 125, 625, 3125];
+function bearoffChildren(code, dice, base = 5) {
+ const powers = Array.from({ length: 6 }, (_, i) => base ** i);
+ const counts = powers.map(power => Math.floor(code / power) % base);
  const results = new Set();
  let bestDepth = -1, bestDie = 0;
  function walk(value, remaining, depth, firstDie) {
@@ -654,6 +655,71 @@ function chooseBearoff(state, side, legalTurns, deadline) {
  return bestMoves;
 }
 
+// Cubeless, fixed-stake estimate for home-board races with a live gammon.
+function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
+ if ((state.off.w && state.off.b) || !canBearOffFast(state, side) ||
+     !canBearOffFast(state, -side)) return null;
+ const waiting = encodeHome(state, -side, 16);
+ const unique = new Map();
+ for (const turn of legalTurns) {
+  const code = encodeHome(turn.endState, side, 16);
+  if (!unique.has(code)) unique.set(code, { code, moves: turn.moves,
+   rank: evaluateBoard(turn.endState, side, cfg), sum: 0 });
+ }
+ const candidates = [...unique.values()].sort((a, b) => b.rank - a.rank).slice(0, 8);
+ if (candidates.length < 2) return candidates[0]?.moves || null;
+ const rolloutCache = new Map();
+ function advance(code, roll) {
+  const key = code * 21 + roll;
+  if (rolloutCache.has(key)) return rolloutCache.get(key);
+  let bestCode = 0, bestScore = Infinity;
+  for (const next of bearoffChildren(code, ALL_21_ROLLS[roll].dice, 16)) {
+   let x = next, men = 0, pips = 0, shape = 0;
+   for (let i = 1; i <= 6; i++, x >>>= 4) {
+    const n = x & 15;
+    men += n; pips += n * i; shape += n * i * i;
+   }
+   const score = men * 2 + pips + shape * 0.06;
+   if (score < bestScore) { bestScore = score; bestCode = next; }
+  }
+  rolloutCache.set(key, bestCode);
+  return bestCode;
+ }
+ const rolls = ALL_21_ROLLS.flatMap((r, i) => r.weight > 1 / 36 ? [i, i] : [i]);
+ let seed = 0x9e3779b9, completed = 0;
+ function roll() {
+  seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+  return rolls[(seed >>> 0) % 36];
+ }
+ function hasBorneOff(code) {
+  let men = 0;
+  for (let i = 0; i < 6; i++, code >>>= 4) men += code & 15;
+  return men < 15;
+ }
+ function sample(code, sequence) {
+  let opponent = waiting;
+  if (!code) return hasBorneOff(opponent) ? 1 : 2;
+  for (let i = 0; i < sequence.length; ) {
+   if (performance.now() >= deadline) return NaN;
+   opponent = advance(opponent, sequence[i++]);
+   if (!opponent) return hasBorneOff(code) ? -1 : -2;
+   code = advance(code, sequence[i++]);
+   if (!code) return hasBorneOff(opponent) ? 1 : 2;
+  }
+  return NaN;
+ }
+ for (; completed < 256 && performance.now() < deadline; completed++) {
+  // At most 90 pips per player; every legal turn consumes at least one.
+  const sequence = Array.from({ length: 180 }, roll);
+  const values = candidates.map(c => sample(c.code, sequence));
+  if (values.some(Number.isNaN)) break;
+  candidates.forEach((c, i) => { c.sum += values[i]; });
+ }
+ if (completed < 32) return null;
+ candidates.sort((a, b) => b.sum - a.sum || b.rank - a.rank);
+ return candidates[0].moves;
+}
+
 function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  if (!Array.isArray(legalTurns) || !legalTurns.length) return [];
  if (legalTurns.length === 1) return legalTurns[0].moves;
@@ -661,8 +727,11 @@ function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  const lvl = resolveLevel(level);
  const cfg = LEVEL_CFG[lvl];
  if (lvl === 7 && inWorker) {
-  const moves = chooseBearoff(state, side, legalTurns, performance.now() + 150);
+  const deadline = performance.now() + LEVEL_7_ENDGAME_BUDGET_MS;
+  const moves = chooseBearoff(state, side, legalTurns, deadline);
   if (moves) return moves;
+  const gammonMoves = chooseGammonRace(state, side, legalTurns, cfg, deadline);
+  if (gammonMoves) return gammonMoves;
  }
 
  // 1. Tournament Opening Book for Level 4..6
