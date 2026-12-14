@@ -1,6 +1,48 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.5.5",
+  "changes": {
+    "de": [
+      "Tutorials geprüft: unlösbare oder taktisch fehlerhafte Lektionen in Schach (Fesselung, Dame-Doppelangriff, Bauerngabel, Verteidiger ablenken, Turm auf der 7., Läuferangriff, Abzugsschach, Läufer-Lektion) und Backgammon (Zugzwang, Endspurt, Absicherung) korrigiert; Test für Tutorial-Inhalte ergänzt."
+    ],
+    "en": [
+      "Tutorials verified: fixed unsolvable or tactically flawed lessons in chess (pin, queen fork, pawn fork, removing the defender, rook on the 7th, bishop attack, discovered check, bishop lesson) and backgammon (forced die, final race, covering); added a tutorial content test."
+    ],
+    "pd": [
+      "Tutorials prööft: unlösbore oder taktisch verkehrte Lektschoonen in Schach un Backgammon verbetert; Test för Tutorial-Inhalt dorto."
+    ]
+  }
+},
+{
+  "version": "8.5.4",
+  "changes": {
+    "de": [
+      "Kniffeln: verwaiste Schüttel-Handler entfernt; neue Regel-, UI- und Release-Regressionstests."
+    ],
+    "en": [
+      "Yahtzee: removed orphaned shake handlers; added rule, UI and release regression tests."
+    ],
+    "pd": [
+      "Kniffeln: övrig Schüddel-Handler wegmaakt; nee Regel-, UI- un Release-Testen."
+    ]
+  }
+},
+{
+  "version": "8.5.3",
+  "changes": {
+    "de": [
+      "Backgammon-Lernmenü: Schriftkontrast im Dunkelmodus korrigiert."
+    ],
+    "en": [
+      "Backgammon learning menu: fixed text contrast in dark mode."
+    ],
+    "pd": [
+      "Backgammon-Lehrmenü: Schrift in’n düüsteren Modus beter leesbor maakt."
+    ]
+  }
+},
+{
   "version": "8.5.2",
   "changes": {
     "de": [

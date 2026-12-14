@@ -194,6 +194,13 @@ def check_html(html_text: str) -> list[str]:
         if snap_fn not in net_js:
             errors.append(f"PartygamesNet diagnostics missing reference to {snap_fn}")
 
+    # 11. Called helper functions must be defined in the same script (regression: removed motionControl())
+    for tag in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, flags=re.I | re.S):
+        body = tag.group(1)
+        for helper in ("motionControl", "requestMotionPermission"):
+            if re.search(rf'(?<![\w.$]){helper}\s*\(', body) and not re.search(rf'\b(?:async\s+)?function\s+{helper}\s*\(', body):
+                errors.append(f"Script calls undefined helper {helper}()")
+
     return errors
 
 
@@ -314,7 +321,8 @@ def main() -> int:
             sw_text = f.read()
         errs.extend(check_sw_sync(html_text, sw_text))
     except FileNotFoundError:
-        pass
+        sw_text = ""
+        errs.append(f"Service worker file not found: {args.sw_path}")
 
     if args.zip_path:
         with zipfile.ZipFile(args.zip_path, "r") as zf:
@@ -338,6 +346,10 @@ def main() -> int:
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
                     errs.extend(check_sw_sync(zip_html, zip_sw))
+                    if zip_html != html_text:
+                        errs.append("ZIP index.html differs from the checked --html file")
+                    if sw_text and zip_sw != sw_text:
+                        errs.append("ZIP sw.js differs from the checked --sw file")
 
     zip_name_list: list[str] | None = None
     if args.zip_path:
