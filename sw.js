@@ -1,6 +1,37 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.2.1",
+    "changes": {
+      "de": [
+        "Backgammon – Größere Checker im Hochformat: Die mittlere Bar ist im Hochformat etwas schmaler (0.54fr statt 0.72fr) und die Innenabstände an Brett und Spitzen wurden optimiert, sodass die Steine die volle Spaltenbreite (98 %, bis 38 px) nutzen und sich im Stapel ohne Lücke berühren – bei angepasster Spitzenhöhe (176–220 px), damit auch 5er-Stapel und die geschlagenen Steine auf der Bar ohne Abschneiden passen."
+      ],
+      "en": [
+        "Backgammon — Larger portrait checkers: Narrowed the center bar slightly (0.54fr vs. 0.72fr) and tightened horizontal board/point padding so checkers fill 98% of each column (up to 38 px) with zero stack gap, paired with taller portrait points (176–220 px) and scaled bar checkers so 5-stacks never clip."
+      ],
+      "pd": [
+        "Backgammon – Grötere Checker in’t Hoochformat: De middelste Bar is in’t Hoochformat wat smaller un de Stenen nutzt nu 98 % vun de Spaltenbreed (bet 38 px) ohn Lück in’n Stapel – mit passende Spitzenhöögd (176–220 px), so dat nix afsneden warrt."
+      ]
+    }
+  },
+  {
+    "version": "8.2.0",
+    "changes": {
+      "de": [
+        "Backgammon – Lokale Match-Statistik & Performance Rating (PR): Jede abgeschlossene Partie und jedes Match (gegen KI, online & lokal) wird jetzt lokal gespeichert – inklusive Galaxy-ähnlicher Fehlerquote (PR) pro Partie und im Gesamtschnitt, lokalem Elo-Rating (Start 1500), Gammon- & Backgammon-Zählern sowie aktueller/längster Siegesserie.",
+        "Backgammon – Detaillierte Auswertungen & CSV-Backup: Im neuen Statistik-Dialog (erreichbar im Setup, in der Online-Lobby und direkt nach Spielende) siehst du deine Bilanz getrennt nach KI-Stufe (1–6), deinen Head-to-Head-Vergleich gegen Freunde, die letzten 40 Partien sowie CSV-Export/-Import."
+      ],
+      "en": [
+        "Backgammon — Local Match Statistics & Performance Rating (PR): Every completed game and match (vs. AI, online & local) is now tracked locally — including a Galaxy-style Error Rate / PR per game and overall, local Elo rating (1500 base), Gammon & Backgammon counters, and win streaks.",
+        "Backgammon — Detailed breakdowns & CSV backup: The new Statistics modal (accessible from setup, online lobby, and post-game banner) displays your record by AI level (1–6), Head-to-Head vs. friends, last 40 games, plus CSV export/import."
+      ],
+      "pd": [
+        "Backgammon – Lokale Match-Statistik & Performance Rating (PR): Jede afslaten Partie un jedes Match (gegen KI, online & lokal) warrt nu lokal spiekert – inklusiv Fehlerquote (PR), lokalem Elo-Rating (Start 1500), Gammon- & Backgammon-Tellern un Win-Reeg.",
+        "Backgammon – Utweerten & CSV-Backup: In’n neejen Statistik-Dialog sühst du diene Bilanz na KI-Stufe (1–6), Head-to-Head gegen Frünnen, de letzten 40 Partien un CSV-Export/-Import."
+      ]
+    }
+  },
+  {
     "version": "8.1.12",
     "changes": {
       "de": [
