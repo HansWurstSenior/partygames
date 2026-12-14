@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.0",
+    "changes": {
+      "de": [
+        "Backgammon – 1-Klick-Steuerung & Würfel-Reihenfolge tauschen: Ein Klick auf die gewürfelten Würfel tauscht die Reihenfolge (vorderer Würfel ist golden markiert). Im neuen 1-Klick-Modus (Standard, umschaltbar auf 2-Klick) zieht jeder angetippte Stein sofort um die vordere Augenzahl.",
+        "Backgammon – Automatisches Würfeln & Zeitlimit: Neue Einstellungen für automatisches Würfeln (pausiert automatisch bei aktivem Dopplerwürfel) sowie optionales Zeitlimit pro Spieler (1 / 3 / 5 Minuten) mit laufender Uhr in der Spielerleiste (offline, online & CSV).",
+        "Backgammon – Bar-Mitte & stärkere KI (./js/backgammon-ai.js): Geschlagene Steine liegen jetzt übersichtlich in der Mitte der Bar. Die KI nutzt jetzt exakte 36-Kombinationen-Trefferwahrscheinlichkeiten, optimierte Abtrag-Bewertung und auf Stufe 5 (Meister) eine 2-Ply-Expectiminimax-Vorausschau über alle 21 möglichen Gegnerwürfe."
+      ],
+      "en": [
+        "Backgammon — 1-Click play & tap-to-swap dice: Tapping the dice swaps their order (front die highlighted in gold). In the new 1-Click mode (default, switchable to 2-Click), tapping any checker immediately moves it by the front die.",
+        "Backgammon — Auto-roll & Time limit: Added optional Auto-roll (automatically pauses when a doubling decision is available) and per-player chess-clock time limits (1 / 3 / 5 minutes) across offline, online, and CSV saves.",
+        "Backgammon — Centered Bar & stronger AI (./js/backgammon-ai.js): Hit checkers now sit cleanly in the center of the bar. The AI now computes exact 36-roll hit probabilities, refined bear-off evaluation, and 2-ply Expectiminimax lookahead across all 21 opponent rolls on Level 5 (Master)."
+      ],
+      "pd": [
+        "Backgammon – 1-Klick-Stüern & Wörpel-Reegfolg tuschen: Een Klick up de Wörpels tuscht de Reegfolg (vörderste Wörpel is gollen markeert). In’n neejen 1-Klick-Modus tüht jeder antippte Steen foorts üm de vörderste Tall.",
+        "Backgammon – Automatisch wörpeln & Tietlimit: Neeje Instellungen för automatisch wörpeln (wart bi’n Verdubbel-Wörpel) un optionalet Tietlimit pro Speler (1 / 3 / 5 Minuten) mit lopen Klock in de Spelerliest.",
+        "Backgammon – Bar-Midd & stärkere KI (./js/backgammon-ai.js): Slagene Stenen liggt nu in de Midd vun de Bar. De KI bruukt nu exakte 36-Worp-Trefferwohrschienlichkeiten un up Stufe 5 (Meester) eene 2-Ply-Expectiminimax-Vörutschau."
+      ]
+    }
+  },
+  {
     "version": "8.0.5",
     "changes": {
       "de": [

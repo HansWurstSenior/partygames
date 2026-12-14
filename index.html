@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.0.5" name="application-version"/>
-<meta name="application-build" content="8.0.5-confirm-dialog"/>
+<meta content="8.1.0" name="application-version"/>
+<meta name="application-build" content="8.1.0-backgammon-pro"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.0.5 · Zehn Partyspiele</title>
+<title>Partygames 8.1.0 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1749,7 +1749,7 @@ html[data-theme="dark"] #ch-app .ch-coach-box.blunder{border-color:#f87171 !impo
 #bg-app .bg-chk{width:min(80%,26px);aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 1px 2px rgba(255,255,255,.35)}
 #bg-app .bg-chk.w{background:radial-gradient(circle at 35% 30%,#ffffff,#e7dec8);border:1.8px solid #78350f;color:#1c1917}
 #bg-app .bg-chk.b{background:radial-gradient(circle at 35% 30%,#3f3f46,#18181b);border:1.8px solid #d4d4d8;color:#fafafa}
-#bg-app .bg-bar-col{grid-column:7;grid-row:1 / span 2;background:#3a2414;border-left:1.5px solid #6b472b;border-right:1.5px solid #6b472b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;gap:4px}
+#bg-app .bg-bar-col{grid-column:7;grid-row:1 / span 2;background:#3a2414;border-left:1.5px solid #6b472b;border-right:1.5px solid #6b472b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;gap:8px}
 #bg-app .bg-bar-slot{width:100%;min-height:46px !important;padding:3px 1px !important;border-radius:7px !important;background:rgba(0,0,0,.22) !important;border:1px solid transparent !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #bg-app .bg-bar-slot.sel{border-color:#fbbf24 !important;background:rgba(251,191,36,.24) !important}
 #bg-app .bg-bar-slot.hint-from{border-color:#38bdf8 !important;background:rgba(56,189,248,.24) !important}
@@ -1906,6 +1906,14 @@ html[data-theme="dark"] #pg-confirm-dialog{background:#1d1d1d !important;border-
 html[data-theme="dark"] #pg-confirm-dialog p{color:#e5e5e5 !important}
 html[data-theme="dark"] #pg-confirm-dialog button{background:#303030 !important;color:#fff !important;border-color:#777 !important}
 html[data-theme="dark"] #pg-confirm-dialog button.pg-cfm-ok{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
+
+#bg-app .bg-dice-btn{display:inline-flex;align-items:center;gap:8px;padding:3px 6px !important;min-height:0 !important;background:transparent !important;border:1.5px dashed transparent !important;border-radius:12px !important}
+#bg-app .bg-dice-btn.can-swap{border-color:rgba(251,191,36,.55) !important;cursor:pointer}
+#bg-app .bg-dice-btn.can-swap:hover{background:rgba(251,191,36,.12) !important}
+#bg-app .bg-die-wrap.front{box-shadow:0 0 0 2.5px #fbbf24,0 0 10px rgba(251,191,36,.55)}
+#bg-app .bg-swap-hint{font-size:13px;font-weight:900;color:#fde68a;opacity:.9;padding:0 2px}
+#bg-app .bg-pill.clock{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:.02em}
+#bg-app .bg-pill.clock.low{background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important;font-weight:900}
 </style>
 <script id="partygames-health">
 (()=>{
@@ -2035,7 +2043,7 @@ html[data-theme="dark"] #pg-confirm-dialog button.pg-cfm-ok{background:#fbbf24 !
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.0.5 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.1.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -14564,7 +14572,11 @@ let localOpponent = 'ai-b'; // 'human' | 'ai-b' | 'ai-w'
 let localAiLevel = 3; // 1..5
 let cfgMatchTarget = 1; // 1 | 3 | 5
 let cfgUseCube = false;
+let cfgOneClick = true;
+let cfgAutoRoll = false;
+let cfgTimeLimitSec = 0; // 0 | 60 | 180 | 300
 let hostColorPref = 'random'; // 'random' | 'w' | 'b'
+let autoRollTimer = null;
 
 let g = null;
 let selectedFrom = null;
@@ -14605,6 +14617,9 @@ function bgLoadCfg() {
    if (Number.isFinite(Number(raw.aiLevel))) localAiLevel = Math.max(1, Math.min(5, Math.round(Number(raw.aiLevel))));
    if ([1,3,5].includes(Number(raw.matchTarget))) cfgMatchTarget = Number(raw.matchTarget);
    if (typeof raw.useCube === 'boolean') cfgUseCube = raw.useCube;
+   if (typeof raw.oneClick === 'boolean') cfgOneClick = raw.oneClick;
+   if (typeof raw.autoRoll === 'boolean') cfgAutoRoll = raw.autoRoll;
+   if ([0,60,180,300].includes(Number(raw.timeLimitSec))) cfgTimeLimitSec = Number(raw.timeLimitSec);
    if (['random','w','b'].includes(raw.hostColorPref)) hostColorPref = raw.hostColorPref;
   }
  } catch (_) {}
@@ -14613,7 +14628,8 @@ function bgSaveCfg() {
  try {
   localStorage.setItem('partygames_backgammon_cfg', JSON.stringify({
    w: localNames.w, b: localNames.b, opponent: localOpponent,
-   aiLevel: localAiLevel, matchTarget: cfgMatchTarget, useCube: cfgUseCube, hostColorPref
+   aiLevel: localAiLevel, matchTarget: cfgMatchTarget, useCube: cfgUseCube,
+   oneClick: cfgOneClick, autoRoll: cfgAutoRoll, timeLimitSec: cfgTimeLimitSec, hostColorPref
   }));
  } catch (_) {}
 }
@@ -14621,7 +14637,43 @@ bgLoadCfg();
 
 function bgClearAiTimer() {
  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+ if (autoRollTimer) { clearTimeout(autoRollTimer); autoRollTimer = null; }
  aiThinking = false;
+}
+function bgFormatClock(sec) {
+ const s = Math.max(0, Math.ceil(Number(sec) || 0));
+ const m = Math.floor(s / 60);
+ const r = s % 60;
+ return m + ':' + String(r).padStart(2, '0');
+}
+function bgMaybeAutoRoll() {
+ if (autoRollTimer) { clearTimeout(autoRollTimer); autoRollTimer = null; }
+ if (!cfgAutoRoll || !g || g.mode === 'tutorial' || g.phase !== 'roll') return;
+ if (!bgCanActNow()) return;
+ // If doubling cube is on and player may offer a double, let player decide manually
+ if (bgCanOfferDoubleNow()) return;
+ const expectedTurn = g.turnId;
+ autoRollTimer = setTimeout(() => {
+  autoRollTimer = null;
+  if (!g || g.phase !== 'roll' || g.turnId !== expectedTurn || !bgCanActNow()) return;
+  if (g.mode === 'online' && !bgOnline.isHost) {
+   bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'roll' });
+  } else {
+   bgDoRoll();
+  }
+ }, 420);
+}
+function bgSwapDice() {
+ if (!g || g.phase !== 'move' || !bgCanActNow()) return;
+ if (g.remDice.length < 2) return;
+ // Only swap if at least two distinct values remain
+ if (g.remDice.every(d => d === g.remDice[0])) return;
+ const first = g.remDice.shift();
+ g.remDice.push(first);
+ // Also reflect swapped order in g.dice for the remaining unused dice
+ g.dice = g.remDice.concat(g.usedDice);
+ buzz(10);
+ bgRender();
 }
 function bgCelebrateWin() {
  if (window.PartygamesCelebration) window.PartygamesCelebration.celebrate(app, ['🎲', '★', '🏆']);
@@ -14660,7 +14712,8 @@ function bgAiShortLabel(lvl) {
  return L('Stufe ', 'Lvl ', 'Stufe ') + n;
 }
 
-function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget = 1, useCube = false, scores = { w: 0, b: 0 }, turn = 'w', turnId = 1 }) {
+function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget = 1, useCube = false, timeLimitSec = 0, scores = { w: 0, b: 0 }, turn = 'w', turnId = 1 }) {
+ const tl = [0,60,180,300].includes(Number(timeLimitSec)) ? Number(timeLimitSec) : 0;
  return {
   mode,
   names: { w: String(names?.w || 'Weiß').slice(0, 24), b: String(names?.b || 'Schwarz').slice(0, 24) },
@@ -14675,6 +14728,8 @@ function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget =
   scores: { w: Number(scores?.w) || 0, b: Number(scores?.b) || 0 },
   matchTarget: [1,3,5].includes(Number(matchTarget)) ? Number(matchTarget) : 1,
   useCube: !!useCube,
+  timeLimitSec: mode === 'tutorial' ? 0 : tl,
+  clocks: { w: tl, b: tl },
   cubeVal: 1,
   cubeOwner: null,
   doubleOfferBy: null,
@@ -14749,6 +14804,7 @@ function bgDoRoll(skipBroadcast = false) {
  if (!skipBroadcast && g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
  if (bgIsAiTurn()) bgScheduleAiTurn();
+ else bgMaybeAutoRoll();
 }
 
 function bgFinishGame(winnerCol, mult, reasonNotice = '') {
@@ -14856,6 +14912,7 @@ function bgCommitTurn(skipBroadcast = false) {
  if (!skipBroadcast && g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
  if (bgIsAiTurn()) bgScheduleAiTurn();
+ else bgMaybeAutoRoll();
 }
 
 function bgPlayLocalStep(step) {
@@ -14989,6 +15046,7 @@ function bgRespondDouble(accept, skipBroadcast = false) {
  if (!skipBroadcast && g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
  if (bgIsAiTurn()) bgScheduleAiTurn();
+ else bgMaybeAutoRoll();
 }
 
 function bgStartNextGameInMatch(skipBroadcast = false) {
@@ -15000,12 +15058,14 @@ function bgStartNextGameInMatch(skipBroadcast = false) {
  const newScores = resetScores ? { w: 0, b: 0 } : { ...g.scores };
  g = bgMakeNewGame({
   mode: g.mode, names: g.names, aiColor: g.aiColor, aiLevel: g.aiLevel,
-  matchTarget: g.matchTarget, useCube: g.useCube, scores: newScores, turn: nextStarter, turnId: g.turnId + 1
+  matchTarget: g.matchTarget, useCube: g.useCube, timeLimitSec: g.timeLimitSec || 0,
+  scores: newScores, turn: nextStarter, turnId: g.turnId + 1
  });
  selectedFrom = null; turnBackup = null; pendingSteps = [];
  if (!skipBroadcast && g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
  if (bgIsAiTurn()) bgScheduleAiTurn();
+ else bgMaybeAutoRoll();
 }
 
 // ============================================================================
@@ -15044,6 +15104,7 @@ function buildBackgammonCSV() {
  lines.push(['POINTS', g.points.join(',')].map(bgCsvCell).join(';'));
  lines.push(['BAR_OFF', `${g.bar.w},${g.bar.b},${g.off.w},${g.off.b}`].map(bgCsvCell).join(';'));
  lines.push(['DICE', g.dice.join(','), g.remDice.join(','), g.usedDice.join(',')].map(bgCsvCell).join(';'));
+ if (g.timeLimitSec > 0) lines.push(['CLOCKS', String(g.timeLimitSec), String(g.clocks?.w || 0), String(g.clocks?.b || 0)].map(bgCsvCell).join(';'));
  return '\uFEFF' + lines.join('\r\n');
 }
 
@@ -15091,7 +15152,7 @@ function importBackgammonCSVText(text) {
  const cubeVal = Math.max(1, parseInt(meta[11] || '1', 10) || 1);
  const cubeOwner = (meta[12]?.trim() === 'w' || meta[12]?.trim() === 'b') ? meta[12].trim() : null;
 
- let points = null, bar = { w: 0, b: 0 }, off = { w: 0, b: 0 }, dice = [], remDice = [], usedDice = [];
+ let points = null, bar = { w: 0, b: 0 }, off = { w: 0, b: 0 }, dice = [], remDice = [], usedDice = [], tlSec = 0, clocks = { w: 0, b: 0 };
  for (let i = 1; i < rows.length; i++) {
   const k = (rows[i][0] || '').trim();
   if (k === 'POINTS' && rows[i][1]) {
@@ -15105,6 +15166,9 @@ function importBackgammonCSVText(text) {
    dice = parseD(rows[i][1]);
    remDice = parseD(rows[i][2]);
    usedDice = parseD(rows[i][3]);
+  } else if (k === 'CLOCKS') {
+   tlSec = [0,60,180,300].includes(Number(rows[i][1])) ? Number(rows[i][1]) : 0;
+   clocks = { w: Math.max(0, Number(rows[i][2]) || 0), b: Math.max(0, Number(rows[i][3]) || 0) };
   }
  }
  if (!points) throw Error(L('Brettstellung fehlt in der CSV.', 'Board state missing in CSV.', 'Brettstellung fehlt in de CSV.'));
@@ -15138,7 +15202,7 @@ function importBackgammonCSVText(text) {
  g.points = points; g.bar = bar; g.off = off;
  g.phase = (phase === 'move' && remDice.length) ? 'move' : (phase === 'game-over' || phase === 'match-over' ? phase : 'roll');
  g.dice = dice; g.remDice = g.phase === 'move' ? remDice : []; g.usedDice = usedDice;
- g.cubeVal = cubeVal; g.cubeOwner = cubeOwner;
+ g.cubeVal = cubeVal; g.cubeOwner = cubeOwner; g.timeLimitSec = tlSec; g.clocks = clocks;
  selectedFrom = null; pendingSteps = []; turnBackup = g.phase === 'move' ? bgCloneBoardState(g) : null;
  csvFeedback = L('CSV importiert ✓', 'CSV imported ✓', 'CSV importeert ✓');
  if (targetMode === 'online' && bgOnline?.isHost) bgBroadcastState();
@@ -15218,7 +15282,7 @@ function bgBroadcastState() {
  const payload = {
   names: g.names, points: g.points, bar: g.bar, off: g.off,
   turn: g.turn, phase: g.phase, dice: g.dice, remDice: g.remDice, usedDice: g.usedDice,
-  scores: g.scores, matchTarget: g.matchTarget, useCube: g.useCube,
+  scores: g.scores, matchTarget: g.matchTarget, useCube: g.useCube, timeLimitSec: g.timeLimitSec || 0, clocks: g.clocks || { w: 0, b: 0 },
   cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, doubleOfferBy: g.doubleOfferBy,
   lastNotice: g.lastNotice, winner: g.winner, winType: g.winType, turnId: g.turnId
  };
@@ -15255,6 +15319,8 @@ function bgApplyStateFromHost(state, myColor) {
   scores: { ...state.scores },
   matchTarget: state.matchTarget || 1,
   useCube: !!state.useCube,
+  timeLimitSec: Number(state.timeLimitSec) || 0,
+  clocks: state.clocks ? { w: Number(state.clocks.w) || 0, b: Number(state.clocks.b) || 0 } : { w: 0, b: 0 },
   cubeVal: state.cubeVal || 1,
   cubeOwner: state.cubeOwner || null,
   doubleOfferBy: state.doubleOfferBy || null,
@@ -15271,6 +15337,7 @@ function bgApplyStateFromHost(state, myColor) {
  if ((prevPhase === 'roll' || prevPhase === 'move' || prevPhase === 'double-offer') && (g.phase === 'game-over' || g.phase === 'match-over')) bgCelebrateWin();
  else if (g.phase === 'roll' || g.phase === 'move') bgStopCelebration();
  bgRender();
+ bgMaybeAutoRoll();
 }
 
 function bgApplyRemoteAction(msg, guestCol) {
@@ -15315,12 +15382,13 @@ function bgStartOnlineMatch() {
   ? { w: bgOnline.players[0].name, b: bgOnline.players[1].name }
   : { w: bgOnline.players[1].name, b: bgOnline.players[0].name };
  g = bgMakeNewGame({
-  mode: 'online', names, matchTarget: cfgMatchTarget, useCube: cfgUseCube,
+  mode: 'online', names, matchTarget: cfgMatchTarget, useCube: cfgUseCube, timeLimitSec: cfgTimeLimitSec,
   turn: 'w', turnId: (g?.turnId || 0) + 1
  });
  csvFeedback = '';
  bgBroadcastState();
  bgRender();
+ bgMaybeAutoRoll();
 }
 
 async function bgCreateRoom() {
@@ -15599,6 +15667,29 @@ setInterval(() => {
  try { bgOnline.conns[0].send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (_) {}
 }, 8000);
 
+setInterval(() => {
+ if (app.hidden || !g || g.mode === 'tutorial' || !g.timeLimitSec) return;
+ if (g.phase !== 'roll' && g.phase !== 'move' && g.phase !== 'double-offer') return;
+ const activeCol = g.phase === 'double-offer' ? bgOppCol(g.doubleOfferBy) : g.turn;
+ if (!g.clocks || typeof g.clocks[activeCol] !== 'number') return;
+ g.clocks[activeCol] = Math.max(0, g.clocks[activeCol] - 1);
+ const rem = g.clocks[activeCol];
+ out.querySelectorAll(`[data-bg-clock="${activeCol}"]`).forEach(el => {
+  el.textContent = '⏱ ' + bgFormatClock(rem);
+  el.classList.toggle('low', rem <= 20);
+ });
+ if (rem <= 0) {
+  if (g.mode === 'online' && !bgOnline?.isHost) return; // host is authoritative
+  const loserName = activeCol === 'w' ? g.names.w : g.names.b;
+  const winnerCol = bgOppCol(activeCol);
+  const winnerName = winnerCol === 'w' ? g.names.w : g.names.b;
+  bgClearAiTimer();
+  bgFinishGame(winnerCol, 1, loserName + L(': Zeit abgelaufen – ', ': time expired — ', ': Tiet aflopen – ') + winnerName + L(' gewinnt!', ' wins!', ' winnt!'));
+  if (g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
+  bgRender();
+ }
+}, 1000);
+
 window.bgOnlineSnapshot = () => bgOnline ? {
  view: bgOnline.view, isHost: bgOnline.isHost, myColor: bgOnline.myColor,
  roomCode: bgOnline.roomCode, playersCount: bgOnline.players.length,
@@ -15686,11 +15777,23 @@ function bgHandlePointOrBarClick(pos) {
  if (!bgCanActNow() || g.phase !== 'move') return;
  const allowed = bgAllowedFirstSteps(g, g.turn, g.remDice);
 
+ // 1-Click Mode (in real games, when enabled): tapping a checker/bar immediately plays the front die
+ if (cfgOneClick && g.mode !== 'tutorial' && pos !== 'off') {
+  const fromSteps = allowed.filter(s => s.from === pos);
+  if (fromSteps.length) {
+   const frontDie = g.remDice[0];
+   const frontMatch = fromSteps.find(s => s.die === frontDie);
+   bgPlayLocalStep(frontMatch || fromSteps[0]);
+   return;
+  }
+ }
+
  if (selectedFrom !== null) {
   const match = allowed.filter(s => s.from === selectedFrom && s.to === pos);
   if (match.length) {
-   match.sort((a, b) => a.die - b.die);
-   bgPlayLocalStep(match[0]);
+   const frontDie = g.remDice[0];
+   const frontMatch = match.find(s => s.die === frontDie);
+   bgPlayLocalStep(frontMatch || match.sort((a, b) => a.die - b.die)[0]);
    return;
   }
  }
@@ -15708,9 +15811,9 @@ function bgHandlePointOrBarClick(pos) {
 // ============================================================================
 // Rendering
 // ============================================================================
-function bgDieHTML(val, used = false, rolling = false) {
+function bgDieHTML(val, used = false, rolling = false, isFront = false) {
  const pal = { die: '#fffdf7', cupDark: '#d97706', pip: '#1c1917' };
- return `<span class="bg-die-wrap${used ? ' used' : ''}${rolling && !used ? ' rolling' : ''}">${window.PartygamesUI.dieSVG(val, { pal, inset: 4, strokeWidth: 4, pipRadius: 9 })}</span>`;
+ return `<span class="bg-die-wrap${used ? ' used' : ''}${rolling && !used ? ' rolling' : ''}${isFront && !used ? ' front' : ''}">${window.PartygamesUI.dieSVG(val, { pal, inset: 4, strokeWidth: 4, pipRadius: 9 })}</span>`;
 }
 
 function bgRenderBoardMarkup(flipForBlack, hintFrom = null, hintTo = null) {
@@ -15791,6 +15894,10 @@ function renderOnlineLobby() {
    + `<div class="bg-setup-grid">`
    + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option></select></div>`
    + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
+   + `</div>`
+   + `<div class="bg-setup-grid" style="margin-top:8px">`
+   + `<div><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>1 Min</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>3 Min</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>5 Min</option></select></div>`
+   + `<div><label for="bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="bg-one-click"><option value="1"${cfgOneClick?' selected':''}>1-Klick</option><option value="0"${!cfgOneClick?' selected':''}>2-Klick</option></select></div>`
    + `</div>`
    + `<div style="display:grid;gap:8px;margin-top:12px">`
    + `<button type="button" class="bg-primary" data-bg="online-start"${canStart ? '' : ' disabled'}>${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
@@ -15892,6 +15999,11 @@ function renderLocalSetup() {
   + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option></select></div>`
   + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
   + `</div>`
+  + `<div class="bg-setup-grid" style="margin-top:8px">`
+  + `<div><label for="bg-time-limit">${esc(L('Zeitlimit pro Spieler', 'Time limit per player', 'Tietlimit pro Speler'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus (Kein Limit)', 'Off (No limit)', 'Ut (Keen Limit)'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>${esc(L('1 Minute', '1 minute', '1 Minuut'))}</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>${esc(L('3 Minuten', '3 minutes', '3 Minuten'))}</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>${esc(L('5 Minuten', '5 minutes', '5 Minuten'))}</option></select></div>`
+  + `<div><label for="bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="bg-one-click"><option value="1"${cfgOneClick?' selected':''}>${esc(L('1-Klick (Direktzug)', '1-Click (Instant)', '1-Klick (Direkttoog)'))}</option><option value="0"${!cfgOneClick?' selected':''}>${esc(L('2-Klick (Ziel wählen)', '2-Click (Pick target)', '2-Klick (Teel wählen)'))}</option></select></div>`
+  + `</div>`
+  + `<div style="margin-top:8px"><label for="bg-auto-roll">${esc(L('Automatisch würfeln', 'Auto-roll dice', 'Automatisch wörpeln'))}</label><select id="bg-auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus (Manuell)', 'Off (Manual)', 'Ut (Manuell)'))}</option><option value="1"${cfgAutoRoll?' selected':''}>${esc(L('An (Automatisch)', 'On (Automatic)', 'An (Automatisch)'))}</option></select></div>`
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="local-start">${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
   + `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('Gespeicherte CSV laden', 'Load saved CSV', 'Spiekert CSV laden'))}</button>`
@@ -15962,6 +16074,7 @@ function renderGameView() {
    + `<div class="bg-player-id"><span class="bg-dot ${col}"></span><span class="bg-player-name">${esc(name + meTag)}</span>`
    + (active ? `<span class="bg-pill turn">${esc(g.aiColor === col && aiThinking ? L('KI denkt …', 'AI thinking …', 'KI denkt …') : L('Am Zug', 'Turn', 'An’n Toog'))}</span>` : '')
    + `</div><div class="bg-meta-pills">`
+   + (g.timeLimitSec > 0 ? `<span class="bg-pill clock${(g.clocks?.[col] ?? 0) <= 20 ? ' low' : ''}" data-bg-clock="${col}">⏱ ${bgFormatClock(g.clocks?.[col] ?? 0)}</span>` : '')
    + (g.matchTarget > 1 ? `<span class="bg-pill">${sc}/${g.matchTarget}</span>` : '')
    + `<span class="bg-pill">Off ${offCnt}/15</span>`
    + `<span class="bg-pill">Pip ${pip}</span>`
@@ -15974,13 +16087,14 @@ function renderGameView() {
  const turnComplete = canAct && g.phase === 'move' && (g.remDice.length === 0 || allowed.length === 0);
 
  let diceHtml = '';
+ const canSwapDice = canAct && g.phase === 'move' && g.remDice.length >= 2 && g.remDice.some(d => d !== g.remDice[0]);
  if (g.dice.length) {
-  const remCopy = g.remDice.slice();
-  diceHtml = g.dice.map(d => {
-   const idx = remCopy.indexOf(d);
-   if (idx >= 0) { remCopy.splice(idx, 1); return bgDieHTML(d, false, diceRollAnim); }
-   return bgDieHTML(d, true, false);
-  }).join('');
+  const unusedHtml = g.remDice.map((d, i) => bgDieHTML(d, false, diceRollAnim, i === 0 && canAct && g.phase === 'move')).join('');
+  const usedHtml = g.usedDice.map(d => bgDieHTML(d, true, false, false)).join('');
+  diceHtml = `<button type="button" class="bg-dice-btn${canSwapDice ? ' can-swap' : ''}" data-bg="swap-dice"${canSwapDice ? '' : ' disabled'} title="${esc(L('Klicken zum Tauschen der Würfel-Reihenfolge', 'Tap to swap dice order', 'Antippen to’n Tuschen vun de Wörpels'))}">`
+   + unusedHtml + usedHtml
+   + (canSwapDice ? `<span class="bg-swap-hint" aria-hidden="true">⇄</span>` : '')
+   + `</button>`;
  } else {
   diceHtml = `<span class="bg-note">${esc(L('Noch nicht gewürfelt', 'Not rolled yet', 'Noch nich wörpelt'))}</span>`;
  }
@@ -16143,6 +16257,7 @@ out.addEventListener('click', e => {
  if (!btn) return;
  const act = btn.dataset.bg;
 
+ if (act === 'swap-dice') { bgSwapDice(); return; }
  if (act === 'pt') { bgHandlePointOrBarClick(Number(btn.dataset.idx)); return; }
  if (act === 'bar') { bgHandlePointOrBarClick('bar'); return; }
  if (act === 'bear-off') { bgHandlePointOrBarClick('off'); return; }
@@ -16187,9 +16302,10 @@ out.addEventListener('click', e => {
   const aiColor = localOpponent === 'ai-w' ? 'w' : (localOpponent === 'ai-b' ? 'b' : null);
   const aiLabel = 'KI (' + bgAiShortLabel(localAiLevel) + ')';
   const matchNames = { w: aiColor === 'w' ? aiLabel : localNames.w, b: aiColor === 'b' ? aiLabel : localNames.b };
-  g = bgMakeNewGame({ mode: 'local', names: matchNames, aiColor, aiLevel: localAiLevel, matchTarget: cfgMatchTarget, useCube: cfgUseCube });
+  g = bgMakeNewGame({ mode: 'local', names: matchNames, aiColor, aiLevel: localAiLevel, matchTarget: cfgMatchTarget, useCube: cfgUseCube, timeLimitSec: cfgTimeLimitSec });
   bgRender();
   if (bgIsAiTurn()) bgScheduleAiTurn();
+  else bgMaybeAutoRoll();
   return;
  }
 
@@ -16229,9 +16345,10 @@ out.addEventListener('click', e => {
   const aiCol = practiceColor === 'w' ? 'b' : 'w';
   const aiLabel = 'KI (' + bgAiShortLabel(practiceAiLevel) + ')';
   const pNames = practiceColor === 'w' ? { w: L('Du', 'You', 'Du'), b: aiLabel } : { w: aiLabel, b: L('Du', 'You', 'Du') };
-  g = bgMakeNewGame({ mode: 'practice', names: pNames, aiColor: aiCol, aiLevel: practiceAiLevel, matchTarget: 1, useCube: false });
+  g = bgMakeNewGame({ mode: 'practice', names: pNames, aiColor: aiCol, aiLevel: practiceAiLevel, matchTarget: 1, useCube: false, timeLimitSec: 0 });
   bgRender();
   if (bgIsAiTurn()) bgScheduleAiTurn();
+  else bgMaybeAutoRoll();
   return;
  }
  if (act === 'practice-hint') { bgRequestPracticeHint(); return; }
@@ -16280,6 +16397,9 @@ out.addEventListener('change', e => {
  if (t.id === 'bg-local-ai-level') { localAiLevel = Math.max(1, Math.min(5, Number(t.value) || 3)); bgSaveCfg(); return; }
  if (t.id === 'bg-match-target') { cfgMatchTarget = [1,3,5].includes(Number(t.value)) ? Number(t.value) : 1; bgSaveCfg(); return; }
  if (t.id === 'bg-use-cube') { cfgUseCube = t.value === '1'; bgSaveCfg(); return; }
+ if (t.id === 'bg-time-limit') { cfgTimeLimitSec = [0,60,180,300].includes(Number(t.value)) ? Number(t.value) : 0; bgSaveCfg(); return; }
+ if (t.id === 'bg-one-click') { cfgOneClick = t.value === '1'; bgSaveCfg(); return; }
+ if (t.id === 'bg-auto-roll') { cfgAutoRoll = t.value === '1'; bgSaveCfg(); return; }
  if (t.id === 'bg-csv-file') {
   const file = t.files?.[0];
   t.value = '';
