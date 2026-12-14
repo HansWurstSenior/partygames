@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.11",
+    "changes": {
+      "de": [
+        "Backgammon – Würfel direkt auf dem Brett: Die gewürfelten Würfel liegen jetzt in der Mitte der linken Bretthälfte (wie bei Turnier-Apps) und bleiben direkt per Tipp tauschbar. Das schwebende „✓ Zug beenden“-Overlay sitzt sauber getrennt auf der rechten Bretthälfte.",
+        "Backgammon – Querformat-Proportionen repariert: Spitzenhöhe und Checker-Größe im Querformat wurden so abgestimmt, dass 5er-Stapel und die untere Nummernzeile (12–1) wieder komplett und ohne Überlappung ins Bild passen."
+      ],
+      "en": [
+        "Backgammon — Dice on the board: Rolled dice now sit centered on the left half of the board (tap to swap) while the floating “✓ Confirm turn” pill sits cleanly separated on the right half.",
+        "Backgammon — Fixed landscape proportions: Tuned point height and checker size in landscape so 5-checker stacks and the bottom point numbers (12–1) fit completely without clipping."
+      ],
+      "pd": [
+        "Backgammon – Wörpels direkt up’t Brett: De Wörpels liggt nu in de Midd vun de linke Bretthälft (antippen to’n Tuschen), un dat „✓ Toog beennen“-Overlay sitt sauber trennt up de rechte Bretthälft.",
+        "Backgammon – Dweerformat-Proportschoonen fixt: Spitzenhöögd un Checker-Grött in’t Dweerformat passt nu wedder sauber ohn Överlappen."
+      ]
+    }
+  },
+  {
     "version": "8.1.10",
     "changes": {
       "de": [
