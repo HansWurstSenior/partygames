@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.4.0" name="application-version"/>
-<meta name="application-build" content="8.4.0-clean-icons-no-shake-condensed-history"/>
+<meta content="8.4.1" name="application-version"/>
+<meta name="application-build" content="8.4.1-fix-dice-scripts-icons-history-diag"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.4.0 · Zehn Partyspiele</title>
+<title>Partygames 8.4.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1503,7 +1503,7 @@ html[data-theme="dark"] #pk-app .pk-room-btn,html[data-theme="dark"] #pk-app .pk
 #kn-start-error p{margin:12px 0;overflow-wrap:anywhere}
 #kn-start-error button{min-height:44px;margin:6px 6px 0 0;padding:10px 14px;border:1px solid #82b394;border-radius:10px;background:#174d36;color:white;font:700 14px system-ui}
 html[data-theme="dark"] #kn-start-error{background:#202020}
-
+#kn-app .kn-motion-option{display:flex;min-height:44px;align-items:center;gap:10px;font:600 13px/1.5 system-ui;margin:12px 0}
 
 #screen-setup-internet .kn-box button{min-height:44px;padding:9px 12px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 14px/1.35 system-ui;cursor:pointer}
 #screen-setup-internet .kn-box button:focus-visible,#screen-setup-internet .kn-box input:focus-visible,#screen-setup-internet .kn-box select:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
@@ -2184,7 +2184,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.4.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.4.1 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2198,7 +2198,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
 </header>
 <p class="kn-note">Offline · 2–6 Spieler · an einem Gerät (Pass-and-Play)</p>
 <div class="kn-box space-y-4">
-<div class="pg-setup-head-row"><h2>Auf einem Gerät spielen</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('schwimmen')">📊 Statistik</button></div>
+<div class="pg-setup-head-row"><h2>Auf einem Gerät spielen</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('schwimmen')">▤ Statistik</button></div>
 <div>
 <label class="swim-kn-label">Spieleranzahl (2–6)</label>
 <div class="grid grid-cols-5 gap-1.5" id="count-selector">
@@ -2233,7 +2233,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
 </header>
 <p class="kn-note">Online · 2–6 Spieler · eigene Geräte über Raum-Code</p>
 <div class="space-y-4 kn-box">
-<div class="pg-setup-head-row"><h2>Online mit Freunden</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('schwimmen')">📊 Statistik</button></div>
+<div class="pg-setup-head-row"><h2>Online mit Freunden</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('schwimmen')">▤ Statistik</button></div>
 <p class="pg-active-rooms-line" id="inet-active-rooms-line" aria-live="polite">0 von 4 Räumen aktiv.</p>
 <p aria-live="polite" class="hidden text-center text-xs font-bold text-amber-300" id="inet-status" role="status"></p>
 <div>
@@ -2823,7 +2823,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
   box.innerHTML = (modalFeedback ? `<p style="margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.16);border:1px solid #fbbf24;color:#fde68a;font-weight:700;font-size:12.5px">${esc(modalFeedback)}</p>` : '')
    + bodyHtml
    + `<div class="bg-stats-footer">`
-   + `<button type="button" id="pg-stats-export-btn">⤓ ${esc(L('Statistik-JSON sichern', 'Export Stats JSON', 'Statistik-JSON sekern'))}</button>`
+   + `<button type="button" id="pg-stats-export-btn">💾 ${esc(L('Statistik-JSON sichern', 'Export Stats JSON', 'Statistik-JSON sekern'))}</button>`
    + `<button type="button" id="pg-stats-import-btn">📂 ${esc(L('Statistik laden', 'Import Stats', 'Statistik laden'))}</button>`
    + `<button type="button" class="bg-danger" id="pg-stats-reset-btn">🗑️ ${esc(L('Zurücksetzen', 'Reset', 'Trüggsetten'))}</button>`
    + `</div>`;
@@ -7533,7 +7533,7 @@ function name(i){const raw=g?g.names[i]:names[i];return !edited[i]&&/^(Spieler|P
 const person=i=>'<span data-no-translate>'+esc(name(i))+'</span>';
 function button(label,action,primary=false){return '<button type="button" data-mx="'+action+'"'+(primary?' class="mx-primary"':'')+'>'+esc(label)+'</button>'}
 function save(){try{localStorage.setItem('collection-meiern-setup',JSON.stringify({names,edited,count,startLives,mode}))}catch(e){}}
-try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;}}catch(e){}
+try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;if(typeof stored.shakeEnabled==='boolean')shakeEnabled=stored.shakeEnabled}}catch(e){}
 
 function allowedBids(){
  if(!g)return MiaGame.order;
@@ -7713,7 +7713,7 @@ function render(focus=false){
    }
   }
   const histHTML=(g.phase==='over'&&Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+': ')+person(h.bidder)+' '+esc(L('sagt ','bids ','sagt ')+label(h.bid))+(h.accepted?esc(L(' → Mäxchen akzeptiert',' → Mia accepted',' → Mäxchen akzeptiert')):esc(' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(h.actual)))+' · '+person(h.loser)+esc(L(' (−'+h.penalty+' Leben)',' (−'+h.penalty+' life)'))+'</li>').join('')+'</ol></details>':'';
-  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">👑</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?L('Gewonnen: ','Winner: ','Gewonnen: ')+person(g.winner):r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen akzeptiert'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','Die Ansage war gedeckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff aufgedeckt!'))+'</h2>'+(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','Die Wörpel bleiben ungeprüft.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+'<p>'+L('Angesagt: ','Bid: ','Angesagt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een mindestens gleich hoher Worp deckt die Ansage – Untertreiben is erlaubt.')+'</p>')+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' muss eenen trinken.'):L(' verliert ',' loses ',' verliert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>'+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+button('↻ '+L('Revanche','Rematch','Revanche'),'rematch',true)+'<button type="button" onclick="window.PartygamesStats?.open(\'meiern\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button><div style="grid-column:1 / -1">'+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div></div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true))+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):'')+'</div>'+renderPlayersStrip();
+  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">👑</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?L('Gewonnen: ','Winner: ','Gewonnen: ')+person(g.winner):r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen akzeptiert'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','Die Ansage war gedeckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff aufgedeckt!'))+'</h2>'+(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','Die Wörpel bleiben ungeprüft.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+'<p>'+L('Angesagt: ','Bid: ','Angesagt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een mindestens gleich hoher Worp deckt die Ansage – Untertreiben is erlaubt.')+'</p>')+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' muss eenen trinken.'):L(' verliert ',' loses ',' verliert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>'+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+button('🔄 '+L('Revanche','Rematch','Revanche'),'rematch',true)+'<button type="button" onclick="window.PartygamesStats?.open(\'meiern\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button><div style="grid-column:1 / -1">'+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div></div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true))+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):'')+'</div>'+renderPlayersStrip();
  }
  if(focus){app.scrollTop=0;out.focus({preventScroll:true})}window.CollectionNav?.sync();
 }
@@ -7729,7 +7729,7 @@ window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count));
 document.getElementById('mx-exit').onclick=()=>leave('hide');
 out.addEventListener('input',e=>{if(e.target.matches('[data-mx-name]')){const i=Number(e.target.dataset.mxName);names[i]=e.target.value;edited[i]=true;save()}});
 out.addEventListener('change',e=>{
- save();render();return;}
+ 
  if(g)return;
  if(e.target.id==='mx-mode'){mode=e.target.value==='drinks'?'drinks':'lives';save();render();document.getElementById('mx-mode')?.focus()}
  if(e.target.id==='mx-count'){count=Number(e.target.value);save();render();document.getElementById('mx-count')?.focus()}
@@ -7739,7 +7739,7 @@ out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-mx-name]
 out.addEventListener('click',async e=>{
  const target=e.target.closest('button[data-mx]');if(!target||target.disabled)return;const a=target.dataset.mx;
  if(a==='start'&&!g){startGame();return}if(!g)return;
- await requestMotionPermission();if(ticket===epoch&&g===snap&&!app.hidden)render(true);return;}
+ 
  if(a==='ready'&&view==='handoff'){hasRolledThisTurn=false;view='turn';rollReadyAt=Date.now()+500;render(true);return;}
  else if(a==='roll'&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&g.bid!==21))){triggerRoll();}
  else if(a==='reveal'&&view==='rolled'&&g.mayPeek&&!rolling){buzz(15);view='peek';render();return;}
@@ -9459,7 +9459,7 @@ function render(focus=false){
   +'<div style="display:flex;align-items:flex-end;padding-bottom:2px"><label class="kn-motion-option" for="kn-pothole" style="margin:0"><input type="checkbox" id="kn-pothole" data-kn-setting="pothole"'+(potholeStraightOpt?' checked':'')+'>'+esc(L('Kleine Straße mit Schlagloch (+20)','Pothole small straight (+20)','Lütte Straße mit Schlagloch (+20)'))+'</label></div></div>'
   +'<p class="kn-note">'+esc(entryOrder==='top-down'?L('Reihenfolge: streng von oben nach unten.','Order: strictly top to bottom.','Reihenfolge: streng van baven na ünnen.'):L('Reihenfolge: freie Wahl.','Order: free choice.','Reihenfolge: freie Wahl.'))+' · '+esc(potholeStraightOpt?L('Schlagloch-Straße (+20): aktiv.','Pothole straight (+20): on.','Schlagloch-Straße (+20): aktiv.'):L('Schlagloch-Straße: aus.','Pothole straight: off.','Schlagloch-Straße: ut.'))+'</p>'
   +'<p class="kn-note">'+esc(multiYahtzeeRule==='scratch-100'?L('Mehrere Kniffel: +100 Pkt. & freies Feld streichen (0).','Extra Yahtzees: +100 pts & scratch open box (0).','Mehrere Kniffel: +100 Pkt. & freies Feld strieken (0).'):multiYahtzeeRule==='joker-100'?L('Mehrere Kniffel: +100 Pkt. & Joker-Regel.','Extra Yahtzees: +100 pts & Joker rule.','Mehrere Kniffel: +100 Pkt. & Joker-Regel.'):multiYahtzeeRule==='bonus-50-free'?L('Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.','Extra Yahtzees: +50 pts & any open box at max score.','Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.'):L('Mehrere Kniffel: kein Zusatzbonus.','Extra Yahtzees: no extra bonus.','Mehrere Kniffel: keen Zusatzbonus.'))+'</p>'
-  +(gameMode==='digital'?motionControl():'')
+  
   +'<h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">'+esc(L('Spielernamen & Farben','Player names & colors','Spielernamen & Farben'))+'</h3>'
   +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);return '<div class="kn-player-setup" style="--p-color:'+pal.color+'"><span class="kn-swatch" style="background:'+pal.color+'"></span><div style="flex:1;min-width:0"><label for="kn-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false">'+(gameMode==='digital'?'<select id="kn-type-'+i+'" class="kn-player-type" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'" style="margin-top:6px"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'')+'</div></div>';}).join('')+'</div>'
   +'<p id="kn-error" role="alert"></p>'
@@ -9510,7 +9510,7 @@ function render(focus=false){
     ?'<p class="kn-note" role="status" style="margin:10px 0 0;color:#fde68a">⚠ '+esc(knOnline.leftNotice)+'</p>'
     :'')
    +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px">'
-   +'<button type="button" data-kn="rematch" class="kn-primary"'+(g.mode==='online'&&(!knOnline||!knOnline.isHost||knOnline.players.length<2)?' disabled':'')+'>↻ '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<button type="button" data-kn="rematch" class="kn-primary"'+(g.mode==='online'&&(!knOnline||!knOnline.isHost||knOnline.players.length<2)?' disabled':'')+'>🔄 '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
    +'<button type="button" onclick="window.PartygamesStats?.open(\'kniffeln\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button>'
    +'<button type="button" data-kn="setup">'+esc(g.mode==='online'?L('Raum verlassen','Leave room','Ruum verlaten'):L('Einstellungen','Setup','Einstellungen'))+'</button>'
    +'</div>'
@@ -9562,7 +9562,7 @@ function render(focus=false){
     +'<input type="file" id="kn-csv-file-play" data-kn-csv-input accept=".csv,text/csv" hidden>'
     +'<p class="kn-note" id="kn-csv-feedback-play" data-kn-csv-feedback role="status" style="margin:6px 0 0"></p>'
     +'</div>';
-   out.innerHTML=topHTML+(!g.over&&g.mode==='digital'?motionControl():'')+hint+renderScoreSheet()+csvBar;
+   out.innerHTML=topHTML+hint+renderScoreSheet()+csvBar;
  }
  if(focus){app.scrollTop=0;out.focus({preventScroll:true});}
  window.CollectionNav?.sync();
@@ -9614,6 +9614,7 @@ out.addEventListener('input',e=>{
 });
 out.addEventListener('change',e=>{
  if(!out.contains(e.target))return;
+ if(e.target.id==='kn-shake'){shakeEnabled=!!e.target.checked;saveSetup();render();document.getElementById('kn-shake')?.focus();return;}
  if(e.target.matches?.('[data-kn-csv-input]')){
   const file=e.target.files?.[0];e.target.value='';
   if(!file)return;
@@ -9691,6 +9692,7 @@ out.addEventListener('click',async e=>{
  if(!g)return;
  if(act==='export-csv'){exportKniffelnCSV();return;}
  if(act==='undo-entry'){undoLastEntry();return;}
+ if(act==='enable-shake'){const ticket=epoch,snapshot=g;await requestMotionPermission();if(ticket===epoch&&g===snapshot&&!app.hidden)render();return;}
  if(act==='ready-to-roll'&&g.phase==='pass'){g.phase='handoff';rollReadyAt=Date.now()+500;render(true);return;}
  if(act==='roll'){triggerRoll();return;}
  if(act==='undo-ybonus'){undoManualYahtzeeBonus();return;}
@@ -9835,6 +9837,7 @@ try{
  if(st&&typeof st.rulePalifico==='boolean')rulePalifico=st.rulePalifico;
  if(st&&typeof st.ruleCalza==='boolean')ruleCalza=st.ruleCalza;
  if(st&&typeof st.ruleWildOnes==='boolean')ruleWildOnes=st.ruleWildOnes;
+ if(st&&typeof st.shakeEnabled==='boolean')shakeEnabled=st.shakeEnabled;
 }catch(_){}
 let g=null,previousFocus=null,rulesFocus=null,rolling=false,rollTimer=null,epoch=0;
 
@@ -9866,8 +9869,6 @@ function hiddenDieSVG(pal){return window.PartygamesUI.hiddenDieSVG({pal,inset:4,
 function canRollNow(){
  return !!g&&!app.hidden&&!document.hidden&&!document.querySelector('dialog[open]')&&!rolling&&g.phase==='handoff'&&!g.roundRolled&&!g.currentBid&&g.current===g.starter;
 }
-
-
 function triggerRoll(){
  if(!canRollNow())return;
  const p=g.players[g.current];
@@ -9890,7 +9891,6 @@ function triggerRoll(){
   render(true);
  },reduced?90:780);
 }
-
 
 function totalActiveDice(state){
  return state.players.reduce((sum,p)=>sum+(p.out?0:p.dice.length),0);
@@ -10163,7 +10163,6 @@ function bidSummaryText(bid){
  return bid.qty+'× '+faceLabel;
 }
 
-
 function renderSetup(){
  out.innerHTML='<p class="pr-note">'+esc(L('2–6 Spieler · Ein Gerät · Farbige Würfel · Dudo, Palifico & Calza','2–6 players · One device · Colored dice · Dudo, Palifico & Calza','2–6 Speler · Een Gerät · Farbige Wörpel · Dudo, Palifico & Calza'))+'</p>'
   +'<div class="pr-box"><div class="pg-setup-head-row"><h2>'+esc(L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen'))+'</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open(\'perudo\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button></div>'
@@ -10221,6 +10220,12 @@ function renderPlay(){
   L('Würfel im Spiel: ','Dice in play: ','Wörpel im Spöl: ')+totalDice,
   g.palificoActive?L('⚡ PALIFICO (1er normal, Zahl fix)','⚡ PALIFICO (1s not wild, face locked)','⚡ PALIFICO (1er normal, Tall fix)'):''
  ].filter(Boolean).join(' · ');
+
+ const shakeHint=('DeviceMotionEvent' in window&&shakeEnabled&&canRollNow())
+  ?(typeof DeviceMotionEvent.requestPermission==='function'&&shakePermission!=='granted'
+    ?'<button type="button" data-pr="enable-shake" style="width:100%;margin-top:8px;font-size:12px;min-height:38px">'+esc(L('📱 Schütteln zum Würfeln aktivieren','📱 Enable shake to roll','📱 Schütteln zum Wörpeln aktivieren'))+'</button>'
+    :'<p class="pr-note" style="text-align:center;margin:6px 0 0">'+esc(L('📱 Tipp: Smartphone schütteln würfelt direkt','📱 Tip: Shake phone to roll','📱 Tipp: Smartphone schütteln wörpelt direkt'))+'</p>')
+  :'';
 
  if(g.phase==='pass'){
   const prevBidLine=g.currentBid
@@ -10360,7 +10365,7 @@ function renderPlay(){
    +'<p class="pr-note">'+esc(L('Alle anderen Spieler haben keine Würfel mehr.','All other players have lost all their dice.','All anderen Speler haben keene Wörpel mehr.'))+'</p>'
    +prHist
    +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">'
-   +'<button type="button" class="pr-primary" data-pr="rematch">↻ '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<button type="button" class="pr-primary" data-pr="rematch">🔄 '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
    +'<button type="button" onclick="window.PartygamesStats?.open(\'perudo\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button>'
    +'<button type="button" data-pr="setup">'+esc(L('Einstellungen','Setup','Einstellungen'))+'</button>'
    +'</div></div>';
@@ -10451,6 +10456,7 @@ out.addEventListener('focusin',e=>{
 out.addEventListener('change',e=>{
  const t=e.target;
  if(!t)return;
+ if(t.id==='pr-shake'){shakeEnabled=!!t.checked;savePerudoSetup();render();document.getElementById('pr-shake')?.focus();return;}
  if(t.id==='pr-count'){const n=Number(t.value);if(n>=2&&n<=6){count=n;savePerudoSetup();render();}}
  else if(t.id==='pr-wild'){ruleWildOnes=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-palifico'){rulePalifico=t.value==='1';savePerudoSetup();render();}
@@ -10464,6 +10470,7 @@ out.addEventListener('click',async e=>{
  if(act==='setup'){cancelRoll();g=null;render(true);return;}
  if(act==='rematch'){startNewMatch();return;}
  if(!g)return;
+ if(act==='enable-shake'){const ticket=epoch,snap=g;await requestMotionPermission();if(ticket===epoch&&g===snap&&!app.hidden)render();return;}
  if(act==='ready-to-roll'&&g.phase==='pass'){
   g.phase=g.roundRolled?'turn':'handoff';
   g.revealed=false;
@@ -12202,7 +12209,7 @@ function renderTable(){
    +'<p style="font-size:12px;font-weight:900;letter-spacing:.1em;color:#fbbf24;text-transform:uppercase;margin:0 0 4px">'+esc(L('GEWINNER!','WINNER!','GEWINNER!'))+'</p>'
    +'<h2 style="font-size:28px;margin:4px 0 8px;color:#ffe8a3;text-shadow:0 2px 12px #ffcb5055">'+(wIdx>=0?pkColorName(g.winnerName,wIdx):esc(g.winnerName))+'</h2>'
    +'<p class="pk-note" style="margin-bottom:16px">'+esc(L('Alle anderen Spieler haben keine Chips mehr.','All other players are out of chips.','All anderen Speler haben keene Chips mehr.'))+'</p>'
-   +(isHost?'<button type="button" data-pk="rematch" class="pk-primary" style="width:100%;margin-top:6px">↻ '+esc(L('Erneut spielen','Play again','Erneut spölen'))+'</button>':'<p class="pk-note" style="margin-top:12px">'+esc(L('Warte auf Host für eine Revanche …','Waiting for host to start a rematch …','Warte up Host för eene Revanche …'))+'</p>')
+   +(isHost?'<button type="button" data-pk="rematch" class="pk-primary" style="width:100%;margin-top:6px">🔄 '+esc(L('Erneut spielen','Play again','Erneut spölen'))+'</button>':'<p class="pk-note" style="margin-top:12px">'+esc(L('Warte auf Host für eine Revanche …','Waiting for host to start a rematch …','Warte up Host för eene Revanche …'))+'</p>')
    +'<button type="button" onclick="window.PartygamesStats?.open(\'pokern\')" style="width:100%;margin-top:8px">📊 '+esc(L('Match-Statistik','Match Statistics','Match-Statistik'))+'</button>'
    +'<button type="button" data-pk="leave-game" style="width:100%;margin-top:8px">'+esc(L('Hauptmenü','Main menu','Hööftmenü'))+'</button>'
    +'</div>'
@@ -14448,8 +14455,8 @@ function renderGameBoard() {
   + (g.status === 'playing'
    ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
      + `<button type="button" class="ch-danger" data-ch="resign"${canResign ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
-   : `<button type="button" class="ch-primary" data-ch="rematch">↻ ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
-  + `<button type="button" data-ch="csv-export">⤓ ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
+   : `<button type="button" class="ch-primary" data-ch="rematch">🔄 ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
+  + `<button type="button" data-ch="csv-export">💾 ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isOnline ? `<button type="button" data-ch="online-diag">📡 ${esc(L('Diagnose', 'Diagnostics', 'Diagnose'))}</button>` : '')
   + `</div>`
@@ -15779,7 +15786,7 @@ function bgRenderStatsModal() {
   + `<h3>📜 ${esc(L('Letzte Partien', 'Recent Games', 'Letzte Partien'))}</h3>`
   + histHtml
   + `<div class="bg-stats-footer">`
-  + `<button type="button" id="bg-stats-export-btn">⤓ ${esc(L('Statistik-CSV speichern', 'Export Stats CSV', 'Statistik-CSV spiekern'))}</button>`
+  + `<button type="button" id="bg-stats-export-btn">💾 ${esc(L('Statistik-CSV speichern', 'Export Stats CSV', 'Statistik-CSV spiekern'))}</button>`
   + `<button type="button" id="bg-stats-import-btn">📂 ${esc(L('Statistik-CSV laden', 'Import Stats CSV', 'Statistik-CSV laden'))}</button>`
   + `<button type="button" class="bg-danger" id="bg-stats-reset-btn">🗑️ ${esc(L('Zurücksetzen', 'Reset', 'Trüggsetten'))}</button>`
   + `</div>`;
@@ -17508,7 +17515,7 @@ function renderGameView() {
  let bannerHtml = '';
  if (g.phase === 'game-over' || g.phase === 'match-over') {
   bannerHtml = `<div class="bg-banner">🏆 ${esc(g.lastNotice)}`
-   + `<div class="bg-banner-stats">${g.lastStatsSummary ? `<span>${esc(g.lastStatsSummary)}</span>` : ''}<button type="button" data-bg="open-stats" style="min-height:30px;padding:3px 10px;font-size:12px">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
+   + `<div class="bg-banner-stats">${g.lastStatsSummary ? `<span>${esc(g.lastStatsSummary)}</span>` : ''}<button type="button" data-bg="open-stats" style="min-height:30px;padding:3px 10px;font-size:12px">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
    + `</div>`;
  } else if (g.phase === 'double-offer') {
   const canAnswer = canAct;
@@ -17571,7 +17578,7 @@ function renderGameView() {
   + `<div class="bg-actions-secondary">`
   + cubeBadge
   + `<button type="button" class="bg-danger" data-bg="resign"${(g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer') ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
-  + `<button type="button" data-bg="csv-export">⤓ ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
+  + `<button type="button" data-bg="csv-export">💾 ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isPractice ? `<button type="button" data-bg="learn-back">← ${esc(L('Lernen', 'Learn', 'Lehren'))}</button>` : '')
   + `<button type="button" data-bg="bg-diag">🩺 ${esc(L('BG-Diagnose', 'BG Diagnostics', 'BG-Diagnose'))}</button>`
@@ -18333,5 +18340,60 @@ window.addEventListener('collection-language-change', () => {
         pgLockPortrait();
     }
 })();</script>
+
+<script id="partygames-global-diag">
+(() => {
+ 'use strict';
+ const MAX_ERRS = 50;
+ const logs = [];
+ function record(kind, detail) {
+  logs.push({
+   ts: new Date().toISOString(),
+   kind,
+   ver: document.querySelector('meta[name="application-version"]')?.content || '?',
+   screen: document.documentElement.getAttribute('data-app-screen') || '?',
+   ...detail
+  });
+  if (logs.length > MAX_ERRS) logs.splice(0, logs.length - MAX_ERRS);
+ }
+ window.addEventListener('error', ev => {
+  record('error', {
+   msg: String(ev.message || ev.error?.message || 'Error'),
+   src: String(ev.filename || ''),
+   line: ev.lineno || 0,
+   col: ev.colno || 0,
+   stack: String(ev.error?.stack || '').slice(0, 400)
+  });
+ }, true);
+ window.addEventListener('unhandledrejection', ev => {
+  const r = ev.reason;
+  record('promise-rejection', {
+   msg: String(r?.message || r || 'Unhandled rejection'),
+   stack: String(r?.stack || '').slice(0, 400)
+  });
+ });
+ window.PartygamesGlobalDiag = Object.freeze({
+  getLogs: () => logs.slice(),
+  formatText: () => {
+   const curV = document.querySelector('meta[name="application-version"]')?.content || '?';
+   const lines = [
+    `=== PARTYGAMES GLOBALE DIAGNOSE (v${curV}) ===`,
+    `Zeitpunkt: ${new Date().toISOString()}`,
+    `Fehler gesamt: ${logs.length}`
+   ];
+   if (!logs.length) {
+    lines.push('Keine Laufzeitfehler seit dem Laden erfasst.');
+   } else {
+    logs.forEach((x, i) => {
+     lines.push(`#${i + 1} [${x.ts}] (${x.kind}, Screen: ${x.screen}): ${x.msg}`);
+     if (x.src || x.line) lines.push(`   Ort: ${x.src}:${x.line}:${x.col}`);
+     if (x.stack) lines.push(`   Stack: ${x.stack.replace(/\s+/g, ' ')}`);
+    });
+   }
+   return lines.join('\n');
+  }
+ });
+})();
+</script>
 </body>
 </html>
