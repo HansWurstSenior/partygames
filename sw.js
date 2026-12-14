@@ -1,117 +1,131 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
-{
-  "version": "8.5.9",
-  "changes": {
-    "de": [
-      "Kniffeln-KI: Fertige Kombinationen (Full House, Straßen, Kniffel) werden nicht mehr in Chance oder Dreierpasch verschenkt; die Stufe „Normal“ verwirft sie nicht mehr zufällig."
-    ],
-    "en": [
-      "Yahtzee AI: made combinations (full house, straights, Yahtzee) are no longer wasted in Chance or three of a kind, and the “normal” level no longer discards them at random."
-    ],
-    "pd": [
-      "Kniffel-KI: Fardige Kombinatschonen warrt nich mehr in Chance oder Dreerpasch verschenkt."
-    ]
-  }
-},
-{
-  "version": "8.5.8",
-  "changes": {
-    "de": [
-      "Netzwerkdiagnose: Der Relay-Hinweis unterscheidet jetzt zwischen völlig fehlgeschlagenen Verbindungen und Netzen, in denen nur manche Direktverbindungen funktionieren."
-    ],
-    "en": [
-      "Network diagnostics: the relay hint now distinguishes between completely failed connections and networks where only some direct connections work."
-    ],
-    "pd": [
-      "Nettwarkdiagnose: De Relay-Henwies unnerscheedt nu twüschen all fehlslagen Verbinnen un Nettwarken, wo blots en poor Direktverbinnen gaht."
-    ]
-  }
-},
-{
-  "version": "8.5.7",
-  "changes": {
-    "de": [
-      "Online-Raumsuche: Wenn Räume gefunden, aber nicht verbindbar sind, erscheint jetzt ein Hinweis auf Netzwerk bzw. TURN-Konfiguration."
-    ],
-    "en": [
-      "Online room scan: when rooms are found but cannot connect, a hint about the network or TURN configuration is shown."
-    ],
-    "pd": [
-      "Online-Ruumsook: Wenn Rüüm funnen man nich to verbinnen sünd, kummt een Henwies up Nettwark oder TURN."
-    ]
-  }
-},
-{
-  "version": "8.5.6",
-  "changes": {
-    "de": [
-      "Online-Spiele: Defekte PeerJS-TURN-Server entfernt (DNS-Fehler 701), optionale Datei ice-config.js für eigene TURN-Server ergänzt, Netzwerkdiagnose zeigt jetzt Hinweise wie „kein TURN konfiguriert“."
-    ],
-    "en": [
-      "Online games: removed the discontinued PeerJS TURN servers (DNS error 701), added optional ice-config.js for your own TURN servers, and extended network diagnostics with hints such as “no TURN configured”."
-    ],
-    "pd": [
-      "Online-Spölen: Kaputte PeerJS-TURN-Servers wegmaakt, optionale ice-config.js för egen TURN-Servers dorto, Nettwarkdiagnose wiest nu Henwiesen."
-    ]
-  }
-},
-{
-  "version": "8.5.5",
-  "changes": {
-    "de": [
-      "Tutorials geprüft: unlösbare oder taktisch fehlerhafte Lektionen in Schach (Fesselung, Dame-Doppelangriff, Bauerngabel, Verteidiger ablenken, Turm auf der 7., Läuferangriff, Abzugsschach, Läufer-Lektion) und Backgammon (Zugzwang, Endspurt, Absicherung) korrigiert; Test für Tutorial-Inhalte ergänzt."
-    ],
-    "en": [
-      "Tutorials verified: fixed unsolvable or tactically flawed lessons in chess (pin, queen fork, pawn fork, removing the defender, rook on the 7th, bishop attack, discovered check, bishop lesson) and backgammon (forced die, final race, covering); added a tutorial content test."
-    ],
-    "pd": [
-      "Tutorials prööft: unlösbore oder taktisch verkehrte Lektschoonen in Schach un Backgammon verbetert; Test för Tutorial-Inhalt dorto."
-    ]
-  }
-},
-{
-  "version": "8.5.4",
-  "changes": {
-    "de": [
-      "Kniffeln: verwaiste Schüttel-Handler entfernt; neue Regel-, UI- und Release-Regressionstests."
-    ],
-    "en": [
-      "Yahtzee: removed orphaned shake handlers; added rule, UI and release regression tests."
-    ],
-    "pd": [
-      "Kniffeln: övrig Schüddel-Handler wegmaakt; nee Regel-, UI- un Release-Testen."
-    ]
-  }
-},
-{
-  "version": "8.5.3",
-  "changes": {
-    "de": [
-      "Backgammon-Lernmenü: Schriftkontrast im Dunkelmodus korrigiert."
-    ],
-    "en": [
-      "Backgammon learning menu: fixed text contrast in dark mode."
-    ],
-    "pd": [
-      "Backgammon-Lehrmenü: Schrift in’n düüsteren Modus beter leesbor maakt."
-    ]
-  }
-},
-{
-  "version": "8.5.2",
-  "changes": {
-    "de": [
-      "Backgammon: Bar-Einstieg und Würfelpflicht korrigiert, regulären Eröffnungswurf und Crawford-Regel ergänzt."
-    ],
-    "en": [
-      "Backgammon: Fixed bar entry and compulsory dice, and added the standard opening roll and Crawford rule."
-    ],
-    "pd": [
-      "Backgammon: Bar-Instieg un Wörpelplicht verbetert, eersten Worp un Crawford-Regel inboot."
-    ]
-  }
-},
+  {
+    "version": "8.6.0",
+    "changes": {
+      "de": [
+        "Online-Spiele – optionaler TURN-Worker-Abruf: In ice-config.js lässt sich jetzt eine Worker-URL (window.PARTYGAMES_TURN_ENDPOINT) für kurzlebige TURN-Zugangsdaten hinterlegen. Die App lädt die Server erst bei Bedarf im Online-Modus mit TTL-Cache und fällt bei Fehlern still auf STUN/statische Einträge zurück."
+      ],
+      "en": [
+        "Online games — optional TURN worker fetch: ice-config.js now supports window.PARTYGAMES_TURN_ENDPOINT for short-lived TURN credentials, fetched on demand when opening online play with TTL caching and silent fallback."
+      ],
+      "pd": [
+        "Online-Spölen – optionalen TURN-Worker-Afroop: In ice-config.js kann nu en Worker-URL (window.PARTYGAMES_TURN_ENDPOINT) för kortlevige TURN-Daten indragen warrn."
+      ]
+    }
+  },
+  {
+    "version": "8.5.9",
+    "changes": {
+      "de": [
+        "Kniffeln-KI: Fertige Kombinationen (Full House, Straßen, Kniffel) werden nicht mehr in Chance oder Dreierpasch verschenkt; die Stufe „Normal“ verwirft sie nicht mehr zufällig."
+      ],
+      "en": [
+        "Yahtzee AI: made combinations (full house, straights, Yahtzee) are no longer wasted in Chance or three of a kind, and the “normal” level no longer discards them at random."
+      ],
+      "pd": [
+        "Kniffel-KI: Fardige Kombinatschonen warrt nich mehr in Chance oder Dreerpasch verschenkt."
+      ]
+    }
+  },
+  {
+    "version": "8.5.8",
+    "changes": {
+      "de": [
+        "Netzwerkdiagnose: Der Relay-Hinweis unterscheidet jetzt zwischen völlig fehlgeschlagenen Verbindungen und Netzen, in denen nur manche Direktverbindungen funktionieren."
+      ],
+      "en": [
+        "Network diagnostics: the relay hint now distinguishes between completely failed connections and networks where only some direct connections work."
+      ],
+      "pd": [
+        "Nettwarkdiagnose: De Relay-Henwies unnerscheedt nu twüschen all fehlslagen Verbinnen un Nettwarken, wo blots en poor Direktverbinnen gaht."
+      ]
+    }
+  },
+  {
+    "version": "8.5.7",
+    "changes": {
+      "de": [
+        "Online-Raumsuche: Wenn Räume gefunden, aber nicht verbindbar sind, erscheint jetzt ein Hinweis auf Netzwerk bzw. TURN-Konfiguration."
+      ],
+      "en": [
+        "Online room scan: when rooms are found but cannot connect, a hint about the network or TURN configuration is shown."
+      ],
+      "pd": [
+        "Online-Ruumsook: Wenn Rüüm funnen man nich to verbinnen sünd, kummt een Henwies up Nettwark oder TURN."
+      ]
+    }
+  },
+  {
+    "version": "8.5.6",
+    "changes": {
+      "de": [
+        "Online-Spiele: Defekte PeerJS-TURN-Server entfernt (DNS-Fehler 701), optionale Datei ice-config.js für eigene TURN-Server ergänzt, Netzwerkdiagnose zeigt jetzt Hinweise wie „kein TURN konfiguriert“."
+      ],
+      "en": [
+        "Online games: removed the discontinued PeerJS TURN servers (DNS error 701), added optional ice-config.js for your own TURN servers, and extended network diagnostics with hints such as “no TURN configured”."
+      ],
+      "pd": [
+        "Online-Spölen: Kaputte PeerJS-TURN-Servers wegmaakt, optionale ice-config.js för egen TURN-Servers dorto, Nettwarkdiagnose wiest nu Henwiesen."
+      ]
+    }
+  },
+  {
+    "version": "8.5.5",
+    "changes": {
+      "de": [
+        "Tutorials geprüft: unlösbare oder taktisch fehlerhafte Lektionen in Schach (Fesselung, Dame-Doppelangriff, Bauerngabel, Verteidiger ablenken, Turm auf der 7., Läuferangriff, Abzugsschach, Läufer-Lektion) und Backgammon (Zugzwang, Endspurt, Absicherung) korrigiert; Test für Tutorial-Inhalte ergänzt."
+      ],
+      "en": [
+        "Tutorials verified: fixed unsolvable or tactically flawed lessons in chess (pin, queen fork, pawn fork, removing the defender, rook on the 7th, bishop attack, discovered check, bishop lesson) and backgammon (forced die, final race, covering); added a tutorial content test."
+      ],
+      "pd": [
+        "Tutorials prööft: unlösbore oder taktisch verkehrte Lektschoonen in Schach un Backgammon verbetert; Test för Tutorial-Inhalt dorto."
+      ]
+    }
+  },
+  {
+    "version": "8.5.4",
+    "changes": {
+      "de": [
+        "Kniffeln: verwaiste Schüttel-Handler entfernt; neue Regel-, UI- und Release-Regressionstests."
+      ],
+      "en": [
+        "Yahtzee: removed orphaned shake handlers; added rule, UI and release regression tests."
+      ],
+      "pd": [
+        "Kniffeln: övrig Schüddel-Handler wegmaakt; nee Regel-, UI- un Release-Testen."
+      ]
+    }
+  },
+  {
+    "version": "8.5.3",
+    "changes": {
+      "de": [
+        "Backgammon-Lernmenü: Schriftkontrast im Dunkelmodus korrigiert."
+      ],
+      "en": [
+        "Backgammon learning menu: fixed text contrast in dark mode."
+      ],
+      "pd": [
+        "Backgammon-Lehrmenü: Schrift in’n düüsteren Modus beter leesbor maakt."
+      ]
+    }
+  },
+  {
+    "version": "8.5.2",
+    "changes": {
+      "de": [
+        "Backgammon: Bar-Einstieg und Würfelpflicht korrigiert, regulären Eröffnungswurf und Crawford-Regel ergänzt."
+      ],
+      "en": [
+        "Backgammon: Fixed bar entry and compulsory dice, and added the standard opening roll and Crawford rule."
+      ],
+      "pd": [
+        "Backgammon: Bar-Instieg un Wörpelplicht verbetert, eersten Worp un Crawford-Regel inboot."
+      ]
+    }
+  },
   {
     "version": "8.5.1",
     "changes": {
