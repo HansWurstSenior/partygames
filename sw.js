@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.4.6",
+  "changes": {
+    "de": [
+      "Plattdeutsche Texte in der Oberfläche und im Versionsverlauf korrigiert."
+    ],
+    "en": [
+      "Corrected Low German texts in the interface and release history."
+    ],
+    "pd": [
+      "Plattdüütsche Texten in’t Menü un in de Versionsgeschicht verbetert."
+    ]
+  }
+},
+{
   "version": "8.4.5",
   "changes": {
     "de": [
@@ -58,7 +72,7 @@ const RELEASE_HISTORY=[
       "pd": [
         "Bugfix för Wörpelspölen (Meiern, Kniffeln, Perudo): Klammern bi’t Utboon vun’t Schüddeln wedder in Ordnung brocht.",
         "Tosamenfaten 8.0.0–8.4.2: Statistik, eenheitliche Setup-Köpfe, Winner-Kroon, betere Backgammon-KI, BG-Diagnose, Bar-Instigsfeller, dezentere Symbole (▤ / ↻ / ⤓) un globale Fehlerdiagnose.",
-        "Globale Fehlerdiagnose inboot, üm JS- un Promise-Fehler gau to finnen."
+        "Globale Fehlerdiagnose inboot, dormit een JS- un Promise-Fehler gau finnen kann."
       ]
     }
   },
@@ -86,7 +100,7 @@ const RELEASE_HISTORY=[
         "Summary 7.0.0–7.9.x: Expanded the collection to 10 games in a 5×2 grid — added Texas Hold’em Poker (offline AI & online), Chess (offline/online, 10-level AI slider, 10 beginner & 20 advanced lessons, coached practice match, CSV), and Backgammon (offline/online, 5-level AI, match/doubling cube, beginner/advanced tutorials, coached practice match, CSV, manual landscape toggle). Also added Low German (Emsland) as a 3rd language, the unified PartygamesNet online stack with diagnostics, dark-mode polish, and updated docs."
       ],
       "pd": [
-        "Tosamenfaten 7.0.0–7.9.x: Sammlung up 10 Spölen in’t 5×2-Raster utboot – nieg dortokamen sünd Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schuuvregler, 10 Instieger- & 20 Fortschreden-Lektschoonen, Coach-Övenspartie, CSV) un Backgammon (Offline/Online, 5-Stufen-KI, Match/Verdubbel-Wörpel, Tutorials, Coach-Övenspartie, CSV, manuellen Dweerformat-Ümschalter). Dorto kemen Plattdüütsch (Emsland) as 3. Spraak, de zentrale Online-Stack (PartygamesNet) inkl. Nettwarkdiagnose, Dark-Mode-Fiensliep un aktualiseerte Dokumentatschoon."
+        "Tosamenfaten 7.0.0–7.9.x: Sammlung up 10 Spölen in’t 5×2-Raster utboot – nee dortokamen sünd Pokern (Texas Hold’em, Offline-KI & Online), Schach (Offline/Online, 10-Stufen-KI-Schuuvregler, 10 Instieger- & 20 Fortschreden-Lektschoonen, Coach-Övenspartie, CSV) un Backgammon (Offline/Online, 5-Stufen-KI, Match/Verdubbel-Wörpel, Tutorials, Coach-Övenspartie, CSV, manuellen Dweerformat-Ümschalter). Dorto kemen Plattdüütsch (Emsland) as 3. Spraak, de zentrale Online-Stack (PartygamesNet) inkl. Nettwarkdiagnose, Dark-Mode-Fiensliep un aktualiseerte Dokumentatschoon."
       ]
     }
   },
@@ -100,7 +114,7 @@ const RELEASE_HISTORY=[
         "Summary 6.0.0–6.9.x: Added Perudo, expanded Yahtzee with AI/options/CSV export & online lobby, unified the main menu, and improved dark-mode contrast."
       ],
       "pd": [
-        "Tosamenfaten 6.0.0–6.9.x: Perudo as nee Spöl dorto, Kniffeln mit KI/Optschonen/CSV-Export & Online-Lobby utboot, eenheitlich Hööftmenü un Dark-Mode-Kontraste maakt."
+        "Tosamenfaten 6.0.0–6.9.x: Perudo as nee Spöl dorto, Kniffeln mit KI/Optschonen/CSV-Export & Online-Lobby utboot, een eenheitlich Hööftmenü un Dark-Mode-Kontraste maakt."
       ]
     }
   },
@@ -156,7 +170,7 @@ const RELEASE_HISTORY=[
         "Summary 2.0.0–2.9.x: Core Thirty-One game for pass-and-play and room-code multiplayer, Blitz/Knack scoring, lives overview, 7–8–9 center rule, and mobile improvements."
       ],
       "pd": [
-        "Tosamenfaten 2.0.0–2.9.x: Grundspöl Swemmen för Pass-and-Play un Ruumcode-Multiplayer, Blitz-/Knack-Wertung, Levenöversicht, 7–8–9-Mitt un mobile Verbeterungen."
+        "Tosamenfaten 2.0.0–2.9.x: Grundspöl Swemmen för Pass-and-Play un Ruumcode-Multiplayer, Blitz-/Knack-Wertung, Levensöversicht, 7–8–9-Mitt un mobile Verbeterungen."
       ]
     }
   }
