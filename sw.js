@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.5.9",
+  "changes": {
+    "de": [
+      "Kniffeln-KI: Fertige Kombinationen (Full House, Straßen, Kniffel) werden nicht mehr in Chance oder Dreierpasch verschenkt; die Stufe „Normal“ verwirft sie nicht mehr zufällig."
+    ],
+    "en": [
+      "Yahtzee AI: made combinations (full house, straights, Yahtzee) are no longer wasted in Chance or three of a kind, and the “normal” level no longer discards them at random."
+    ],
+    "pd": [
+      "Kniffel-KI: Fardige Kombinatschonen warrt nich mehr in Chance oder Dreerpasch verschenkt."
+    ]
+  }
+},
+{
   "version": "8.5.8",
   "changes": {
     "de": [
