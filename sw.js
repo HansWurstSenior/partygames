@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.4.8",
+    "changes": {
+      "de": [
+        "Backgammon – alle Bar-Einstiegsoptionen sofort markieren: Bei einem Stein auf der Bar werden jetzt alle gültigen Eintrittsfelder für beide Würfel (unabhängig von der Reihenfolge der Würfel) direkt hervorgehoben und anspielbar."
+      ],
+      "en": [
+        "Backgammon — Highlight all Bar entry options upfront: When a checker is on the bar, valid entry points for both dice are now highlighted and clickable right away regardless of die order."
+      ],
+      "pd": [
+        "Backgammon – all Bar-Instigsfeller direktemang markeren: Wenn een Steen up de Bar liggt, warrt nu all mööglichen Instigsfeller för beide Wörpels sofort gröön markeert."
+      ]
+    }
+  },
+  {
     "version": "8.4.7",
     "changes": {
       "de": [
