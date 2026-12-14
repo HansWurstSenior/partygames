@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.0.5",
+    "changes": {
+      "de": [
+        "Eigener Bestätigungsdialog statt Browser-Popup (Schach & Backgammon): Beim Verlassen einer laufenden Partie oder Übungspartie erscheint jetzt ein sauberer, eigener App-Dialog ohne GitHub-URL („Partie verlassen?“ mit „Abbrechen“ / „Verlassen“, passend zum Default- und Dark-Mode).",
+        "Coach-Modus – Sicherheitsabfrage beim „← Lernen“-Button: Sowohl in der Backgammon- als auch in der Schach-Übungspartie fragt der „Lernen“-Button vor dem Verlassen einer laufenden Partie jetzt nach."
+      ],
+      "en": [
+        "Custom in-app confirmation dialog (Chess & Backgammon): Leaving an active match or practice game now shows a clean themed in-app dialog without the browser’s GitHub URL header.",
+        "Coach mode — Confirmation on “← Learn” button: Both Backgammon and Chess practice matches now ask for confirmation before leaving an active game via the Learn button."
+      ],
+      "pd": [
+        "Egen Bestätigungsdialog statt Browser-Popup (Schach & Backgammon): Bi’t Verlaten vun eene lopen Partie oder Övenspartie wiest sik nu een sauberer App-Dialog ohn GitHub-URL.",
+        "Coach-Modus – Sekerheitsafraag bi’n „← Lehren“-Knoop: In de Backgammon- un Schach-Övenspartie fraagt de „Lehren“-Knoop nu vör’t Verlaten na."
+      ]
+    }
+  },
+  {
     "version": "8.0.4",
     "changes": {
       "de": [
