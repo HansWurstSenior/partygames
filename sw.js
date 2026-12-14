@@ -1,61 +1,75 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
-{
-  "version": "8.4.6",
-  "changes": {
-    "de": [
-      "Plattdeutsche Texte in der Oberfläche und im Versionsverlauf korrigiert."
-    ],
-    "en": [
-      "Corrected Low German texts in the interface and release history."
-    ],
-    "pd": [
-      "Plattdüütsche Texten in’t Menü un in de Versionsgeschicht verbetert."
-    ]
-  }
-},
-{
-  "version": "8.4.5",
-  "changes": {
-    "de": [
-      "Backgammon: Stufe 7 erhält bis zu 300 ms für die Endspielanalyse."
-    ],
-    "en": [
-      "Backgammon: Level 7 gets up to 300 ms for endgame analysis."
-    ],
-    "pd": [
-      "Backgammon: Stufe 7 kriggt bet to 300 ms för de Endspööl-Analyse."
-    ]
-  }
-},
-{
-  "version": "8.4.4",
-  "changes": {
-    "de": [
-      "Backgammon: Stufe 7 berücksichtigt Gammons in kontaktlosen Auswürfelrennen."
-    ],
-    "en": [
-      "Backgammon: Level 7 considers gammons in contact-free bear-off races."
-    ],
-    "pd": [
-      "Backgammon: Stufe 7 reekt Gammons in kontaktlose Utwörpelrennen mit."
-    ]
-  }
-},
-{
-  "version": "8.4.3",
-  "changes": {
-    "de": [
-      "Backgammon: Stufe 6 heißt Experte; Stufe 7 (Großmeister) berechnet kleine Auswürfel-Endspiele exakt. Meiern und Perudo lassen sich wieder öffnen."
-    ],
-    "en": [
-      "Backgammon: Level 6 is Expert; level 7 (Grandmaster) solves small bear-off endgames exactly. Mia and Perudo open again."
-    ],
-    "pd": [
-      "Backgammon: Stufe 6 heet Expert; Stufe 7 (Grootmeester) reekt lütte Utwörpel-Endspölen exakt ut. Meiern un Perudo gaht wedder op."
-    ]
-  }
-},
+  {
+    "version": "8.4.7",
+    "changes": {
+      "de": [
+        "Backgammon-Statistik auf Stufe 7 erweitert: Erfasst, exportiert, importiert und zeigt Partien gegen KI Stufe 7 (Großmeister) in der Statistik-Tabelle und CSV-Historie mit an."
+      ],
+      "en": [
+        "Backgammon statistics extended to Level 7: Tracks, exports, imports, and displays matches against AI Level 7 (Grandmaster) in the stats breakdown and CSV."
+      ],
+      "pd": [
+        "Backgammon-Statistik up Stufe 7 utboot: Tellt, sekert, laadt un wiest Spölen gegen KI Stufe 7 (Grootmeester) in de Statistik mit."
+      ]
+    }
+  },
+  {
+    "version": "8.4.6",
+    "changes": {
+      "de": [
+        "Plattdeutsche Texte in der Oberfläche und im Versionsverlauf korrigiert."
+      ],
+      "en": [
+        "Corrected Low German texts in the interface and release history."
+      ],
+      "pd": [
+        "Plattdüütsche Texten in’t Menü un in de Versionsgeschicht verbetert."
+      ]
+    }
+  },
+  {
+    "version": "8.4.5",
+    "changes": {
+      "de": [
+        "Backgammon: Stufe 7 erhält bis zu 300 ms für die Endspielanalyse."
+      ],
+      "en": [
+        "Backgammon: Level 7 gets up to 300 ms for endgame analysis."
+      ],
+      "pd": [
+        "Backgammon: Stufe 7 kriggt bet to 300 ms för de Endspööl-Analyse."
+      ]
+    }
+  },
+  {
+    "version": "8.4.4",
+    "changes": {
+      "de": [
+        "Backgammon: Stufe 7 berücksichtigt Gammons in kontaktlosen Auswürfelrennen."
+      ],
+      "en": [
+        "Backgammon: Level 7 considers gammons in contact-free bear-off races."
+      ],
+      "pd": [
+        "Backgammon: Stufe 7 reekt Gammons in kontaktlose Utwörpelrennen mit."
+      ]
+    }
+  },
+  {
+    "version": "8.4.3",
+    "changes": {
+      "de": [
+        "Backgammon: Stufe 6 heißt Experte; Stufe 7 (Großmeister) berechnet kleine Auswürfel-Endspiele exakt. Meiern und Perudo lassen sich wieder öffnen."
+      ],
+      "en": [
+        "Backgammon: Level 6 is Expert; level 7 (Grandmaster) solves small bear-off endgames exactly. Mia and Perudo open again."
+      ],
+      "pd": [
+        "Backgammon: Stufe 6 heet Expert; Stufe 7 (Grootmeester) reekt lütte Utwörpel-Endspölen exakt ut. Meiern un Perudo gaht wedder op."
+      ]
+    }
+  },
   {
     "version": "8.4.2",
     "changes": {
