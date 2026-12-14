@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.0",
+    "changes": {
+      "de": [
+        "Match-Statistik oben rechts & in allen 7 kompetitiven Spielen: Der Button „📊 Statistik“ sitzt jetzt einheitlich oben rechts in den Setup-Karten (Offline & Online) von Backgammon, Schach, Kniffeln, Meiern, Perudo, Texas Hold’em Poker und Schwimmen.",
+        "Dauerhafte lokale Statistiken & Backups: Schach erfasst jetzt eigenes Elo-Rating (Start 1500), KI-Stufen-Bilanz (1–10) und Freunde-Duelle; Kniffeln, Meiern, Perudo, Poker und Schwimmen speichern Highscores, Spezialereignisse (Kniffel, Mäxchen, Dudo/Calza, Pots) und Spieler-Ranglisten dauerhaft im Browser inklusive JSON-Export/-Import."
+      ],
+      "en": [
+        "Match Statistics top-right & across all 7 competitive games: The “📊 Stats” button is now placed cleanly in the top-right corner of the setup cards (offline & online) for Backgammon, Chess, Yahtzee, Mia, Perudo, Texas Hold’em Poker, and Thirty-One.",
+        "Persistent local stats & backups: Chess now tracks its own Elo rating (1500 base), AI level record (1–10), and head-to-head results; Yahtzee, Mia, Perudo, Poker, and Thirty-One permanently store high scores, special events, and player leaderboards locally with JSON export/import."
+      ],
+      "pd": [
+        "Match-Statistik baven rechts & in all 7 Spölen: De Knoop „📊 Statistik“ sitt nu eenheitlich baven rechts in de Setup-Karten (Offline & Online) vun Backgammon, Schach, Kniffeln, Meiern, Perudo, Poker un Swemmen.",
+        "Duerhafte lokale Statistiken & Backups: Schach tellt nu Elo-Rating, KI-Stufen (1–10) un Frünnen-Bilanz; Kniffeln, Meiern, Perudo, Poker un Swemmen spiekert Highscores un Speler-Ranglisten duerhaft in’n Browser inklusiv Backup."
+      ]
+    }
+  },
+  {
     "version": "8.2.1",
     "changes": {
       "de": [
