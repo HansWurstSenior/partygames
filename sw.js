@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.5.8",
+  "changes": {
+    "de": [
+      "Netzwerkdiagnose: Der Relay-Hinweis unterscheidet jetzt zwischen völlig fehlgeschlagenen Verbindungen und Netzen, in denen nur manche Direktverbindungen funktionieren."
+    ],
+    "en": [
+      "Network diagnostics: the relay hint now distinguishes between completely failed connections and networks where only some direct connections work."
+    ],
+    "pd": [
+      "Nettwarkdiagnose: De Relay-Henwies unnerscheedt nu twüschen all fehlslagen Verbinnen un Nettwarken, wo blots en poor Direktverbinnen gaht."
+    ]
+  }
+},
+{
+  "version": "8.5.7",
+  "changes": {
+    "de": [
+      "Online-Raumsuche: Wenn Räume gefunden, aber nicht verbindbar sind, erscheint jetzt ein Hinweis auf Netzwerk bzw. TURN-Konfiguration."
+    ],
+    "en": [
+      "Online room scan: when rooms are found but cannot connect, a hint about the network or TURN configuration is shown."
+    ],
+    "pd": [
+      "Online-Ruumsook: Wenn Rüüm funnen man nich to verbinnen sünd, kummt een Henwies up Nettwark oder TURN."
+    ]
+  }
+},
+{
   "version": "8.5.6",
   "changes": {
     "de": [
