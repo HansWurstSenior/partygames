@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.3",
+    "changes": {
+      "de": [
+        "Backgammon – Neues Brett-Design „Turnier (Blau / Rot)“: Im Offline-Setup und in der Online-Lobby lässt sich jetzt zwischen „Klassisch (Holz/Grün)“ und „Turnier (Blau / Rot)“ (schwarzer Rahmen, hellgrauer Filz, blaue & rote Spitzen, kontrastreiche weiße & schwarze Steine) umschalten. Die Auswahl wird lokal gespeichert und gilt auch im Dark Mode, Coach-Modus und Tutorial."
+      ],
+      "en": [
+        "Backgammon — New “Tournament (Blue / Red)” board theme: Choose between “Classic (Wood/Green)” and “Tournament (Blue / Red)” (black frame, light grey felt, vibrant blue & red points, high-contrast white & black checkers) in local setup and online lobby. Saved locally and supported across Dark Mode, Coach mode, and tutorials."
+      ],
+      "pd": [
+        "Backgammon – Neejet Brett-Design „Turnier (Blau / Root)“: In’t Offline-Setup un in de Online-Lobby lett sik nu twüschen „Klassisch (Holt/Gröön)“ un „Turnier (Blau / Root)“ (swatten Rahmen, hellgrauen Filz, blaue & rode Spitzen) ümschalten."
+      ]
+    }
+  },
+  {
     "version": "8.1.2",
     "changes": {
       "de": [
