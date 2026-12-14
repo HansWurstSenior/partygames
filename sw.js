@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.8",
+    "changes": {
+      "de": [
+        "Backgammon – Ergonomisches Button-Layout & Schnell-Bestätigung: „🏳️ Aufgeben“ sitzt jetzt kompakt rechts neben den Würfeln; Reihe 1 enthält die wichtigen Spielbuttons (bei aktivem Auto-Würfeln rutscht „Würfeln“ nach rechts und „✓ Zug beenden“ nach links), während CSV-Buttons & Nebenaktionen kleiner und optisch abgesetzt darunter liegen.",
+        "Backgammon – Schwebende Schnell-Bestätigung: Sobald der Zug vollständig ist (im Modus mit Bestätigung), erscheint ein kompaktes „✓ Zug beenden“-Overlay (inkl. ↩️) direkt in der Brettmitte für blitzschnelles Bestätigen mit dem Daumen."
+      ],
+      "en": [
+        "Backgammon — Ergonomic button layout & Quick-Confirm overlay: Moved “🏳️ Resign” next to the dice; Row 1 holds the primary turn buttons (with Auto-roll enabled, “Roll” moves to the right and “✓ Confirm turn” to the left), while CSV & secondary buttons sit smaller and visually separated below.",
+        "Backgammon — Floating Quick-Confirm: Once your turn is complete (in confirm mode), a compact “✓ Confirm turn” pill (with ↩️) appears right in the center of the board for instant thumb confirmation."
+      ],
+      "pd": [
+        "Backgammon – Ergonomisch Knoop-Layout & Schnell-Bestätigen: „🏳️ Upgeven“ sitt nu kompakt rechts blangen de Wörpels; Reeg 1 hett de wichtigsten Spölknöpp (bi Auto-Wörpeln rutscht „Wörpeln“ na rechts), wiel CSV-Knöpp lütter un afsett dorünner liggt.",
+        "Backgammon – Swevend Schnell-Bestätigen: Sobald de Toog komplett is, wiest sik een kompaktes „✓ Toog beennen“-Overlay (inkl. ↩️) direkt in de Brettmidd."
+      ]
+    }
+  },
+  {
     "version": "8.1.7",
     "changes": {
       "de": [
