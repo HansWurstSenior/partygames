@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.5.0",
+    "changes": {
+      "de": [
+        "Backgammon – konkreter Grund direkt im Hinweisbanner: Wenn ein Klick nicht zieht, zeigt die Hinweisleiste jetzt direkt den genauen Grund (Bar zuerst einspielen, Zielfeld blockiert/außerhalb, kein eigener Stein oder Zugpflicht/maximale Würfelzahl)."
+      ],
+      "en": [
+        "Backgammon — Concrete reason shown in notice banner: Tapping a non-movable spot now explains why directly (enter from bar first, target blocked/out of range, no own checker, or forced play / max dice)."
+      ],
+      "pd": [
+        "Backgammon – konkreten Grund direktemang in de Henwieslist: Wenn en Toog nich geiht, wiest de Meldung direktemang, worüm."
+      ]
+    }
+  },
+  {
+    "version": "8.4.9",
+    "changes": {
+      "de": [
+        "Backgammon – Brett-Snapshot bei blockierten Klicks & klarer Hinweis: „🩺 BG-Diagnose“ protokolliert jetzt bei jedem blockierten Klick auch den exakten Brett-Stand zum Nachstellen, und ein Tipp auf ein aktuell nicht erlaubtes Feld zeigt einen kurzen Hinweis (u. a. wegen Pflicht zur maximalen Würfelzahl)."
+      ],
+      "en": [
+        "Backgammon — Board snapshot on blocked taps & clear hint: “🩺 BG Diagnostics” now includes the exact board snapshot on blocked clicks, and tapping a non-movable point shows a concise hint (such as the maximum-dice rule)."
+      ],
+      "pd": [
+        "Backgammon – Brett-Stand bi blockeerte Klicks & klaren Henwies: „🩺 BG-Diagnose“ schrifft nu ok den Brett-Stand mit un wiest bi en sperrt Feld kort Bescheed."
+      ]
+    }
+  },
+  {
     "version": "8.4.8",
     "changes": {
       "de": [

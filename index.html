@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.4.8" name="application-version"/>
-<meta name="application-build" content="8.4.8-bg-all-bar-entry-targets"/>
+<meta content="8.5.0" name="application-version"/>
+<meta name="application-build" content="8.5.0-bg-clear-blocked-move-reason"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.4.8 · Zehn Partyspiele</title>
+<title>Partygames 8.5.0 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2184,7 +2184,7 @@ html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !impo
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.4.8 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.5.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -15225,8 +15225,9 @@ function bgBuildDiagnosticsText() {
  if (!blockedTaps.length) {
   lines.push('Keine blockierten Klicks aufgezeichnet.');
  } else {
-  for (const t of blockedTaps.slice(-15)) {
+  for (const t of blockedTaps.slice(-20)) {
    lines.push(`[${t.who} | Restwürfel ${t.dice} | Bar W:${t.barW}/S:${t.barB}] Klick auf ${t.posLabel} -> ${t.reason}`);
+   if (t.snap) lines.push(`  Brett: ${t.snap}`);
   }
  }
 
@@ -17141,11 +17142,92 @@ function bgCheckTutorialProgress() {
 // ============================================================================
 // Board Click Handling
 // ============================================================================
+function bgBlockedReason(pos) {
+ const L = window.collectionL || ((de) => de);
+ const myBar = g.turn === 'w' ? g.bar.w : g.bar.b;
+ if (myBar > 0 && pos !== 'bar') {
+  return {
+   logReason: 'Stein liegt noch auf der Bar (zuerst Bar einspielen)',
+   notice: L(
+    'Du hast noch einen Stein auf der Bar – spiele zuerst diesen ein!',
+    'You still have a checker on the bar — enter it first!',
+    'Du hest noch een Steen up de Bar – speel toeerst den in!'
+   )
+  };
+ }
+ if (!Array.isArray(g.remDice) || !g.remDice.length) {
+  return {
+   logReason: 'Keine Restwürfel mehr übrig',
+   notice: L(
+    'Keine Restwürfel mehr übrig – du kannst den Zug beenden.',
+    'No dice remaining — you can finish your turn.',
+    'Keene Restwörpels mehr över – du kannst den Toog afsluuten.'
+   )
+  };
+ }
+ if (typeof pos === 'number') {
+  const side = bgSideNum(g.turn);
+  const val = g.points[pos] * side;
+  if (val <= 0) {
+   return {
+    logReason: 'Auf diesem Feld liegt kein eigener Stein',
+    notice: L(
+     'Auf Punkt ' + (pos + 1) + ' liegt kein eigener Stein.',
+     'There is no own checker on point ' + (pos + 1) + '.',
+     'Up Punkt ' + (pos + 1) + ' liggt keen egen Steen.'
+    )
+   };
+  }
+  const uniqueDice = Array.from(new Set(g.remDice));
+  let hasRawStep = false;
+  let allBlocked = true;
+  for (const d of uniqueDice) {
+   const rawSteps = bgLegalStepsForDie(g, g.turn, d).filter(s => s.from === pos);
+   if (rawSteps.length) hasRawStep = true;
+   const to = side === 1 ? (pos - d) : (pos + d);
+   if (to >= 0 && to < 24) {
+    if (g.points[to] * side >= -1) allBlocked = false;
+   } else if (bgCanBearOff(g, g.turn)) {
+    allBlocked = false;
+   }
+  }
+  if (!hasRawStep && allBlocked) {
+   return {
+    logReason: 'Zielfelder mit Restwürfeln blockiert oder unzulässig',
+    notice: L(
+     'Von Punkt ' + (pos + 1) + ' sind die Zielpunkte mit den Restwürfeln blockiert oder nicht erlaubt.',
+     'Target points from point ' + (pos + 1) + ' are blocked or not allowed with remaining dice.',
+     'Van Punkt ' + (pos + 1) + ' sünd de Teelfeller blockeert oder nich verlöövt.'
+    )
+   };
+  }
+  return {
+   logReason: 'Zugpflicht (maximale Würfelzahl bzw. höherer Würfel) schließt diesen Zug aus',
+   notice: L(
+    'Punkt ' + (pos + 1) + ' geht jetzt nicht – wegen Zugpflicht (möglichst viele Würfel bzw. höherer Würfel).',
+    'Point ' + (pos + 1) + ' cannot move now due to forced play (max dice / higher die).',
+    'Punkt ' + (pos + 1) + ' geiht nu nich – wegen de Toogpflicht (so veel Wörpels as mööglich).'
+   )
+  };
+ }
+ return {
+  logReason: 'Kein legaler Zug mit Restwürfeln möglich',
+  notice: L(
+   'Mit den aktuellen Restwürfeln ist hier kein Zug möglich.',
+   'No move is possible here with the remaining dice.',
+   'Mit de Restwörpels is hier keen Toog möglich.'
+  )
+ };
+}
+
 function bgLogBlockedTap(pos, reason) {
  if (!g || g.mode === 'tutorial') return;
  if (!Array.isArray(g.diagLog)) g.diagLog = [];
  const posLabel = pos === 'bar' ? 'Bar' : (pos === 'off' ? 'Off' : ('Punkt ' + (Number(pos) + 1)));
  const who = g.turn === 'w' ? g.names.w : g.names.b;
+ const snap = Array.isArray(g.points)
+  ? (g.points.join(',') + '|B:' + g.bar.w + '/' + g.bar.b + '|O:' + g.off.w + '/' + g.off.b)
+  : '';
  g.diagLog.push({
   kind: 'blocked-tap',
   who,
@@ -17153,6 +17235,7 @@ function bgLogBlockedTap(pos, reason) {
   dice: g.remDice.join('-'),
   barW: g.bar.w,
   barB: g.bar.b,
+  snap,
   reason
  });
  if (g.diagLog.length > 260) g.diagLog.splice(0, g.diagLog.length - 260);
@@ -17200,15 +17283,12 @@ function bgHandlePointOrBarClick(pos) {
   selectedFrom = (selectedFrom === pos) ? null : pos;
   bgRender();
  } else {
-  if (myBar > 0 && pos !== 'bar') {
-   bgLogBlockedTap(pos, 'Stein liegt noch auf der Bar (zuerst Bar einspielen)');
-   g.lastNotice = L('Du hast noch einen Stein auf der Bar – spiele zuerst diesen ein!', 'You still have a checker on the bar — enter it first!', 'Du hest noch een Steen up de Bar – speel toeerst den in!');
+  const info = bgBlockedReason(pos);
+  bgLogBlockedTap(pos, info.logReason);
+  if (g.mode !== 'tutorial' && info.notice) {
+   g.lastNotice = info.notice;
    bgRender();
    return;
-  } else if (!allowed.length) {
-   bgLogBlockedTap(pos, 'Kein legaler Zug mit Restwürfeln möglich');
-  } else {
-   bgLogBlockedTap(pos, 'Von diesem Feld kein legaler Teilzug möglich');
   }
   if (selectedFrom !== null) {
    selectedFrom = null;
