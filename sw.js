@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
 {
+  "version": "8.5.6",
+  "changes": {
+    "de": [
+      "Online-Spiele: Defekte PeerJS-TURN-Server entfernt (DNS-Fehler 701), optionale Datei ice-config.js für eigene TURN-Server ergänzt, Netzwerkdiagnose zeigt jetzt Hinweise wie „kein TURN konfiguriert“."
+    ],
+    "en": [
+      "Online games: removed the discontinued PeerJS TURN servers (DNS error 701), added optional ice-config.js for your own TURN servers, and extended network diagnostics with hints such as “no TURN configured”."
+    ],
+    "pd": [
+      "Online-Spölen: Kaputte PeerJS-TURN-Servers wegmaakt, optionale ice-config.js för egen TURN-Servers dorto, Nettwarkdiagnose wiest nu Henwiesen."
+    ]
+  }
+},
+{
   "version": "8.5.5",
   "changes": {
     "de": [
@@ -322,7 +336,8 @@ const SHELL = [
 ,
     './i18n/en.json', './i18n/pd.json',
     './js/chess-ai.js', './js/chess-tutorial.js',
-    './js/backgammon-ai.js', './js/backgammon-tutorial.js'
+    './js/backgammon-ai.js', './js/backgammon-tutorial.js',
+    './ice-config.js'
 ];
 const TERMS_URL = new URL('./hochstapler-begriffe.json', BASE).href;
 const TERMS_PATH = new URL(TERMS_URL).pathname;
