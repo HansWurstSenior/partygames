@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.5",
+    "changes": {
+      "de": [
+        "Backgammon-KI – Stärkere Pasch- & Endspiel-Züge (js/backgammon-ai.js): Bei Pasch-Würfen werden Kandidaten-Teilzüge jetzt vor der Begrenzung nach Abtragen, Treffern und Raumgewinn sortiert (höheres Suchlimit auf Stufe 5 & 6), statt willkürlich abzuschneiden.",
+        "Backgammon-KI – Saubereres Endspiel (Bear-off): Die Endspielbewertung gewichtet Lücken im Heimfeld und Nachzügler auf oberen Feldern genauer, damit die KI im Endspiel weniger Züge verschenkt."
+      ],
+      "en": [
+        "Backgammon AI — Smarter doubles & endgame play (js/backgammon-ai.js): On doubles, candidate sub-moves are ranked by bearing off, hits, and forward progress before pruning (higher search cap on levels 5 & 6) instead of arbitrary truncation.",
+        "Backgammon AI — Cleaner bear-off / endgame: Refined home-board gap and high-point straggler penalties so the AI wastes fewer rolls late in the game."
+      ],
+      "pd": [
+        "Backgammon-KI – Betere Pasch- un Endspöltöög (js/backgammon-ai.js): Bi Pasch warrt de besten Töög vörher sorteert, statt eeenfach afsneden to warrn.",
+        "Backgammon-KI – Betern Afdrag/Endspöl: Weniger verschenkte Wörpels an’t Enn vun de Partie."
+      ]
+    }
+  },
+  {
     "version": "8.3.4",
     "changes": {
       "de": [
