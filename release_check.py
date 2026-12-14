@@ -287,7 +287,7 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
     # C. Service Worker cache coverage for non-HTML local assets
     if sw_text and zip_names:
         for name in zip_names:
-            if name in ("index.html", "sw.js", "release_check.py", "Update-Anleitung.txt", "README.md"):
+            if name in ("index.html", "sw.js", "release_check.py", "ui_test.py", "Update-Anleitung.txt", "README.md"):
                 continue
             leaf = name.split("/")[-1]
             if name not in sw_text and f"./{name}" not in sw_text and leaf not in sw_text:
