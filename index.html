@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.1.11" name="application-version"/>
-<meta name="application-build" content="8.1.11-bg-board-dice"/>
+<meta content="8.1.12" name="application-version"/>
+<meta name="application-build" content="8.1.12-bg-visual-polish"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.1.11 · Zehn Partyspiele</title>
+<title>Partygames 8.1.12 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1952,13 +1952,16 @@ html[data-theme="dark"] #bg-app .bg-board-shell.bg-theme-tournament .bg-chk.b{bo
 #bg-app .bg-actions-secondary{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding-top:8px;border-top:1px solid rgba(154,196,168,.24)}
 #bg-app .bg-actions-secondary button{flex:1 1 90px;min-height:32px !important;padding:4px 8px !important;font-size:11.5px !important;opacity:.88}
 #bg-app .bg-board-stage{position:relative}
-#bg-app .bg-quick-confirm{position:absolute;left:75%;top:50%;transform:translate(-50%,-50%);z-index:22;display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:13px;background:rgba(6,36,21,.93);border:1.5px solid #fbbf24;box-shadow:0 8px 22px rgba(0,0,0,.62)}
-#bg-app .bg-board-dice{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);z-index:21;pointer-events:auto}
-#bg-app .bg-board-dice .bg-dice-btn{background:rgba(10,20,16,.58) !important;padding:4px 7px !important;border-radius:12px !important;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#bg-app .bg-quick-confirm{position:absolute;left:75.5%;top:50%;transform:translate(-50%,-50%);z-index:22;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:12px;background:rgba(6,36,21,.94);border:1.5px solid #fbbf24;box-shadow:0 8px 22px rgba(0,0,0,.62)}
+#bg-app .bg-board-dice{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);z-index:21;pointer-events:auto;background:transparent !important;border:0 !important;padding:0 !important}
+html[data-theme="dark"] #bg-app .bg-board-dice{background:transparent !important;border:0 !important}
+#bg-app .bg-board-dice .bg-dice-btn{background:rgba(6,36,21,.84) !important;padding:5px 8px !important;border-radius:14px !important;border:1.5px solid rgba(255,255,255,.22) !important;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+html[data-theme="dark"] #bg-app .bg-board-dice .bg-dice-btn{background:rgba(20,20,24,.90) !important;border-color:rgba(255,255,255,.20) !important}
+#bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important;box-shadow:0 6px 20px rgba(0,0,0,.58)}
+html[data-theme="dark"] #bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important}
 #bg-app .bg-board-dice .bg-die-wrap{width:34px;height:34px}
 #bg-app.bg-landscape .bg-board-dice .bg-die-wrap{width:28px;height:28px}
-#bg-app .bg-mid-strip{min-height:0 !important;padding:5px 8px !important}
-#bg-app .bg-quick-confirm button{min-height:36px !important;padding:6px 12px !important;font-size:13px !important;white-space:nowrap}
+#bg-app .bg-quick-confirm button{min-height:34px !important;padding:5px 9px !important;font-size:12.5px !important;white-space:nowrap}
 html[data-theme="dark"] #bg-app .bg-quick-confirm{background:rgba(20,20,20,.94) !important;border-color:#fbbf24 !important}
 html[data-theme="dark"] #bg-app .bg-actions-secondary{border-top-color:rgba(255,255,255,.14)}
 #bg-app.bg-landscape .bg-actions-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:3px 0}
@@ -1970,6 +1973,15 @@ html[data-theme="dark"] #bg-app .bg-actions-secondary{border-top-color:rgba(255,
 #bg-app .bg-bar-pip{font-size:11px;font-weight:900;color:#fde68a;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.1;text-align:center;user-select:none}
 html #bg-app .bg-board-shell.bg-theme-tournament .bg-bar-pip{color:#f3f4f6 !important}
 #bg-app .bg-pill.delay{background:rgba(251,191,36,.2) !important;border-color:#fbbf24 !important;color:#fde68a !important;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:800}
+
+/* Backgammon Bar Slot, Tournament Black Checker Contrast & Expired Delay Styling (v8.1.12) */
+#bg-app .bg-bar-slot:empty{background:transparent !important;border-color:transparent !important}
+html[data-theme="dark"] #bg-app .bg-bar-slot:empty{background:transparent !important;border-color:transparent !important}
+html #bg-app .bg-board-shell.bg-theme-tournament .bg-chk.b{background:radial-gradient(circle at 35% 30%,#4b5563,#111827) !important;border:1.5px solid #cbd5e1 !important}
+html[data-theme="dark"] #bg-app .bg-board-shell.bg-theme-tournament .bg-chk.b{background:radial-gradient(circle at 35% 30%,#4b5563,#111827) !important;border:1.5px solid #cbd5e1 !important}
+#bg-app .bg-pill.delay.expired{opacity:.48;background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.22) !important;color:#cbd5e1 !important}
+#bg-app .bg-actions-secondary button{flex:1 1 0;min-width:0;min-height:34px !important;padding:5px 7px !important;font-size:12px !important;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bg-app .bg-actions-secondary button.bg-danger{opacity:1 !important}
 </style>
 <script id="partygames-health">
 (()=>{
@@ -2099,7 +2111,7 @@ html #bg-app .bg-board-shell.bg-theme-tournament .bg-bar-pip{color:#f3f4f6 !impo
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.1.11 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.1.12 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -15866,6 +15878,7 @@ setInterval(() => {
   g.delaySec = Math.max(0, g.delaySec - 1);
   out.querySelectorAll(`[data-bg-delay="${activeCol}"]`).forEach(el => {
    el.textContent = '+' + g.delaySec + 's';
+   el.classList.toggle('expired', g.delaySec <= 0);
   });
   return;
  }
@@ -16281,7 +16294,7 @@ function renderGameView() {
    + `<div class="bg-player-id"><span class="bg-dot ${col}"></span><span class="bg-player-name">${esc(name + meTag)}</span>`
    + (active ? `<span class="bg-pill turn">${esc(g.aiColor === col && aiThinking ? L('KI denkt …', 'AI thinking …', 'KI denkt …') : L('Am Zug', 'Turn', 'An’n Toog'))}</span>` : '')
    + `</div><div class="bg-meta-pills">`
-   + (g.timeLimitSec > 0 ? (active ? `<span class="bg-pill delay" data-bg-delay="${col}">+${Math.max(0, Number(g.delaySec ?? 10))}s</span>` : '') + `<span class="bg-pill clock${(g.clocks?.[col] ?? 0) <= 20 ? ' low' : ''}" data-bg-clock="${col}">⏱ ${bgFormatClock(g.clocks?.[col] ?? 0)}</span>` : '')
+   + (g.timeLimitSec > 0 ? (active ? `<span class="bg-pill delay${(g.delaySec ?? 10) <= 0 ? ' expired' : ''}" data-bg-delay="${col}">+${Math.max(0, Number(g.delaySec ?? 10))}s</span>` : '') + `<span class="bg-pill clock${(g.clocks?.[col] ?? 0) <= 20 ? ' low' : ''}" data-bg-clock="${col}">⏱ ${bgFormatClock(g.clocks?.[col] ?? 0)}</span>` : '')
    + (g.matchTarget > 1 ? `<span class="bg-pill">${sc}/${g.matchTarget}</span>` : '')
    + `<span class="bg-pill">Off ${offCnt}/15</span>`
    + `</div></div>`;
@@ -16337,7 +16350,7 @@ function renderGameView() {
   + renderBar(topCol)
   + `<div class="bg-board-stage">`
   + bgRenderBoardMarkup(flipForBlack, hFrom, hTo)
-  + (g.dice.length ? `<div class="bg-board-dice">${diceHtml}</div>` : '')
+  + (g.dice.length ? `<div class="bg-board-dice${g.remDice.length > 0 ? ' has-moves' : ''}">${diceHtml}</div>` : '')
   + ((turnComplete && !cfgAutoConfirm)
      ? `<div class="bg-quick-confirm" role="region" aria-label="${esc(L('Zug bestätigen', 'Confirm turn', 'Toog bestätigen'))}">`
        + `<button type="button" class="bg-primary" data-bg="confirm-turn">✓ ${esc(L('Zug beenden', 'Confirm turn', 'Toog beennen'))}</button>`
@@ -16351,7 +16364,6 @@ function renderGameView() {
   + `<div class="bg-side-bars">${renderBar(topCol)}${renderBar(botCol)}</div>`
   + bannerHtml
   + coachHtml
-  + `<div class="bg-mid-strip"><span class="bg-note" style="font-size:12px">${g.dice.length ? (canSwapDice ? esc(L('Würfel antippen zum Tauschen', 'Tap dice to swap', 'Wörpels antippen to’n Tuschen')) : '') : esc(L('Noch nicht gewürfelt', 'Not rolled yet', 'Noch nich wörpelt'))}</span><div class="bg-mid-right">${cubeBadge}<button type="button" class="bg-danger bg-resign-inline" data-bg="resign"${(g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer') ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button></div></div>`
   + `<div class="bg-actions-primary">`
   + (cfgAutoRoll
      ? `<button type="button"${turnComplete ? ' class="bg-primary"' : ''} data-bg="confirm-turn"${turnComplete ? '' : ' disabled'}>✓ ${esc(L('Zug beenden', 'Confirm turn', 'Toog beennen'))}</button>`
@@ -16368,6 +16380,8 @@ function renderGameView() {
   + (!cfgOneClick ? `<button type="button"${canBearOffSelected ? ' class="bg-off-btn"' : ''} data-bg="bear-off"${canBearOffSelected ? '' : ' disabled'}>🏁 ${esc(L('Abtragen', 'Bear off', 'Afdragen'))}</button>` : '')
   + `</div>`
   + `<div class="bg-actions-secondary">`
+  + cubeBadge
+  + `<button type="button" class="bg-danger" data-bg="resign"${(g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer') ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
   + `<button type="button" data-bg="csv-export">💾 ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isPractice ? `<button type="button" data-bg="learn-back">← ${esc(L('Lernen', 'Learn', 'Lehren'))}</button>` : '')

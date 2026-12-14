@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.12",
+    "changes": {
+      "de": [
+        "Backgammon – Würfelfeld im Dark Mode & goldener Rahmen: Das eckige Rechteck im Dark Mode wurde entfernt; das Würfelfeld ist jetzt sauber abgerundet und trägt einen goldenen Rahmen, solange noch Würfel offen sind (gedämpft, sobald alle Würfel gespielt wurden).",
+        "Backgammon – Kompaktes Button-Layout (Variante B): Die halbleere Zwischenleiste unter dem Brett entfällt; „🏳️ Aufgeben“ sitzt jetzt kompakt in der unteren Nebenleiste neben „CSV speichern“ und „CSV laden“.",
+        "Backgammon – Weitere optische Details: Besserer Kontrast für geschlagene schwarze Steine auf der dunklen Turnier-Bar, ausgegrautes „+0s“-Badge nach Ablauf der 10s-Bonuszeit und mehr Abstand zwischen Bar und „✓ Zug beenden“-Overlay."
+      ],
+      "en": [
+        "Backgammon — Rounded Dark Mode dice tray & gold border: Removed the sharp box in Dark Mode; the board dice pill is cleanly rounded with a gold border while dice remain unplayed (dimmed once all dice are used).",
+        "Backgammon — Compact action layout (Variant B): Removed the half-empty middle strip below the board and placed “🏳️ Resign” neatly in the bottom secondary row alongside Save/Load CSV.",
+        "Backgammon — Extra visual polish: Stronger contrast for hit black checkers on the dark Tournament bar, dimmed “+0s” badge once the 10s delay expires, and cleaner spacing around the “✓ Confirm turn” pill."
+      ],
+      "pd": [
+        "Backgammon – Afrundet Wörpelfeld in’n Dark Mode & gollen Rahmen: Dat eckige Feld in’n Dark Mode is weg; dat Wörpelfeld is nu sauber afrundt un hett een gollen Rahmen, solange noch Wörpels apen sünd.",
+        "Backgammon – Kompakt Knoop-Layout (Variante B): De halvleere Twüschenliest fallt weg; „🏳️ Upgeven“ sitt nu kompakt ünnen blangen CSV spiekern & laden.",
+        "Backgammon – Mehr Feinsliep: Betern Kontrast för slagene swatte Stenen up de Bar, utgrautes „+0s“ na Afloop vun de Bonus-Tiet un mehr Luft bi’n „✓ Toog beennen“-Knoop."
+      ]
+    }
+  },
+  {
     "version": "8.1.11",
     "changes": {
       "de": [
