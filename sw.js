@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.6",
+    "changes": {
+      "de": [
+        "Neue Backgammon-Diagnose („🩺 BG-Diagnose“): Protokolliert während der Partie jeden einzelnen Würfelwurf (inkl. getrennter Pasch-Quote für Weiß und Schwarz im Vergleich zum Erwartungswert von 16,7 %) sowie jeden KI-Zug mit Abweichung (Loss) zur Großmeister-Bewertung und exaktem Brett-Snapshot zum Kopieren oder Teilen."
+      ],
+      "en": [
+        "New Backgammon Diagnostics (“🩺 BG Diagnostics”): Logs every dice roll in the match (with separate doubles rates for White and Black vs. the 16.7% baseline) plus every AI move with loss relative to Grandmaster evaluation and board snapshot for copying or sharing."
+      ],
+      "pd": [
+        "Nieje Backgammon-Diagnose („🩺 BG-Diagnose“): Schrifft elkeen Worp (inkl. Pasch-Quote) un elkeen KI-Toog mit Brett-Stand op – direkt to’n Koperen oder Delen."
+      ]
+    }
+  },
+  {
     "version": "8.3.5",
     "changes": {
       "de": [
