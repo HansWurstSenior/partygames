@@ -23,9 +23,9 @@ const LEVEL_CFG = [
  // 4: Stark
  { noise: 1.5,wPip: 0.56, wMade: 12, wHome: 16, wPrime: 19, wBlot: 82,  wBarOpp: 34, wOff: 26, wAnchor: 14, twoPly: false, topN: 1,  budgetMs: 60,  dblCap: 5,  useBook: true,  useKeith: true  },
  // 5: Meister
- { noise: 0,  wPip: 0.64, wMade: 14, wHome: 20, wPrime: 25, wBlot: 98,  wBarOpp: 40, wOff: 31, wAnchor: 17, twoPly: true,  topN: 6,  budgetMs: 180, dblCap: 6,  useBook: true,  useKeith: true  },
- // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 750ms Worker)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 14, budgetMs: 750, dblCap: 12, useBook: true,  useKeith: true  }
+ { noise: 0,  wPip: 0.64, wMade: 14, wHome: 20, wPrime: 25, wBlot: 98,  wBarOpp: 40, wOff: 31, wAnchor: 17, twoPly: true,  topN: 8,  budgetMs: 220, dblCap: 10, useBook: true,  useKeith: true  },
+ // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 850ms Worker)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 16, budgetMs: 850, dblCap: 16, useBook: true,  useKeith: true  }
 ];
 
 // All 21 distinct Backgammon dice rolls with exact probability weights (out of 36)
@@ -382,17 +382,27 @@ function evaluateBoard(state, side, cfg) {
   score += (myHomeMade - 3) * 14;
  }
 
- // Bear-off readiness & wastage optimization
+ // Bear-off readiness, wastage & clean high-point clearing
  if (myBar === 0 && myCheckersInHome + myOff === 15) {
-  score += 30;
+  score += 34;
   let highest = 0;
+  let highCheckers = 0;
   for (let d = 6; d >= 1; d--) {
    const idx = side === 1 ? (d - 1) : (24 - d);
-   if (pts[idx] * side > 0) { highest = d; break; }
+   const cnt = pts[idx] * side;
+   if (cnt > 0) {
+    if (!highest) highest = d;
+    if (d >= 4) highCheckers += cnt;
+   }
   }
+  // Penalize empty points below highest occupied home point (wastage on non-exact bear-offs)
   for (let d = 1; d < highest; d++) {
    const idx = side === 1 ? (d - 1) : (24 - d);
-   if (pts[idx] * side === 0) score -= 4.0;
+   if (pts[idx] * side === 0) score -= 4.8;
+  }
+  // Encourage moving high-point checkers down or off cleanly rather than leaving stragglers
+  if (highCheckers > 0 && myOff < 13) {
+   score -= highCheckers * 2.4;
   }
  }
 
@@ -492,9 +502,21 @@ function bestReplyScore1Ply(st, side, diceArr, cfg) {
    any = true;
    const nextRem = rem.slice();
    nextRem.splice(i, 1);
-   const lim = isDouble && steps.length > dblCap ? dblCap : steps.length;
+   let ordered = steps;
+   if (isDouble && steps.length > dblCap) {
+    ordered = steps.slice().sort((a, b) => {
+     const aOff = a.to === -1 ? 2 : 0;
+     const bOff = b.to === -1 ? 2 : 0;
+     const aHit = (a.to >= 0 && cur.points[a.to] * side === -1) ? 1.5 : 0;
+     const bHit = (b.to >= 0 && cur.points[b.to] * side === -1) ? 1.5 : 0;
+     const aProg = side === 1 ? (a.from - (a.to < 0 ? -1 : a.to)) : ((a.to < 0 ? 24 : a.to) - a.from);
+     const bProg = side === 1 ? (b.from - (b.to < 0 ? -1 : b.to)) : ((b.to < 0 ? 24 : b.to) - b.from);
+     return (bOff + bHit + bProg * 0.25) - (aOff + aHit + aProg * 0.25);
+    });
+   }
+   const lim = isDouble && ordered.length > dblCap ? dblCap : ordered.length;
    for (let k = 0; k < lim; k++) {
-    dfs(applyStepFast(cur, side, steps[k]), nextRem, depth + 1);
+    dfs(applyStepFast(cur, side, ordered[k]), nextRem, depth + 1);
    }
   }
   if (!any) {
