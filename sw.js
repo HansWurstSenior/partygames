@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.4",
+    "changes": {
+      "de": [
+        "Backgammon – Dark-Mode-Anzeige behoben: Schwarze Rechtecke hinter den Steinstapeln (.bg-stack) im Dark Mode entfernt, Kontrast der schwarzen Steine im Turnier-Design verbessert und abgeblendete Würfel bei Pasch / einzelnem Restwürfel (.bg-dice-btn:disabled) behoben."
+      ],
+      "en": [
+        "Backgammon — Fixed Dark Mode visuals: Removed black boxes behind checker stacks (.bg-stack) in Dark Mode, improved black checker edge contrast on the Tournament board, and fixed dimmed dice on doubles or single remaining die."
+      ],
+      "pd": [
+        "Backgammon – Dark-Mode-Anwiesung fixt: Swatte Kasten achter de Steenstapels (.bg-stack) in’n Dark Mode wegmaakt, Kontrast vun de swatten Stenen in’t Turnier-Design verbetert un de afdunkelten Wörpels bi Pasch fixt."
+      ]
+    }
+  },
+  {
     "version": "8.1.3",
     "changes": {
       "de": [
