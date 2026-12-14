@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.7",
+    "changes": {
+      "de": [
+        "Backgammon-Diagnose („🩺 BG-Diagnose“) jetzt direkt in der Spielleiste: Öffnet das Diagnose-Modal mit getrennter Pasch-Quote für Weiß und Schwarz (inkl. Vergleich zum Erwartungswert von 16,7 %), chronologischem Würfel-Protokoll und KI-Zuganalyse (Abweichung zur Großmeister-Bewertung + Brett-Code zum Kopieren oder Teilen)."
+      ],
+      "en": [
+        "Backgammon Diagnostics (“🩺 BG Diagnostics”) now live in the in-game action bar: Opens a dedicated modal with separate White/Black doubles rates vs. the 16.7% baseline, full chronological roll log, and AI move analysis (loss vs. Grandmaster evaluation + board snapshot ready to copy or share)."
+      ],
+      "pd": [
+        "Backgammon-Diagnose („🩺 BG-Diagnose“) nu direktemang in de Spölliist: Wiest Pasch-Quote för Witt un Swart, elkeen Worp un KI-Tooganalyse mit Brett-Stand to’n Koperen oder Delen."
+      ]
+    }
+  },
+  {
     "version": "8.3.6",
     "changes": {
       "de": [
