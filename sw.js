@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.10",
+    "changes": {
+      "de": [
+        "Backgammon – Hotfix beim Spielstart mit Zeitlimit: Ein Variablenfehler (isTurn statt active) in der Delay-Uhr-Anzeige wurde behoben, durch den sich Partien mit aktivem Zeitlimit nicht starten ließen."
+      ],
+      "en": [
+        "Backgammon — Hotfix for starting timed matches: Fixed a variable typo (isTurn instead of active) in the 10-second delay clock badge that prevented timed games from starting."
+      ],
+      "pd": [
+        "Backgammon – Hotfix bi’n Spölstart mit Tietlimit: Een Variablenfehler (isTurn statt active) in de Delay-Klock-Anwiesung wöör behaven, so dat Partien mit Tietlimit wedder normal start."
+      ]
+    }
+  },
+  {
     "version": "8.1.9",
     "changes": {
       "de": [
