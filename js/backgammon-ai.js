@@ -22,10 +22,10 @@ const LEVEL_CFG = [
  { noise: 6,  wPip: 0.46, wMade: 10, wHome: 13, wPrime: 13, wBlot: 64,  wBarOpp: 27, wOff: 22, wAnchor: 11, twoPly: false, topN: 1,  budgetMs: 50,  dblCap: 5,  useBook: false, useKeith: false },
  // 4: Stark
  { noise: 1.5,wPip: 0.56, wMade: 12, wHome: 16, wPrime: 19, wBlot: 82,  wBarOpp: 34, wOff: 26, wAnchor: 14, twoPly: false, topN: 1,  budgetMs: 60,  dblCap: 5,  useBook: true,  useKeith: true  },
- // 5: Meister
- { noise: 0,  wPip: 0.64, wMade: 14, wHome: 20, wPrime: 25, wBlot: 98,  wBarOpp: 40, wOff: 31, wAnchor: 17, twoPly: true,  topN: 8,  budgetMs: 220, dblCap: 10, useBook: true,  useKeith: true  },
- // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 850ms Worker)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 16, budgetMs: 850, dblCap: 16, useBook: true,  useKeith: true  }
+ // 5: Meister (expanded 2-Ply candidate search for doubles & containment)
+ { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 12, budgetMs: 450, dblCap: 14, useBook: true,  useKeith: true  },
+ // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 900ms Worker)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true  }
 ];
 
 // All 21 distinct Backgammon dice rolls with exact probability weights (out of 36)
@@ -372,9 +372,10 @@ function evaluateBoard(state, side, cfg) {
 
  // Prime bonus scaled by whether opponent actually has checkers trapped behind it
  if (!race && maxPrime >= 3) {
-  const trapFactor = oppCheckersBehindPrime > 0 || oppBar > 0 ? 1.3 : 0.52;
+  const trapFactor = oppCheckersBehindPrime > 0 || oppBar > 0 ? 1.35 : 0.58;
   score += (maxPrime - 2) * cfg.wPrime * trapFactor;
-  if (maxPrime >= 5 && (oppCheckersBehindPrime > 0 || oppBar > 0)) score += cfg.wPrime * 1.5;
+  if (maxPrime >= 4 && (oppCheckersBehindPrime > 0 || oppBar > 0)) score += cfg.wPrime * 0.75;
+  if (maxPrime >= 5 && (oppCheckersBehindPrime > 0 || oppBar > 0)) score += cfg.wPrime * 1.65;
  }
 
  // Blitz / Gammon bonus when attacking with strong home board and opponent on bar
