@@ -134,7 +134,7 @@ const LESSONS = [
   id: 'bg-bearoff',
   points: [0,1,0,1,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0],
   bar: { w: 0, b: 0 },
-  off: { w: 13, b: 14 },
+  off: { w: 13, b: 15 },
   dice: [4, 2],
   hintFrom: 3,
   hintTo: 'off',
@@ -298,9 +298,9 @@ const ADVANCED_LESSONS = [
    pd: 'Spölsituatschoon: Dien eenzelnen Steen up Punkt 4 steiht in direkte Slagwiet vun de swatten Stenen up Punkt 1. Bruuk 5–1, üm Punkt 4 seker aftodecken – ohn neeje Blots!'
   },
   hint: {
-   de: 'Ziehe von Punkt 9 auf Punkt 4 (5 Felder) und von Punkt 6 auf Punkt 5 (1 Feld) – oder 9→4 und 9→8.',
-   en: 'Move from point 9 to point 4 (5 steps) and from point 6 to point 5 (1 step) — leaving zero blots.',
-   pd: 'Teeh vun Punkt 9 up Punkt 4 (5 Feller) un vun Punkt 6 up Punkt 5 (1 Feld) – keen eenzigen Blot blifft över.'
+   de: 'Ziehe beide Steine von Punkt 9: einen mit der 5 auf Punkt 4 (deckt den Blot), den anderen mit der 1 auf Punkt 8.',
+   en: 'Move both checkers from point 9: one with the 5 to point 4 (covers the blot), the other with the 1 to point 8 — leaving zero blots.',
+   pd: 'Teeh beide Stenen vun Punkt 9: eenen mit de 5 up Punkt 4 (deckt den Blot), den annern mit de 1 up Punkt 8 – keen Blot blifft över.'
   },
   success: {
    de: 'Sauber gelöst! Du hast deinen gefährdeten Stein gerettet und gleichzeitig einen weiteren Punkt im Heimfeld ausgebaut.',
@@ -335,25 +335,25 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'bg-adv-forcedhigh',
-  points: [-2,0,-2,0,-2,-2, 1,0,0,0,0,0, 0,0,0,0,0,0, -2,-2,-3,0,0,0],
+  points: [-2,0,-2,0,-2,0, 0,0,1,0,0,0, 0,0,0,0,0,0, -2,-2,-3,-2,0,0],
   bar: { w: 0, b: 0 },
   off: { w: 14, b: 0 },
   dice: [5, 3],
-  hintFrom: 6,
-  hintTo: 1,
+  hintFrom: 8,
+  hintTo: 3,
   title: { de: '8. Zugzwang: Höhere Zahl zuerst', en: '8. Forced Rule: Higher Die', pd: '8. Toogzwang: Högere Tall' },
   desc: {
-   de: 'Spielsituation: Dein letzter Stein steht auf Punkt 7. Du würfelst 5–3, aber Schwarz blockiert fast dein gesamtes Heimfeld. Nur Punkt 2 (5 Felder) oder Punkt 4 (3 Felder) wären frei – welche Zahl MUSST du spielen?',
-   en: 'Game situation: Your last checker sits on point 7. You rolled 5–3, and only one die can be played. Backgammon rules force a specific die — play the legal move!',
-   pd: 'Spölsituatschoon: Dien letzte Steen steiht up Punkt 7. Du wörpelst 5–3, aber blots eene Tall kann spölt warrn. Welke Tall MUSST du teihn?'
+   de: 'Spielsituation: Dein letzter Stein steht auf Punkt 9 und du würfelst 5–3. Einzeln wären beide Würfel spielbar (5 auf Punkt 4, 3 auf Punkt 6) – danach ist Punkt 1 aber blockiert, also kannst du nur EINEN Würfel spielen. Welche Zahl MUSST du ziehen?',
+   en: 'Game situation: Your last checker sits on point 9 and you rolled 5–3. Either die can be played alone (5 to point 4, 3 to point 6), but point 1 is blocked afterwards, so only ONE die can be played. Which number MUST you play?',
+   pd: 'Spölsituatschoon: Dien letzte Steen steiht up Punkt 9 un du wörpelst 5–3. Elk Tall för sik is spölbor (5 up Punkt 4, 3 up Punkt 6), man dorna is Punkt 1 blockeert – du kannst blots EEN Wörpel spölen. Welke Tall MUSST du teihn?'
   },
   hint: {
-   de: 'Wenn von zwei verschiedenen Würfeln nur einer spielbar ist, schreibt die Regel immer die HÖHERE Zahl vor (hier 5 → Punkt 2).',
+   de: 'Wenn von zwei verschiedenen Würfeln nur einer spielbar ist, schreibt die Regel immer die HÖHERE Zahl vor (hier 5 → Punkt 4).',
    en: 'When only one of two distinct dice can be played, the rules always force the HIGHER die (here 5 → point 2).',
-   pd: 'Wenn vun twee ünnerscheedliche Wörpels blots een spölbor is, schrifft de Regel ümmer de HÖGERE Tall vör (hier 5 → Punkt 2).'
+   pd: 'Wenn vun twee ünnerscheedliche Wörpels blots een spölbor is, schrifft de Regel ümmer de HÖGERE Tall vör (hier 5 → Punkt 4).'
   },
   success: {
-   de: 'Richtig! Kann man nur eine von zwei Zahlen ziehen, ist immer die höhere Pflicht (hier 7→2).',
+   de: 'Richtig! Kann man nur eine von zwei Zahlen ziehen, ist immer die höhere Pflicht (hier 9→4).',
    en: 'Correct! Whenever only one of two dice is playable, you must play the higher number.',
    pd: 'Richtig! Kann man blots eene vun twee Tallen teihn, is ümmer de högere Pflicht.'
   }
@@ -385,17 +385,17 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'bg-adv-race',
-  points: [0,0,0,0,2,1, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,-1,-1],
+  points: [0,0,0,0,1,1, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,-1,-1],
   bar: { w: 0, b: 0 },
-  off: { w: 12, b: 13 },
+  off: { w: 13, b: 13 },
   dice: [6, 5],
   hintFrom: 5,
   hintTo: 'off',
   title: { de: '10. Endspurt im Rennen', en: '10. Final Race Bear-Off', pd: '10. Endspurt in’t Rennen' },
   desc: {
-   de: 'Spielsituation: Kopf-an-Kopf-Rennen! Schwarz braucht nur noch einen Wurf. Trage mit 6–5 sofort ZWEI Steine ab, damit du im nächsten Zug sicher gewinnst!',
-   en: 'Game situation: Neck-and-neck race! Black only needs one more roll. Bear off TWO checkers immediately with 6–5 so you stay ahead!',
-   pd: 'Spölsituatschoon: Kopp-an-Kopp-Rennen! Swatt bruukt blots noch eenen Worp. Drag mit 6–5 foorts TWEE Stenen af!'
+   de: 'Spielsituation: Kopf-an-Kopf-Rennen! Schwarz braucht nur noch einen Wurf. Trage mit 6–5 beide letzten Steine ab und gewinne sofort!',
+   en: 'Game situation: Neck-and-neck race! Black only needs one more roll. Bear off both remaining checkers with 6–5 and win right now!',
+   pd: 'Spölsituatschoon: Kopp-an-Kopp-Rennen! Swatt bruukt blots noch eenen Worp. Drag mit 6–5 beide letzten Stenen af un winn foorts!'
   },
   hint: {
    de: 'Tippe auf Punkt 6 → „Stein abtragen“ (nutzt die 6) und auf Punkt 5 → „Stein abtragen“ (nutzt die 5).',

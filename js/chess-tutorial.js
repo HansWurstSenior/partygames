@@ -30,7 +30,7 @@ const LESSONS = [
  },
  {
   id: 'bishop',
-  fen: '4k3/8/5p2/8/8/2B5/8/4K3 w - - 0 1',
+  fen: '4k3/8/5p2/8/8/2B5/P7/4K3 w - - 0 1',
   highlightFrom: 'c3',
   highlightTo: 'f6',
   accept: ['c3f6'],
@@ -264,7 +264,7 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-pin',
-  fen: '4k3/ppp2ppp/4q3/8/8/8/PPP2PPP/3R2K1 w - - 0 1',
+  fen: '4k3/ppp2ppp/4q3/8/8/8/PPP2PPP/3R1K2 w - - 0 1',
   showStar: false,
   highlightFrom: 'd1',
   highlightTo: 'e1',
@@ -312,7 +312,7 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-discovered',
-  fen: '4k3/ppp2ppq/8/8/4B3/8/PPP2PPP/4R1K1 w - - 0 1',
+  fen: '4k3/pppp1ppq/8/8/4B3/8/PPP2PPP/4R1K1 w - - 0 1',
   showStar: false,
   highlightFrom: 'e4',
   highlightTo: 'h7',
@@ -360,26 +360,26 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-qfork',
-  fen: '6k1/6pp/8/r7/8/8/5PPP/3Q2K1 w - - 0 1',
+  fen: 'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',
   showStar: false,
   highlightFrom: 'd1',
   highlightTo: 'd5',
   accept: ['d1d5'],
   title: { de: '6. Doppelangriff mit der Dame', en: '6. Queen Double Attack', pd: '6. Dubbelangreep mit de Dame' },
   desc: {
-   de: 'Spielsituation: Der schwarze Turm steht ungedeckt auf a5, der König auf g8 hat eine offene Diagonale. Finde den Doppelangriff mit Schach!',
-   en: 'Game situation: Black’s rook sits undefended on a5 while the king on g8 sits on an open diagonal. Find the double attack with check!',
-   pd: 'Spölsituatschoon: De swatte Toorn steiht ungedeckt up a5, de König up g8 hett eene apene Diagonale. Finn den Dubbelangreep mit Schach!'
+   de: 'Spielsituation: Der schwarze Turm steht ungedeckt auf a8, der König auf g8 hat eine offene Diagonale. Finde den Doppelangriff mit Schach!',
+   en: 'Game situation: Black’s rook sits undefended on a8 while the king on g8 sits on an open diagonal. Find the double attack with check!',
+   pd: 'Spölsituatschoon: De swatte Toorn steiht ungedeckt up a8, de König up g8 hett eene apene Diagonale. Finn den Dubbelangreep mit Schach!'
   },
   hint: {
-   de: 'Auf welchem Feld der 5. Reihe gibt die Dame Schach auf der Diagonale nach g8 und greift gleichzeitig a5 an?',
-   en: 'Which square on the 5th rank checks g8 diagonally while attacking the rook on a5?',
-   pd: 'Up welket Feld vun de 5. Reeg gifft de Dame Schach up de Diagonale na g8 un grippt gliektiedig a5 an?'
+   de: 'Auf welchem Feld der 5. Reihe gibt die Dame Schach auf der Diagonale nach g8 und greift gleichzeitig a8 an?',
+   en: 'Which square on the 5th rank checks g8 diagonally while attacking the rook on a8?',
+   pd: 'Up welket Feld vun de 5. Reeg gifft de Dame Schach up de Diagonale na g8 un grippt gliektiedig a8 an?'
   },
   success: {
-   de: 'Stark gesehen! Dd5+ zwingt den König zum Ausweichen und gewinnt danach den ungedeckten Turm auf a5.',
-   en: 'Sharp eye! Qd5+ forces the king to move and wins the undefended rook on a5 next.',
-   pd: 'Stark sehn! Dd5+ dwingt den König to’n Utwieken un winnt dorna den ungedeckten Toorn up a5.'
+   de: 'Stark gesehen! Dd5+ zwingt den König zum Ausweichen und gewinnt danach den ungedeckten Turm auf a8.',
+   en: 'Sharp eye! Qd5+ forces the king to move and wins the undefended rook on a8 next.',
+   pd: 'Stark sehn! Dd5+ dwingt den König to’n Utwieken un winnt dorna den ungedeckten Toorn up a8.'
   }
  },
  {
@@ -480,7 +480,7 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-pawnfork',
-  fen: '4k3/ppp2ppp/8/2n1b3/8/3P4/PPP2PPP/4K3 w - - 0 1',
+  fen: '4k3/ppp2ppp/8/2n1b3/8/3P4/PPP2PPP/3QK3 w - - 0 1',
   showStar: false,
   highlightFrom: 'd3',
   highlightTo: 'd4',
@@ -528,7 +528,7 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-defender',
-  fen: '4k3/2n2ppp/8/3q4/8/8/3Q1PPP/2R3K1 w - - 0 1',
+  fen: '4k3/2n2ppp/8/3q4/8/8/3Q1PPP/2R1K3 w - - 0 1',
   showStar: false,
   highlightFrom: 'c1',
   highlightTo: 'c7',
@@ -552,7 +552,7 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-rook7',
-  fen: '4k3/1p3pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1',
+  fen: '6k1/1p3pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1',
   showStar: false,
   highlightFrom: 'd1',
   highlightTo: 'd7',
@@ -648,26 +648,26 @@ const ADVANCED_LESSONS = [
  },
  {
   id: 'adv-bfork',
-  fen: 'r3k1r1/5p2/8/8/2B5/8/5PPP/6K1 w - - 0 1',
+  fen: 'r3k1r1/8/8/3p4/2B5/7P/5PP1/6K1 w - - 0 1',
   showStar: false,
   highlightFrom: 'c4',
   highlightTo: 'd5',
   accept: ['c4d5'],
   title: { de: '18. Die Läufergabel', en: '18. The Bishop Fork', pd: '18. De Löpergavel' },
   desc: {
-   de: 'Spielsituation: Beide schwarzen Türme stehen auf weißen Feldern der 8. Reihe (a8 und g8). Finde das zentrale Feld, von dem dein Läufer beide Türme gleichzeitig angreift!',
-   en: 'Game situation: Both black rooks sit on light squares on the 8th rank (a8 and g8). Find the central square where your bishop forks both rooks!',
-   pd: 'Spölsituatschoon: Beide swatte Toorns staht up witte Feller vun de 8. Reeg (a8 un g8). Finn dat zentrale Feld, vun wo dien Löper beide Toorns gliektiedig angrippt!'
+   de: 'Spielsituation: Beide schwarzen Türme stehen auf weißen Feldern der 8. Reihe (a8 und g8). Schlage den Bauern auf d5: Dein Läufer greift danach beide Türme gleichzeitig an!',
+   en: 'Game situation: Both black rooks sit on light squares on the 8th rank (a8 and g8). Capture the pawn on d5: your bishop then attacks both rooks at once!',
+   pd: 'Spölsituatschoon: Beide swatte Toorns staht up witte Feller vun de 8. Reeg (a8 un g8). Slah den Buern up d5: Dien Löper grippt dorna beide Toorns gliektiedig an!'
   },
   hint: {
-   de: 'Ziehe den Läufer von c4 ins Zentrum nach d5.',
-   en: 'Move the bishop from c4 into the center on d5.',
-   pd: 'Teeh den Löper vun c4 in’t Zentrum na d5.'
+   de: 'Schlage mit dem Läufer von c4 den Bauern auf d5.',
+   en: 'Capture the pawn on d5 with the bishop from c4.',
+   pd: 'Slah mit den Löper vun c4 den Buern up d5.'
   },
   success: {
-   de: 'Volltreffer! Von d5 aus greift der Läufer a8 und g8 gleichzeitig an – Schwarz verliert mindestens einen Turm.',
-   en: 'Bullseye! From d5 the bishop attacks a8 and g8 simultaneously — Black loses a rook.',
-   pd: 'Vulltreffer! Vun d5 ut grippt de Löper a8 un g8 gliektiedig an – Swatt verlüst tominnst eenen Toorn.'
+   de: 'Volltreffer! Nach dem Schlag auf d5 greift der Läufer a8 und g8 gleichzeitig an – Schwarz verliert mindestens einen Turm.',
+   en: 'Bullseye! After capturing on d5 the bishop attacks a8 and g8 simultaneously — Black loses a rook.',
+   pd: 'Vulltreffer! Na dat Slahn up d5 grippt de Löper a8 un g8 gliektiedig an – Swatt verlüst tominnst eenen Toorn.'
   }
  },
  {
