@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.3.0" name="application-version"/>
-<meta name="application-build" content="8.3.0-global-match-stats"/>
+<meta content="8.3.2" name="application-version"/>
+<meta name="application-build" content="8.3.2-unified-celebration-postgame-stats"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.3.0 · Zehn Partyspiele</title>
+<title>Partygames 8.3.2 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2145,7 +2145,7 @@ html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-it
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.3.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.3.2 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2483,7 +2483,387 @@ html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-it
 </div>
 </div>
 <div aria-labelledby="match-stats-title" aria-modal="true" class="hidden fixed inset-0 bg-black/80 p-4" id="modal-match-stats" onkeydown="if(event.key==='Escape'){event.preventDefault();closeMatchStats();}if(event.key==='Tab'){const a=[...this.querySelectorAll('button,summary,[tabindex]')];if(event.shiftKey&amp;&amp;document.activeElement===a[0]){event.preventDefault();a[a.length-1].focus();}else if(!event.shiftKey&amp;&amp;document.activeElement===a[a.length-1]){event.preventDefault();a[0].focus();}}" role="dialog" style="z-index:85"><div style="max-width:680px;max-height:92dvh;margin:auto;display:flex;flex-direction:column;background:#063426;border:2px solid #e5bd62;border-radius:20px;padding:18px;color:white"><h2 id="match-stats-title">Match-Statistik</h2><div id="match-stats-content" style="overflow:auto;min-height:0;flex:1" tabindex="0"></div><button class="py-3 bg-amber-400 text-slate-950 rounded-xl" id="match-stats-close" onclick="closeMatchStats()">Zurück zum Gewinner</button></div></div>
-<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-net">(() => {
+<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
+(() => {
+ 'use strict';
+ const KEY = 'partygames_all_stats_v1';
+ const L = window.collectionL || ((d) => d);
+ const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+ function nowStr() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+ }
+
+ function defaultStore() {
+  const chByAi = {};
+  for (let i = 1; i <= 10; i++) chByAi[String(i)] = { games: 0, wins: 0, draws: 0, losses: 0 };
+  return {
+   version: 1,
+   chess: {
+    elo: 1500, peakElo: 1500,
+    games: 0, wins: 0, draws: 0, losses: 0,
+    streak: 0, bestStreak: 0,
+    byAi: chByAi,
+    byOpponent: {},
+    history: []
+   },
+   kniffeln: {
+    games: 0, highScore: 0, totalScore: 0, kniffels: 0, bonuses: 0,
+    players: {}, history: []
+   },
+   meiern: {
+    games: 0, mias: 0, bluffsCaught: 0,
+    players: {}, history: []
+   },
+   perudo: {
+    games: 0, dudosWon: 0, calzasWon: 0,
+    players: {}, history: []
+   },
+   pokern: {
+    games: 0, hands: 0, biggestPot: 0,
+    players: {}, history: []
+   },
+   schwimmen: {
+    games: 0, rounds: 0,
+    players: {}, history: []
+   }
+  };
+ }
+
+ function loadStore() {
+  const base = defaultStore();
+  try {
+   const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+   if (!raw || typeof raw !== 'object') return base;
+   if (raw.chess && typeof raw.chess === 'object') {
+    const c = raw.chess;
+    base.chess.elo = Number.isFinite(Number(c.elo)) ? Math.round(Number(c.elo)) : 1500;
+    base.chess.peakElo = Math.max(base.chess.elo, Number.isFinite(Number(c.peakElo)) ? Math.round(Number(c.peakElo)) : base.chess.elo);
+    for (const k of ['games', 'wins', 'draws', 'losses', 'streak', 'bestStreak']) base.chess[k] = Math.max(0, Math.round(Number(c[k]) || 0));
+    if (c.byAi) {
+     for (let i = 1; i <= 10; i++) {
+      const s = c.byAi[String(i)];
+      if (s) for (const f of ['games', 'wins', 'draws', 'losses']) base.chess.byAi[String(i)][f] = Math.max(0, Math.round(Number(s[f]) || 0));
+     }
+    }
+    if (c.byOpponent) base.chess.byOpponent = c.byOpponent;
+    if (Array.isArray(c.history)) base.chess.history = c.history.slice(0, 35);
+   }
+   for (const gKey of ['kniffeln', 'meiern', 'perudo', 'pokern', 'schwimmen']) {
+    if (raw[gKey] && typeof raw[gKey] === 'object') {
+     Object.assign(base[gKey], raw[gKey]);
+     if (!base[gKey].players || typeof base[gKey].players !== 'object') base[gKey].players = {};
+     if (!Array.isArray(base[gKey].history)) base[gKey].history = [];
+     else base[gKey].history = base[gKey].history.slice(0, 35);
+    }
+   }
+  } catch (_) {}
+  return base;
+ }
+
+ function saveStore(st) {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
+ }
+
+ function upsertPlayer(map, rawName, isWin, extra = {}) {
+  const name = String(rawName || '').trim().slice(0, 32);
+  if (!name) return;
+  const k = name.toLowerCase();
+  if (!map[k]) map[k] = { name, games: 0, wins: 0, highScore: 0, totalScore: 0, extra1: 0, extra2: 0 };
+  const p = map[k];
+  p.name = name;
+  p.games += 1;
+  if (isWin) p.wins += 1;
+  if (typeof extra.score === 'number') {
+   p.totalScore += Math.max(0, Math.round(extra.score));
+   if (extra.score > p.highScore) p.highScore = Math.round(extra.score);
+  }
+  if (typeof extra.extra1 === 'number') p.extra1 += Math.max(0, Math.round(extra.extra1));
+  if (typeof extra.extra2 === 'number') p.extra2 += Math.max(0, Math.round(extra.extra2));
+ }
+
+ function recordChess(data) {
+  const st = loadStore();
+  const c = st.chess;
+  c.games += 1;
+  const res = data.outcome;
+  if (res === 'win') { c.wins += 1; c.streak += 1; if (c.streak > c.bestStreak) c.bestStreak = c.streak; }
+  else if (res === 'draw') { c.draws += 1; c.streak = 0; }
+  else { c.losses += 1; c.streak = 0; }
+
+  const aiLvl = Math.max(0, Math.min(10, Math.round(Number(data.aiLevel) || 0)));
+  if (aiLvl >= 1 && aiLvl <= 10) {
+   const r = c.byAi[String(aiLvl)];
+   r.games += 1;
+   if (res === 'win') r.wins += 1;
+   else if (res === 'draw') r.draws += 1;
+   else r.losses += 1;
+  } else if (data.opponent) {
+   const name = String(data.opponent).trim().slice(0, 32);
+   const k = name.toLowerCase();
+   if (!c.byOpponent[k]) c.byOpponent[k] = { name, games: 0, wins: 0, draws: 0, losses: 0 };
+   const op = c.byOpponent[k];
+   op.name = name;
+   op.games += 1;
+   if (res === 'win') op.wins += 1;
+   else if (res === 'draw') op.draws += 1;
+   else op.losses += 1;
+  }
+
+  let eloDelta = 0;
+  if (aiLvl >= 1 || data.isOnline) {
+   const oppElo = aiLvl >= 1 ? (750 + aiLvl * 165) : 1550;
+   const expected = 1 / (1 + Math.pow(10, (oppElo - c.elo) / 400));
+   const actual = res === 'win' ? 1 : (res === 'draw' ? 0.5 : 0);
+   eloDelta = Math.round(28 * (actual - expected));
+   c.elo = Math.max(800, c.elo + eloDelta);
+   if (c.elo > c.peakElo) c.peakElo = c.elo;
+  }
+
+  c.history.unshift({
+   ts: nowStr(),
+   opponent: String(data.opponent || '').slice(0, 36),
+   outcome: res,
+   reason: String(data.reason || '').slice(0, 40),
+   moves: Math.max(0, Math.round(Number(data.moves) || 0)),
+   eloDelta
+  });
+  if (c.history.length > 35) c.history.length = 35;
+  saveStore(st);
+  return { elo: c.elo, eloDelta };
+ }
+
+ function recordMultiGame(gameKey, payload) {
+  const st = loadStore();
+  const g = st[gameKey];
+  if (!g) return;
+  g.games += 1;
+  if (gameKey === 'kniffeln') {
+   g.kniffels += Math.max(0, Math.round(Number(payload.kniffels) || 0));
+   g.bonuses += Math.max(0, Math.round(Number(payload.bonuses) || 0));
+   const maxS = Math.max(0, Math.round(Number(payload.topScore) || 0));
+   if (maxS > g.highScore) g.highScore = maxS;
+   g.totalScore += maxS;
+  } else if (gameKey === 'meiern') {
+   g.mias += Math.max(0, Math.round(Number(payload.mias) || 0));
+   g.bluffsCaught += Math.max(0, Math.round(Number(payload.bluffsCaught) || 0));
+  } else if (gameKey === 'perudo') {
+   g.dudosWon += Math.max(0, Math.round(Number(payload.dudosWon) || 0));
+   g.calzasWon += Math.max(0, Math.round(Number(payload.calzasWon) || 0));
+  } else if (gameKey === 'pokern') {
+   g.hands += Math.max(0, Math.round(Number(payload.hands) || 0));
+   const bp = Math.max(0, Math.round(Number(payload.biggestPot) || 0));
+   if (bp > g.biggestPot) g.biggestPot = bp;
+  } else if (gameKey === 'schwimmen') {
+   g.rounds += Math.max(0, Math.round(Number(payload.rounds) || 0));
+  }
+
+  for (const p of (payload.players || [])) {
+   upsertPlayer(g.players, p.name, !!p.won, p);
+  }
+  g.history.unshift({
+   ts: nowStr(),
+   winner: String(payload.winner || '').slice(0, 48),
+   detail: String(payload.detail || '').slice(0, 72)
+  });
+  if (g.history.length > 35) g.history.length = 35;
+  saveStore(st);
+ }
+
+ let activeGame = 'chess';
+ let modalFeedback = '';
+
+ function gameTitle(k) {
+  return ({
+   chess: L('Schach', 'Chess', 'Schach'),
+   kniffeln: L('Kniffeln', 'Yahtzee', 'Kniffeln'),
+   meiern: L('Meiern', 'Mia', 'Meiern'),
+   perudo: 'Perudo',
+   pokern: L('Texas Hold’em Poker', 'Texas Hold’em Poker', 'Texas Hold’em Poker'),
+   schwimmen: L('Schwimmen', 'Thirty-One', 'Swemmen')
+  })[k] || k;
+ }
+
+ function renderModal() {
+  const dlg = document.getElementById('pg-stats-modal');
+  const box = document.getElementById('pg-stats-content');
+  const titleEl = document.getElementById('pg-stats-title');
+  const closeBtn = document.getElementById('pg-stats-close');
+  if (!dlg || !box) return;
+  if (titleEl) titleEl.textContent = '📊 ' + gameTitle(activeGame) + ' – ' + L('Match-Statistik', 'Match Statistics', 'Match-Statistik');
+  if (closeBtn) closeBtn.textContent = L('Schließen', 'Close', 'Tomaken');
+
+  const st = loadStore();
+  let bodyHtml = '';
+
+  if (activeGame === 'chess') {
+   const c = st.chess;
+   const pct = c.games > 0 ? ((c.wins / c.games) * 100).toFixed(1) : '0.0';
+   let aiRows = '';
+   for (let i = 1; i <= 10; i++) {
+    const r = c.byAi[String(i)];
+    const rPct = r.games > 0 ? Math.round((r.wins / r.games) * 100) + ' %' : '—';
+    aiRows += `<tr><td><strong>Stufe ${i}</strong></td><td>${r.games}</td><td>${r.wins} / ${r.draws} / ${r.losses}</td><td>${rPct}</td></tr>`;
+   }
+   const opps = Object.values(c.byOpponent).sort((a, b) => b.games - a.games);
+   const oppHtml = opps.length
+    ? `<h3>🤝 ${esc(L('Bilanz gegen Freunde', 'Head-to-Head vs. Friends', 'Bilanz gegen Frünnen'))}</h3><div class="bg-stats-table-wrap"><table class="bg-stats-table"><thead><tr><th>${esc(L('Gegner', 'Opponent', 'Gegner'))}</th><th>${esc(L('Partien', 'Games', 'Partien'))}</th><th>S / U / N</th><th>${esc(L('Quote', 'Win %', 'Quote'))}</th></tr></thead><tbody>`
+      + opps.map(o => `<tr><td><strong>${esc(o.name)}</strong></td><td>${o.games}</td><td>${o.wins} / ${o.draws} / ${o.losses}</td><td>${o.games > 0 ? Math.round((o.wins / o.games) * 100) + ' %' : '—'}</td></tr>`).join('')
+      + `</tbody></table></div>`
+    : '';
+   const histHtml = c.history.length
+    ? `<div class="bg-hist-list">` + c.history.map(h => {
+       const cls = h.outcome === 'win' ? 'win' : (h.outcome === 'loss' ? 'loss' : '');
+       const lbl = h.outcome === 'win' ? L('Sieg', 'Win', 'Wunnen') : (h.outcome === 'draw' ? L('Remis', 'Draw', 'Remis') : L('Niederlage', 'Loss', 'Verloren'));
+       const meta = [h.ts, h.reason, h.moves ? `${h.moves} Züge` : '', h.eloDelta ? `Elo ${h.eloDelta > 0 ? '+' : ''}${h.eloDelta}` : ''].filter(Boolean).join(' · ');
+       return `<div class="bg-hist-item"><div><strong>${esc(h.opponent)}</strong><div style="font-size:11px;opacity:.82;margin-top:2px">${esc(meta)}</div></div><div><span class="bg-hist-badge ${cls}">${esc(lbl)}</span></div></div>`;
+      }).join('') + `</div>`
+    : `<p style="opacity:.82;font-size:13px">${esc(L('Noch keine abgeschlossenen Schachpartien erfasst.', 'No finished chess games recorded yet.', 'Noch keene afslaten Schachpartien spiekert.'))}</p>`;
+
+   bodyHtml = `<div class="bg-stats-kpis">`
+    + `<div class="bg-stat-card"><div class="bg-stat-lbl">Elo-Rating</div><div class="bg-stat-val">${c.elo}</div><div class="bg-stat-sub">${esc(L('Rekord: ', 'Peak: ', 'Rekord: ') + c.peakElo)}</div></div>`
+    + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('Partien & Quote', 'Games & Win %', 'Partien & Quote'))}</div><div class="bg-stat-val">${pct} %</div><div class="bg-stat-sub">${c.games} ${esc(L('Partien', 'Games', 'Partien'))}</div></div>`
+    + `<div class="bg-stat-card"><div class="bg-stat-lbl">S / U / N</div><div class="bg-stat-val">${c.wins} / ${c.draws} / ${c.losses}</div><div class="bg-stat-sub">${esc(L('Serie: ', 'Streak: ', 'Reeg: ') + c.streak + ' (Max ' + c.bestStreak + ')')}</div></div>`
+    + `</div>`
+    + `<h3>🤖 ${esc(L('Bilanz nach KI-Stufe (1–10)', 'Record by AI Level (1–10)', 'Bilanz na KI-Stufe (1–10)'))}</h3>`
+    + `<div class="bg-stats-table-wrap"><table class="bg-stats-table"><thead><tr><th>${esc(L('Stufe', 'Level', 'Stufe'))}</th><th>${esc(L('Partien', 'Games', 'Partien'))}</th><th>S / U / N</th><th>${esc(L('Quote', 'Win %', 'Quote'))}</th></tr></thead><tbody>${aiRows}</tbody></table></div>`
+    + oppHtml
+    + `<h3>📜 ${esc(L('Letzte Partien', 'Recent Games', 'Letzte Partien'))}</h3>`
+    + histHtml;
+  } else {
+   const g = st[activeGame];
+   const kpis = [];
+   kpis.push({ lbl: L('Partien', 'Games', 'Partien'), val: String(g.games), sub: '' });
+   if (activeGame === 'kniffeln') {
+    const avg = g.games > 0 ? Math.round(g.totalScore / g.games) : 0;
+    kpis.push({ lbl: 'Highscore', val: String(g.highScore), sub: `Ø ${avg} Pkt.` });
+    kpis.push({ lbl: 'Kniffel & Bonus', val: `${g.kniffels} × 50`, sub: `Bonus: ${g.bonuses}×` });
+   } else if (activeGame === 'meiern') {
+    kpis.push({ lbl: 'Mäxchen (21)', val: String(g.mias), sub: '' });
+    kpis.push({ lbl: L('Bluffs entlarvt', 'Bluffs caught', 'Bluffs opdeckt'), val: String(g.bluffsCaught), sub: '' });
+   } else if (activeGame === 'perudo') {
+    kpis.push({ lbl: 'Dudo! gewonnen', val: String(g.dudosWon), sub: '' });
+    kpis.push({ lbl: 'Calza! exakt', val: String(g.calzasWon), sub: '' });
+   } else if (activeGame === 'pokern') {
+    kpis.push({ lbl: L('Gespielte Hände', 'Hands played', 'Spölte Hannen'), val: String(g.hands), sub: '' });
+    kpis.push({ lbl: L('Größter Pot', 'Biggest Pot', 'Gröttste Pot'), val: String(g.biggestPot), sub: 'Chips' });
+   } else if (activeGame === 'schwimmen') {
+    kpis.push({ lbl: L('Gespielte Runden', 'Rounds played', 'Spölte Runnen'), val: String(g.rounds), sub: '' });
+   }
+
+   const pList = Object.values(g.players).sort((a, b) => b.wins - a.wins || b.highScore - a.highScore || b.games - a.games);
+   const pTable = pList.length
+    ? `<h3>🏆 ${esc(L('Spieler-Rangliste', 'Player Leaderboard', 'Speler-Ranglist'))}</h3><div class="bg-stats-table-wrap"><table class="bg-stats-table"><thead><tr>`
+      + `<th>${esc(L('Spieler', 'Player', 'Speler'))}</th><th>${esc(L('Spiele', 'Games', 'Spölen'))}</th><th>${esc(L('Siege', 'Wins', 'Wunnen'))}</th><th>${esc(L('Quote', 'Win %', 'Quote'))}</th>`
+      + (activeGame === 'kniffeln' ? `<th>Highscore</th><th>Ø Pkt.</th>` : '')
+      + `</tr></thead><tbody>`
+      + pList.map(p => {
+         const q = p.games > 0 ? Math.round((p.wins / p.games) * 100) + ' %' : '—';
+         const avg = p.games > 0 ? Math.round(p.totalScore / p.games) : 0;
+         return `<tr><td><strong>${esc(p.name)}</strong></td><td>${p.games}</td><td>${p.wins}</td><td>${q}</td>`
+          + (activeGame === 'kniffeln' ? `<td>${p.highScore}</td><td>${avg}</td>` : '')
+          + `</tr>`;
+        }).join('')
+      + `</tbody></table></div>`
+    : '';
+
+   const histHtml = g.history.length
+    ? `<div class="bg-hist-list">` + g.history.map(h => `<div class="bg-hist-item"><div><strong>👑 ${esc(h.winner)}</strong><div style="font-size:11px;opacity:.82;margin-top:2px">${esc([h.ts, h.detail].filter(Boolean).join(' · '))}</div></div></div>`).join('') + `</div>`
+    : `<p style="opacity:.82;font-size:13px">${esc(L('Noch keine abgeschlossenen Partien erfasst.', 'No finished games recorded yet.', 'Noch keene afslaten Partien spiekert.'))}</p>`;
+
+   bodyHtml = `<div class="bg-stats-kpis">`
+    + kpis.map(k => `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(k.lbl)}</div><div class="bg-stat-val">${esc(k.val)}</div>${k.sub ? `<div class="bg-stat-sub">${esc(k.sub)}</div>` : ''}</div>`).join('')
+    + `</div>`
+    + pTable
+    + `<h3>📜 ${esc(L('Letzte Partien', 'Recent Games', 'Letzte Partien'))}</h3>`
+    + histHtml;
+  }
+
+  box.innerHTML = (modalFeedback ? `<p style="margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.16);border:1px solid #fbbf24;color:#fde68a;font-weight:700;font-size:12.5px">${esc(modalFeedback)}</p>` : '')
+   + bodyHtml
+   + `<div class="bg-stats-footer">`
+   + `<button type="button" id="pg-stats-export-btn">💾 ${esc(L('Statistik-JSON sichern', 'Export Stats JSON', 'Statistik-JSON sekern'))}</button>`
+   + `<button type="button" id="pg-stats-import-btn">📂 ${esc(L('Statistik laden', 'Import Stats', 'Statistik laden'))}</button>`
+   + `<button type="button" class="bg-danger" id="pg-stats-reset-btn">🗑️ ${esc(L('Zurücksetzen', 'Reset', 'Trüggsetten'))}</button>`
+   + `</div>`;
+ }
+
+ function open(gameKey) {
+  if (gameKey) activeGame = gameKey;
+  modalFeedback = '';
+  const dlg = document.getElementById('pg-stats-modal');
+  if (!dlg) return;
+  renderModal();
+  if (!dlg.open) dlg.showModal();
+ }
+
+ function close() {
+  const dlg = document.getElementById('pg-stats-modal');
+  if (dlg && dlg.open) dlg.close();
+ }
+
+ function wireModalEvents() {
+  const dlg = document.getElementById('pg-stats-modal');
+  const closeBtn = document.getElementById('pg-stats-close');
+  const fileInp = document.getElementById('pg-stats-csv-file');
+  if (!dlg || dlg.dataset.wired) return;
+  dlg.dataset.wired = '1';
+  closeBtn?.addEventListener('click', close);
+  dlg.addEventListener('click', e => {
+   if (e.target === e.currentTarget) { close(); return; }
+   const btn = e.target.closest?.('button');
+   if (!btn) return;
+   if (btn.id === 'pg-stats-export-btn') {
+    const blob = new Blob([JSON.stringify(loadStore(), null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    a.href = URL.createObjectURL(blob);
+    a.download = `partygames-statistik-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    modalFeedback = L('Statistik-Backup heruntergeladen.', 'Statistics backup downloaded.', 'Statistik-Backup daalladen.');
+    renderModal();
+   } else if (btn.id === 'pg-stats-import-btn') {
+    fileInp?.click();
+   } else if (btn.id === 'pg-stats-reset-btn') {
+    window.pgConfirm(
+     L('Möchtest du die gespeicherten Statistiken aller Spiele (außer Backgammon) wirklich zurücksetzen?', 'Reset saved statistics for all games (except Backgammon)?', 'Wullt du de spiekerten Statistiken würklich trüggsetten?'),
+     () => {
+      saveStore(defaultStore());
+      modalFeedback = L('Statistik wurde zurückgesetzt.', 'Statistics reset.', 'Statistik trüggsett.');
+      renderModal();
+     },
+     { title: L('Statistik zurücksetzen?', 'Reset statistics?', 'Statistik trüggsetten?'), okText: L('Zurücksetzen', 'Reset', 'Trüggsetten') }
+    );
+   }
+  });
+  fileInp?.addEventListener('change', async e => {
+   const file = e.target.files?.[0];
+   e.target.value = '';
+   if (!file) return;
+   try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || typeof parsed !== 'object' || !parsed.chess) throw new Error('invalid');
+    saveStore(parsed);
+    modalFeedback = L('Statistik erfolgreich geladen.', 'Statistics loaded.', 'Statistik spiekert.');
+   } catch (_) {
+    modalFeedback = L('Ungültige Statistik-Datei.', 'Invalid statistics file.', 'Ungüllige Statistik-Datei.');
+   }
+   renderModal();
+  });
+ }
+
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireModalEvents);
+ else wireModalEvents();
+
+ window.PartygamesStats = { open, close, recordChess, recordMultiGame };
+})();
+</script>
+<script id="partygames-net">(() => {
     'use strict';
 
     const DEFAULT_ICE_SERVERS = [
@@ -4976,8 +5356,12 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
 
 let winnerFrame=0,winnerNotes=[],winnerRun=0;
+let winnerBannerTimer=0;
 function stopWinnerCelebration(){
     cancelAnimationFrame(winnerFrame);winnerFrame=0;winnerRun++;
+    if(winnerBannerTimer){clearTimeout(winnerBannerTimer);winnerBannerTimer=0;}
+    const b=document.getElementById('global-winner-banner');
+    if(b)b.hidden=true;
     for(const n of winnerNotes){try{n.osc.stop();n.osc.disconnect();n.gain.disconnect();}catch(_){}}
     winnerNotes=[];
     ['winner-confetti','global-winner-confetti'].forEach(id=>{
@@ -5035,7 +5419,7 @@ function startWinnerCelebration(){
     launchConfettiOnCanvas(document.getElementById('winner-confetti'),()=>!modal.classList.contains('hidden'),['♦','♠','♥','♣']);
 }
 window.PartygamesCelebration={
-    celebrate(containerEl,symbols=['★','🏆']){
+    celebrate(containerEl,symbols=['★','🏆'],opts={}){
         stopWinnerCelebration();
         if(document.hidden||!containerEl)return;
         playWinnerMelody();
@@ -5049,6 +5433,27 @@ window.PartygamesCelebration={
         }
         canvas.hidden=false;
         launchConfettiOnCanvas(canvas,()=>!containerEl.hidden&&document.body.contains(containerEl),symbols);
+
+        const hasInlineCrown=!!containerEl.querySelector?.('.winner-crown,.pk-winner-crown');
+        if(!hasInlineCrown&&opts?.crown!==false){
+            let banner=document.getElementById('global-winner-banner');
+            if(!banner){
+                banner=document.createElement('div');
+                banner.id='global-winner-banner';
+                banner.setAttribute('aria-hidden','true');
+                banner.innerHTML='<div class="pg-cel-rays"></div><div class="pg-cel-card"><div class="pg-cel-crown">👑</div><div class="pg-cel-kicker"></div><div class="pg-cel-title"></div></div>';
+                document.body.appendChild(banner);
+            }
+            const L=window.collectionL||((d)=>d);
+            const crownEl=banner.querySelector('.pg-cel-crown');
+            const kickerEl=banner.querySelector('.pg-cel-kicker');
+            const titleEl=banner.querySelector('.pg-cel-title');
+            if(crownEl)crownEl.textContent=opts?.icon||'👑';
+            if(kickerEl)kickerEl.textContent=opts?.kicker||L('SPIELENDE','GAME OVER','SPÖLENN');
+            if(titleEl)titleEl.textContent=opts?.title||L('Herzlichen Glückwunsch!','Congratulations!','Hartlichen Glückwunsch!');
+            banner.hidden=false;
+            winnerBannerTimer=setTimeout(()=>{const b=document.getElementById('global-winner-banner');if(b)b.hidden=true;},4200);
+        }
     },
     stop:stopWinnerCelebration
 };
@@ -7304,7 +7709,7 @@ function render(focus=false){
    }
   }
   const histHTML=(g.phase==='over'&&Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+': ')+person(h.bidder)+' '+esc(L('sagt ','bids ','sagt ')+label(h.bid))+(h.accepted?esc(L(' → Mäxchen akzeptiert',' → Mia accepted',' → Mäxchen akzeptiert')):esc(' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(h.actual)))+' · '+person(h.loser)+esc(L(' (−'+h.penalty+' Leben)',' (−'+h.penalty+' life)'))+'</li>').join('')+'</ol></details>':'';
-  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">👑</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?L('Gewonnen: ','Winner: ','Gewonnen: ')+person(g.winner):r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen akzeptiert'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','Die Ansage war gedeckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff aufgedeckt!'))+'</h2>'+(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','Die Wörpel bleiben ungeprüft.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+'<p>'+L('Angesagt: ','Bid: ','Angesagt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een mindestens gleich hoher Worp deckt die Ansage – Untertreiben is erlaubt.')+'</p>')+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' muss eenen trinken.'):L(' verliert ',' loses ',' verliert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>'+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'+button(L('Revanche · gleiche Spieler','Rematch · same players','Revanche · gleiche Speler'),'rematch',true)+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true))+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):'')+'</div>'+renderPlayersStrip();
+  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">👑</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?L('Gewonnen: ','Winner: ','Gewonnen: ')+person(g.winner):r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen akzeptiert'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','Die Ansage war gedeckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff aufgedeckt!'))+'</h2>'+(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','Die Wörpel bleiben ungeprüft.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+'<p>'+L('Angesagt: ','Bid: ','Angesagt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een mindestens gleich hoher Worp deckt die Ansage – Untertreiben is erlaubt.')+'</p>')+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' muss eenen trinken.'):L(' verliert ',' loses ',' verliert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>'+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+button('🔄 '+L('Revanche','Rematch','Revanche'),'rematch',true)+'<button type="button" onclick="window.PartygamesStats?.open(\'meiern\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button><div style="grid-column:1 / -1">'+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div></div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true))+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):'')+'</div>'+renderPlayersStrip();
  }
  if(focus){app.scrollTop=0;out.focus({preventScroll:true})}window.CollectionNav?.sync();
 }
@@ -9030,7 +9435,7 @@ function renderOnlineSetup(){
    +'</div>';
  }
  out.innerHTML='<p class="kn-note">'+esc(L('Online mit Freunden · 2–8 Spieler · Eigene Geräte','Online with friends · 2–8 players · Own devices','Online mit Freunden · 2–8 Speler · Eigene Geräte'))+'</p>'
-  +'<div class="kn-box"><h2>'+esc(L('Online mit Freunden','Online with friends','Online mit Freunden'))+'</h2>'
+  +'<div class="kn-box"><div class="pg-setup-head-row"><h2>'+esc(L('Online mit Freunden','Online with friends','Online mit Freunden'))+'</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open(\'kniffeln\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button></div>'
   +(o.status?'<p role="status" aria-live="polite" style="text-align:center;font-size:12.5px;font-weight:700;color:#bee4cc;margin:2px 0 8px">'+esc(o.status)+'</p>':'')
   +'<label for="kn-online-name">'+esc(L('Dein Name','Your name','Dien Name'))+'</label>'
   +'<input id="kn-online-name" type="text" maxlength="24" value="'+nameVal+'" autocomplete="off" spellcheck="false">'
@@ -9057,7 +9462,7 @@ function render(focus=false){
  if(!g){
   if(gameMode==='online'){const ae=document.activeElement;if(!focus&&ae&&out.contains(ae)&&(ae.id==='kn-online-name'||ae.id==='kn-pin-input'||ae.id==='kn-join-pin-modal'||ae.id==='kn-manual-room'||ae.id==='kn-manual-pin'))return;renderOnlineSetup();if(focus){app.scrollTop=0;out.focus({preventScroll:true});}window.CollectionNav?.sync();return;}
   out.innerHTML='<p class="kn-note">'+esc(L('Offline · 1–8 Spieler · Digital oder mit echten Würfeln','Offline · 1–8 players · Digital or with physical dice','Offline · 1–8 Speler · Digital oder mit echten Wörpeln'))+'</p>'
-  +'<div class="kn-box"><h2>'+esc(L('Spiel einrichten','Game setup','Spöl einrichten'))+'</h2>'
+  +'<div class="kn-box"><div class="pg-setup-head-row"><h2>'+esc(L('Spiel einrichten','Game setup','Spöl einrichten'))+'</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open(\'kniffeln\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button></div>'
   +'<div class="kn-setup-grid">'
   +'<div><label for="kn-count">'+esc(L('Spieleranzahl','Players','Spieleranzahl'))+'</label><select id="kn-count">'
   +Array.from({length:8},(_,i)=>'<option value="'+(i+1)+'"'+(count===i+1?' selected':'')+'>'+(i+1)+'</option>').join('')
@@ -9092,6 +9497,28 @@ function render(focus=false){
   let topHTML='';
   if(g.over){
    const totals=g.sheets.map(sheetTotals);
+   if(!g.statsRecorded&&window.PartygamesStats){
+    g.statsRecorded=true;
+    const maxS=Math.max(...totals.map(t=>t.grand));
+    let knCount=0,bonCount=0;
+    const pRows=g.names.map((nm,idx)=>{
+     const sh=g.sheets[idx]||{};
+     const tot=totals[idx];
+     const yz=(sh.yahtzee===50?1:0)+(Number(sh.yahtzeeBonus)||0);
+     knCount+=yz;
+     if(tot.bonus>0)bonCount+=1;
+     return {name:nm,won:tot.grand===maxS,score:tot.grand};
+    });
+    const winners=pRows.filter(p=>p.won).map(p=>p.name).join(', ');
+    window.PartygamesStats.recordMultiGame('kniffeln',{
+     winner:winners,
+     topScore:maxS,
+     kniffels:knCount,
+     bonuses:bonCount,
+     detail:maxS+' Pkt. ('+g.names.length+' Spieler)',
+     players:pRows
+    });
+   }
    if(!g.celebrated){g.celebrated=true;window.PartygamesCelebration?.celebrate(app,['🎲','★']);}
    const maxScore=Math.max(...totals.map(t=>t.grand));
    const winnerIndices=g.names.map((_,i)=>totals[i].grand===maxScore?i:-1).filter(i=>i>=0);
@@ -9104,8 +9531,9 @@ function render(focus=false){
    +(g.mode==='online'&&knOnline?.leftNotice
     ?'<p class="kn-note" role="status" style="margin:10px 0 0;color:#fde68a">⚠ '+esc(knOnline.leftNotice)+'</p>'
     :'')
-   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
-   +'<button type="button" data-kn="rematch" class="kn-primary"'+(g.mode==='online'&&(!knOnline||!knOnline.isHost||knOnline.players.length<2)?' disabled':'')+'>'+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px">'
+   +'<button type="button" data-kn="rematch" class="kn-primary"'+(g.mode==='online'&&(!knOnline||!knOnline.isHost||knOnline.players.length<2)?' disabled':'')+'>🔄 '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<button type="button" onclick="window.PartygamesStats?.open(\'kniffeln\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button>'
    +'<button type="button" data-kn="setup">'+esc(g.mode==='online'?L('Raum verlassen','Leave room','Ruum verlaten'):L('Einstellungen','Setup','Einstellungen'))+'</button>'
    +'</div>'
    +(canUndoEntries()?'<button type="button" data-kn="undo-entry" style="width:100%;margin-top:8px">'+esc(L('↩ Letzten Eintrag korrigieren','↩ Undo last entry','↩ Letzten Eintrag korrigieren'))+'</button>':'')
@@ -9991,8 +10419,9 @@ function renderPlay(){
    +'<p style="font-size:20px;font-weight:900;color:#fde68a">'+person(wIdx)+' <span class="pr-note" style="font-size:13px">('+esc(L(wPal.de,wPal.en))+')</span></p>'
    +'<p class="pr-note">'+esc(L('Alle anderen Spieler haben keine Würfel mehr.','All other players have lost all their dice.','All anderen Speler haben keene Wörpel mehr.'))+'</p>'
    +prHist
-   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">'
-   +'<button type="button" class="pr-primary" data-pr="rematch">'+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">'
+   +'<button type="button" class="pr-primary" data-pr="rematch">🔄 '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
+   +'<button type="button" onclick="window.PartygamesStats?.open(\'perudo\')">📊 '+esc(L('Statistik','Stats','Statistik'))+'</button>'
    +'<button type="button" data-pr="setup">'+esc(L('Einstellungen','Setup','Einstellungen'))+'</button>'
    +'</div></div>';
  }
@@ -11835,7 +12264,8 @@ function renderTable(){
    +'<p style="font-size:12px;font-weight:900;letter-spacing:.1em;color:#fbbf24;text-transform:uppercase;margin:0 0 4px">'+esc(L('GEWINNER!','WINNER!','GEWINNER!'))+'</p>'
    +'<h2 style="font-size:28px;margin:4px 0 8px;color:#ffe8a3;text-shadow:0 2px 12px #ffcb5055">'+(wIdx>=0?pkColorName(g.winnerName,wIdx):esc(g.winnerName))+'</h2>'
    +'<p class="pk-note" style="margin-bottom:16px">'+esc(L('Alle anderen Spieler haben keine Chips mehr.','All other players are out of chips.','All anderen Speler haben keene Chips mehr.'))+'</p>'
-   +(isHost?'<button type="button" data-pk="rematch" class="pk-primary" style="width:100%;margin-top:6px">'+esc(L('Erneut spielen','Play again','Erneut spölen'))+'</button>':'<p class="pk-note" style="margin-top:12px">'+esc(L('Warte auf Host für eine Revanche …','Waiting for host to start a rematch …','Warte up Host för eene Revanche …'))+'</p>')
+   +(isHost?'<button type="button" data-pk="rematch" class="pk-primary" style="width:100%;margin-top:6px">🔄 '+esc(L('Erneut spielen','Play again','Erneut spölen'))+'</button>':'<p class="pk-note" style="margin-top:12px">'+esc(L('Warte auf Host für eine Revanche …','Waiting for host to start a rematch …','Warte up Host för eene Revanche …'))+'</p>')
+   +'<button type="button" onclick="window.PartygamesStats?.open(\'pokern\')" style="width:100%;margin-top:8px">📊 '+esc(L('Match-Statistik','Match Statistics','Match-Statistik'))+'</button>'
    +'<button type="button" data-pk="leave-game" style="width:100%;margin-top:8px">'+esc(L('Hauptmenü','Main menu','Hööftmenü'))+'</button>'
    +'</div>'
    +'</div>';
@@ -12742,7 +13172,20 @@ function chClearAiTimer() {
  aiThinking = false;
 }
 function chCelebrateWin() {
- if (window.PartygamesCelebration) window.PartygamesCelebration.celebrate(app, ['♔', '♕', '★', '🏆']);
+ if (!window.PartygamesCelebration || !g) return;
+ const wName = g.winner === 'w' ? g.names.w : (g.winner === 'b' ? g.names.b : '');
+ if (wName) {
+  window.PartygamesCelebration.celebrate(app, ['♔', '♕', '★', '🏆'], {
+   kicker: L('SCHACHMATT · SIEGER', 'CHECKMATE · WINNER', 'SCHACHMATT · WINNER'),
+   title: wName
+  });
+ } else {
+  window.PartygamesCelebration.celebrate(app, ['♔', '♕', '🤝'], {
+   icon: '🤝',
+   kicker: L('PARTIE BEENDET', 'GAME OVER', 'PARTIE BEENDT'),
+   title: L('Unentschieden (Remis)', 'Draw', 'Unentscheden (Remis)')
+  });
+ }
 }
 function chStopCelebration() {
  if (window.PartygamesCelebration) window.PartygamesCelebration.stop();
@@ -13061,7 +13504,7 @@ function executeMove(mv, skipBroadcast = false) {
  legalTargets = [];
  pendingPromo = null;
  buzz(g.status !== 'playing' ? [45, 50, 75] : (legal.capture ? 32 : 16));
- if (g.status === 'checkmate' && g.winner) chCelebrateWin();
+ if (g.status !== 'playing') chCelebrateWin();
 
  if (!skipBroadcast && g.mode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
@@ -13914,7 +14357,7 @@ function renderOnlineLobby() {
  }
 
  return `<p class="ch-note">${esc(L('Online · 2 Spieler · Klassisches Schach', 'Online · 2 players · Classic Chess', 'Online · 2 Spelers · Klassisch Schach'))}</p>`
-  + `<div class="ch-box"><h2>${esc(L('Online mit Freunden', 'Online with friends', 'Online mit Frünnen'))}</h2>`
+  + `<div class="ch-box"><div class="pg-setup-head-row"><h2>${esc(L('Online mit Freunden', 'Online with friends', 'Online mit Frünnen'))}</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
   + (o.status ? `<p role="status" aria-live="polite" style="text-align:center;font-size:12.5px;font-weight:700;color:#bee4cc;margin:2px 0 8px">${esc(o.status)}</p>` : '')
   + `<label for="ch-online-name">${esc(L('Dein Name', 'Your name', 'Dien Naam'))}</label>`
   + `<input id="ch-online-name" maxlength="24" value="${esc(o.onlineName)}" placeholder="${esc(L('Name eingeben', 'Enter name', 'Naam ingeven'))}"/>`
@@ -13935,7 +14378,7 @@ function renderLocalSetup() {
  const bDisabled = localOpponent === 'ai-b' ? ' disabled' : '';
  const wVal = localOpponent === 'ai-w' ? aiTag : localNames.w;
  const bVal = localOpponent === 'ai-b' ? aiTag : localNames.b;
- return `<div class="ch-box"><h2>${esc(L('Auf einem Gerät spielen', 'Play on one device', 'Up een Gerät spölen'))}</h2>`
+ return `<div class="ch-box"><div class="pg-setup-head-row"><h2>${esc(L('Auf einem Gerät spielen', 'Play on one device', 'Up een Gerät spölen'))}</h2><button type="button" class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
   + `<label for="ch-local-opponent">${esc(L('Spielmodus', 'Game mode', 'Spölmodus'))}</label>`
   + `<select id="ch-local-opponent">`
   + `<option value="human"${localOpponent==='human'?' selected':''}>${esc(L('2 Spieler (Mensch gegen Mensch)', '2 Players (Human vs. Human)', '2 Spelers (Mensch gegen Mensch)'))}</option>`
@@ -14067,7 +14510,7 @@ function renderGameBoard() {
   + (g.status === 'playing'
    ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
      + `<button type="button" class="ch-danger" data-ch="resign"${canResign ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
-   : `<button type="button" class="ch-primary" data-ch="rematch">🔄 ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button>`)
+   : `<button type="button" class="ch-primary" data-ch="rematch">🔄 ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
   + `<button type="button" data-ch="csv-export">💾 ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isOnline ? `<button type="button" data-ch="online-diag">📡 ${esc(L('Diagnose', 'Diagnostics', 'Diagnose'))}</button>` : '')
@@ -14212,6 +14655,22 @@ function chRender() {
  } else if (chMode === 'practice' && !g) {
   out.innerHTML = renderPracticeSetup();
  } else if (g) {
+  if (g.mode !== 'tutorial' && g.status && g.status !== 'playing' && !g.statsRecorded && window.PartygamesStats) {
+   g.statsRecorded = true;
+   const myCol = g.mode === 'online' ? (chOnline?.myColor || 'w') : (g.aiColor ? (g.aiColor === 'w' ? 'b' : 'w') : 'w');
+   const oppCol = myCol === 'w' ? 'b' : 'w';
+   const outcome = !g.winner ? 'draw' : (g.winner === myCol ? 'win' : 'loss');
+   const aiLvl = g.aiColor ? (g.aiLevel || localAiLevel || 3) : 0;
+   const oppName = g.aiColor ? ('KI (Stufe ' + aiLvl + ')') : (oppCol === 'w' ? g.names.w : g.names.b);
+   window.PartygamesStats.recordChess({
+    outcome,
+    aiLevel: aiLvl,
+    isOnline: g.mode === 'online',
+    opponent: oppName,
+    reason: g.status,
+    moves: Array.isArray(g.moves) ? g.moves.length : 0
+   });
+  }
   out.innerHTML = renderGameBoard();
  } else if (chMode === 'online') {
   if (!chOnline) chResetOnline(false);
@@ -14928,7 +15387,7 @@ function bgTrackHumanTurnQuality(beforeSt, afterSt, col, diceRolled) {
  if (!window.PartygamesBackgammonAI?.evaluateTurn || !beforeSt || !diceRolled?.length) return null;
  const legalTurns = bgComputeLegalTurns(beforeSt, col, diceRolled);
  if (legalTurns.length <= 1) return { forced: true, legalTurns };
- const res = precomputed?.res || window.PartygamesBackgammonAI.evaluateTurn(afterSt, bgSideNum(col), legalTurns);
+ const res = window.PartygamesBackgammonAI.evaluateTurn(afterSt, bgSideNum(col), legalTurns);
  if (res) {
   g.evalTurns = (Number(g.evalTurns) || 0) + 1;
   g.evalLossSum = (Number(g.evalLossSum) || 0) + Math.min(120, Math.max(0, Number(res.loss) || 0));
@@ -15337,7 +15796,13 @@ function bgSwapDice() {
  bgRender();
 }
 function bgCelebrateWin() {
- if (window.PartygamesCelebration) window.PartygamesCelebration.celebrate(app, ['🎲', '★', '🏆']);
+ if (!window.PartygamesCelebration || !g) return;
+ const wName = g.winner === 'w' ? g.names.w : (g.winner === 'b' ? g.names.b : '');
+ const tag = g.winType === 3 ? ' · Backgammon ×3' : (g.winType === 2 ? ' · Gammon ×2' : '');
+ window.PartygamesCelebration.celebrate(app, ['🎲', '★', '🏆'], {
+  kicker: (g.phase === 'match-over' ? L('MATCH-SIEGER', 'MATCH WINNER', 'MATCH-WINNER') : L('SPIELSIEGER', 'GAME WINNER', 'SPÖLWINNER')) + tag,
+  title: wName || L('Gewonnen!', 'Winner!', 'Wunnen!')
+ });
 }
 function bgStopCelebration() {
  if (window.PartygamesCelebration) window.PartygamesCelebration.stop();
@@ -16738,7 +17203,7 @@ function renderOnlineLobby() {
  }
 
  return `<p class="bg-note">${esc(L('Online · 2 Spieler · Klassisches Brettspiel', 'Online · 2 players · Classic Board Game', 'Online · 2 Spelers · Klassisch Brettspöl'))}</p>`
-  + `<div class="bg-box"><h2>${esc(L('Online mit Freunden', 'Online with friends', 'Online mit Frünnen'))}</h2>`
+  + `<div class="bg-box"><div class="pg-setup-head-row"><h2>${esc(L('Online mit Freunden', 'Online with friends', 'Online mit Frünnen'))}</h2><button type="button" class="pg-stats-trigger" data-bg="open-stats">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
   + (o.status ? `<p role="status" aria-live="polite" style="text-align:center;font-size:12.5px;font-weight:700;color:#bee4cc;margin:2px 0 8px">${esc(o.status)}</p>` : '')
   + `<label for="bg-online-name">${esc(L('Dein Name', 'Your name', 'Dien Naam'))}</label>`
   + `<input id="bg-online-name" maxlength="24" value="${esc(o.onlineName)}" placeholder="${esc(L('Name eingeben', 'Enter name', 'Naam ingeven'))}"/>`
@@ -16749,7 +17214,6 @@ function renderOnlineLobby() {
   + `</div>`
   + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-bg="online-share-pre" style="width:100%;margin-top:8px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
   + body
-  + `<div style="margin-top:10px"><button type="button" data-bg="open-stats" style="width:100%">📊 ${esc(L('Match-Statistik & PR', 'Match Statistics & PR', 'Match-Statistik & PR'))}</button></div>`
   + `<input type="file" id="bg-csv-file" accept=".csv,text/csv" hidden/></div>`;
 }
 
@@ -16759,7 +17223,7 @@ function renderLocalSetup() {
  const wVal = localOpponent === 'ai-w' ? aiTag : localNames.w;
  const bVal = localOpponent === 'ai-b' ? aiTag : localNames.b;
 
- return `<div class="bg-box"><h2>${esc(L('Auf einem Gerät spielen', 'Play on one device', 'Up een Gerät spölen'))}</h2>`
+ return `<div class="bg-box"><div class="pg-setup-head-row"><h2>${esc(L('Auf einem Gerät spielen', 'Play on one device', 'Up een Gerät spölen'))}</h2><button type="button" class="pg-stats-trigger" data-bg="open-stats">📊 ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
   + `<label for="bg-local-opponent">${esc(L('Spielmodus', 'Game mode', 'Spölmodus'))}</label>`
   + `<select id="bg-local-opponent">`
   + `<option value="ai-b"${localOpponent==='ai-b'?' selected':''}>${esc(L('Gegen KI (Du spielst Weiß)', 'Vs. AI (You play White)', 'Gegen KI (Du spölst Witt)'))}</option>`
@@ -16793,7 +17257,6 @@ function renderLocalSetup() {
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="local-start">${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
   + `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('Gespeicherte CSV laden', 'Load saved CSV', 'Spiekert CSV laden'))}</button>`
-  + `<button type="button" data-bg="open-stats">📊 ${esc(L('Match-Statistik & PR', 'Match Statistics & PR', 'Match-Statistik & PR'))}</button>`
   + `</div>`
   + (csvFeedback ? `<p class="bg-note">${esc(csvFeedback)}</p>` : '')
   + `<input type="file" id="bg-csv-file" accept=".csv,text/csv" hidden/></div>`;

@@ -1,6 +1,40 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.3.2",
+    "changes": {
+      "de": [
+        "Einheitliche Gewinnanimation mit goldener Krone & Lichtstrahlen in allen Spielen: Neben dem Konfetti-Regen erscheint jetzt auch bei Schach, Backgammon, Kniffeln, Meiern, Perudo, Hochstapler, Werwolf und Secret Hitler automatisch die schwebende Sieger-Krone mit rotierenden Lichtstrahlen und Sieger-Banner (analog zu Schwimmen und Poker).",
+        "Direkter „📊 Statistik“-Button nach Spielende: Auf den Abschlussbildschirmen direkt neben „Revanche“ (Schach, Backgammon, Kniffeln, Meiern, Perudo, Texas Hold’em Poker und Schwimmen) lässt sich die Match-Statistik jetzt ebenfalls mit einem Tipp öffnen."
+      ],
+      "en": [
+        "Unified victory celebration with golden crown & rays across all games: Alongside confetti, an animated floating winner crown with rotating light rays and winner card now appears in Chess, Backgammon, Yahtzee, Mia, Perudo, Impostor, Werewolf, and Secret Hitler (matching Thirty-One and Poker).",
+        "Direct “📊 Stats” button on post-game screens: Placed right alongside “Rematch” at the end of matches in Chess, Backgammon, Yahtzee, Mia, Perudo, Texas Hold’em Poker, and Thirty-One."
+      ],
+      "pd": [
+        "Eenheitliche Winner-Animatschoon mit gollene Kroon & Lichtstrahlen in all Spölen: Blangen den Konfetti-Regen wiest sik nu ok bi Schach, Backgammon, Kniffeln, Meiern, Perudo, Hochstapler, Werwulf un Secret Hitler de swevend Winner-Kroon mit Lichtstrahlen.",
+        "Direkten „📊 Statistik“-Knoop na Spölenn: Direkt blangen „Revanche“ bi Schach, Backgammon, Kniffeln, Meiern, Perudo, Poker un Swemmen."
+      ]
+    }
+  },
+  {
+    "version": "8.3.1",
+    "changes": {
+      "de": [
+        "Backgammon – Hotfix für „✓ Zug beenden“: Ein interner Variablenfehler (precomputed) bei der Zugauswertung wurde behoben – sowohl der schwebende Schnell-Button auf dem Brett als auch der „✓ Zug beenden“-Button in der Aktionsleiste schließen den Zug jetzt wieder zuverlässig ab.",
+        "Durchgängige Match-Statistik in allen 7 kompetitiven Spielen: Das gemeinsame Statistik-Modal sowie alle 12 „📊 Statistik“-Buttons oben rechts in den Setup-Karten (Backgammon, Schach, Kniffeln, Meiern, Perudo, Texas Hold’em Poker und Schwimmen, jeweils Offline & Online) sind jetzt vollständig aktiv."
+      ],
+      "en": [
+        "Backgammon — Hotfix for “✓ Confirm turn”: Fixed a variable reference error (precomputed) during turn evaluation so both the floating board button and the action bar “✓ Confirm turn” button reliably complete turns again.",
+        "Complete Match Statistics across all 7 competitive games: Wired the shared statistics modal and all 12 top-right “📊 Stats” buttons in setup cards (Backgammon, Chess, Yahtzee, Mia, Perudo, Texas Hold’em Poker, and Thirty-One, offline & online)."
+      ],
+      "pd": [
+        "Backgammon – Hotfix för „✓ Toog beennen“: Een Variablenfehler (precomputed) bi’t Utweerten wöör behaven – beide „✓ Toog beennen“-Knöpp (up’t Brett un ünnen in de Liest) maakt den Toog nu wedder toverlässig dicht.",
+        "Dörgahn Match-Statistik in all 7 Spölen: Dat gemeensame Statistik-Finster un all 12 „📊 Statistik“-Knöpp baven rechts (Backgammon, Schach, Kniffeln, Meiern, Perudo, Poker un Swemmen) sünd nu komplett aktiv."
+      ]
+    }
+  },
+  {
     "version": "8.3.0",
     "changes": {
       "de": [
