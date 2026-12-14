@@ -48,7 +48,7 @@ Klassisches Schach für 2 Spieler – an einem Gerät (klassisch festes Brett, G
 
 ### Backgammon
 
-Der Brettspielklassiker für 2 Spieler – an einem Gerät, offline gegen die 5-Stufen-KI oder online mit Freunden auf eigenen Geräten. Mit vollständiger Regelprüfung (Bar-Vorrang, maximale Würfelzahl, korrektes Abtragen), Teilzug-Undo, Pip-Count, Einzelspiel oder Match-Wertung (bis 3 oder 5 Punkte inklusive Gammon und Backgammon), optionalem Dopplerwürfel sowie CSV-Export und -Import. Über **Backgammon lernen** führen 6 interaktive Übungen durch die Grundregeln.
+Der Brettspielklassiker für 2 Spieler – an einem Gerät, offline gegen die 6-Stufen-KI oder online mit Freunden auf eigenen Geräten. Mit vollständiger Regelprüfung (Bar-Vorrang, maximale Würfelzahl, korrektes Abtragen), Teilzug-Undo, Pip-Count, Einzelspiel oder Match-Wertung (bis 3 oder 5 Punkte inklusive Gammon und Backgammon), optionalem Dopplerwürfel sowie CSV-Export und -Import. Über **Backgammon lernen** führen 6 interaktive Übungen durch die Grundregeln.
 
 ## Gemeinsam spielen
 

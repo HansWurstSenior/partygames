@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.1.0" name="application-version"/>
-<meta name="application-build" content="8.1.0-backgammon-pro"/>
+<meta content="8.1.1" name="application-version"/>
+<meta name="application-build" content="8.1.1-bg-grandmaster"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.1.0 · Zehn Partyspiele</title>
+<title>Partygames 8.1.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2043,7 +2043,7 @@ html[data-theme="dark"] #pg-confirm-dialog button.pg-cfm-ok{background:#fbbf24 !
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.1.0 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.1.1 · Zehn Partyspiele</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -14361,11 +14361,12 @@ const SHARE_SVG = '<svg aria-hidden="true"><use href="#fa-share"></use></svg>';
 
 const BG_AI_META = [
  null,
- { de: 'Einsteiger', en: 'Beginner', pd: 'Instieger' },
- { de: 'Locker',     en: 'Casual',   pd: 'Locker' },
- { de: 'Solide',     en: 'Solid',    pd: 'Solide' },
- { de: 'Stark',      en: 'Strong',   pd: 'Stark' },
- { de: 'Meister',    en: 'Master',   pd: 'Meester' }
+ { de: 'Einsteiger',  en: 'Beginner',    pd: 'Instieger' },
+ { de: 'Locker',      en: 'Casual',      pd: 'Locker' },
+ { de: 'Solide',      en: 'Solid',       pd: 'Solide' },
+ { de: 'Stark',       en: 'Strong',      pd: 'Stark' },
+ { de: 'Meister',     en: 'Master',      pd: 'Meester' },
+ { de: 'Großmeister', en: 'Grandmaster', pd: 'Grootmeester' }
 ];
 
 // ============================================================================
@@ -14614,7 +14615,7 @@ function bgLoadCfg() {
    if (raw.w) localNames.w = String(raw.w).slice(0, 24);
    if (raw.b) localNames.b = String(raw.b).slice(0, 24);
    if (['human','ai-b','ai-w'].includes(raw.opponent)) localOpponent = raw.opponent;
-   if (Number.isFinite(Number(raw.aiLevel))) localAiLevel = Math.max(1, Math.min(5, Math.round(Number(raw.aiLevel))));
+   if (Number.isFinite(Number(raw.aiLevel))) localAiLevel = Math.max(1, Math.min(6, Math.round(Number(raw.aiLevel))));
    if ([1,3,5].includes(Number(raw.matchTarget))) cfgMatchTarget = Number(raw.matchTarget);
    if (typeof raw.useCube === 'boolean') cfgUseCube = raw.useCube;
    if (typeof raw.oneClick === 'boolean') cfgOneClick = raw.oneClick;
@@ -14638,6 +14639,7 @@ bgLoadCfg();
 function bgClearAiTimer() {
  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
  if (autoRollTimer) { clearTimeout(autoRollTimer); autoRollTimer = null; }
+ window.PartygamesBackgammonAI?.cancelAsync?.();
  aiThinking = false;
 }
 function bgFormatClock(sec) {
@@ -14703,12 +14705,12 @@ function bgUpdateOrientBtn() {
  ob.classList.toggle('bg-primary', bgLandscapeMode);
 }
 function bgAiLevelText(lvl) {
- const n = Math.max(1, Math.min(5, Math.round(Number(lvl)) || 3));
+ const n = Math.max(1, Math.min(6, Math.round(Number(lvl)) || 3));
  const m = BG_AI_META[n];
  return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + L(m.de, m.en, m.pd);
 }
 function bgAiShortLabel(lvl) {
- const n = Math.max(1, Math.min(5, Math.round(Number(lvl)) || 3));
+ const n = Math.max(1, Math.min(6, Math.round(Number(lvl)) || 3));
  return L('Stufe ', 'Lvl ', 'Stufe ') + n;
 }
 
@@ -14991,26 +14993,36 @@ function bgScheduleAiTurn() {
 
   if (g.phase === 'move') {
    const legalTurns = bgComputeLegalTurns(g, g.turn, g.remDice);
-   const chosen = window.PartygamesBackgammonAI?.chooseTurn?.(g, bgSideNum(g.turn), legalTurns, g.aiLevel) || (legalTurns[0]?.moves || []);
-   let stepIdx = 0;
-   const runNext = () => {
-    if (!g || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
-    if (stepIdx < chosen.length) {
-     const st = chosen[stepIdx++];
-     const next = bgApplyStep(g, g.turn, st);
-     g.points = next.points; g.bar = next.bar; g.off = next.off;
-     const di = g.remDice.indexOf(st.die);
-     if (di >= 0) g.remDice.splice(di, 1);
-     g.usedDice.push(st.die);
-     buzz(st.hit ? 30 : 12);
-     bgRender();
-     aiTimer = setTimeout(runNext, 360);
-    } else {
-     aiThinking = false;
-     bgCommitTurn();
-    }
+   const playChosen = chosen => {
+    if (!g || g.turnId !== expectedTurn || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
+    const seq = Array.isArray(chosen) && chosen.length ? chosen : (legalTurns[0]?.moves || []);
+    let stepIdx = 0;
+    const runNext = () => {
+     if (!g || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
+     if (stepIdx < seq.length) {
+      const st = seq[stepIdx++];
+      const next = bgApplyStep(g, g.turn, st);
+      g.points = next.points; g.bar = next.bar; g.off = next.off;
+      const di = g.remDice.indexOf(st.die);
+      if (di >= 0) g.remDice.splice(di, 1);
+      g.usedDice.push(st.die);
+      buzz(st.hit ? 30 : 12);
+      bgRender();
+      aiTimer = setTimeout(runNext, 360);
+     } else {
+      aiThinking = false;
+      bgCommitTurn();
+     }
+    };
+    runNext();
    };
-   runNext();
+   if (window.PartygamesBackgammonAI?.chooseTurnAsync) {
+    const snap = bgCloneBoardState(g);
+    window.PartygamesBackgammonAI.chooseTurnAsync(snap, bgSideNum(g.turn), legalTurns, g.aiLevel, playChosen);
+   } else {
+    const chosen = window.PartygamesBackgammonAI?.chooseTurn?.(g, bgSideNum(g.turn), legalTurns, g.aiLevel);
+    playChosen(chosen);
+   }
   }
  }, 380);
 }
@@ -15987,8 +15999,8 @@ function renderLocalSetup() {
    ? `<div class="bg-ai-slider-box">`
      + `<div class="bg-ai-slider-head"><label for="bg-local-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
      + `<span id="bg-ai-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(localAiLevel))}</span></div>`
-     + `<input type="range" id="bg-local-ai-level" min="1" max="5" step="1" value="${localAiLevel}"/>`
-     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>5 · ${esc(L('Meister','Master','Meester'))}</span></div>`
+     + `<input type="range" id="bg-local-ai-level" min="1" max="6" step="1" value="${localAiLevel}"/>`
+     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>6 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
      + `</div>`
    : '')
   + `<div class="bg-setup-grid" style="margin-top:8px">`
@@ -16047,8 +16059,8 @@ function renderPracticeSetup() {
   + `<div class="bg-ai-slider-box">`
   + `<div class="bg-ai-slider-head"><label for="bg-practice-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
   + `<span id="bg-practice-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(practiceAiLevel))}</span></div>`
-  + `<input type="range" id="bg-practice-ai-level" min="1" max="5" step="1" value="${practiceAiLevel}"/>`
-  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>5 · ${esc(L('Meister','Master','Meester'))}</span></div>`
+  + `<input type="range" id="bg-practice-ai-level" min="1" max="6" step="1" value="${practiceAiLevel}"/>`
+  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>3 · ${esc(L('Solide','Solid','Solide'))}</span><span>6 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
   + `</div>`
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="practice-start">${esc(L('Übungspartie starten', 'Start practice match', 'Övenspartie starten'))}</button>`
@@ -16236,10 +16248,10 @@ function bgRenderRules() {
  document.getElementById('bg-rules-title').textContent = L('Backgammon – Spielregeln', 'Backgammon – Rules', 'Backgammon – Spölregeln');
  document.getElementById('bg-rules-close').textContent = L('Schließen', 'Close', 'Tomaken');
  rulesOut.innerHTML = window.gameLanguage === 'en'
-  ? `<p>Classic Backgammon for 2 players — online, on one device, or against the 5-level AI.</p><h3>Core Rules</h3><ul><li><strong>Goal:</strong> Move all 15 checkers into your home board (points 1–6 for White, 19–24 for Black) and bear them off first.</li><li><strong>Dice &amp; Doubles:</strong> Play both rolled dice (separately or with one checker). Rolling doubles lets you play that number four times.</li><li><strong>Hitting &amp; Bar:</strong> Landing on a single enemy checker (blot) sends it to the bar. Bar checkers must re-enter before any other move. Points with 2+ opposing checkers are blocked.</li><li><strong>Scoring:</strong> Normal win = 1× cube, Gammon (opponent has 0 off) = 2×, Backgammon (0 off + checker on bar or in winner’s home) = 3×.</li></ul>`
+  ? `<p>Classic Backgammon for 2 players — online, on one device, or against the 6-level AI.</p><h3>Core Rules</h3><ul><li><strong>Goal:</strong> Move all 15 checkers into your home board (points 1–6 for White, 19–24 for Black) and bear them off first.</li><li><strong>Dice &amp; Doubles:</strong> Play both rolled dice (separately or with one checker). Rolling doubles lets you play that number four times.</li><li><strong>Hitting &amp; Bar:</strong> Landing on a single enemy checker (blot) sends it to the bar. Bar checkers must re-enter before any other move. Points with 2+ opposing checkers are blocked.</li><li><strong>Scoring:</strong> Normal win = 1× cube, Gammon (opponent has 0 off) = 2×, Backgammon (0 off + checker on bar or in winner’s home) = 3×.</li></ul>`
   : window.gameLanguage === 'pd'
-  ? `<p>Klassisch Backgammon för 2 Spelers – online, an een Gerät oder gegen de 5-Stufen-KI.</p><h3>Regeln up eenen Blick</h3><ul><li><strong>Teel:</strong> Bring all 15 Stenen in dien Heimfeld (Punkte 1–6 för Witt, 19–24 för Swatt) un drag se toeerst ut.</li><li><strong>Wörpeln &amp; Pasch:</strong> Spöl beide Wörpelogen. Bi eenen Pasch dröffst du de Tall veermaal teihn.</li><li><strong>Slahn &amp; Bar:</strong> Landst du up eenen eenzelnen gegnerschen Steen, geiht de up de Bar un mutt toeerst wedder instiegen. Punkte mit 2+ gegnersche Stenen sünd blockeert.</li><li><strong>Weerten:</strong> Normal = 1×, Gammon (Gegner 0 rut) = 2×, Backgammon (0 rut + Steen up Bar/Heimfeld) = 3×.</li></ul>`
-  : `<p>Klassisches Backgammon für 2 Spieler – online, an einem Gerät oder gegen die 5-Stufen-KI.</p><h3>Regeln im Überblick</h3><ul><li><strong>Spielziel:</strong> Bringe alle 15 eigenen Steine in dein Heimfeld (Weiß: Punkte 1–6, Schwarz: Punkte 19–24) und trage sie als Erster komplett aus.</li><li><strong>Würfeln &amp; Pasch:</strong> Ziehe mit beiden gewürfelten Zahlen (mit einem oder zwei Steinen). Bei einem Pasch wird die Augenzahl viermal gezogen. Solange der Zug nicht bestätigt ist, kannst du Teilzüge mit „Zug zurück“ rückgängig machen.</li><li><strong>Schlagen &amp; Bar:</strong> Ein einzelner gegnerischer Stein (Blot) wird geschlagen und auf die Bar in der Mitte gesetzt. Steine auf der Bar müssen zuerst wieder einsteigen. Punkte mit 2+ gegnerischen Steinen sind blockiert.</li><li><strong>Wertung &amp; Dopplerwürfel:</strong> Normaler Sieg = 1×, Gammon (Gegner hat 0 Steine abgetragen) = 2×, Backgammon (0 abgetragen + Stein auf Bar oder im Sieger-Heimfeld) = 3× (multipliziert mit dem optionalen Dopplerwürfel).</li></ul>`;
+  ? `<p>Klassisch Backgammon för 2 Spelers – online, an een Gerät oder gegen de 6-Stufen-KI.</p><h3>Regeln up eenen Blick</h3><ul><li><strong>Teel:</strong> Bring all 15 Stenen in dien Heimfeld (Punkte 1–6 för Witt, 19–24 för Swatt) un drag se toeerst ut.</li><li><strong>Wörpeln &amp; Pasch:</strong> Spöl beide Wörpelogen. Bi eenen Pasch dröffst du de Tall veermaal teihn.</li><li><strong>Slahn &amp; Bar:</strong> Landst du up eenen eenzelnen gegnerschen Steen, geiht de up de Bar un mutt toeerst wedder instiegen. Punkte mit 2+ gegnersche Stenen sünd blockeert.</li><li><strong>Weerten:</strong> Normal = 1×, Gammon (Gegner 0 rut) = 2×, Backgammon (0 rut + Steen up Bar/Heimfeld) = 3×.</li></ul>`
+  : `<p>Klassisches Backgammon für 2 Spieler – online, an einem Gerät oder gegen die 6-Stufen-KI.</p><h3>Regeln im Überblick</h3><ul><li><strong>Spielziel:</strong> Bringe alle 15 eigenen Steine in dein Heimfeld (Weiß: Punkte 1–6, Schwarz: Punkte 19–24) und trage sie als Erster komplett aus.</li><li><strong>Würfeln &amp; Pasch:</strong> Ziehe mit beiden gewürfelten Zahlen (mit einem oder zwei Steinen). Bei einem Pasch wird die Augenzahl viermal gezogen. Solange der Zug nicht bestätigt ist, kannst du Teilzüge mit „Zug zurück“ rückgängig machen.</li><li><strong>Schlagen &amp; Bar:</strong> Ein einzelner gegnerischer Stein (Blot) wird geschlagen und auf die Bar in der Mitte gesetzt. Steine auf der Bar müssen zuerst wieder einsteigen. Punkte mit 2+ gegnerischen Steinen sind blockiert.</li><li><strong>Wertung &amp; Dopplerwürfel:</strong> Normaler Sieg = 1×, Gammon (Gegner hat 0 Steine abgetragen) = 2×, Backgammon (0 abgetragen + Stein auf Bar oder im Sieger-Heimfeld) = 3× (multipliziert mit dem optionalen Dopplerwürfel).</li></ul>`;
 }
 
 // ============================================================================
@@ -16387,14 +16399,14 @@ out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'bg-local-opponent') { localOpponent = t.value; bgSaveCfg(); bgRender(); return; }
  if (t.id === 'bg-practice-color') { practiceColor = t.value === 'b' ? 'b' : 'w'; return; }
- if (t.id === 'bg-practice-ai-level') { practiceAiLevel = Math.max(1, Math.min(5, Number(t.value) || 3)); return; }
+ if (t.id === 'bg-practice-ai-level') { practiceAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3)); return; }
  if (t.id === 'bg-practice-ai-level') {
-  practiceAiLevel = Math.max(1, Math.min(5, Number(t.value) || 3));
+  practiceAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3));
   const ro = document.getElementById('bg-practice-level-readout');
   if (ro) ro.textContent = bgAiLevelText(practiceAiLevel);
   return;
  }
- if (t.id === 'bg-local-ai-level') { localAiLevel = Math.max(1, Math.min(5, Number(t.value) || 3)); bgSaveCfg(); return; }
+ if (t.id === 'bg-local-ai-level') { localAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3)); bgSaveCfg(); return; }
  if (t.id === 'bg-match-target') { cfgMatchTarget = [1,3,5].includes(Number(t.value)) ? Number(t.value) : 1; bgSaveCfg(); return; }
  if (t.id === 'bg-use-cube') { cfgUseCube = t.value === '1'; bgSaveCfg(); return; }
  if (t.id === 'bg-time-limit') { cfgTimeLimitSec = [0,60,180,300].includes(Number(t.value)) ? Number(t.value) : 0; bgSaveCfg(); return; }
@@ -16416,7 +16428,7 @@ out.addEventListener('change', e => {
 out.addEventListener('input', e => {
  const t = e.target;
  if (t.id === 'bg-local-ai-level') {
-  localAiLevel = Math.max(1, Math.min(5, Number(t.value) || 3));
+  localAiLevel = Math.max(1, Math.min(6, Number(t.value) || 3));
   const ro = document.getElementById('bg-ai-level-readout');
   if (ro) ro.textContent = bgAiLevelText(localAiLevel);
   const aiInp = document.getElementById(localOpponent === 'ai-w' ? 'bg-local-w' : 'bg-local-b');

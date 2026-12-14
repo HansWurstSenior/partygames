@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.1",
+    "changes": {
+      "de": [
+        "Backgammon – Neue KI-Stufe 6 „Großmeister“ (./js/backgammon-ai.js): Vollständiges Turnier-Eröffnungsbuch (alle 15 Nicht-Pasch-Eröffnungen), Keith-Count für reine Laufspiele & Dopplerwürfel-Entscheidungen, Builder-/Containment-/Blitz- & Holding-Game-Bewertung sowie tiefe 2-Ply-Expectiminimax-Suche über bis zu 14 Zugkandidaten und alle 21 möglichen Gegnerwürfe (750 ms Rechenzeit).",
+        "Backgammon – Web Worker für flüssige Oberfläche: Die KI-Berechnung läuft jetzt wie bei Schach im Hintergrund-Worker, sodass selbst Stufe 6 ohne Ruckeln rechnet; auch der Backgammon-Coach bewertet jetzt auf Großmeister-Niveau."
+      ],
+      "en": [
+        "Backgammon — New AI Level 6 “Grandmaster” (./js/backgammon-ai.js): Tournament opening book (all 15 non-double opening rolls), Keith Count for pure races & cube decisions, builder/containment/blitz & holding-game evaluation, plus deep 2-ply Expectiminimax over up to 14 candidate plays and all 21 opponent rolls (750 ms budget).",
+        "Backgammon — Web Worker offloading: AI search now runs in a background Web Worker just like Chess so Level 6 never blocks the UI; the Backgammon Coach also uses Grandmaster evaluation."
+      ],
+      "pd": [
+        "Backgammon – Neeje KI-Stufe 6 „Grootmeester“ (./js/backgammon-ai.js): Vullstänniget Turnier-Eröffnungsbook, Keith-Count för Loopspölen & Verdubbel-Wörpel, Builder-/Containment-/Blitz-Bewerten un deepe 2-Ply-Expectiminimax-Söök över bet to 14 Kandidaten un all 21 Gegnerwörp (750 ms Rekntiet).",
+        "Backgammon – Web Worker: De KI rekent nu as bi Schach in’n Achtergrund-Worker, so dat sülvst Stufe 6 ohn Ruckeln löppt; ok de Backgammon-Coach bewertet nu up Grootmeester-Niveau."
+      ]
+    }
+  },
+  {
     "version": "8.1.0",
     "changes": {
       "de": [
