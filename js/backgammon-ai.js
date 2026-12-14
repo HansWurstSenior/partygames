@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3 (6 Levels: 1..6 + Web Worker Support)
+// Partygames Backgammon AI v3 (7 Levels: 1..7 + Web Worker Support)
 // Level 6 (Großmeister / Grandmaster):
 // - Tournament Opening Book (all 15 non-double opening rolls)
 // - Keith Count effective pip evaluation in pure races & cube decisions
@@ -25,7 +25,9 @@ const LEVEL_CFG = [
  // 5: Meister (expanded 2-Ply candidate search for doubles & containment)
  { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 12, budgetMs: 450, dblCap: 14, useBook: true,  useKeith: true  },
  // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 900ms Worker)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true  }
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true  },
+ // 7: Expert — level 6 search plus exact small bear-offs in the worker
+ { noise: 0, wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true, topN: 18, budgetMs: 900, dblCap: 16, useBook: true, useKeith: true }
 ];
 
 // All 21 distinct Backgammon dice rolls with exact probability weights (out of 36)
@@ -61,7 +63,7 @@ const OPENING_BOOK = {
 
 function resolveLevel(lvl) {
  const n = Math.round(Number(lvl));
- return Number.isFinite(n) ? Math.max(1, Math.min(6, n)) : 3;
+ return Number.isFinite(n) ? Math.max(1, Math.min(7, n)) : 3;
 }
 
 function isStartPosition(state) {
@@ -548,12 +550,120 @@ function stateSig(st) {
  return st.points.join(',') + '|' + st.bar.w + ',' + st.bar.b + '|' + st.off.w + ',' + st.off.b;
 }
 
-function chooseTurn(state, side, legalTurns, level) {
+const BEAROFF_MAX_CHECKERS = 4;
+const BEAROFF_CACHE_LIMIT = 50000;
+const bearoffCache = new Map();
+const BEAROFF_TIMEOUT = Symbol('bearoff timeout');
+
+function encodeHome(st, side) {
+ let code = 0;
+ let factor = 1;
+ for (let i = 0; i < 6; i++) {
+  const n = Math.max(0, st.points[side === 1 ? i : 23 - i] * side);
+  code += n * factor;
+  factor *= 5;
+ }
+ return code;
+}
+
+// Normalized board: index 0 is the 1-point, base-5 digits are checker counts.
+function bearoffChildren(code, dice) {
+ const counts = Array.from({ length: 6 }, (_, i) => Math.floor(code / (5 ** i)) % 5);
+ const powers = [1, 5, 25, 125, 625, 3125];
+ const results = new Set();
+ let bestDepth = -1, bestDie = 0;
+ function walk(value, remaining, depth, firstDie) {
+  let highest = 5;
+  while (highest >= 0 && !counts[highest]) highest--;
+  let moved = false;
+  for (let j = 0; highest >= 0 && j < remaining.length; j++) {
+   const die = remaining[j];
+   if (j && die === remaining[j - 1]) continue;
+   const next = remaining.slice();
+   next.splice(j, 1);
+   for (let from = 0; from <= highest; from++) {
+    if (!counts[from]) continue;
+    const to = from - die;
+    if (to < -1 && from !== highest) continue;
+    moved = true;
+    counts[from]--;
+    if (to >= 0) counts[to]++;
+    walk(value - powers[from] + (to >= 0 ? powers[to] : 0), next, depth + 1, firstDie || die);
+    if (to >= 0) counts[to]--;
+    counts[from]++;
+   }
+  }
+  if (moved) return;
+  const tie = depth === 1 ? firstDie : 0;
+  if (depth > bestDepth || (depth === bestDepth && tie > bestDie)) {
+   results.clear();
+   bestDepth = depth;
+   bestDie = tie;
+  }
+  if (depth === bestDepth && tie === bestDie) results.add(value);
+ }
+ walk(code, dice, 0, 0);
+ return results;
+}
+
+// Probability the player on roll wins, assuming both maximize win probability.
+function bearoffWin(onRoll, waiting, deadline) {
+ if (!onRoll) return 1;
+ if (!waiting) return 0;
+ const key = onRoll * 15625 + waiting;
+ const cached = bearoffCache.get(key);
+ if (cached !== undefined) return cached;
+ if (performance.now() >= deadline) throw BEAROFF_TIMEOUT;
+ let probability = 0;
+ for (const { dice, weight } of ALL_21_ROLLS) {
+  if (performance.now() >= deadline) throw BEAROFF_TIMEOUT;
+  let best = 0;
+  for (const next of bearoffChildren(onRoll, dice)) {
+   best = Math.max(best, 1 - bearoffWin(waiting, next, deadline));
+   if (best === 1) break;
+  }
+  probability += weight * best;
+ }
+ if (bearoffCache.size >= BEAROFF_CACHE_LIMIT) {
+  bearoffCache.delete(bearoffCache.keys().next().value);
+ }
+ probability = Math.min(1, probability);
+ bearoffCache.set(key, probability);
+ return probability;
+}
+
+function chooseBearoff(state, side, legalTurns, deadline) {
+ if (state.bar.w || state.bar.b || 15 - state.off.w > BEAROFF_MAX_CHECKERS ||
+     15 - state.off.b > BEAROFF_MAX_CHECKERS ||
+     !canBearOffFast(state, side) || !canBearOffFast(state, -side)) return null;
+ const waiting = encodeHome(state, -side);
+ let bestMoves = null, best = -1;
+ try {
+  for (const turn of legalTurns) {
+   const chance = 1 - bearoffWin(waiting, encodeHome(turn.endState, side), deadline);
+   if (chance > best + 1e-12) {
+    best = chance;
+    bestMoves = turn.moves;
+   }
+   if (best >= 1) break;
+  }
+ } catch (error) {
+  if (error !== BEAROFF_TIMEOUT) throw error;
+  return null;
+ }
+ return bestMoves;
+}
+
+function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  if (!Array.isArray(legalTurns) || !legalTurns.length) return [];
  if (legalTurns.length === 1) return legalTurns[0].moves;
 
  const lvl = resolveLevel(level);
  const cfg = LEVEL_CFG[lvl];
+ if (lvl === 7 && inWorker) {
+  const moves = chooseBearoff(state, side, legalTurns, performance.now() + 150);
+  if (moves) return moves;
+ }
 
  // 1. Tournament Opening Book for Level 4..6
  if (cfg.useBook) {
@@ -657,7 +767,7 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.
  self.onmessage = e => {
   const { id, state, side, legalTurns, level } = e.data || {};
   try {
-   const moves = chooseTurn(state, side, legalTurns, level);
+   const moves = chooseTurn(state, side, legalTurns, level, true);
    self.postMessage({ id, moves });
   } catch (_) {
    self.postMessage({ id, moves: (legalTurns && legalTurns[0]?.moves) || [] });
