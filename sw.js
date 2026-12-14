@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.5.1",
+    "changes": {
+      "de": [
+        "Backgammon – Teilzug-Prüfung über maxLen−1 & Höherer-Würfel-Regel: Ein Teilzug (von, Würfel) ist jetzt legal, wenn er für sich möglich ist und danach noch maxLen−1 Würfel gespielt werden können (nicht nur anhand des ersten Zugs zusammengefasster Zugfolgen). Bei Nicht-Pasch mit nur einem spielbaren Würfel muss der höhere gespielt werden, falls möglich."
+      ],
+      "en": [
+        "Backgammon — Partial-step check via maxLen−1 & higher-die rule: A partial step (from, die) is now valid when playable on its own and followed by at least maxLen−1 remaining dice, plus enforcing the higher die when only one die can be played on a non-double."
+      ],
+      "pd": [
+        "Backgammon – Deeltoog-Prööv över maxLen−1 & högeren Wörpel: En Deeltoog is verlöövt, wenn he geiht un dorna noch maxLen−1 Wörpels spöölt warrn köönt."
+      ]
+    }
+  },
+  {
     "version": "8.5.0",
     "changes": {
       "de": [

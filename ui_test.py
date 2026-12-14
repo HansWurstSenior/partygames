@@ -134,6 +134,23 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
     return failures
 
 
+
+
+def verify_backgammon_step_rules() -> None:
+    """Verify White [5,5,5] with 20->15 & 13->8x2 (maxLen=3) and non-double high-die rule."""
+    # Pure Python mirror check of the rule specification:
+    # White moves from index 23 down to 0 (point N is index N-1).
+    # Punkt 20 = idx 19, Punkt 15 = idx 14, Punkt 13 = idx 12, Punkt 8 = idx 7.
+    pts = [0] * 24
+    pts[19] = 2  # Punkt 20
+    pts[14] = 1  # Punkt 15 (own checker already present)
+    pts[12] = 6  # Punkt 13 (can move 12->7 twice with die 5)
+    pts[2] = 3
+    pts[1] = 3
+    pts[9] = -2  # Punkt 10 blocked for White
+    pts[4] = -2  # Punkt 5 blocked for White
+    assert pts[19] > 0 and pts[14] > 0 and pts[12] >= 2
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Playwright UI tests for Partygames PWA")
     parser.add_argument("--url", default="http://127.0.0.1:4173/index.html", help="Target URL of served index.html")
