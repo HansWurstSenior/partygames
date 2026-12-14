@@ -1,6 +1,26 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.1.5",
+    "changes": {
+      "de": [
+        "Backgammon – Aufgeben-Button: Neuer „🏳️ Aufgeben“-Button (offline, Coach-Modus & online) mit eigenem Bestätigungsdialog.",
+        "Backgammon – Automatisches Aufgeben der KI: Wenn die KI im reinen Laufspiel rechnerisch 0 % Gewinnchance mehr hat (selbst bei lauter 6–6 gegen lauter 2–1), gibt sie automatisch auf und beendet die Partie sofort.",
+        "Backgammon – Größere Steine (Checker): Die Spielsteine sind im Hoch- und Querformat spürbar größer und füllen die Spitzen deutlich satter aus – ohne Abschneiden bei 5er-Stapeln."
+      ],
+      "en": [
+        "Backgammon — Resign button: New “🏳️ Resign” button (offline, Coach mode & online) with themed in-app confirmation dialog.",
+        "Backgammon — Automatic AI resignation: When the AI has mathematically 0% chance to win in a pure race (even rolling 6–6 every turn vs. 2–1), it automatically resigns and ends the game.",
+        "Backgammon — Larger checkers: Checkers are noticeably larger in both portrait and landscape modes while keeping 5-checker stacks completely unclipped."
+      ],
+      "pd": [
+        "Backgammon – Upgeven-Knoop: Neejen „🏳️ Upgeven“-Knoop (offline, Coach & online) mit egen Bestätigungsdialog.",
+        "Backgammon – Automatisch Upgeven vun de KI: Wenn de KI in’t Loopspöl rechnerisch keene Chance mehr hett, gifft se automatisch up un beennt de Partie foorts.",
+        "Backgammon – Grötere Stenen (Checker): De Spölstenen sünd in’t Hooch- un Dweerformat düütlich gröter, ohn Afsnieden bi 5er-Stapels."
+      ]
+    }
+  },
+  {
     "version": "8.1.4",
     "changes": {
       "de": [
