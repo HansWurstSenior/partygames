@@ -1,5 +1,19 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
+{
+  "version": "8.5.2",
+  "changes": {
+    "de": [
+      "Backgammon: Bar-Einstieg und Würfelpflicht korrigiert, regulären Eröffnungswurf und Crawford-Regel ergänzt."
+    ],
+    "en": [
+      "Backgammon: Fixed bar entry and compulsory dice, and added the standard opening roll and Crawford rule."
+    ],
+    "pd": [
+      "Backgammon: Bar-Instieg un Wörpelplicht verbetert, eersten Worp un Crawford-Regel inboot."
+    ]
+  }
+},
   {
     "version": "8.5.1",
     "changes": {
