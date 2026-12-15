@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.3",
+    "changes": {
+      "de": [
+        "Meiern: Nach „Weiter“ auf dem Übergabe-Screen erscheint bei laufendem Gebot wieder sauber die Entscheidungsmaske mit den drei Aktionsbuttons ohne Werteraster."
+      ],
+      "en": [
+        "Mia: After tapping “Continue” on the handoff screen during an active bid, the decision screen with the three action buttons (and no value grid) is shown cleanly again."
+      ],
+      "pd": [
+        "Meiern: Na „Wieter“ bi’t Övergeven kummt bi en lopen Gebott wedder sauber de Utwahl mit de dree Aktschoonsknööp ahn Tahlenraster."
+      ]
+    }
+  },
+  {
     "version": "8.7.2",
     "changes": {
       "de": [
