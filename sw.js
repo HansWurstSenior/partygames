@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.6.4",
+    "changes": {
+      "de": [
+        "Kniffeln-KI spielt spürbar flüssiger: Wartezeiten vor und nach Würfen sowie beim Halten von Würfeln wurden verkürzt, ohne dass Züge auf dem Smartphone unübersichtlich werden."
+      ],
+      "en": [
+        "Yahtzee AI plays noticeably faster: delays before and after rolls as well as while holding dice were shortened while keeping moves easy to follow on mobile screens."
+      ],
+      "pd": [
+        "Kniffel-KI spöölt düütlich gauer: De Tööv-Tieden vör un na dat Wörpeln as ok bi’t Fasthollen vun Wörpels sünd körter maakt worrn, ahn dat de Töög op’t Smartphone to gau warrt."
+      ]
+    }
+  },
+  {
     "version": "8.6.3",
     "changes": {
       "de": [
