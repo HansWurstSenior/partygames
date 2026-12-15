@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.2",
+    "changes": {
+      "de": [
+        "Meiern: Bugfix für den Zug des nächsten Spielers nach „Weiter“ – alle drei Aktionsbuttons („Glauben & neu würfeln“, „Blind höher sagen – würfeln und weitern“, „Anzweifeln & aufdecken“) sind wieder sauber nutzbar."
+      ],
+      "en": [
+        "Mia: Fixed next player's turn after tapping “Continue” so all three action buttons (“Believe & reroll”, “Bid blind higher – roll and pass”, “Challenge & reveal”) work again."
+      ],
+      "pd": [
+        "Meiern: Bugfix för den Toog vun’n nächsten Speler na „Wieter“ – all dree Aktschoonsknööp gaht nu wedder."
+      ]
+    }
+  },
+  {
     "version": "8.7.1",
     "changes": {
       "de": [
