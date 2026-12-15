@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.6.5",
+    "changes": {
+      "de": [
+        "Backgammon-Tutorial: Würfel liegen jetzt wie im normalen Spiel auf dem Brett (inkl. Vorderwürfel-Markierung und Würfel-Tausch ⇄)."
+      ],
+      "en": [
+        "Backgammon tutorial: dice are now placed on the board like in regular games, including front-die highlight and dice swap (⇄)."
+      ],
+      "pd": [
+        "Backgammon-Tutorial: Wörpels liggt nu as in’t normale Spöl op’t Brett (inkl. Vörderwörpel-Markeren un Wörpel-Tuusch ⇄)."
+      ]
+    }
+  },
+  {
     "version": "8.6.4",
     "changes": {
       "de": [

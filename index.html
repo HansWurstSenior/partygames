@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.6.4" name="application-version"/>
-<meta name="application-build" content="8.6.4-faster-yahtzee-ai"/>
+<meta content="8.6.5" name="application-version"/>
+<meta name="application-build" content="8.6.5-bg-tutorial-board-dice"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.6.4 · Zehn Partyspiele</title>
+<title>Partygames 8.6.5 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2221,7 +2221,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.6.4 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.6.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -18356,8 +18356,10 @@ function renderTutorialView() {
  if (!lessons.length || !g) return '';
  const les = lessons[tutIdx];
  const doneCount = lessons.filter(l => doneArr.includes(l.id)).length;
- const allowed = !tutSolved ? bgAllowedFirstSteps(g, 'w', g.remDice) : [];
+ const canMoveNow = bgCanActNow() && g.phase === 'move';
+ const allowed = canMoveNow ? bgAllowedFirstSteps(g, 'w', g.remDice) : [];
  const canBearOffSel = selectedFrom !== null && allowed.some(s => s.from === selectedFrom && s.to === 'off');
+ const canSwapDice = canMoveNow && g.remDice.length >= 2 && g.remDice.some(d => d !== g.remDice[0]);
 
  const dotsHtml = lessons.map((l, i) => {
   const isDone = doneArr.includes(l.id);
@@ -18365,12 +18367,12 @@ function renderTutorialView() {
   return `<button type="button" class="bg-tut-dot${isCur ? ' cur' : ''}${isDone ? ' done' : ''}" data-bg="tut-jump" data-idx="${i}">${i + 1}${isDone ? '✓' : ''}</button>`;
  }).join('');
 
- const remCopy = g.remDice.slice();
- const diceHtml = g.dice.map(d => {
-  const idx = remCopy.indexOf(d);
-  if (idx >= 0) { remCopy.splice(idx, 1); return bgDieHTML(d, false, false); }
-  return bgDieHTML(d, true, false);
- }).join('');
+ const unusedHtml = g.remDice.map((d, i) => bgDieHTML(d, false, false, i === 0 && canMoveNow)).join('');
+ const usedHtml = g.usedDice.map(d => bgDieHTML(d, true, false, false)).join('');
+ const diceHtml = `<button type="button" class="bg-dice-btn${canSwapDice ? ' can-swap' : ''}" data-bg="swap-dice"${canSwapDice ? '' : ' disabled'} title="${esc(L('Klicken zum Tauschen der Würfel-Reihenfolge', 'Tap to swap dice order', 'Antippen to’n Tuschen vun de Wörpels'))}">`
+  + unusedHtml + usedHtml
+  + (canSwapDice ? `<span class="bg-swap-hint" aria-hidden="true">⇄</span>` : '')
+  + `</button>`;
 
  const cardCls = 'bg-tut-card' + (tutFeedbackType ? ' ' + tutFeedbackType : '');
  const hasNext = tutIdx < lessons.length - 1;
@@ -18379,7 +18381,10 @@ function renderTutorialView() {
 
  return `<div class="bg-play-grid">`
   + `<div class="bg-board-col">`
+  + `<div class="bg-board-stage">`
   + bgRenderBoardMarkup(false, hFrom, hTo)
+  + (g.dice.length ? `<div class="bg-board-dice${g.remDice.length > 0 ? ' has-moves' : ''}">${diceHtml}</div>` : '')
+  + `</div>`
   + `</div>`
   + `<div class="bg-side-col">`
   + `<div class="bg-box" style="padding:10px;margin:0">`
@@ -18391,7 +18396,7 @@ function renderTutorialView() {
   + (tutShowHint && !tutSolved ? `<p class="bg-note" style="margin:5px 0 0;color:#fde68a">💡 ${esc(L(les.hint.de, les.hint.en, les.hint.pd))}</p>` : '')
   + (tutFeedback ? `<p style="margin:5px 0 0;font-weight:800;font-size:12.5px">${tutFeedbackType === 'ok' ? '✅ ' : '⚠️ '}${esc(tutFeedback)}</p>` : '')
   + `</div>`
-  + `<div class="bg-mid-strip"><div class="bg-dice-tray">${diceHtml}</div><span class="bg-pill">Off ${g.off.w}/15</span></div>`
+  + `<div class="bg-mid-strip"><span class="bg-note">${esc(L('Würfel liegen auf dem Brett', 'Dice are on the board', 'Wörpels liggt op’t Brett'))}</span><span class="bg-pill">Off ${g.off.w}/15</span></div>`
   + `<div class="bg-actions-row">`
   + (canBearOffSel ? `<button type="button" class="bg-off-btn" data-bg="bear-off">🏁 ${esc(L('Stein abtragen', 'Bear off checker', 'Steen afdragen'))}</button>` : '')
   + `<button type="button" data-bg="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
