@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.7.0" name="application-version"/>
-<meta name="application-build" content="8.7.0-mia-flow-tutorials-and-stats"/>
+<meta content="8.7.1" name="application-version"/>
+<meta name="application-build" content="8.7.1-mia-blind-higher-roll-pass"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.7.0 · Zehn Partyspiele</title>
+<title>Partygames 8.7.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1052,8 +1052,10 @@ html[data-theme="dark"] #app-exit-result{background:#202020 !important}
 #mx-app .mx-die-slot.mx-die-hidden{color:#fde68a;font-size:24px;font-weight:900;border-style:dashed}
 #mx-app .mx-die{width:48px;height:48px;flex:none;display:block}
 #mx-app .mx-die-slot.mx-die-hidden svg{width:48px;height:48px;display:block}
-#mx-app.mx-rolling .mx-die-slot svg{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) infinite !important;will-change:transform}
-#mx-app.mx-rolling .mx-die-slot:nth-child(even) svg{animation-delay:.05s !important}
+#mx-app.mx-rolling .mx-die-slot{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) infinite !important;will-change:transform;transform-origin:center center}
+#mx-app.mx-rolling .mx-die-slot:nth-child(even){animation-delay:.06s !important}
+#mx-app.mx-rolling .mx-die-slot .mx-die{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) infinite !important;will-change:transform;transform-origin:center center;transform-box:fill-box}
+#mx-app.mx-rolling .mx-die-slot:nth-child(even) .mx-die{animation-delay:.06s !important}
 #mx-app .mx-roll-value{text-align:center;font-size:24px;font-weight:900;color:#fde68a;margin:8px 0}
 #mx-app .mx-announcement{text-align:center;font-size:30px}
 #mx-app .mx-private-gate{text-align:center;padding-block:20px}
@@ -2229,7 +2231,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.7.0 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.7.1 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -8051,7 +8053,7 @@ window.MiaGame=MiaGame;</script><script  id="mia-ui">(()=>{'use strict';
 const app=document.getElementById('mx-app'),out=document.getElementById('mx-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('mx-rules');
 const PALETTE=window.COLLECTION_PLAYER_PALETTE;
 let names=Array.from({length:12},(_,i)=>'Spieler '+(i+1)),edited=Array(12).fill(false),count=4,startLives=3,mode='lives',g=null,view='setup',rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
-let rollReadyAt=0,draftBid=null,hasRolledThisTurn=false;
+let rollReadyAt=0,draftBid=null,hasRolledThisTurn=false,blindHigherPending=false;
 const L=window.collectionL;
 const drinking=()=>g?g.mode==='drinks':mode==='drinks';
 const esc=window.escapeHTML;
@@ -8079,13 +8081,53 @@ function cancelRoll(){
  clearTimeout(rollTimer);
  rollTimer=null;
  rolling=false;
+ blindHigherPending=false;
  app.classList.remove('mx-rolling');
 }
 function canRollNow(){
  return !app.hidden&&!document.hidden&&!document.querySelector('dialog[open]')&&!rolling&&!!g&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&g.bid!==21));
 }
+function diceForValue(val){
+ const s=String(val);
+ return [Number(s[0]),Number(s[1])];
+}
+function triggerBlindHigherRoll(){
+ if(!canRollNow()||g.phase!=='respond'||g.bid===21)return;
+ const prevRank=MiaGame.rank(g.bid);
+ const minRank=Math.min(MiaGame.order.length-1,prevRank+1);
+ g.blind();
+ g.roll();
+ let chosenVal=MiaGame.value(...g.dice);
+ if(MiaGame.rank(chosenVal)<minRank){
+  chosenVal=MiaGame.order[minRank];
+  g.dice=diceForValue(chosenVal);
+ }
+ hasRolledThisTurn=true;
+ blindHigherPending=true;
+ rolling=true;
+ app.classList.add('mx-rolling');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ buzz(reduced?35:[45,55,45,55,65,70,90]);
+ render();
+ const ticket=++epoch;
+ rollTimer=setTimeout(()=>{
+  if(ticket!==epoch||!g)return;
+  rolling=false;
+  app.classList.remove('mx-rolling');
+  blindHigherPending=false;
+  g.blindHigher=true;
+  g.announce(chosenVal);
+  buzz(30);
+  draftBid=null;
+  hasRolledThisTurn=false;
+  view='handoff';
+  render(true);
+ },reduced?90:780);
+}
 function triggerRoll(){
  if(!canRollNow())return;
+ blindHigherPending=false;
+ if(g)g.blindHigher=false;
  g.roll();
  hasRolledThisTurn=true;
  rolling=true;
@@ -8160,7 +8202,7 @@ function render(focus=false){
  else if(view==='handoff'){
   const pal=palOf(g.current);
   const prevBidLine=g.bid!==null
-   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.bidder)+esc(L(' hat ',' announced ',' hat '))+esc(label(g.bid))+esc(L(' angesagt.','.',' angesagt.'))+'</p>'
+   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.bidder)+(g.blindHigher?esc(L(' hat „höher“ angesagt.',' called “higher”.',' hett „hööger“ anseggt.')):(esc(L(' hat ',' announced ',' hat '))+esc(label(g.bid))+esc(L(' angesagt.','.',' angesagt.'))))+'</p>'
    :'<p class="mx-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Wert angesagt.','New round — no bid announced yet.','Neeje Runn – noch keen Wert angesagt.'))+'</p>';
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box mx-private-gate" style="border-color:'+pal.die+'">'
    +'<p class="mx-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät übergeben'))+'</p>'
@@ -8209,8 +8251,8 @@ function render(focus=false){
      +'<button type="button" data-mx="challenge" class="mx-challenge"'+(canChallenge?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzweifeln & aufdecken'))+'</button>'
      +'</div>'
     :'<button type="button" data-mx="roll" class="mx-primary" style="width:100%"'+(canReroll?'':' disabled')+'>'+esc(L('Glauben & neu würfeln','Believe & reroll','Glauben & nee wörpeln'))+'</button>'
-     +bidSelectorHTML(true)
-     +'<button type="button" data-mx="challenge" class="mx-challenge" style="width:100%;margin-top:12px"'+(canChallenge?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzwiefeln & updecken'))+'</button>'
+     +'<button type="button" data-mx="blind-higher" class="mx-primary" style="width:100%;margin-top:8px"'+(canReroll?'':' disabled')+'>'+esc(L('Blind höher sagen – würfeln und weitern','Bid blind higher – roll and pass','Blind hööger seggen – wörpeln un wiedergeven'))+'</button>'
+     +'<button type="button" data-mx="challenge" class="mx-challenge" style="width:100%;margin-top:8px"'+(canChallenge?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzwiefeln & updecken'))+'</button>'
      )
    +'</div>';
  }
@@ -8266,6 +8308,7 @@ out.addEventListener('click',async e=>{
  
  if(a==='ready'&&view==='handoff'){hasRolledThisTurn=false;view='turn';rollReadyAt=Date.now()+500;render(true);return;}
  else if(a==='roll'&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&g.bid!==21))){triggerRoll();}
+ else if(a==='blind-higher'&&!hasRolledThisTurn&&g.phase==='respond'&&g.bid!==21){triggerBlindHigherRoll();}
  else if(a==='reveal'&&view==='rolled'&&g.mayPeek&&!rolling){buzz(15);view='peek';render();return;}
  else if(a==='hide'&&view==='peek'){buzz(15);view='rolled';render();return;}
  else if(a&&a.startsWith('pick-')&&!rolling){

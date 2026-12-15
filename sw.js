@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.1",
+    "changes": {
+      "de": [
+        "Meiern: Vor dem Würfeln gibt es „Blind höher sagen – würfeln und weitern“ ohne Wertauswahl-Raster (mindestens einen Rang höher als zuvor); beim nächsten Spieler steht nur „Spieler xy hat „höher“ angesagt.“; Würfelanimation beim Würfeln auf Slot & Würfel verstärkt."
+      ],
+      "en": [
+        "Mia: Before rolling, “Bid blind higher – roll and pass” replaces the value grid (at least one rank higher than before); next player sees only “Player xy called “higher”.”; roll animation applied to both slot and die."
+      ],
+      "pd": [
+        "Meiern: Vör dat Wörpeln gifft dat „Blind hööger seggen – wörpeln un wiedergeven“ ahn Wertutwahl-Raster (minstens een Rang hööger as vörher); bi’n nächsten Speler steiht blots „Speler xy hett „hööger“ anseggt.“; Wörpel-Animatschoon op Slot un Wörpel starker maakt."
+      ]
+    }
+  },
+  {
     "version": "8.7.0",
     "changes": {
       "de": [
