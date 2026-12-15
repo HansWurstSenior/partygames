@@ -1,6 +1,40 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.6.3",
+    "changes": {
+      "de": [
+        "App-Diagnose direkt über das TURN-Status-Badge: Zeigt App-Version, PWA-/Service-Worker-Status, Cache, Speicher, Netzwerkverbindung, Laufzeitfehler und TURN/WebRTC-Status an und exportiert sie als 'Partygames-App-Diagnose-<Version>-<Zeitstempel>.txt'.",
+        "Backgammon-Diagnose exportiert jetzt ebenfalls als Datei mit Version und Zeitstempel ('Backgammon-Diagnose-<Version>-<Zeitstempel>.txt')."
+      ],
+      "en": [
+        "App Diagnostics accessible directly via the TURN status badge: shows app version, PWA/Service Worker status, caches, storage, network info, runtime errors, and TURN/WebRTC status, exporting as 'Partygames-App-Diagnose-<version>-<timestamp>.txt'.",
+        "Backgammon Diagnostics now also exports as a file with version and timestamp ('Backgammon-Diagnose-<version>-<timestamp>.txt')."
+      ],
+      "pd": [
+        "App-Diagnose direktemang över dat TURN-Status-Badge: Wiest App-Version, PWA-/Service-Worker-Status, Cache, Spieker, Nettwark, Fehler un TURN/WebRTC-Status un spiekert as 'Partygames-App-Diagnose-<Version>-<Tiedstempel>.txt'.",
+        "Backgammon-Diagnose spiekert nu ok as Datei mit Version un Tiedstempel ('Backgammon-Diagnose-<Version>-<Tiedstempel>.txt')."
+      ]
+    }
+  },
+  {
+    "version": "8.6.2",
+    "changes": {
+      "de": [
+        "Backgammon Zug-Übersicht & Brett-Markierung: Zeigt auch online die einzelnen Teilschritte des letzten Zugs (z. B. 8→4, 4→2 inkl. Schlag/Rauswürfeln) und hebt Start- und Zielfelder auf dem Brett hervor.",
+        "TURN-Statusanzeige reagiert jetzt sofort auf Sprachwechsel (DE/EN/PD)."
+      ],
+      "en": [
+        "Backgammon move breakdown & board highlights: shows individual sub-steps of the latest turn online (e.g. 8→4, 4→2 including hits/bear-offs) and highlights start/target points on the board.",
+        "TURN status badge now updates immediately when switching languages (DE/EN/PD)."
+      ],
+      "pd": [
+        "Backgammon Toog-Översicht & Brett-Markeren: Wiest ok online de enkelten Schreed vun’n lesten Toog (t. B. 8→4, 4→2 mit Slag/Ruutwörpeln) un markeert Start- un Teelfeller op’t Brett.",
+        "TURN-Statuswieser reageert nu glieks op Spraakwessel (DE/EN/PD)."
+      ]
+    }
+  },
+  {
     "version": "8.6.1",
     "changes": {
       "de": [

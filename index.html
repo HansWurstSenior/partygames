@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.6.1" name="application-version"/>
-<meta name="application-build" content="8.6.1-turn-status-indicator"/>
+<meta content="8.6.3" name="application-version"/>
+<meta name="application-build" content="8.6.3-app-diagnostics-and-timestamps"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.6.1 · Zehn Partyspiele</title>
+<title>Partygames 8.6.3 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2073,6 +2073,25 @@ html[data-theme="dark"] .pg-turn-badge{background:#222 !important;color:#e5e7eb 
 html[data-theme="dark"] .pg-turn-badge[data-tone="stun"]{border-color:#a16207 !important;color:#fde68a !important}
 html[data-theme="dark"] .pg-turn-badge[data-tone="warn"]{border-color:#b91c1c !important;color:#fecaca !important}
 html[data-theme="dark"] .pg-turn-badge[data-tone="relay"]{border-color:#059669 !important;color:#a7f3d0 !important}
+
+#bg-app .bg-pt.last-from{box-shadow:inset 0 0 0 2px rgba(244,114,182,.75);background:rgba(244,114,182,.14) !important}
+#bg-app .bg-pt.last-to{box-shadow:inset 0 0 0 2px rgba(56,189,248,.85);background:rgba(56,189,248,.18) !important}
+#bg-app .bg-pt.last-from.last-to{box-shadow:inset 0 0 0 2px rgba(192,132,252,.85);background:rgba(192,132,252,.18) !important}
+#bg-app .bg-bar-slot.last-from{box-shadow:inset 0 0 0 2px rgba(244,114,182,.75);background:rgba(244,114,182,.16) !important}
+#bg-app .bg-move-log{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(167,243,208,.22);background:rgba(6,44,28,.55);font:12px/1.35 system-ui;color:#d1fae5}
+#bg-app .bg-move-log-item{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#bg-app .bg-move-log-item.latest{font-weight:700;color:#fef3c7}
+#bg-app .bg-move-log-dice{font-size:11px;opacity:.85;white-space:nowrap}
+html[data-theme="dark"] #bg-app .bg-move-log{background:#1f1f1f !important;border-color:#444 !important;color:#e5e7eb !important}
+html[data-theme="dark"] #bg-app .bg-move-log-item.latest{color:#fde68a !important}
+
+button.pg-turn-badge{cursor:pointer;appearance:none;-webkit-appearance:none;transition:transform .12s ease,filter .15s ease}
+button.pg-turn-badge:hover{filter:brightness(1.08)}
+button.pg-turn-badge:active{transform:scale(.98)}
+button.pg-turn-badge:focus-visible{outline:2.5px solid #fde68a;outline-offset:2px}
+#app-diagnostic-text{width:100%;min-height:220px;box-sizing:border-box;border-radius:11px;border:1px solid #438261;background:#052416;color:#ecfdf5;padding:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+#app-diag-feedback{font:700 12px/1.4 system-ui;color:#fde68a;min-height:18px;margin:8px 0 0}
+html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color:#f3f4f6 !important;border-color:#555 !important}
 </style>
 <script id="partygames-health">
 (()=>{
@@ -2202,7 +2221,7 @@ html[data-theme="dark"] .pg-turn-badge[data-tone="relay"]{border-color:#059669 !
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.6.1 · Zehn Partyspiele</p><p id="home-turn-status" class="pg-turn-badge" data-tone="stun">TURN: wird geprüft…</p> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.6.3 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3764,10 +3783,13 @@ html[data-theme="dark"] .pg-turn-badge[data-tone="relay"]{border-color:#059669 !
             if (!(host instanceof Element) || !host.parentElement) return;
             const next = host.nextElementSibling;
             if (next && next.hasAttribute('data-pg-turn-status')) return;
-            const p = document.createElement('p');
+            const p = document.createElement('button');
+            p.type = 'button';
             p.className = 'pg-turn-badge pg-turn-badge-inline';
             p.setAttribute('data-pg-turn-status', '1');
             p.setAttribute('data-no-translate', '');
+            p.title = 'App-Diagnose öffnen';
+            p.addEventListener('click', () => window.openAppDiagnostics?.());
             host.insertAdjacentElement('afterend', p);
         });
         renderTurnBadges();
@@ -3787,6 +3809,9 @@ html[data-theme="dark"] .pg-turn-badge[data-tone="relay"]{border-color:#059669 !
             mountLobbyBadges();
         }
         setInterval(renderTurnBadges, 30000);
+        if (typeof MutationObserver === 'function' && document.documentElement) {
+            new MutationObserver(renderTurnBadges).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
     }
 
     const APP_URL = 'https://t1p.de/partygames';
@@ -3819,7 +3844,267 @@ html[data-theme="dark"] .pg-turn-badge[data-tone="relay"]{border-color:#059669 !
         clearDiagnostics: clearNetDiagnostics
     });
 
+
+    const appRuntimeErrors = [];
+    if (typeof window !== 'undefined') {
+        window.addEventListener('error', ev => {
+            appRuntimeErrors.push({
+                ts: new Date().toISOString(),
+                kind: 'error',
+                msg: String(ev?.message || 'Error').slice(0, 180),
+                line: Number(ev?.lineno) || 0
+            });
+            if (appRuntimeErrors.length > 25) appRuntimeErrors.splice(0, appRuntimeErrors.length - 25);
+        });
+        window.addEventListener('unhandledrejection', ev => {
+            appRuntimeErrors.push({
+                ts: new Date().toISOString(),
+                kind: 'rejection',
+                msg: String(ev?.reason?.message || ev?.reason || 'Rejection').slice(0, 180)
+            });
+            if (appRuntimeErrors.length > 25) appRuntimeErrors.splice(0, appRuntimeErrors.length - 25);
+        });
+    }
+
+    function detectActiveGameLabel() {
+        const map = [
+            ['bg-app', 'Backgammon'],
+            ['ch-app', 'Schach'],
+            ['pk-app', 'Pokern'],
+            ['kn-app', 'Kniffeln'],
+            ['swim-app', 'Schwimmen'],
+            ['mw-app', 'Meiern'],
+            ['pd-app', 'Perudo'],
+            ['ww-app', 'Werwolf'],
+            ['sh-app', 'Secret Hitler'],
+            ['hs-app', 'Hochstapler']
+        ];
+        for (const [id, label] of map) {
+            const el = document.getElementById(id);
+            if (el && !el.hidden) return label;
+        }
+        return 'Startseite';
+    }
+
+    async function buildAppDiagnosticsText() {
+        const version = document.querySelector('meta[name="application-version"]')?.content || '';
+        const build = document.querySelector('meta[name="application-build"]')?.content || '';
+        const lang = document.documentElement.lang || window.gameLanguage || 'de';
+        const theme = document.documentElement.getAttribute('data-theme') || 'default';
+        const standalone = !!(window.matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone);
+        let swInfo = { supported: 'serviceWorker' in navigator, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller), state: 'none', cacheNames: [] };
+        try {
+            if (navigator.serviceWorker?.getRegistration) {
+                const reg = await navigator.serviceWorker.getRegistration();
+                if (reg) {
+                    const worker = reg.active || reg.waiting || reg.installing;
+                    swInfo.state = worker ? worker.state : 'registered-no-worker';
+                    swInfo.scope = reg.scope ? new URL(reg.scope).pathname : '';
+                }
+            }
+            if (typeof caches !== 'undefined' && caches.keys) {
+                swInfo.cacheNames = await caches.keys();
+            }
+        } catch (_) {}
+
+        let storageInfo = { localStorageKeys: 0, pgKeys: [], quotaMB: null, usageMB: null };
+        try {
+            storageInfo.localStorageKeys = localStorage.length;
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && /^(partygames|pg_|bg_|ch_|pk_|kn_|swim_|mw_|pd_|ww_|sh_|hs_)/i.test(k)) {
+                    storageInfo.pgKeys.push(k);
+                }
+            }
+            storageInfo.pgKeys.sort();
+            if (navigator.storage?.estimate) {
+                const est = await navigator.storage.estimate();
+                if (Number.isFinite(est?.quota)) storageInfo.quotaMB = Math.round(est.quota / 1048576);
+                if (Number.isFinite(est?.usage)) storageInfo.usageMB = +(est.usage / 1048576).toFixed(2);
+            }
+        } catch (_) {}
+
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+        const navEntry = performance.getEntriesByType?.('navigation')?.[0] || null;
+        const browser = /Firefox\//.test(navigator.userAgent) ? 'Firefox' : /Edg\//.test(navigator.userAgent) ? 'Edge' : /Chrome\//.test(navigator.userAgent) ? 'Chrome' : /Safari\//.test(navigator.userAgent) ? 'Safari-family' : 'other';
+
+        const report = {
+            app: 'Partygames',
+            kind: 'app-diagnostics',
+            timestamp: new Date().toISOString(),
+            version,
+            build,
+            activeView: detectActiveGameLabel(),
+            language: lang,
+            theme,
+            pwaStandalone: standalone,
+            online: navigator.onLine !== false,
+            connection: conn ? {
+                effectiveType: conn.effectiveType || '',
+                downlinkMbps: Number.isFinite(conn.downlink) ? conn.downlink : null,
+                rttMs: Number.isFinite(conn.rtt) ? conn.rtt : null,
+                saveData: !!conn.saveData
+            } : null,
+            device: {
+                browser,
+                platform: navigator.platform || '',
+                viewport: `${window.innerWidth}x${window.innerHeight}`,
+                dpr: window.devicePixelRatio || 1,
+                touchPoints: navigator.maxTouchPoints || 0,
+                hidden: !!document.hidden
+            },
+            serviceWorker: swInfo,
+            storage: storageInfo,
+            turnAndWebRTC: getConnectionStatus(),
+            networkSummary: {
+                loggedEvents: netDiagnosticLog.length,
+                peerLibLoaded: typeof window.Peer === 'function'
+            },
+            performance: navEntry ? {
+                domContentLoadedMs: Math.round(navEntry.domContentLoadedEventEnd || 0),
+                loadEventMs: Math.round(navEntry.loadEventEnd || 0)
+            } : null,
+            runtimeErrors: appRuntimeErrors
+        };
+        return JSON.stringify(report, null, 2);
+    }
+
+    let appDiagReturn = null, appDiagOverflow = '';
+
+    async function renderAppDiagnostics() {
+        const field = document.getElementById('app-diagnostic-text');
+        const titleEl = document.getElementById('app-diag-title');
+        const closeBtn = document.getElementById('btn-app-diag-close');
+        const noteEl = document.getElementById('app-diag-note');
+        const copyBtn = document.getElementById('btn-app-diag-copy');
+        const saveBtn = document.getElementById('btn-app-diag-save');
+        const refBtn = document.getElementById('btn-app-diag-refresh');
+        const lang = (document.documentElement.lang || '').toLowerCase();
+        const tr = (de, en, pd) => lang.startsWith('pd') ? pd : (lang.startsWith('en') ? en : de);
+        if (titleEl) titleEl.textContent = tr('App-Diagnose', 'App Diagnostics', 'App-Diagnose');
+        if (closeBtn) closeBtn.textContent = tr('Schließen', 'Close', 'Tomaken');
+        if (noteEl) noteEl.textContent = tr(
+            'System-, PWA-, Service-Worker-, Speicher- und TURN/WebRTC-Status auf einen Blick. Enthält keine Passwörter, Tokens, Zugangscodes oder Spielernamen.',
+            'System, PWA, Service Worker, storage, and TURN/WebRTC status at a glance. Contains no passwords, tokens, access codes, or player names.',
+            'System-, PWA-, Service-Worker-, Spieker- un TURN/WebRTC-Status op een Blick. Bargt keen Passwöör, Tokens, Togangscodes oder Spelernaams.'
+        );
+        if (copyBtn) copyBtn.textContent = tr('Kopieren', 'Copy', 'Koperen');
+        if (saveBtn) saveBtn.textContent = tr('Speichern / Datei teilen', 'Save / Share file', 'Spiekern / Datei delen');
+        if (refBtn) refBtn.textContent = tr('Aktualisieren', 'Refresh', 'Opfrischen');
+        if (field) {
+            field.value = tr('Erstelle App-Diagnose …', 'Building app diagnostics …', 'Maak App-Diagnose …');
+            field.value = await buildAppDiagnosticsText();
+        }
+    }
+
+    async function openAppDiagnostics() {
+        const modal = document.getElementById('modal-app-diagnostics');
+        if (!modal || !modal.classList.contains('hidden')) return;
+        appDiagReturn = document.activeElement;
+        appDiagOverflow = document.body.style.overflow;
+        const app = document.getElementById('app');
+        if (app) app.inert = true;
+        document.body.style.overflow = 'hidden';
+        const fb = document.getElementById('app-diag-feedback');
+        if (fb) fb.textContent = '';
+        modal.classList.remove('hidden');
+        await renderAppDiagnostics();
+        document.getElementById('btn-app-diag-close')?.focus();
+    }
+
+    function closeAppDiagnostics() {
+        const modal = document.getElementById('modal-app-diagnostics');
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        const app = document.getElementById('app');
+        if (app) app.inert = false;
+        document.body.style.overflow = appDiagOverflow;
+        if (appDiagReturn && typeof appDiagReturn.focus === 'function') appDiagReturn.focus();
+    }
+
+    function handleAppDiagnosticKeys(event) {
+        if (event.key === 'Escape') { event.preventDefault(); closeAppDiagnostics(); return; }
+        if (event.key !== 'Tab') return;
+        const modal = document.getElementById('modal-app-diagnostics');
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), textarea:not([disabled])'));
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+
+    async function copyAppDiagnostics() {
+        const field = document.getElementById('app-diagnostic-text');
+        const text = field?.value || await buildAppDiagnosticsText();
+        const fb = document.getElementById('app-diag-feedback');
+        try {
+            await navigator.clipboard.writeText(text);
+            if (fb) fb.textContent = 'App-Diagnose kopiert.';
+        } catch (_) {
+            if (field) {
+                field.value = text;
+                field.focus();
+                field.select();
+                field.setSelectionRange(0, field.value.length);
+            }
+            if (fb) fb.textContent = 'Text markiert – über das Auswahlmenü kopieren.';
+        }
+    }
+
+    async function downloadAppDiagnostics() {
+        const fb = document.getElementById('app-diag-feedback');
+        const field = document.getElementById('app-diagnostic-text');
+        const text = field?.value || await buildAppDiagnosticsText();
+        const ver = document.querySelector('meta[name="application-version"]')?.content || '';
+        const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+        const name = 'Partygames-App-Diagnose-' + ver + '-' + stamp + '.txt';
+        const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let file = null, shareable = false;
+        try { file = new File([text], name, { type: 'text/plain' }); shareable = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+        if (shareable) {
+            try {
+                await navigator.share({ files: [file] });
+                if (fb) fb.textContent = 'Datei an das Teilen-Menü übergeben. Zum Speichern „In Dateien sichern“ wählen; nicht die Webseiten-URL teilen.';
+                return;
+            } catch (error) {
+                if (error && error.name === 'AbortError') { if (fb) fb.textContent = 'Teilen abgebrochen. Das Protokoll bleibt hier verfügbar.'; return; }
+                if (ios) {
+                    if (field) { field.focus(); field.select(); field.setSelectionRange(0, field.value.length); }
+                    if (fb) fb.textContent = 'Datei-Teilen nicht verfügbar. Bitte „Kopieren“ verwenden.';
+                    return;
+                }
+            }
+        }
+        if (ios) {
+            if (field) { field.focus(); field.select(); field.setSelectionRange(0, field.value.length); }
+            if (fb) fb.textContent = 'Dieser Browser unterstützt hier kein Datei-Teilen. Bitte „Kopieren“ verwenden.';
+            return;
+        }
+        let url = null, a = null;
+        try {
+            url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+            a = document.createElement('a');
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            if (fb) fb.textContent = 'Download angefordert (' + name + '). Falls keine Datei erscheint: „Kopieren“ verwenden.';
+        } catch (_) {
+            if (field) { field.focus(); field.select(); field.setSelectionRange(0, field.value.length); }
+            if (fb) fb.textContent = 'Download nicht möglich. Bitte „Kopieren“ verwenden.';
+        } finally {
+            if (a) a.remove();
+            if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+    }
+
     Object.assign(window, {
+        openAppDiagnostics,
+        closeAppDiagnostics,
+        handleAppDiagnosticKeys,
+        copyAppDiagnostics,
+        downloadAppDiagnostics,
+        renderAppDiagnostics,
         openNetDiagnostics,
         closeNetDiagnostics,
         handleNetDiagnosticKeys,
@@ -6758,6 +7043,11 @@ function saveManualName(input){
 <div class="changelog-footer"><button class="rules-close" id="btn-changelog-back" onclick="closeChangelog()" type="button">Zurück zum Hauptmenü</button></div>
 </div>
 </div>
+<div aria-labelledby="app-diag-title" aria-modal="true" class="rules-overlay hidden" id="modal-app-diagnostics" onkeydown="handleAppDiagnosticKeys(event)" role="dialog">
+<div class="rules-panel"><div class="rules-header"><h2 id="app-diag-title">App-Diagnose</h2><button class="rules-close" id="btn-app-diag-close" onclick="closeAppDiagnostics()" type="button">Schließen</button></div>
+<div class="rules-scroll"><p class="rules-note" id="app-diag-note">System-, PWA-, Service-Worker-, Speicher- und TURN/WebRTC-Status auf einen Blick. Enthält keine Passwörter, Tokens, Zugangscodes oder Spielernamen.</p>
+<textarea aria-label="App-Diagnoseprotokoll" id="app-diagnostic-text" readonly="" spellcheck="false"></textarea><p id="app-diag-feedback" role="status"></p></div>
+<div class="net-diag-actions"><button class="rules-close" id="btn-app-diag-copy" onclick="copyAppDiagnostics()" type="button">Kopieren</button><button class="rules-close" id="btn-app-diag-save" onclick="downloadAppDiagnostics()" type="button">Speichern / Datei teilen</button><button class="rules-close" id="btn-app-diag-refresh" onclick="renderAppDiagnostics()" type="button">Aktualisieren</button></div></div></div>
 <div aria-labelledby="net-diag-title" aria-modal="true" class="rules-overlay hidden" id="modal-net-diagnostics" onkeydown="handleNetDiagnosticKeys(event)" role="dialog">
 <div class="rules-panel"><div class="rules-header"><h2 id="net-diag-title">Netzwerkdiagnose</h2><button class="rules-close" id="btn-net-diag-close" onclick="closeNetDiagnostics()" type="button">Schließen</button></div>
 <div class="rules-scroll"><p class="rules-note">Automatisches Protokoll nur im Arbeitsspeicher. Keine Zugangscodes, Namen, Sitzungstokens, Karten oder IP-Adressen. Enthält Browserfamilie und Zeitstempel. Vor dem Teilen ansehen. Nach Schließen/Neuladen der Datei ist es weg.</p>
@@ -15533,7 +15823,7 @@ function bgRenderDiagnosticsModal() {
   + `<textarea id="bg-diag-textarea" readonly spellcheck="false" style="width:100%;min-height:220px;box-sizing:border-box;border-radius:11px;border:1px solid #438261;background:#052416;color:#ecfdf5;padding:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace">${esc(reportText)}</textarea>`
   + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">`
   + `<button type="button" id="bg-diag-copy-btn">📋 ${esc(L('Bericht kopieren', 'Copy report', 'Bericht koperen'))}</button>`
-  + `<button type="button" id="bg-diag-share-btn">📤 ${esc(L('Teilen / Senden', 'Share / Send', 'Delen / Schicken'))}</button>`
+  + `<button type="button" id="bg-diag-share-btn">💾 ${esc(L('Speichern / Datei teilen', 'Save / Share file', 'Spiekern / Datei delen'))}</button>`
   + `</div>`;
 }
 
@@ -15567,16 +15857,51 @@ document.getElementById('bg-diag-modal')?.addEventListener('click', async e => {
   }
   bgRenderDiagnosticsModal();
  } else if (btn.id === 'bg-diag-share-btn') {
-  if (navigator.share) {
+  const ver = document.querySelector('meta[name="application-version"]')?.content || '';
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const fileName = 'Backgammon-Diagnose-' + ver + '-' + stamp + '.txt';
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let file = null, shareable = false;
+  try { file = new File([txt], fileName, { type: 'text/plain' }); shareable = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+  if (shareable) {
    try {
-    await navigator.share({ title: 'Partygames Backgammon Diagnose', text: txt });
-    bgDiagFeedback = L('Diagnosebericht geteilt.', 'Diagnostics report shared.', 'Diagnosebericht deelt.');
-   } catch (_) {}
-  } else {
+    await navigator.share({ files: [file] });
+    bgDiagFeedback = L('Datei geteilt: ', 'File shared: ', 'Datei deelt: ') + fileName;
+    bgRenderDiagnosticsModal();
+    return;
+   } catch (error) {
+    if (error && error.name === 'AbortError') {
+     bgDiagFeedback = L('Teilen abgebrochen.', 'Sharing cancelled.', 'Delen afbraken.');
+     bgRenderDiagnosticsModal();
+     return;
+    }
+   }
+  }
+  if (!ios) {
+   let url = null, a = null;
    try {
-    await navigator.clipboard.writeText(txt);
-    bgDiagFeedback = L('In Zwischenablage kopiert (Teilen wird vom Browser nicht unterstützt).', 'Copied to clipboard.', 'In Twüschenaflaag kopeert.');
-   } catch (_) {}
+    url = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+    a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    bgDiagFeedback = L('Datei gespeichert: ', 'File saved: ', 'Datei spiekert: ') + fileName;
+    bgRenderDiagnosticsModal();
+    return;
+   } catch (_) {
+   } finally {
+    if (a) a.remove();
+    if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+   }
+  }
+  try {
+   await navigator.clipboard.writeText(txt);
+   bgDiagFeedback = L('In Zwischenablage kopiert: ', 'Copied to clipboard: ', 'In Twüschenaflaag kopeert: ') + fileName;
+  } catch (_) {
+   const ta = document.getElementById('bg-diag-textarea');
+   if (ta) { ta.focus(); ta.select(); }
+   bgDiagFeedback = L('Bitte Text markieren und kopieren.', 'Please select and copy the text.', 'Bitte Text markeren un koperen.');
   }
   bgRenderDiagnosticsModal();
  }
@@ -16224,6 +16549,8 @@ function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget =
   cubeOwner: null,
   doubleOfferBy: null,
   lastNotice: '',
+  lastMoveSummary: null,
+  moveHistory: [],
   winner: null,
   winType: 1,
   diagLog: [],
@@ -16297,6 +16624,7 @@ function bgDoRoll(skipBroadcast = false) {
  if (g.diagLog.length > 260) g.diagLog.splice(0, g.diagLog.length - 260);
  if (!turns.length) {
   const who = g.turn === 'w' ? g.names.w : g.names.b;
+  bgRecordTurnSteps(g.turn, [d1, d2], []);
   g.lastNotice = who + L(' würfelt ', ' rolls ', ' wörpelt ') + d1 + '–' + d2 + L(' – kein Zug möglich, Zug wechselt.', ' — no legal move, turn passes.', ' – keen Toog mööglich, Toog wesselt.');
   g.turn = bgOppCol(g.turn);
   g.phase = 'roll';
@@ -16342,7 +16670,46 @@ function bgFinishGame(winnerCol, mult, reasonNotice = '') {
 function bgFormatMoveSeq(moves) {
  if (!Array.isArray(moves) || !moves.length) return '';
  const lbl = p => p === 'bar' ? 'Bar' : (p === 'off' ? 'Off' : String(p + 1));
- return moves.map(m => `${lbl(m.from)}→${lbl(m.to)}`).join(', ');
+ return moves.map(m => `${lbl(m.from)}→${lbl(m.to)}${m.hit ? '*' : ''}`).join(', ');
+}
+
+function bgSanitizeStepList(steps) {
+ if (!Array.isArray(steps)) return [];
+ return steps.slice(0, 4).map(s => ({
+  from: s.from === 'bar' ? 'bar' : Number(s.from),
+  to: s.to === 'off' ? 'off' : Number(s.to),
+  die: Number(s.die) || 0,
+  hit: !!s.hit
+ }));
+}
+
+function bgRecordTurnSteps(col, diceArr, steps) {
+ if (!g) return;
+ const cleanSteps = bgSanitizeStepList(steps);
+ const who = col === 'w' ? g.names.w : g.names.b;
+ const diceText = Array.isArray(diceArr) && diceArr.length ? diceArr.slice(0, 2).join('–') : '';
+ const seqText = cleanSteps.length ? bgFormatMoveSeq(cleanSteps) : L('kein Zug', 'no move', 'keen Toog');
+ const hitCount = cleanSteps.filter(s => s.hit).length;
+ const offCount = cleanSteps.filter(s => s.to === 'off').length;
+ const extras = [];
+ if (hitCount > 0) extras.push(hitCount > 1 ? `${hitCount}× ${L('Schlag', 'hit', 'Slag')}` : L('Schlag', 'hit', 'Slag'));
+ if (offCount > 0) extras.push(offCount > 1 ? `${offCount}× ${L('raus', 'off', 'ruut')}` : L('raus', 'off', 'ruut'));
+ const suffix = extras.length ? ` (${extras.join(', ')})` : '';
+ const entry = {
+  turnId: g.turnId || 1,
+  col,
+  who,
+  dice: diceText,
+  steps: cleanSteps,
+  text: `${who}${diceText ? ' (' + diceText + ')' : ''}: ${seqText}${suffix}`
+ };
+ g.lastMoveSummary = entry;
+ if (!Array.isArray(g.moveHistory)) g.moveHistory = [];
+ g.moveHistory.push(entry);
+ if (g.moveHistory.length > 4) g.moveHistory.splice(0, g.moveHistory.length - 4);
+ if (cleanSteps.length) {
+  g.lastNotice = entry.text;
+ }
 }
 function bgEvaluatePracticeTurn(beforeSt, afterSt, col, diceRolled, precomputed = null) {
  if (!window.PartygamesBackgammonAI?.evaluateTurn || !beforeSt || !diceRolled?.length) return;
@@ -16414,6 +16781,9 @@ function bgCommitTurn(skipBroadcast = false) {
   if (g.mode === 'practice' && g.turn !== g.aiColor) {
    bgEvaluatePracticeTurn(turnBackup, bgCloneBoardState(g), g.turn, g.dice, tracked);
   }
+ }
+ if (pendingSteps.length) {
+  bgRecordTurnSteps(g.turn, g.dice, pendingSteps);
  }
  coachHintStep = null;
  if (g.off.w >= 15) { bgFinishGame('w', bgWinMultiplier(g, 'w')); }
@@ -16905,7 +17275,7 @@ function bgBroadcastState() {
   scores: g.scores, matchTarget: g.matchTarget, useCube: g.useCube, timeLimitSec: g.timeLimitSec || 0, clocks: g.clocks || { w: 0, b: 0 },
   openingPending: g.openingPending, crawfordGame: g.crawfordGame,
   cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, doubleOfferBy: g.doubleOfferBy,
-  lastNotice: g.lastNotice, winner: g.winner, winType: g.winType, turnId: g.turnId
+  lastNotice: g.lastNotice, lastMoveSummary: g.lastMoveSummary || null, moveHistory: Array.isArray(g.moveHistory) ? g.moveHistory.slice(-4) : [], winner: g.winner, winType: g.winType, turnId: g.turnId
  };
  bgOnline.conns.forEach((c, i) => {
   if (c && c.open && bgOnline.players[i + 1]) {
@@ -16948,6 +17318,8 @@ function bgApplyStateFromHost(state, myColor) {
   cubeOwner: state.cubeOwner || null,
   doubleOfferBy: state.doubleOfferBy || null,
   lastNotice: state.lastNotice || '',
+  lastMoveSummary: state.lastMoveSummary && typeof state.lastMoveSummary === 'object' ? state.lastMoveSummary : null,
+  moveHistory: Array.isArray(state.moveHistory) ? state.moveHistory.slice(-4) : [],
   winner: state.winner || null,
   winType: state.winType || 1,
   aiColor: null,
@@ -16984,6 +17356,7 @@ function bgApplyRemoteAction(msg, guestCol) {
   const legalTurns = bgComputeLegalTurns(g, guestCol, g.remDice);
   let cur = bgCloneBoardState(g);
   const rem = g.remDice.slice();
+  const appliedSteps = [];
   let ok = true;
   for (const s of msg.steps) {
    const idx = rem.indexOf(s.die);
@@ -16992,12 +17365,14 @@ function bgApplyRemoteAction(msg, guestCol) {
    if (!valid) { ok = false; break; }
    rem.splice(idx, 1);
    cur = bgApplyStep(cur, guestCol, valid);
+   appliedSteps.push(valid);
   }
   const targetSig = bgStateSig(cur);
   if (ok && legalTurns.some(t => bgStateSig(t.endState) === targetSig)) {
    g.points = cur.points; g.bar = cur.bar; g.off = cur.off;
-   g.usedDice = msg.steps.map(s => s.die);
+   g.usedDice = appliedSteps.map(s => s.die);
    g.remDice = [];
+   pendingSteps = appliedSteps;
    bgCommitTurn();
   } else {
    bgBroadcastState();
@@ -17601,6 +17976,9 @@ function bgRenderBoardMarkup(flipForBlack, hintFrom = null, hintTo = null) {
    ? allowed.filter(s => s.from === 'bar').map(s => s.to)
    : (effectiveFrom !== null ? allowed.filter(s => s.from === effectiveFrom).map(s => s.to) : [])
  );
+ const lastSteps = (!pendingSteps.length && Array.isArray(g.lastMoveSummary?.steps)) ? g.lastMoveSummary.steps : [];
+ const lastFromSet = new Set(lastSteps.map(s => s.from));
+ const lastToSet = new Set(lastSteps.map(s => s.to));
 
  const renderPt = (idx, isTop, colPos) => {
   const v = g.points[idx];
@@ -17618,6 +17996,8 @@ function bgRenderBoardMarkup(flipForBlack, hintFrom = null, hintTo = null) {
   if (legalTargets.has(idx)) cls.push('tgt');
   if (hintFrom === idx) cls.push('hint-from');
   if (hintTo === idx) cls.push('hint-to');
+  if (lastFromSet.has(idx)) cls.push('last-from');
+  if (lastToSet.has(idx)) cls.push('last-to');
   const gridCol = colPos < 6 ? (colPos + 1) : (colPos + 2);
   const gridRow = isTop ? 1 : 2;
   const ptLabel = idx + 1;
@@ -17646,6 +18026,7 @@ function bgRenderBoardMarkup(flipForBlack, hintFrom = null, hintTo = null) {
   if (isTurnBar) cls.push('tgt');
   if (selectedFrom === 'bar' && g.turn === col) cls.push('sel');
   if (hintFrom === 'bar' && (g.mode === 'tutorial' ? col === 'w' : g.turn === col)) cls.push('hint-from');
+  if (lastFromSet.has('bar') && g.lastMoveSummary?.col === col) cls.push('last-from');
   const chkHtml = cnt > 0 ? `<span class="bg-chk ${col}" style="width:min(92%,21px);font-size:10px">${cnt > 1 ? cnt : ''}</span>` : '';
   return `<button type="button" class="${cls.join(' ')}" data-bg="bar" data-col="${col}"${isTurnBar ? '' : ' disabled'} aria-label="Bar ${col}">${chkHtml}</button>`;
  };
@@ -17926,6 +18307,14 @@ function renderGameView() {
      : '')
   + `</div>`
   + renderBar(botCol)
+  + (g.mode !== 'tutorial' && Array.isArray(g.moveHistory) && g.moveHistory.length
+     ? `<div class="bg-move-log" aria-label="${esc(L('Letzte Züge', 'Recent moves', 'Leste Töög'))}">`
+       + g.moveHistory.slice(-3).reverse().map((m, idx) => {
+          const dot = `<span class="bg-dot ${m.col === 'b' ? 'b' : 'w'}" style="width:10px;height:10px;display:inline-block;margin-right:5px;vertical-align:middle"></span>`;
+          return `<div class="bg-move-log-item${idx === 0 ? ' latest' : ''}"><span>${dot}${esc(m.text)}</span></div>`;
+         }).join('')
+       + `</div>`
+     : '')
   + `</div>`
   + `<div class="bg-side-col">`
   + `<div class="bg-side-bars">${renderBar(topCol)}${renderBar(botCol)}</div>`
