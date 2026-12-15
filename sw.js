@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.6.1",
+    "changes": {
+      "de": [
+        "TURN-Statusanzeige & Route-Erkennung: Auf der Startseite und in Online-Lobbys wird jetzt angezeigt, ob TURN-Relay bereit/aktiv ist oder Direktverbindung (STUN) bzw. Fallback-STUN genutzt wird."
+      ],
+      "en": [
+        "TURN status indicator & route readout: shows on the home screen and online lobbies whether TURN relay is ready/active or direct (STUN) / fallback STUN is used."
+      ],
+      "pd": [
+        "TURN-Statuswieser & Route: Op de Startsteed un in Online-Lobbies is nu to sehn, of TURN-Relay aktiv is oder Direkt (STUN) / Fallback STUN bruukt warrt."
+      ]
+    }
+  },
+  {
     "version": "8.6.0",
     "changes": {
       "de": [

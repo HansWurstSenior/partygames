@@ -22,6 +22,6 @@
  * The built-in STUN servers stay active. Keep credentials in mind: this file is public on GitHub Pages, so use a plan
  * with usage limits or short-lived credentials via Option A.
  */
-window.PARTYGAMES_TURN_ENDPOINT = '';
+window.PARTYGAMES_TURN_ENDPOINT = 'https://throbbing-flower-05c9.klaus-plenz.workers.dev';
 window.PARTYGAMES_TURN_TTL = 3600;
 window.PARTYGAMES_ICE_SERVERS = [];
