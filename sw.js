@@ -1,6 +1,90 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.6.11",
+    "changes": {
+      "de": [
+        "Meiern & Perudo: Würfel nutzen beim Würfeln jetzt die dynamische Backgammon-Würfelanimation (bg-die-shake) mit leichtem Versatz; Kniffeln behält seine gewohnte Wackel-Animation."
+      ],
+      "en": [
+        "Mia & Perudo: Dice now use the dynamic Backgammon roll shake animation (bg-die-shake) with a subtle stagger; Yahtzee keeps its familiar wobble animation."
+      ],
+      "pd": [
+        "Meiern & Perudo: Wörpels bruukt bi’t Wörpeln nu de dynamische Backgammon-Wörpelanimatschoon (bg-die-shake) mit lüttjen Versatz; Kniffeln behöllt siene Wackel-Animatschoon."
+      ]
+    }
+  },
+  {
+    "version": "8.6.10",
+    "changes": {
+      "de": [
+        "Meiern: Würfel wackeln beim Würfeln jetzt exakt mit derselben Wackel-Animation (kn-wobble) wie bei Kniffeln."
+      ],
+      "en": [
+        "Mia: Dice now wobble while rolling using the exact same wobble animation (kn-wobble) as Yahtzee."
+      ],
+      "pd": [
+        "Meiern: Wörpels wackelt bi’t Wörpeln nu akraat mit desülvige Wackel-Animatschoon (kn-wobble) as bi Kniffeln."
+      ]
+    }
+  },
+  {
+    "version": "8.6.9",
+    "changes": {
+      "de": [
+        "Meiern: Nach „Glauben & neu würfeln“ werden die eigenen Würfel und der Wurf direkt aufgedeckt (bei Blind-Ansage bleibt der Wurf verdeckt und gibt nur „hat höher angesagt“ weiter)."
+      ],
+      "en": [
+        "Mia: After “Believe & reroll”, your dice and roll value are revealed immediately (blind bids keep the roll hidden and pass on only that a higher bid was announced)."
+      ],
+      "pd": [
+        "Meiern: Na „Gloven & nee wörpeln“ warrt de egen Wörpel un de Worp direktemang updeckt (bi’t Blind-Ansagen blifft de Worp verdeckt)."
+      ]
+    }
+  },
+  {
+    "version": "8.6.8",
+    "changes": {
+      "de": [
+        "Statistik-Tabelle kompakter auf schmalen Displays: Spielernamen werden bei Bedarf mit „…“ gekürzt, damit alle Spalten (inkl. Highscore & Ø Pkt.) sichtbar bleiben, und lassen sich per Tipp vollständig einblenden."
+      ],
+      "en": [
+        "More compact statistics table on narrow screens: long player names truncate with an ellipsis so all columns (including high score & average) remain visible, and expand on tap."
+      ],
+      "pd": [
+        "Statistik-Tabell kompakter op smale Schirmen: Lange Spelernaams warrt bi Bedarf mit „…“ körter wiest, dormit all Spalten (inkl. Highscore & Ø Pkt.) to sehn blievt, un gaht bi’n Tippen heel op."
+      ]
+    }
+  },
+  {
+    "version": "8.6.7",
+    "changes": {
+      "de": [
+        "Backgammon- & Schach-Tutorials: Nach der letzten Fortgeschrittenen-Lektion führt der Button „Weiter zum Match Coach ▶“ direkt zur Übungspartie mit Coach."
+      ],
+      "en": [
+        "Backgammon & Chess tutorials: after completing the final advanced lesson, the “Continue to Match Coach ▶” button leads directly to the coached practice match."
+      ],
+      "pd": [
+        "Backgammon- & Schach-Tutorials: Na de letzte Fortschreden-Lektschoon föhrt de Knoop „Wieter to’n Match Coach ▶“ direktemang to de Övenspartie mit Coach."
+      ]
+    }
+  },
+  {
+    "version": "8.6.6",
+    "changes": {
+      "de": [
+        "Backgammon- & Schach-Tutorials: Nach Abschluss der letzten Einsteiger-Lektion wechselt der Button „Weiter: Fortgeschrittene ▶“ jetzt direkt in Lektion 1 des Fortgeschrittenen-Tutorials."
+      ],
+      "en": [
+        "Backgammon & Chess tutorials: after completing the final beginner lesson, the “Next: Advanced ▶” button now jumps straight to Lesson 1 of the advanced tutorial."
+      ],
+      "pd": [
+        "Backgammon- & Schach-Tutorials: Na de letzte Instieger-Lektschoon föhrt de Knoop „Wieter: Fortschreden ▶“ nu direktemang na Lektschoon 1 vun’t Fortschreden-Tutorial."
+      ]
+    }
+  },
+  {
     "version": "8.6.5",
     "changes": {
       "de": [
