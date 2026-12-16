@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.6",
+    "changes": {
+      "de": [
+        "Backgammon: Abstand zwischen den beiden Bar-Buttons („✓“ leicht nach oben, „↩“ leicht nach unten) vergrößert und die Buttons dezent auf 36 × 36 px angehoben."
+      ],
+      "en": [
+        "Backgammon: Increased spacing between the two bar buttons (“✓” nudged slightly up, “↩” slightly down) and made them slightly larger at 36 × 36 px."
+      ],
+      "pd": [
+        "Backgammon: Afstand twüschen de beiden Bar-Knööp („✓“ een lütt beten na baven, „↩“ na ünnen) grötter maakt un de Knööp sacht op 36 × 36 px anhaben."
+      ]
+    }
+  },
+  {
     "version": "8.9.5",
     "changes": {
       "de": [
