@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="8.8.5" name="application-version"/>
-<meta name="application-build" content="8.8.5-coach-ai-slider-input-sync"/>
+<meta content="8.8.6" name="application-version"/>
+<meta name="application-build" content="8.8.6-bg-coach-hint-eval-sync"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 8.8.5 · Zehn Partyspiele</title>
+<title>Partygames 8.8.6 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2231,7 +2231,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.8.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v8.8.6 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -15831,7 +15831,9 @@ let tutDoneAdv = window.PartygamesBackgammonTutorial ? window.PartygamesBackgamm
 
 let practiceColor = 'w';
 let practiceAiLevel = 3;
-let coachHintStep = null; // { from, to, text }
+let coachHintStep = null;
+ coachHintUsed = false; // { from, to, text, seqKey }
+let coachHintUsed = false;
 let coachFeedback = null; // { cls, title, text }
 
 
@@ -16741,6 +16743,7 @@ function bgDoRoll(skipBroadcast = false) {
   buzz(22);
  }
  coachHintStep = null;
+ coachHintUsed = false;
  diceRollAnim = true;
  if (diceRollAnimTimer) clearTimeout(diceRollAnimTimer);
  diceRollAnimTimer = setTimeout(() => { diceRollAnim = false; }, 480);
@@ -16814,7 +16817,7 @@ function bgRecordTurnSteps(col, diceArr, steps) {
   g.lastNotice = entry.text;
  }
 }
-function bgEvaluatePracticeTurn(beforeSt, afterSt, col, diceRolled, precomputed = null) {
+function bgEvaluatePracticeTurn(beforeSt, afterSt, col, diceRolled, precomputed = null, followedHint = false) {
  if (!window.PartygamesBackgammonAI?.evaluateTurn || !beforeSt || !diceRolled?.length) return;
  const legalTurns = precomputed?.legalTurns || bgComputeLegalTurns(beforeSt, col, diceRolled);
  if (legalTurns.length <= 1) {
@@ -16823,11 +16826,22 @@ function bgEvaluatePracticeTurn(beforeSt, afterSt, col, diceRolled, precomputed 
    title: '✅ ' + L('Zwangszug gespielt', 'Forced move played', 'Twangstoog spölt'),
    text: L('In dieser Stellung gab es nur diese eine legale Zugfolge.', 'There was only one legal move sequence in this position.', 'In disse Stellung geev dat blots disse eene legale Toogfolge.')
   };
+  coachHintUsed = false;
   return;
  }
  const res = window.PartygamesBackgammonAI.evaluateTurn(afterSt, bgSideNum(col), legalTurns);
  if (!res) return;
  const bestStr = bgFormatMoveSeq(res.bestMoves);
+ if (followedHint) {
+  coachFeedback = {
+   cls: 'good',
+   title: '💡 ' + L('Tipp umgesetzt!', 'Hint followed!', 'Tipp ümsett!'),
+   text: L('Du hast den vorgeschlagenen Coach-Zug gespielt.', 'You played the suggested coach move.', 'Du hest den vörslagen Coach-Toog spölt.')
+  };
+  coachHintUsed = false;
+  return;
+ }
+ coachHintUsed = false;
  if (res.rank === 1 || res.loss <= 3) {
   coachFeedback = {
    cls: 'good',
@@ -16868,7 +16882,8 @@ function bgRequestPracticeHint() {
  if (!bestMoves || !bestMoves.length) return;
  const first = bestMoves[0];
  const seqText = bgFormatMoveSeq(bestMoves);
- coachHintStep = { from: first.from, to: first.to, seqText };
+ coachHintStep = { from: first.from, to: first.to, seqText, seqKey: bestMoves.map(m => `${m.from}>${m.to}:${m.die}`).join('|') };
+ coachHintUsed = false;
  coachFeedback = {
   cls: 'good',
   title: '💡 ' + L('Tipp vorab', 'Pre-move hint', 'Tipp vöraf'),
@@ -16882,13 +16897,14 @@ function bgCommitTurn(skipBroadcast = false) {
  if (g.mode !== 'tutorial' && turnBackup) {
   const tracked = bgTrackHumanTurnQuality(turnBackup, bgCloneBoardState(g), g.turn, g.dice);
   if (g.mode === 'practice' && g.turn !== g.aiColor) {
-   bgEvaluatePracticeTurn(turnBackup, bgCloneBoardState(g), g.turn, g.dice, tracked);
+   bgEvaluatePracticeTurn(turnBackup, bgCloneBoardState(g), g.turn, g.dice, tracked, coachHintUsed);
   }
  }
  if (pendingSteps.length) {
   bgRecordTurnSteps(g.turn, g.dice, pendingSteps);
  }
  coachHintStep = null;
+ coachHintUsed = false;
  if (g.off.w >= 15) { bgFinishGame('w', bgWinMultiplier(g, 'w')); }
  else if (g.off.b >= 15) { bgFinishGame('b', bgWinMultiplier(g, 'b')); }
  else {
@@ -16916,8 +16932,12 @@ function bgPlayLocalStep(step) {
  if (dIdx >= 0) g.remDice.splice(dIdx, 1);
  g.usedDice.push(step.die);
  pendingSteps.push(step);
+ if (coachHintStep && ((step.from === coachHintStep.from && step.to === coachHintStep.to) || pendingSteps.map(m => `${m.from}>${m.to}:${m.die}`).join('|') === coachHintStep.seqKey)) {
+  coachHintUsed = true;
+ }
  selectedFrom = null;
  coachHintStep = null;
+ coachHintUsed = false;
  buzz(step.hit ? 34 : 16);
 
  if (g.mode === 'tutorial') {
@@ -18647,7 +18667,8 @@ out.addEventListener('click', e => {
  if (act === 'learn-back') {
   const doLearnBack = () => {
    bgClearAiTimer(); bgStopCelebration();
-   g = null; coachHintStep = null; coachFeedback = null;
+   g = null; coachHintStep = null;
+ coachHintUsed = false; coachFeedback = null;
    bgMode = 'learn-menu'; bgRender();
   };
   if (g && g.mode === 'practice' && (g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer')) {
@@ -18671,12 +18692,14 @@ out.addEventListener('click', e => {
  }
  if (act === 'learn-open-practice') {
   bgClearAiTimer(); bgStopCelebration();
-  g = null; coachHintStep = null; coachFeedback = null;
+  g = null; coachHintStep = null;
+ coachHintUsed = false; coachFeedback = null;
   bgMode = 'practice'; bgRender(); return;
  }
  if (act === 'practice-start') {
   bgClearAiTimer(); bgStopCelebration();
-  coachHintStep = null; coachFeedback = null;
+  coachHintStep = null;
+ coachHintUsed = false; coachFeedback = null;
   const aiCol = practiceColor === 'w' ? 'b' : 'w';
   const aiLabel = 'KI (' + bgAiShortLabel(practiceAiLevel) + ')';
   const pNames = practiceColor === 'w' ? { w: L('Du', 'You', 'Du'), b: aiLabel } : { w: aiLabel, b: L('Du', 'You', 'Du') };
@@ -18799,7 +18822,8 @@ window.openBackgammon = (mode = 'online') => {
  bgStopCelebration();
  bgMode = mode === 'local' ? 'local' : (mode === 'tutorial' ? 'learn-menu' : 'online');
  g = null; selectedFrom = null; turnBackup = null; pendingSteps = []; csvFeedback = '';
- coachHintStep = null; coachFeedback = null;
+ coachHintStep = null;
+ coachHintUsed = false; coachFeedback = null;
  if (bgMode === 'online') bgResetOnline(true);
  previousFocus = document.activeElement;
  app.hidden = false;

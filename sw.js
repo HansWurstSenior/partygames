@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.6",
+    "changes": {
+      "de": [
+        "Backgammon Coach: Wenn der per „Tipp vorab“ vorgeschlagene Zug exakt gespielt wird, bewertet der Coach den Zug nicht mehr fälschlicherweise als „Grober Patzer!“."
+      ],
+      "en": [
+        "Backgammon Coach: Playing the exact move suggested by “Pre-move hint” is no longer misclassified as a “Blunder!”."
+      ],
+      "pd": [
+        "Backgammon Coach: Wenn de vörslagen „Tipp vöraf“-Toog exakt spölt warrt, bewertet de Coach em nich mehr as „Groven Patzer!“."
+      ]
+    }
+  },
+  {
     "version": "8.8.5",
     "changes": {
       "de": [
