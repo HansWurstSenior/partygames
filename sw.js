@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.2",
+    "changes": {
+      "de": [
+        "Backgammon: Würfel wieder links platziert und „Zug beenden“ darunter ausgerichtet, während die Würfelfarbe weiterhin passend zur Steinfarbe wechselt."
+      ],
+      "en": [
+        "Backgammon: Placed dice back on the left and positioned “Confirm turn” underneath, while keeping dice colors matched to checker color."
+      ],
+      "pd": [
+        "Backgammon: Wörpels wedder links leggt un „Toog beennen“ dorünner sett, wiel de Wörpelfarv wieder an de Steenfarv anpasst blifft."
+      ]
+    }
+  },
+  {
     "version": "8.9.1",
     "changes": {
       "de": [
