@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.0",
+    "changes": {
+      "de": [
+        "Meiern: Beim blinden Höhersagen wird jetzt frei ohne künstliches Anheben gewürfelt; jede „höher“-Ansage erhöht den erforderlichen Mindestwert um einen Rang, und beim Aufdecken wird die Kette aus Basiswert, „höher“-Schritten und Mindestwert klar angezeigt."
+      ],
+      "en": [
+        "Mia: Blind higher rolls are now truly random without artificial floor boosting; each “higher” bid raises the required threshold by one rank, and revealing shows the base bid, “higher” count, and minimum needed roll."
+      ],
+      "pd": [
+        "Meiern: Bi’t blinne Höögersggen warrt nu free ahn Anheven wörpelt; elke „hööger“ höögt den nödig Mindestwert üm een Rang, un bi’t Updecken warrt Basis, „hööger“-Schreed un Mindestwert wiest."
+      ]
+    }
+  },
+  {
+    "version": "8.7.9",
+    "changes": {
+      "de": [
+        "Meiern: Beim blinden Höhersagen („Blind höher sagen – würfeln und weitern“) bleiben Würfel & Ergebnis für den würfelnden Spieler verdeckt, und der nächste Spieler sieht nur „höher“ statt des blinden Wurf-Ergebnisses."
+      ],
+      "en": [
+        "Mia: When choosing “Bid blind higher – roll and pass”, dice and roll result stay hidden from the rolling player, and the next player only sees “higher” instead of the blind roll result."
+      ],
+      "pd": [
+        "Meiern: Bi „Blind hööger seggen – wörpeln un wiedergeven“ blievt Wörpels & Worp för den Speler verdeckt, un de nächste Speler süht blots „hööger“."
+      ]
+    }
+  },
+  {
     "version": "8.7.8",
     "changes": {
       "de": [
