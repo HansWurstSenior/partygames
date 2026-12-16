@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.8",
+    "changes": {
+      "de": [
+        "Meiern: Fehler „Cannot roll“ beim Würfeln abgesichert und Roll-Handler gegen Zustandsabweichungen gekapselt, damit der Zug des nächsten Spielers zuverlässig weiterläuft."
+      ],
+      "en": [
+        "Mia: Hardened roll guard against state transitions and wrapped roll handlers so the next player's turn continues reliably."
+      ],
+      "pd": [
+        "Meiern: Fehler „Cannot roll“ bi’t Wörpeln sekert, dormit de Toog vun’n nächsten Speler seker wiedergeiht."
+      ]
+    }
+  },
+  {
     "version": "8.7.7",
     "changes": {
       "de": [
