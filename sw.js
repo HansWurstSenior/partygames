@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.7",
+    "changes": {
+      "de": [
+        "Backgammon: Initialisierungsfehler bei „coachHintUsed“ vor `let`-Deklaration behoben, sodass alle Backgammon-Menüpunkte wieder öffnen."
+      ],
+      "en": [
+        "Backgammon: Fixed “Cannot access 'coachHintUsed' before initialization” before its `let` declaration so all Backgammon menu items open again."
+      ],
+      "pd": [
+        "Backgammon: Initialisierungsfehler bi „coachHintUsed“ behoben, dormit all Backgammon-Menüpunkten wedder upgaat."
+      ]
+    }
+  },
+  {
     "version": "8.8.6",
     "changes": {
       "de": [
