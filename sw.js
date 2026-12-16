@@ -1,6 +1,48 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.0",
+    "changes": {
+      "de": [
+        "Backgammon-Statistik: Buttons „Backgammon zurücksetzen“ und „Alle zurücksetzen“ ergänzt, passend zu den übrigen Spielen."
+      ],
+      "en": [
+        "Backgammon stats: Added “Reset Backgammon” and “Reset all” buttons to match the other games."
+      ],
+      "pd": [
+        "Backgammon-Statistik: Knööp „Backgammon trüggsetten“ un „All trüggsetten“ toföögt, passend to de anner Spölen."
+      ]
+    }
+  },
+  {
+    "version": "8.8.9",
+    "changes": {
+      "de": [
+        "Statistik (Backgammon & Schach): Übungspartien mit Coach (`mode === 'practice'`) fließen nicht mehr in Siege, Quoten, Serien, Elo oder Partienhistorie ein, damit nur reguläre Matches die Statistik prägen."
+      ],
+      "en": [
+        "Stats (Backgammon & Chess): Coached practice matches (`mode === 'practice'`) are no longer recorded in wins, win rates, streaks, Elo, or match history so statistics reflect unassisted games."
+      ],
+      "pd": [
+        "Statistik (Backgammon & Schach): Övenspartien mit Coach (`mode === 'practice'`) tellt nich mehr för Wunnen, Quote, Reeg oder Elo, dormit blots reguläre Spölen in de Statistik staht."
+      ]
+    }
+  },
+  {
+    "version": "8.8.8",
+    "changes": {
+      "de": [
+        "Backgammon: Bei Aufgabe der KI wegen rechnerisch fehlender Gewinnchance wird für „Du“ nun grammatikalisch korrekt „– Du gewinnst!“ angezeigt."
+      ],
+      "en": [
+        "Backgammon: Resignation messages when the human player wins are cleanly formatted."
+      ],
+      "pd": [
+        "Backgammon: Bi’t Upgeven vun de KI warrt de Meldung för „Du“ passend utgeven."
+      ]
+    }
+  },
+  {
     "version": "8.8.7",
     "changes": {
       "de": [
