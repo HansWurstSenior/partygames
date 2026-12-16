@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.3",
+    "changes": {
+      "de": [
+        "Code-Review & Feinschliff: Rundenverlauf in Meiern zeigt jetzt auch blinde „höher“-Ketten sowie plattdeutsche Beschriftungen, die Trinkmodus-Regeln sind an die Statistik-Erfassung angepasst, und der Statistik-JSON-Import normalisiert ältere Backups sauber."
+      ],
+      "en": [
+        "Code review & polish: Mia round history now includes blind “higher” chains and Low German labels, drinking-mode rules match statistics recording, and JSON stats import normalizes older backups."
+      ],
+      "pd": [
+        "Code-Review & Fiensliep: Runnenverloop in Meiern wiest nu ok blinne „hööger“-Keden un plattdüütsche Texten, de Drinkmodus-Regeln passt to de Statistik un de JSON-Import bringt öllere Backups sauber in Form."
+      ]
+    }
+  },
+  {
+    "version": "8.8.2",
+    "changes": {
+      "de": [
+        "Statistik: Einzelne Spiele (z. B. „Meiern zurücksetzen“) lassen sich jetzt gezielt zurücksetzen, während alle anderen Spiele erhalten bleiben; zusätzlich bleibt „Alle zurücksetzen“ erhalten."
+      ],
+      "en": [
+        "Stats: Individual games (e.g. “Reset Mia”) can now be reset on their own while keeping all other games intact, alongside “Reset all”."
+      ],
+      "pd": [
+        "Statistik: Enkelt Spölen (t. B. „Meiern trüggsetten“) laat sik nu för sik trüggsetten, wiel all anner Spölen blievt as se sünd."
+      ]
+    }
+  },
+  {
     "version": "8.8.1",
     "changes": {
       "de": [
