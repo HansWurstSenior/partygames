@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.8",
+    "changes": {
+      "de": [
+        "Backgammon: Neue Option „Letzter Zug markieren“ mit den Stufen „Ein“, „Aus“ und „Nur Gegner markieren“ ergänzt und dauerhaft gespeichert."
+      ],
+      "en": [
+        "Backgammon: Added a persistent “Highlight last move” option with “On”, “Off”, and “Opponent only” modes."
+      ],
+      "pd": [
+        "Backgammon: Niege Instellung „Letzten Toog markeeren“ mit „An“, „Ut“ un „Bloots Gegner markeeren“ inboot un spiekert."
+      ]
+    }
+  },
+  {
     "version": "8.9.7",
     "changes": {
       "de": [
