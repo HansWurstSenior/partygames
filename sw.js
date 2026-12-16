@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.4",
+    "changes": {
+      "de": [
+        "Backgammon: Würfel wieder vertikal zentriert (Schwarz links, Weiß rechts), und „Zug beenden“ (✓) sowie „Zug zurück“ (↩) sitzen als zwei kompakte Buttons zentriert über der Bar."
+      ],
+      "en": [
+        "Backgammon: Dice are vertically centered again (Black left, White right), and “Confirm turn” (✓) plus “Undo move” (↩) sit as two compact buttons centered on the bar."
+      ],
+      "pd": [
+        "Backgammon: Wörpels wedder in de Hööch zentreert (Swatt links, Witt rechts), un „Toog beennen“ (✓) samt „Toog trügg“ (↩) sitt as twee lütte Knööp zentreert op de Bar."
+      ]
+    }
+  },
+  {
     "version": "8.9.3",
     "changes": {
       "de": [
