@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.4",
+    "changes": {
+      "de": [
+        "Plattdeutsch (PD): Im Trinkmodus von Meiern „trinken“/„Trinken“ konsequent als „drinken“/„Drinken“ übersetzt (z. B. „mutt eenen drinken.“, „Drinken (18+)“, „Annehmen · drinken“)."
+      ],
+      "en": [
+        "Low German (PD): Translated “trinken”/“Trinken” consistently as “drinken”/“Drinken” across Mia's drinking mode (e.g. “mutt eenen drinken.”, “Drinken (18+)”, “Annehmen · drinken”)."
+      ],
+      "pd": [
+        "Plattdüütsch (PD): In’n Drink-Modus vun Meiern „trinken“/„Trinken“ dörgahns mit „drinken“/„Drinken“ översett (t. B. „mutt eenen drinken.“, „Drinken (18+)“, „Annehmen · drinken“)."
+      ]
+    }
+  },
+  {
     "version": "8.8.3",
     "changes": {
       "de": [
