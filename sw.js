@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.7",
+    "changes": {
+      "de": [
+        "Backgammon-Statistik: Überschrift „Bilanz nach KI-Stufe (1–6)“ auf „(1–7)“ korrigiert."
+      ],
+      "en": [
+        "Backgammon stats: Updated the “Record by AI Level (1–6)” heading to “(1–7)”."
+      ],
+      "pd": [
+        "Backgammon-Statistik: Överschrift „Bilanz na KI-Stufe (1–6)“ op „(1–7)“ ännert."
+      ]
+    }
+  },
+  {
     "version": "8.9.6",
     "changes": {
       "de": [
