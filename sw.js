@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.5",
+    "changes": {
+      "de": [
+        "Backgammon & Schach (Coach): Der Slider für die KI-Spielstärke in der Übungspartie reagiert jetzt sofort beim Ziehen (`input`-Event), aktualisiert die Anzeige live und übernimmt die gewählte Stufe direkt beim Start."
+      ],
+      "en": [
+        "Backgammon & Chess (Coach): The AI strength slider in Coached Practice now updates live while dragging (`input` event) and applies the selected level immediately on start."
+      ],
+      "pd": [
+        "Backgammon & Schach (Coach): De Slider för de KI-Spölstärk in de Övenspartie reageert nu direkt bi’t Trecken (`input`-Event), wiest de Stufe live an un övernimmt se glieks bi’n Start."
+      ]
+    }
+  },
+  {
     "version": "8.8.4",
     "changes": {
       "de": [
