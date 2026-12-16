@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.8.1",
+    "changes": {
+      "de": [
+        "Meiern (Trinken 18+): „Spiel beenden“ schließt die Trinkrunde jetzt mit Trinkbilanz pro Person ab und erfasst die Partie samt Getränkezähler in der Meiern-Statistik (inkl. Spalte „Getränke“ in der Rangliste)."
+      ],
+      "en": [
+        "Mia (Drinking 18+): “End game” now finishes the session with a per-player drinking tally and records the match with drink counts in Mia statistics (including a “Drinks” column in the leaderboard)."
+      ],
+      "pd": [
+        "Meiern (Drinken 18+): „Spöl beenden“ slutt de Drinkrunn nu mit Drinkbilanz pro Speler af un spiekert de Partie samt Drink-Tähler in de Meiern-Statistik."
+      ]
+    }
+  },
+  {
     "version": "8.8.0",
     "changes": {
       "de": [
