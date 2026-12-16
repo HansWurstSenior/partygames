@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.5",
+    "changes": {
+      "de": [
+        "Backgammon: Haken und Pfeil auf den Bar-Buttons kräftiger dargestellt und den Dark-Mode-Rahmen/Hintergrund der Buttons sauber bereinigt."
+      ],
+      "en": [
+        "Backgammon: Made the checkmark and undo arrow on the bar buttons bolder and cleaned up their dark-mode styling."
+      ],
+      "pd": [
+        "Backgammon: Haken un Piel op de Bar-Knööp düütliker wiest un de Dark-Mode-Darstellung sauber putzt."
+      ]
+    }
+  },
+  {
     "version": "8.9.4",
     "changes": {
       "de": [
