@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.1",
+    "changes": {
+      "de": [
+        "Backgammon: Würfel nach rechts auf dem Brett verschoben und „Zug beenden“ entsprechend nach links getauscht; außerdem passen sich die Würfelfarben nun an die Steinfarbe an (schwarze Würfel mit weißen Punkten für Schwarz)."
+      ],
+      "en": [
+        "Backgammon: Moved dice to the right side of the board and swapped “Confirm turn” to the left; dice colors now also match checker color (black dice with white pips when playing Black)."
+      ],
+      "pd": [
+        "Backgammon: Wörpels op dat Brett na rechts schaven un „Toog beennen“ na links tuscht; dorto passt sik de Wörpelfarv nu an de Steenfarv an (swatte Wörpels mit witte Punkten för Swatt)."
+      ]
+    }
+  },
+  {
     "version": "8.9.0",
     "changes": {
       "de": [
