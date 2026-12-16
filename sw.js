@@ -1,6 +1,48 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.6",
+    "changes": {
+      "de": [
+        "Code-Review & Feinschliff (2/2): Benutzerdefinierte Button-Texte in pgConfirm() bleiben bei Sprachwechsel erhalten; Service-Worker-Fetch-Handler sichert URL-Parsing und HTTP(S)-Schema ab."
+      ],
+      "en": [
+        "Code review & polish (2/2): Custom button labels in pgConfirm() stay preserved on language changes; service worker fetch handler guards URL parsing and HTTP(S) schemes."
+      ],
+      "pd": [
+        "Code-Review & Fiensliep (2/2): Egen Knoop-Texten in pgConfirm() blievt bi Spraakwessel bewohrt; Service-Worker-Fetch sekert URL-Parsing un HTTP(S)-Schema af."
+      ]
+    }
+  },
+  {
+    "version": "8.7.5",
+    "changes": {
+      "de": [
+        "Code-Review & Feinschliff (1/2): Standard-Buttons im Bestätigungsdialog (#pg-confirm-dialog) bei Sprachwechsel (DE/EN/PD) mitsynchronisiert und Guard in Meiern-cover() ergänzt."
+      ],
+      "en": [
+        "Code review & polish (1/2): Synced default confirmation dialog buttons (#pg-confirm-dialog) on language switches (DE/EN/PD) and added a null guard in Mia's cover()."
+      ],
+      "pd": [
+        "Code-Review & Fiensliep (1/2): Standard-Knööp in’t Bestätigen-Finster bi Spraakwessel mit anpasst un Guard in Meiern-cover() inboot."
+      ]
+    }
+  },
+  {
+    "version": "8.7.4",
+    "changes": {
+      "de": [
+        "Meiern: Zustandslogik für den Zugwechsel nach „Weiter“ bereinigt, damit alle drei Aktionsbuttons („Glauben & neu würfeln“, „Blind höher sagen – würfeln und weitern“, „Anzweifeln & aufdecken“) beim nächsten Spieler zuverlässig reagieren."
+      ],
+      "en": [
+        "Mia: Cleaned up turn state flow after tapping “Continue” so all three action buttons (“Believe & reroll”, “Bid blind higher – roll and pass”, “Challenge & reveal”) reliably trigger on the next player's turn."
+      ],
+      "pd": [
+        "Meiern: Toog-Logik na „Wieter“ opruumt, dormit all dree Aktschoonsknööp bi’n nächsten Speler seker reageert."
+      ]
+    }
+  },
+  {
     "version": "8.7.3",
     "changes": {
       "de": [
@@ -428,7 +470,9 @@ self.addEventListener('message', event => {
 });
 self.addEventListener('fetch', event => {
     const request = event.request;
-    const url = new URL(request.url);
+    let url;
+    try { url = new URL(request.url); } catch (_) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
     if (request.method !== 'GET' || !belongsToApp(url)) return;
     if (request.mode === 'navigate' && (url.pathname === BASE.pathname || url.pathname === ENTRY_PATH)) {
         event.respondWith(applicationNavigation(request, url.searchParams.has('_collection_reload')));
