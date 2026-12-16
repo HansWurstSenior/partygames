@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.7.7",
+    "changes": {
+      "de": [
+        "Meiern: Syntaxfehler in #mia-ui (unescaped 'meiern' im Statistik-Button) behoben, sodass Meiern wieder sauber initialisiert und über das Menü geöffnet werden kann."
+      ],
+      "en": [
+        "Mia: Fixed syntax error in #mia-ui (unescaped 'meiern' inside stats button) so Mia initializes cleanly and opens from the menu again."
+      ],
+      "pd": [
+        "Meiern: Syntaxfehler in #mia-ui behoben, dormit Meiern wedder sauber start un över dat Menü upmaakt warrn kann."
+      ]
+    }
+  },
+  {
     "version": "8.7.6",
     "changes": {
       "de": [
