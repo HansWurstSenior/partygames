@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "8.9.3",
+    "changes": {
+      "de": [
+        "Backgammon: Schwarze Würfel und „Zug beenden“ erscheinen immer auf der linken Brettseite, weiße Würfel und „Zug beenden“ immer auf der rechten Seite; die Würfel sind bis an die oberen Zungenspitzen hochgezogen und „Zug beenden“ sitzt mit minimalem Abstand direkt darunter."
+      ],
+      "en": [
+        "Backgammon: Black dice and “Confirm turn” always appear on the left half of the board, while white dice and “Confirm turn” always appear on the right; dice sit just under the upper point tips with “Confirm turn” tucked tightly underneath."
+      ],
+      "pd": [
+        "Backgammon: Swatte Wörpels un „Toog beennen“ staht jümmers op de linke Brettsiet, witte Wörpels un „Toog beennen“ jümmers rechts; de Wörpels sünd bet an de böveren Tungenspitzen hoochschaven un „Toog beennen“ sitt mit lütten Afstand direkt dorünner."
+      ]
+    }
+  },
+  {
     "version": "8.9.2",
     "changes": {
       "de": [
