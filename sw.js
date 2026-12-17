@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.1",
+    "changes": {
+      "de": [
+        "Schach- & Backgammon-Tutorials: Einführungsseiten und Lektionen lassen sich neben den Zurück-/Weiter-Buttons jetzt auch per horizontaler Wischgeste (außerhalb des Bretts) durchblättern."
+      ],
+      "en": [
+        "Chess & Backgammon tutorials: Added horizontal swipe navigation (outside the board) alongside the Prev/Next buttons to browse intro pages and lessons."
+      ],
+      "pd": [
+        "Schach- & Backgammon-Tutorials: Inföhrsieden un Lektschoonen laat sik blangen de Trügg-/Wieter-Knööp nu ok dörch Wieken (buten dat Brett) dörchbläddern."
+      ]
+    }
+  },
+  {
     "version": "9.1.0",
     "changes": {
       "de": [
