@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.6",
+    "changes": {
+      "de": [
+        "Backgammon Einsteiger-Tutorial: Sichtbarkeit des Spielbretts unter der Zugrichtungs-Grafik sichergestellt und die SVG-Pfeile mit vector-effect=\"non-scaling-stroke\" scharf ausgerichtet."
+      ],
+      "en": [
+        "Backgammon Beginner Tutorial: Ensured the board remains visible beneath the direction overlay and refined the SVG arrows with non-scaling strokes."
+      ],
+      "pd": [
+        "Backgammon Instieger-Tutorial: Sekert, dat dat Spölbrett ünner de Toogrichtungspielen to sehn is, un de SVG-Pielen sauber utricht."
+      ]
+    }
+  },
+  {
     "version": "9.0.5",
     "changes": {
       "de": [
