@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="9.0.0" name="application-version"/>
-<meta name="application-build" content="9.0.0-full-audit-and-pd-polish"/>
+<meta content="9.0.1" name="application-version"/>
+<meta name="application-build" content="9.0.1-unified-leave-dialog"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 9.0.0 · Zehn Partyspiele</title>
+<title>Partygames 9.0.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2219,7 +2219,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.0.0 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.0.1 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -6975,6 +6975,10 @@ function saveManualName(input){
         });
 
         function swimmingReturnToMenu() {
+            if (shouldProtectReload() && typeof window.pgConfirm === 'function') {
+                window.pgConfirm('Schwimmen verlassen? Eine laufende Sitzung wird beendet.', () => leaveLobby());
+                return;
+            }
             if (shouldProtectReload() && !collectionConfirm('Schwimmen verlassen? Eine laufende Sitzung wird beendet.')) return;
             leaveLobby();
         }
@@ -7587,7 +7591,7 @@ function selectName(input){input.focus();input.select();input.setSelectionRange(
 window.CollectionNameSources.push(()=>names.slice(0,count));
 window.CollectionGameNav??={};window.CollectionGameNav.hs={within(){if(phase==='reveal'&&visible){handoff();return true}if(phase==='vote'&&visible){voteHandoff();return true}if(phase==='challenge'){discuss();return true}return false},leave(destination){if(!['setup','result'].includes(phase)&&!collectionConfirm('Hochstapler-Runde verlassen? Rollen und Fortschritt gehen verloren.'))return false;word='';votes=[];visible=false;index=0;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;document.getElementById('screen-menu').inert=false}return true},open(view){if(view==='rules')window.openHochstaplerRules();else window.openHochstapler()}};
 window.openHochstapler=()=>{returnFocus=document.activeElement;app.hidden=false;document.getElementById('screen-menu').setAttribute('inert','');setup();refreshExtra(false)};
-document.getElementById('hs-exit').onclick=()=>{window.PartygamesCelebration?.stop();if(!['setup','result'].includes(phase)&&!collectionConfirm('Laufende Hochstapler-Runde beenden?'))return;out.replaceChildren();word='';votes=[];phase='setup';visible=false;app.hidden=true;document.getElementById('screen-menu').removeAttribute('inert');returnFocus?.focus()};
+document.getElementById('hs-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();out.replaceChildren();word='';votes=[];phase='setup';visible=false;app.hidden=true;document.getElementById('screen-menu').removeAttribute('inert');returnFocus?.focus()};if(!['setup','result'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Laufende Hochstapler-Runde beenden?',doExit);return}if(!['setup','result'].includes(phase)&&!collectionConfirm('Laufende Hochstapler-Runde beenden?'))return;doExit()};
 app.addEventListener('input',e=>{if(e.target.matches('[data-name]')){const i=Number(e.target.dataset.name);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveHSSetup();}});
 app.addEventListener('focusin',e=>{if(e.target.matches('[data-name]'))selectName(e.target)});
 app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();setup();document.getElementById('hs-count')?.focus()}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}});
@@ -7868,7 +7872,7 @@ function open(rulesOnly){previousFocus=document.activeElement;app.hidden=false;m
 window.CollectionGameNav??={};window.CollectionGameNav.ww={within(){if(moderatorRoles&&['board','vote'].includes(phase)){moderatorRoles=false;if(phase==='board')board();else renderVote();return true}if(phase==='moderatorGate'){moderatorResume=null;pending=-1;selected=[];board();return true}if(phase==='deal'&&shown){handoff();return true}if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate();return true}if(phase==='revealShow'&&people[pending]){confirmDeath(pending);return true}if(phase==='loveGate'||phase==='confirm'){pending=-1;selected=[];board();return true}return false},leave(destination){if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde verlassen? Rollen, Verliebte und Markierungen gehen verloren.'))return false;window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];loveLocked=false;shown=false;pending=-1;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openWerwolfRules();else window.openWerwolf()}};
 window.openWerwolf=()=>open(false);window.openWerwolfRules=()=>open(true);
 document.getElementById('ww-rules-button').onclick=()=>toggleWerwolfRules();
-document.getElementById('ww-exit').onclick=()=>{window.PartygamesCelebration?.stop();if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.'))return;people=[];lovers=[];selected=[];deathHistory=[];pending=-1;shown=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};
+document.getElementById('ww-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];pending=-1;shown=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.',doExit);return}if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.'))return;doExit()};
 out.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){const i=Number(t.dataset.wwName);names[i]=t.value;edited[i]=true;t.dataset.nameEdited='1';saveWWSetup();}});
 out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{const t=e.target;if(t.id==='ww-variant'&&phase==='setup'){hideRoleDetail=t.checked;saveWWSetup();const note=document.getElementById('ww-variant-note');if(note)note.textContent=variantNote(hideRoleDetail);return}if(t.hasAttribute('data-ww-count')){amounts[Number(t.dataset.wwCount)]=t.value===''?NaN:Number(t.value);document.getElementById('ww-total').textContent=Number.isFinite(total())?total()+' Spieler / Rollenkarten':'Bitte gültige Zahlen eingeben';document.getElementById('ww-names').innerHTML=nameFields()}else if(t.hasAttribute('data-lover')&&phase==='loveSelect'){const i=Number(t.dataset.lover);if(t.checked){if(selected.length>=2){t.checked=false;document.getElementById('ww-love-error').textContent='Bitte zuerst eine Auswahl entfernen.';return}if(!selected.includes(i))selected.push(i)}else selected=selected.filter(x=>x!==i);document.getElementById('ww-love-count').textContent=selected.length+' von 2 ausgewählt';document.getElementById('ww-love-error').textContent=''}});
 out.addEventListener('click',e=>{const b=e.target.closest('[data-ww]');if(!b)return;const a=b.dataset.ww;
@@ -8002,7 +8006,7 @@ function open(onlyRules){previousFocus=document.activeElement;app.hidden=false;m
 window.CollectionGameNav??={};window.CollectionGameNav.sh={within(){if(privateActive){gate(gateName,afterGate,gateIdx);return true}if(phase==='electionDiscussion'){nomination();return true}if(phase==='executionConfirm'){powerScreen();return true}return false},leave(destination){if(!['setup','rules','end'].includes(phase)&&!collectionConfirm('Secret-Hitler-Partie verlassen? Rollen und Spielstand gehen verloren.'))return false;g=null;afterGate=null;nextAction=null;privateActive=false;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openSecretHitlerRules();else window.openSecretHitler()}};
 window.openSecretHitler=()=>open(false);window.openSecretHitlerRules=()=>open(true);
 document.getElementById('sh-rules-button').onclick=()=>toggleSecretHitlerRules();
-document.getElementById('sh-exit').onclick=()=>{window.PartygamesCelebration?.stop();if(!['setup','rules','end'].includes(phase)&&!collectionConfirm('Secret-Hitler-Partie beenden? Rollen und Spielstand werden gelöscht.'))return;g=null;afterGate=null;nextAction=null;privateActive=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};
+document.getElementById('sh-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();g=null;afterGate=null;nextAction=null;privateActive=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules','end'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Secret-Hitler-Partie beenden? Rollen und Spielstand werden gelöscht.',doExit);return}if(!['setup','rules','end'].includes(phase)&&!collectionConfirm('Secret-Hitler-Partie beenden? Rollen und Spielstand werden gelöscht.'))return;doExit()};
 out.addEventListener('toggle',e=>{if(e.target.classList?.contains('sh-boards'))boardsExpanded=e.target.open},true);
 out.addEventListener('input',e=>{if(e.target.hasAttribute('data-sh-name')){const i=Number(e.target.dataset.shName);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveSHSetup();}});
 out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-sh-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{if(e.target.id==='sh-count'){count=Number(e.target.value);saveSHSetup();setup();document.getElementById('sh-count')?.focus()}});
@@ -8327,7 +8331,7 @@ function startGame(){
  cancelRoll();draftBid=null;hasRolledThisTurn=false;
  try{const currentNames=names.slice(0,count).map((_,i)=>name(i));g=new MiaGame(currentNames,startLives,MiaGame.random,mode);if(g)g.blindHigher=false;save();view='handoff';render(true)}catch(e){g=null;const error=document.getElementById('mx-error');if(error)error.textContent=L('Bitte 2–12 unterschiedliche, nicht leere Namen eingeben.','Please enter 2–12 different, non-empty names.','Bitte 2–12 unterschiedliche, nich leere Namen eingeben.')}
 }
-function leave(destination){if(g&&g.phase!=='over'&&!collectionConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.')))return false;cancelRoll();draftBid=null;hasRolledThisTurn=false;g=null;view='setup';if(destination==='setup')render(true);else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus()}return true}
+function leave(destination,force=false){if(!force&&g&&g.phase!=='over'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false}if(!force&&g&&g.phase!=='over'&&!collectionConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.')))return false;cancelRoll();draftBid=null;hasRolledThisTurn=false;g=null;view='setup';if(destination==='setup')render(true);else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus()}return true}
 window.openMeiern=()=>{if(!app.hidden)return;cancelRoll();draftBid=null;hasRolledThisTurn=false;previousFocus=document.activeElement;g=null;view='setup';app.hidden=false;menu.inert=true;render(true)};
 window.CollectionGameNav??={};window.CollectionGameNav.mx={within(){return false;},leave,open(){window.openMeiern()}};
 window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count));
@@ -10196,8 +10200,10 @@ function startGame(){
  render(true);
 }
 
-function leave(destination){
- if((g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')))&&!collectionConfirm(L('Kniffeln-Lobby/Partie verlassen?','Leave Yahtzee lobby/game?','Kniffeln-Lobby/Partie verlaten?')))return false;
+function leave(destination,force=false){
+ const active=(g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')));
+ if(!force&&active&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Kniffeln-Lobby/Partie verlassen?','Leave Yahtzee lobby/game?','Kniffeln-Lobby/Partie verlaten?'),()=>leave(destination,true));return false;}
+ if(!force&&active&&!collectionConfirm(L('Kniffeln-Lobby/Partie verlassen?','Leave Yahtzee lobby/game?','Kniffeln-Lobby/Partie verlaten?')))return false;
  cancelRoll();g=null;knResetOnline(true);
  if(destination==='setup')render(true);
  else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus();}
@@ -11003,8 +11009,9 @@ function renderRules(){
  document.getElementById('pr-rules-content').innerHTML=rulesHTML();
 }
 
-function leave(destination){
- if(g&&g.phase!=='gameOver'&&!collectionConfirm(L('Perudo-Partie verlassen? Der Spielstand geht verloren.','Leave Perudo? Current progress will be lost.','Perudo-Partie verlaten? Der Spielstand geht verloren.')))return false;
+function leave(destination,force=false){
+ if(!force&&g&&g.phase!=='gameOver'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Perudo-Partie verlassen? Der Spielstand geht verloren.','Leave Perudo? Current progress will be lost.','Perudo-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false;}
+ if(!force&&g&&g.phase!=='gameOver'&&!collectionConfirm(L('Perudo-Partie verlassen? Der Spielstand geht verloren.','Leave Perudo? Current progress will be lost.','Perudo-Partie verlaten? Der Spielstand geht verloren.')))return false;
  cancelRoll();
  if(destination==='setup'){g=null;render(true);return true;}
  g=null;out.replaceChildren();app.hidden=true;menu.inert=false;return true;
@@ -13024,8 +13031,12 @@ function renderRules(){
 // =========================================================
 // Event Listeners & Navigation Integration
 // =========================================================
-function leave(destination='hide'){
- if(g&&g.stage!=='gameover'&&!window.partygamesExitApproved&&!window.collectionConfirm(L('Poker-Tisch verlassen? Eine laufende Partie wird beendet.','Leave poker table? An active match will end.','Poker-Tisch verlaten? Eene laufende Partie warrt beendt.'))){
+function leave(destination='hide',force=false){
+ if(!force&&g&&g.stage!=='gameover'&&!window.partygamesExitApproved&&typeof window.pgConfirm==='function'){
+  window.pgConfirm(L('Poker-Tisch verlassen? Eine laufende Partie wird beendet.','Leave poker table? An active match will end.','Poker-Tisch verlaten? Eene laufende Partie warrt beendt.'),()=>leave(destination,true));
+  return false;
+ }
+ if(!force&&g&&g.stage!=='gameover'&&!window.partygamesExitApproved&&!window.collectionConfirm(L('Poker-Tisch verlassen? Eine laufende Partie wird beendet.','Leave poker table? An active match will end.','Poker-Tisch verlaten? Eene laufende Partie warrt beendt.'))){
   return false;
  }
  pkClearAITimer();

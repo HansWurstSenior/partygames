@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.1",
+    "changes": {
+      "de": [
+        "Einheitlicher „Partie verlassen?“-Dialog: Alle Spiele (Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern) nutzen beim Klick auf „Zum Menü“ bzw. Verlassen nun denselben App-Dialog (`pgConfirm`) wie Backgammon und Schach statt des Browser-Popups."
+      ],
+      "en": [
+        "Unified “Leave match?” dialog: All games (Schwimmen, Impostor, Werewolf, Secret Hitler, Mia, Yahtzee, Perudo, Poker) now use the same styled in-app dialog (`pgConfirm`) as Backgammon and Chess instead of the native browser confirm popup."
+      ],
+      "pd": [
+        "Eenheitlichen „Partie verlaten?“-Dialog: All Spölen (Swimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern) bruukt nu densülven App-Dialog (`pgConfirm`) as Backgammon un Schach."
+      ]
+    }
+  },
+  {
     "version": "9.0.0",
     "changes": {
       "de": [
