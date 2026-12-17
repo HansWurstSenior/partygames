@@ -1,6 +1,48 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.4",
+    "changes": {
+      "de": [
+        "Changelog-Bereinigung: Alle Einträge von v8.0.0 bis v8.9.9 zu einem übersichtlichen Sammel-Eintrag zusammengefasst, um sw.js deutlich schlanker zu halten."
+      ],
+      "en": [
+        "Changelog cleanup: Consolidated all v8.0.0–v8.9.9 entries into a single concise summary entry to keep sw.js slim."
+      ],
+      "pd": [
+        "Changelog-Uprumen: All Indrääg vun v8.0.0 bet v8.9.9 in eenen översichtlichen Sammel-Indrag tosamenfaat, üm sw.js wedder slanker to maken."
+      ]
+    }
+  },
+  {
+    "version": "9.0.3",
+    "changes": {
+      "de": [
+        "Schach Einsteiger-Tutorial: 3-seitige Regeleinführung vor Lektion 1 eingebaut (1. Ziel & Grundstellung, 2. Alle 6 Figuren mit SVG-Symbolen, 3. Sonderregeln wie Rochade, En passant, Umwandlung sowie Schach/Matt/Patt) – mit passendem Brettbeispiel und jederzeit über den „i“-Punkt erreichbar."
+      ],
+      "en": [
+        "Chess Beginner Tutorial: Added a 3-page rules introduction before lesson 1 (1. Goal & starting setup, 2. All 6 pieces with SVG icons, 3. Special rules including castling, en passant, promotion, check/mate/stalemate) with live board diagrams and an “i” button."
+      ],
+      "pd": [
+        "Schach Instieger-Tutorial: 3-siedige Regelinföhrung vör Lektschoon 1 inboot (1. Teel & Grundstellung, 2. All 6 Figuren mit SVG-Bildern, 3. Sünnerregeln as Rochade, En passant, Ümwanneln un Schach/Matt/Patt) mit Brettbispeel un „i“-Knopp."
+      ]
+    }
+  },
+  {
+    "version": "9.0.2",
+    "changes": {
+      "de": [
+        "Backgammon Einsteiger-Tutorial: Vor Lektion 1 eine Regeleinführung mit Startaufstellung, Erklärung von Spielziel & Grundregeln sowie klaren SVG-Pfeilen für die Zugrichtung von Weiß (24 → 1) und Schwarz (1 → 24) eingebaut; über den „i“-Punkt jederzeit wieder aufrufbar."
+      ],
+      "en": [
+        "Backgammon Beginner Tutorial: Added a rules introduction before lesson 1 showing the starting position, core rules, and clear SVG direction arrows for White (24 → 1) and Black (1 → 24), always accessible via the “i” dot."
+      ],
+      "pd": [
+        "Backgammon Instieger-Tutorial: Vör Lektschoon 1 eene Regelinföhrung mit Startstellung, Grundregeln un düütliche SVG-Pielen för de Toogrichtung vun Witt (24 → 1) un Swatt (1 → 24) inboot; över den „i“-Punkt jümmers wedder up to ropen."
+      ]
+    }
+  },
+  {
     "version": "9.0.1",
     "changes": {
       "de": [
@@ -32,447 +74,16 @@ const RELEASE_HISTORY=[
     "version": "8.9.9",
     "changes": {
       "de": [
-        "Code-Review (v8.9.8 → v8.9.9): KI-Aktionsprotokoll beim Schwimmen in DE/EN/PD lokalisiert und die Option „Letzter Zug“ auch in der Backgammon-Online-Lobby ergänzt."
+        "Zusammenfassung v8.0.0–v8.9.9: Neues Spiel Backgammon (7-Stufen-KI, Web Worker, Match Coach, Einsteiger- & Fortgeschrittenen-Tutorial), Cloudflare-Realtime-TURN-Anbindung für stabiles Online-Multiplayer, integrierte App-/Netzwerk-/Backgammon-Diagnose, globale Fehlerdiagnose, einheitliche Statistik-Modals mit Einzel-/Gesamt-Reset sowie UI-/Dark-Mode- und DE/EN/PD-Feinschliff.",
+        "Backgammon-Details: Würfel in Steinfarbe (Schwarz links, Weiß rechts, vertikal zentriert), kompakte Bar-Buttons (✓ / ↩), Option „Letzter Zug markieren“ (Ein, Aus, Nur Gegner) lokal & online, KI-Bilanz (1–7) sowie Trennung von Coach-Übungspartien und Rangliste."
       ],
       "en": [
-        "Code review (v8.9.8 → v8.9.9): Localized Schwimmen AI action log messages across DE/EN/PD and added the “Last move” highlight option to the Backgammon online lobby as well."
+        "Summary v8.0.0–v8.9.9: Added Backgammon (7-level AI, Web Worker, Match Coach, beginner & advanced tutorials), Cloudflare Realtime TURN integration for reliable online multiplayer, integrated app/network/Backgammon diagnostics, global error log, unified stats modals with single/all reset, plus UI/dark-mode and DE/EN/PD polish.",
+        "Backgammon highlights: Checker-colored dice (Black left, White right, vertically centered), compact bar buttons (✓ / ↩), “Highlight last move” option (On, Off, Opponent only) locally & online, AI stats (1–7), and separation of coached practice matches from ranked stats."
       ],
       "pd": [
-        "Code-Review (v8.9.8 → v8.9.9): KI-Akschoonen bi’t Swimmen op DE/EN/PD översett un „Letzten Toog“ ok in de Backgammon-Online-Lobby inboot."
-      ]
-    }
-  },
-  {
-    "version": "8.9.8",
-    "changes": {
-      "de": [
-        "Backgammon: Neue Option „Letzter Zug markieren“ mit den Stufen „Ein“, „Aus“ und „Nur Gegner markieren“ ergänzt und dauerhaft gespeichert."
-      ],
-      "en": [
-        "Backgammon: Added a persistent “Highlight last move” option with “On”, “Off”, and “Opponent only” modes."
-      ],
-      "pd": [
-        "Backgammon: Niege Instellung „Letzten Toog markeeren“ mit „An“, „Ut“ un „Bloots Gegner markeeren“ inboot un spiekert."
-      ]
-    }
-  },
-  {
-    "version": "8.9.7",
-    "changes": {
-      "de": [
-        "Backgammon-Statistik: Überschrift „Bilanz nach KI-Stufe (1–6)“ auf „(1–7)“ korrigiert."
-      ],
-      "en": [
-        "Backgammon stats: Updated the “Record by AI Level (1–6)” heading to “(1–7)”."
-      ],
-      "pd": [
-        "Backgammon-Statistik: Överschrift „Bilanz na KI-Stufe (1–6)“ op „(1–7)“ ännert."
-      ]
-    }
-  },
-  {
-    "version": "8.9.6",
-    "changes": {
-      "de": [
-        "Backgammon: Abstand zwischen den beiden Bar-Buttons („✓“ leicht nach oben, „↩“ leicht nach unten) vergrößert und die Buttons dezent auf 36 × 36 px angehoben."
-      ],
-      "en": [
-        "Backgammon: Increased spacing between the two bar buttons (“✓” nudged slightly up, “↩” slightly down) and made them slightly larger at 36 × 36 px."
-      ],
-      "pd": [
-        "Backgammon: Afstand twüschen de beiden Bar-Knööp („✓“ een lütt beten na baven, „↩“ na ünnen) grötter maakt un de Knööp sacht op 36 × 36 px anhaben."
-      ]
-    }
-  },
-  {
-    "version": "8.9.5",
-    "changes": {
-      "de": [
-        "Backgammon: Haken und Pfeil auf den Bar-Buttons kräftiger dargestellt und den Dark-Mode-Rahmen/Hintergrund der Buttons sauber bereinigt."
-      ],
-      "en": [
-        "Backgammon: Made the checkmark and undo arrow on the bar buttons bolder and cleaned up their dark-mode styling."
-      ],
-      "pd": [
-        "Backgammon: Haken un Piel op de Bar-Knööp düütliker wiest un de Dark-Mode-Darstellung sauber putzt."
-      ]
-    }
-  },
-  {
-    "version": "8.9.4",
-    "changes": {
-      "de": [
-        "Backgammon: Würfel wieder vertikal zentriert (Schwarz links, Weiß rechts), und „Zug beenden“ (✓) sowie „Zug zurück“ (↩) sitzen als zwei kompakte Buttons zentriert über der Bar."
-      ],
-      "en": [
-        "Backgammon: Dice are vertically centered again (Black left, White right), and “Confirm turn” (✓) plus “Undo move” (↩) sit as two compact buttons centered on the bar."
-      ],
-      "pd": [
-        "Backgammon: Wörpels wedder in de Hööch zentreert (Swatt links, Witt rechts), un „Toog beennen“ (✓) samt „Toog trügg“ (↩) sitt as twee lütte Knööp zentreert op de Bar."
-      ]
-    }
-  },
-  {
-    "version": "8.9.3",
-    "changes": {
-      "de": [
-        "Backgammon: Schwarze Würfel und „Zug beenden“ erscheinen immer auf der linken Brettseite, weiße Würfel und „Zug beenden“ immer auf der rechten Seite; die Würfel sind bis an die oberen Zungenspitzen hochgezogen und „Zug beenden“ sitzt mit minimalem Abstand direkt darunter."
-      ],
-      "en": [
-        "Backgammon: Black dice and “Confirm turn” always appear on the left half of the board, while white dice and “Confirm turn” always appear on the right; dice sit just under the upper point tips with “Confirm turn” tucked tightly underneath."
-      ],
-      "pd": [
-        "Backgammon: Swatte Wörpels un „Toog beennen“ staht jümmers op de linke Brettsiet, witte Wörpels un „Toog beennen“ jümmers rechts; de Wörpels sünd bet an de böveren Tungenspitzen hoochschaven un „Toog beennen“ sitt mit lütten Afstand direkt dorünner."
-      ]
-    }
-  },
-  {
-    "version": "8.9.2",
-    "changes": {
-      "de": [
-        "Backgammon: Würfel wieder links platziert und „Zug beenden“ darunter ausgerichtet, während die Würfelfarbe weiterhin passend zur Steinfarbe wechselt."
-      ],
-      "en": [
-        "Backgammon: Placed dice back on the left and positioned “Confirm turn” underneath, while keeping dice colors matched to checker color."
-      ],
-      "pd": [
-        "Backgammon: Wörpels wedder links leggt un „Toog beennen“ dorünner sett, wiel de Wörpelfarv wieder an de Steenfarv anpasst blifft."
-      ]
-    }
-  },
-  {
-    "version": "8.9.1",
-    "changes": {
-      "de": [
-        "Backgammon: Würfel nach rechts auf dem Brett verschoben und „Zug beenden“ entsprechend nach links getauscht; außerdem passen sich die Würfelfarben nun an die Steinfarbe an (schwarze Würfel mit weißen Punkten für Schwarz)."
-      ],
-      "en": [
-        "Backgammon: Moved dice to the right side of the board and swapped “Confirm turn” to the left; dice colors now also match checker color (black dice with white pips when playing Black)."
-      ],
-      "pd": [
-        "Backgammon: Wörpels op dat Brett na rechts schaven un „Toog beennen“ na links tuscht; dorto passt sik de Wörpelfarv nu an de Steenfarv an (swatte Wörpels mit witte Punkten för Swatt)."
-      ]
-    }
-  },
-  {
-    "version": "8.9.0",
-    "changes": {
-      "de": [
-        "Backgammon-Statistik: Buttons „Backgammon zurücksetzen“ und „Alle zurücksetzen“ ergänzt, passend zu den übrigen Spielen."
-      ],
-      "en": [
-        "Backgammon stats: Added “Reset Backgammon” and “Reset all” buttons to match the other games."
-      ],
-      "pd": [
-        "Backgammon-Statistik: Knööp „Backgammon trüggsetten“ un „All trüggsetten“ toföögt, passend to de anner Spölen."
-      ]
-    }
-  },
-  {
-    "version": "8.8.9",
-    "changes": {
-      "de": [
-        "Statistik (Backgammon & Schach): Übungspartien mit Coach (`mode === 'practice'`) fließen nicht mehr in Siege, Quoten, Serien, Elo oder Partienhistorie ein, damit nur reguläre Matches die Statistik prägen."
-      ],
-      "en": [
-        "Stats (Backgammon & Chess): Coached practice matches (`mode === 'practice'`) are no longer recorded in wins, win rates, streaks, Elo, or match history so statistics reflect unassisted games."
-      ],
-      "pd": [
-        "Statistik (Backgammon & Schach): Övenspartien mit Coach (`mode === 'practice'`) tellt nich mehr för Wunnen, Quote, Reeg oder Elo, dormit blots reguläre Spölen in de Statistik staht."
-      ]
-    }
-  },
-  {
-    "version": "8.8.8",
-    "changes": {
-      "de": [
-        "Backgammon: Bei Aufgabe der KI wegen rechnerisch fehlender Gewinnchance wird für „Du“ nun grammatikalisch korrekt „– Du gewinnst!“ angezeigt."
-      ],
-      "en": [
-        "Backgammon: Resignation messages when the human player wins are cleanly formatted."
-      ],
-      "pd": [
-        "Backgammon: Bi’t Upgeven vun de KI warrt de Meldung för „Du“ passend utgeven."
-      ]
-    }
-  },
-  {
-    "version": "8.8.7",
-    "changes": {
-      "de": [
-        "Backgammon: Initialisierungsfehler bei „coachHintUsed“ vor `let`-Deklaration behoben, sodass alle Backgammon-Menüpunkte wieder öffnen."
-      ],
-      "en": [
-        "Backgammon: Fixed “Cannot access 'coachHintUsed' before initialization” before its `let` declaration so all Backgammon menu items open again."
-      ],
-      "pd": [
-        "Backgammon: Initialisierungsfehler bi „coachHintUsed“ behoben, dormit all Backgammon-Menüpunkten wedder upgaat."
-      ]
-    }
-  },
-  {
-    "version": "8.8.6",
-    "changes": {
-      "de": [
-        "Backgammon Coach: Wenn der per „Tipp vorab“ vorgeschlagene Zug exakt gespielt wird, bewertet der Coach den Zug nicht mehr fälschlicherweise als „Grober Patzer!“."
-      ],
-      "en": [
-        "Backgammon Coach: Playing the exact move suggested by “Pre-move hint” is no longer misclassified as a “Blunder!”."
-      ],
-      "pd": [
-        "Backgammon Coach: Wenn de vörslagen „Tipp vöraf“-Toog exakt spölt warrt, bewertet de Coach em nich mehr as „Groven Patzer!“."
-      ]
-    }
-  },
-  {
-    "version": "8.8.5",
-    "changes": {
-      "de": [
-        "Backgammon & Schach (Coach): Der Slider für die KI-Spielstärke in der Übungspartie reagiert jetzt sofort beim Ziehen (`input`-Event), aktualisiert die Anzeige live und übernimmt die gewählte Stufe direkt beim Start."
-      ],
-      "en": [
-        "Backgammon & Chess (Coach): The AI strength slider in Coached Practice now updates live while dragging (`input` event) and applies the selected level immediately on start."
-      ],
-      "pd": [
-        "Backgammon & Schach (Coach): De Slider för de KI-Spölstärk in de Övenspartie reageert nu direkt bi’t Trecken (`input`-Event), wiest de Stufe live an un övernimmt se glieks bi’n Start."
-      ]
-    }
-  },
-  {
-    "version": "8.8.4",
-    "changes": {
-      "de": [
-        "Plattdeutsch (PD): Im Trinkmodus von Meiern „trinken“/„Trinken“ konsequent als „drinken“/„Drinken“ übersetzt (z. B. „mutt eenen drinken.“, „Drinken (18+)“, „Annehmen · drinken“)."
-      ],
-      "en": [
-        "Low German (PD): Translated “trinken”/“Trinken” consistently as “drinken”/“Drinken” across Mia's drinking mode (e.g. “mutt eenen drinken.”, “Drinken (18+)”, “Annehmen · drinken”)."
-      ],
-      "pd": [
-        "Plattdüütsch (PD): In’n Drink-Modus vun Meiern „trinken“/„Trinken“ dörgahns mit „drinken“/„Drinken“ översett (t. B. „mutt eenen drinken.“, „Drinken (18+)“, „Annehmen · drinken“)."
-      ]
-    }
-  },
-  {
-    "version": "8.8.3",
-    "changes": {
-      "de": [
-        "Code-Review & Feinschliff: Rundenverlauf in Meiern zeigt jetzt auch blinde „höher“-Ketten sowie plattdeutsche Beschriftungen, die Trinkmodus-Regeln sind an die Statistik-Erfassung angepasst, und der Statistik-JSON-Import normalisiert ältere Backups sauber."
-      ],
-      "en": [
-        "Code review & polish: Mia round history now includes blind “higher” chains and Low German labels, drinking-mode rules match statistics recording, and JSON stats import normalizes older backups."
-      ],
-      "pd": [
-        "Code-Review & Fiensliep: Runnenverloop in Meiern wiest nu ok blinne „hööger“-Keden un plattdüütsche Texten, de Drinkmodus-Regeln passt to de Statistik un de JSON-Import bringt öllere Backups sauber in Form."
-      ]
-    }
-  },
-  {
-    "version": "8.8.2",
-    "changes": {
-      "de": [
-        "Statistik: Einzelne Spiele (z. B. „Meiern zurücksetzen“) lassen sich jetzt gezielt zurücksetzen, während alle anderen Spiele erhalten bleiben; zusätzlich bleibt „Alle zurücksetzen“ erhalten."
-      ],
-      "en": [
-        "Stats: Individual games (e.g. “Reset Mia”) can now be reset on their own while keeping all other games intact, alongside “Reset all”."
-      ],
-      "pd": [
-        "Statistik: Enkelt Spölen (t. B. „Meiern trüggsetten“) laat sik nu för sik trüggsetten, wiel all anner Spölen blievt as se sünd."
-      ]
-    }
-  },
-  {
-    "version": "8.8.1",
-    "changes": {
-      "de": [
-        "Meiern (Trinken 18+): „Spiel beenden“ schließt die Trinkrunde jetzt mit Trinkbilanz pro Person ab und erfasst die Partie samt Getränkezähler in der Meiern-Statistik (inkl. Spalte „Getränke“ in der Rangliste)."
-      ],
-      "en": [
-        "Mia (Drinking 18+): “End game” now finishes the session with a per-player drinking tally and records the match with drink counts in Mia statistics (including a “Drinks” column in the leaderboard)."
-      ],
-      "pd": [
-        "Meiern (Drinken 18+): „Spöl beenden“ slutt de Drinkrunn nu mit Drinkbilanz pro Speler af un spiekert de Partie samt Drink-Tähler in de Meiern-Statistik."
-      ]
-    }
-  },
-  {
-    "version": "8.8.0",
-    "changes": {
-      "de": [
-        "Meiern: Beim blinden Höhersagen wird jetzt frei ohne künstliches Anheben gewürfelt; jede „höher“-Ansage erhöht den erforderlichen Mindestwert um einen Rang, und beim Aufdecken wird die Kette aus Basiswert, „höher“-Schritten und Mindestwert klar angezeigt."
-      ],
-      "en": [
-        "Mia: Blind higher rolls are now truly random without artificial floor boosting; each “higher” bid raises the required threshold by one rank, and revealing shows the base bid, “higher” count, and minimum needed roll."
-      ],
-      "pd": [
-        "Meiern: Bi’t blinne Höögersggen warrt nu free ahn Anheven wörpelt; elke „hööger“ höögt den nödig Mindestwert üm een Rang, un bi’t Updecken warrt Basis, „hööger“-Schreed un Mindestwert wiest."
-      ]
-    }
-  },
-  {
-    "version": "8.7.9",
-    "changes": {
-      "de": [
-        "Meiern: Beim blinden Höhersagen („Blind höher sagen – würfeln und weitern“) bleiben Würfel & Ergebnis für den würfelnden Spieler verdeckt, und der nächste Spieler sieht nur „höher“ statt des blinden Wurf-Ergebnisses."
-      ],
-      "en": [
-        "Mia: When choosing “Bid blind higher – roll and pass”, dice and roll result stay hidden from the rolling player, and the next player only sees “higher” instead of the blind roll result."
-      ],
-      "pd": [
-        "Meiern: Bi „Blind hööger seggen – wörpeln un wiedergeven“ blievt Wörpels & Worp för den Speler verdeckt, un de nächste Speler süht blots „hööger“."
-      ]
-    }
-  },
-  {
-    "version": "8.7.8",
-    "changes": {
-      "de": [
-        "Meiern: Fehler „Cannot roll“ beim Würfeln abgesichert und Roll-Handler gegen Zustandsabweichungen gekapselt, damit der Zug des nächsten Spielers zuverlässig weiterläuft."
-      ],
-      "en": [
-        "Mia: Hardened roll guard against state transitions and wrapped roll handlers so the next player's turn continues reliably."
-      ],
-      "pd": [
-        "Meiern: Fehler „Cannot roll“ bi’t Wörpeln sekert, dormit de Toog vun’n nächsten Speler seker wiedergeiht."
-      ]
-    }
-  },
-  {
-    "version": "8.7.7",
-    "changes": {
-      "de": [
-        "Meiern: Syntaxfehler in #mia-ui (unescaped 'meiern' im Statistik-Button) behoben, sodass Meiern wieder sauber initialisiert und über das Menü geöffnet werden kann."
-      ],
-      "en": [
-        "Mia: Fixed syntax error in #mia-ui (unescaped 'meiern' inside stats button) so Mia initializes cleanly and opens from the menu again."
-      ],
-      "pd": [
-        "Meiern: Syntaxfehler in #mia-ui behoben, dormit Meiern wedder sauber start un över dat Menü upmaakt warrn kann."
-      ]
-    }
-  },
-  {
-    "version": "8.7.6",
-    "changes": {
-      "de": [
-        "Code-Review & Feinschliff (2/2): Benutzerdefinierte Button-Texte in pgConfirm() bleiben bei Sprachwechsel erhalten; Service-Worker-Fetch-Handler sichert URL-Parsing und HTTP(S)-Schema ab."
-      ],
-      "en": [
-        "Code review & polish (2/2): Custom button labels in pgConfirm() stay preserved on language changes; service worker fetch handler guards URL parsing and HTTP(S) schemes."
-      ],
-      "pd": [
-        "Code-Review & Fiensliep (2/2): Egen Knoop-Texten in pgConfirm() blievt bi Spraakwessel bewohrt; Service-Worker-Fetch sekert URL-Parsing un HTTP(S)-Schema af."
-      ]
-    }
-  },
-  {
-    "version": "8.7.5",
-    "changes": {
-      "de": [
-        "Code-Review & Feinschliff (1/2): Standard-Buttons im Bestätigungsdialog (#pg-confirm-dialog) bei Sprachwechsel (DE/EN/PD) mitsynchronisiert und Guard in Meiern-cover() ergänzt."
-      ],
-      "en": [
-        "Code review & polish (1/2): Synced default confirmation dialog buttons (#pg-confirm-dialog) on language switches (DE/EN/PD) and added a null guard in Mia's cover()."
-      ],
-      "pd": [
-        "Code-Review & Fiensliep (1/2): Standard-Knööp in’t Bestätigen-Finster bi Spraakwessel mit anpasst un Guard in Meiern-cover() inboot."
-      ]
-    }
-  },
-  {
-    "version": "8.7.4",
-    "changes": {
-      "de": [
-        "Meiern: Zustandslogik für den Zugwechsel nach „Weiter“ bereinigt, damit alle drei Aktionsbuttons („Glauben & neu würfeln“, „Blind höher sagen – würfeln und weitern“, „Anzweifeln & aufdecken“) beim nächsten Spieler zuverlässig reagieren."
-      ],
-      "en": [
-        "Mia: Cleaned up turn state flow after tapping “Continue” so all three action buttons (“Believe & reroll”, “Bid blind higher – roll and pass”, “Challenge & reveal”) reliably trigger on the next player's turn."
-      ],
-      "pd": [
-        "Meiern: Toog-Logik na „Wieter“ opruumt, dormit all dree Aktschoonsknööp bi’n nächsten Speler seker reageert."
-      ]
-    }
-  },
-  {
-    "version": "8.7.3",
-    "changes": {
-      "de": [
-        "Meiern: Nach „Weiter“ auf dem Übergabe-Screen erscheint bei laufendem Gebot wieder sauber die Entscheidungsmaske mit den drei Aktionsbuttons ohne Werteraster."
-      ],
-      "en": [
-        "Mia: After tapping “Continue” on the handoff screen during an active bid, the decision screen with the three action buttons (and no value grid) is shown cleanly again."
-      ],
-      "pd": [
-        "Meiern: Na „Wieter“ bi’t Övergeven kummt bi en lopen Gebott wedder sauber de Utwahl mit de dree Aktschoonsknööp ahn Tahlenraster."
-      ]
-    }
-  },
-  {
-    "version": "8.7.2",
-    "changes": {
-      "de": [
-        "Meiern: Bugfix für den Zug des nächsten Spielers nach „Weiter“ – alle drei Aktionsbuttons („Glauben & neu würfeln“, „Blind höher sagen – würfeln und weitern“, „Anzweifeln & aufdecken“) sind wieder sauber nutzbar."
-      ],
-      "en": [
-        "Mia: Fixed next player's turn after tapping “Continue” so all three action buttons (“Believe & reroll”, “Bid blind higher – roll and pass”, “Challenge & reveal”) work again."
-      ],
-      "pd": [
-        "Meiern: Bugfix för den Toog vun’n nächsten Speler na „Wieter“ – all dree Aktschoonsknööp gaht nu wedder."
-      ]
-    }
-  },
-  {
-    "version": "8.7.1",
-    "changes": {
-      "de": [
-        "Meiern: Vor dem Würfeln gibt es „Blind höher sagen – würfeln und weitern“ ohne Wertauswahl-Raster (mindestens einen Rang höher als zuvor); beim nächsten Spieler steht nur „Spieler xy hat „höher“ angesagt.“; Würfelanimation beim Würfeln auf Slot & Würfel verstärkt."
-      ],
-      "en": [
-        "Mia: Before rolling, “Bid blind higher – roll and pass” replaces the value grid (at least one rank higher than before); next player sees only “Player xy called “higher”.”; roll animation applied to both slot and die."
-      ],
-      "pd": [
-        "Meiern: Vör dat Wörpeln gifft dat „Blind hööger seggen – wörpeln un wiedergeven“ ahn Wertutwahl-Raster (minstens een Rang hööger as vörher); bi’n nächsten Speler steiht blots „Speler xy hett „hööger“ anseggt.“; Wörpel-Animatschoon op Slot un Wörpel starker maakt."
-      ]
-    }
-  },
-  {
-    "version": "8.7.0",
-    "changes": {
-      "de": [
-        "Meiern: Würfelanimation beim Würfeln abgesichert; vor dem Würfeln steht „Blind höher ansagen“ samt Wertauswahl an zweiter Stelle vor „Anzweifeln & aufdecken“; nach dem Würfeln bleibt nur der Ansage-Button."
-      ],
-      "en": [
-        "Mia: Ensured dice roll animation plays reliably; before rolling, “Bid blind higher” with value selection sits in second spot ahead of “Challenge & reveal”; after rolling, only the announce button remains."
-      ],
-      "pd": [
-        "Meiern: Wörpel-Animatschoon bi’t Wörpeln sekert; vör dat Wörpeln steiht „Blind hööger ansagen“ mit Wertutwahl up tweeten Platz vör „Anzwiefeln & updecken“; na dat Wörpeln blifft blots de Ansage-Knoop."
-      ]
-    }
-  },
-  {
-    "version": "8.6.11",
-    "changes": {
-      "de": [
-        "Zusammenfassung 8.4.0–8.6.11: Flotttere Kniffeln-KI, Backgammon-Würfel auf dem Brett im Tutorial, direkter Übergang von Einsteiger- zu Fortgeschrittenen-Tutorials und zum Match Coach (Backgammon & Schach), kompaktere Statistik-Tabellen mit Tipp zum Ausklappen, direktes Aufdecken beim Würfeln in Meiern sowie einheitliche Würfelanimationen (bg-die-shake) für Meiern & Perudo."
-      ],
-      "en": [
-        "Summary 8.4.0–8.6.11: Faster Yahtzee AI, board dice in Backgammon tutorials, direct flow from beginner to advanced tutorials and Match Coach (Backgammon & Chess), more compact stats tables with tap-to-expand names, immediate roll reveal in Mia, and unified roll shake animation (bg-die-shake) for Mia & Perudo."
-      ],
-      "pd": [
-        "Tosamenfaten 8.4.0–8.6.11: Gauere Kniffel-KI, Wörpels op’t Brett bi’t Backgammon-Tutorial, direkten Wessel vun Instieger- na Fortschreden-Tutorials un Match Coach (Backgammon & Schach), kompaktere Statistik-Tabellen mit Tippen to’n Upklappen, glieks Updecken bi’t Wörpeln in Meiern un eenheitliche Wörpelanimatschoon (bg-die-shake) för Meiern & Perudo."
-      ]
-    }
-  },
-  {
-    "version": "8.3.9",
-    "changes": {
-      "de": [
-        "Zusammenfassung 8.0.0–8.3.9: Lokale Match-Statistik (inkl. PR/Elo & CSV/JSON-Sicherung) für alle 7 kompetitiven Spiele, einheitliche Setup-Köpfe („Auf einem Gerät spielen“) + Statistik-Modale, einheitliche Gewinnanimation mit goldener Krone & Lichtstrahlen, geschärfte Backgammon-KI (Stufe 5 & 6) mit Pasch-/Endspiel-Feintuning, „🩺 BG-Diagnose“ (Pasch-Quote & KI-Check) sowie hervorgehobene Bar-Einstiegsfelder."
-      ],
-      "en": [
-        "Summary 8.0.0–8.3.9: Local match statistics (with PR/Elo & CSV/JSON backup) across all 7 competitive games, unified “Play on one device” setup headers & stats modals, unified crown & rays victory celebration, tuned Backgammon AI (levels 5 & 6) for doubles & endgame, “🩺 BG Diagnostics”, and highlighted bar entry points."
-      ],
-      "pd": [
-        "Tosamenfaten 8.0.0–8.3.9: Lokale Statistik för all 7 Spölen, eenheitliche Setup-Köpfe un Statistik-Finster, Winner-Kroon, betere Backgammon-KI (Stufe 5 & 6), BG-Diagnose un markeerte Bar-Instigsfeller."
+        "Tosamenfaten v8.0.0–v8.9.9: Nieg Spöl Backgammon (7-Stufen-KI, Web Worker, Match Coach, Instieger- & Fortschreden-Tutorial), Cloudflare-Realtime-TURN för stabiel Online-Spölen, App-/Nettwark-/Backgammon-Diagnose, globale Fehlerdiagnose, eenheitliche Statistik-Modals mit Eenkel-/All-Trüggsetten un UI-/Dark-Mode-/PD-Fienarbeit.",
+        "Backgammon-Details: Wörpels in Steenfarv (Swatt links, Witt rechts, in de Hööch zentreert), lütte Bar-Knööp (✓ / ↩), „Letzten Toog markeeren“ (An, Ut, Bloots Gegner) lokal & online, KI-Bilanz (1–7) un Övenspartien mit Coach ahn Ranglist."
       ]
     }
   },
