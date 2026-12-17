@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.0",
+    "changes": {
+      "de": [
+        "Meilenstein-Release v9.0.0 nach zweitem Gesamt-Audit: Fehlende plattdeutsche (PD) Übersetzungen in Meiern, Kniffeln, Perudo und Texas Hold'em Poker ergänzt sowie alle zehn Spiele, KI-Engines und Farbschemata abschließend geprüft."
+      ],
+      "en": [
+        "Milestone release v9.0.0 following second full audit: Completed missing Low German (PD) strings in Mia, Yahtzee, Perudo, and Texas Hold'em Poker, and verified all ten games, AI engines, and themes."
+      ],
+      "pd": [
+        "Mielensteen-Release v9.0.0 na tweeten Gesamt-Audit: Fehlende plattdüütsche (PD) Översetten in Meiern, Kniffeln, Perudo un Texas Hold'em Poker vervullstännigt un all teihn Spölen, KI-Engines un Farvschemas afsluten pröövt."
+      ]
+    }
+  },
+  {
+    "version": "8.9.9",
+    "changes": {
+      "de": [
+        "Code-Review (v8.9.8 → v8.9.9): KI-Aktionsprotokoll beim Schwimmen in DE/EN/PD lokalisiert und die Option „Letzter Zug“ auch in der Backgammon-Online-Lobby ergänzt."
+      ],
+      "en": [
+        "Code review (v8.9.8 → v8.9.9): Localized Schwimmen AI action log messages across DE/EN/PD and added the “Last move” highlight option to the Backgammon online lobby as well."
+      ],
+      "pd": [
+        "Code-Review (v8.9.8 → v8.9.9): KI-Akschoonen bi’t Swimmen op DE/EN/PD översett un „Letzten Toog“ ok in de Backgammon-Online-Lobby inboot."
+      ]
+    }
+  },
+  {
     "version": "8.9.8",
     "changes": {
       "de": [
