@@ -815,8 +815,15 @@ function evaluateTurn(afterState, side, legalTurns) {
  const idx = scored.findIndex(x => x.sig === targetSig);
  const playedScore = idx >= 0 ? scored[idx].score : evaluateBoard(afterState, side, cfg);
  const loss = Math.max(0, best.score - playedScore);
+ const hintMoves = getHintTurn(legalTurns[0]?.endState ? { points: legalTurns[0].endState.points, bar: legalTurns[0].endState.bar, off: legalTurns[0].endState.off } : afterState, side, legalTurns);
+ const hintSig = stateSig(legalTurns.find(t => t.moves === hintMoves)?.endState || afterState);
+ const hintIdx = scored.findIndex(x => x.sig === hintSig);
+ const hintScore = hintIdx >= 0 ? scored[hintIdx].score : best.score;
+ const hintLoss = Math.max(0, best.score - hintScore);
  return {
   bestMoves: best.moves,
+  hintMoves,
+  hintLoss,
   bestScore: best.score,
   playedScore,
   loss,
