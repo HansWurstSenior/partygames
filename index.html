@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="9.0.6" name="application-version"/>
-<meta name="application-build" content="9.0.6-bg-intro-board-and-arrows-fix"/>
+<meta content="9.0.8" name="application-version"/>
+<meta name="application-build" content="9.0.8-chess-intro-interactive-pieces"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 9.0.6 · Zehn Partyspiele</title>
+<title>Partygames 9.0.8 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -596,9 +596,9 @@ html[data-theme="dark"]{color-scheme:dark;background:#080808}
 html[data-theme="dark"] body{background:#080808 !important;background-image:none !important;color:#fff !important}
 html[data-theme="dark"] body::before,html[data-theme="dark"] body::after{background:none !important}
 html[data-theme="dark"] #app{background:#101010 !important;border-color:#333 !important;box-shadow:none !important;color:#fff}
-html[data-theme="dark"] :where([class*="bg-"],.rules-panel,.rules-close,.rules-menu-button,.name-edit-352,.knock-notice-panel,#starter-choice,.starter-buttons button,#btn-rematch,#btn-close-first-turn-knock,#net-diagnostic-text):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *)){background-color:#1c1c1c !important;background-image:none !important;border-color:#484848 !important;color:#fff !important;box-shadow:none !important}
-html[data-theme="dark"] :where([class*="text-"],h1,h2,h3,p,label,.rules-note,.round-card-label-400,.round-inactive-352,#own-turn-label,#rematch-hint,button,input,textarea):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *)){color:#fff !important}
-html[data-theme="dark"] :where([class*="border-"],.rules-panel,.rules-header,.rules-footer,.changelog-footer):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *)){border-color:#484848 !important}
+html[data-theme="dark"] :where([class*="bg-"],.rules-panel,.rules-close,.rules-menu-button,.name-edit-352,.knock-notice-panel,#starter-choice,.starter-buttons button,#btn-rematch,#btn-close-first-turn-knock,#net-diagnostic-text):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *)){background-color:#1c1c1c !important;background-image:none !important;border-color:#484848 !important;color:#fff !important;box-shadow:none !important}
+html[data-theme="dark"] :where([class*="text-"],h1,h2,h3,p,label,.rules-note,.round-card-label-400,.round-inactive-352,#own-turn-label,#rematch-hint,button,input,textarea):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *)){color:#fff !important}
+html[data-theme="dark"] :where([class*="border-"],.rules-panel,.rules-header,.rules-footer,.changelog-footer):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *)){border-color:#484848 !important}
 html[data-theme="dark"] :where(.rules-overlay,[class*="bg-black/"]){background:rgba(0,0,0,.88) !important}
 html[data-theme="dark"] .knock-notice-panel{background:#181818 !important;border-color:#666 !important}
 html[data-theme="dark"] :where(.language-switch,.theme-switch){background:#181818;border-color:#555}
@@ -1656,8 +1656,11 @@ html[data-theme="dark"] #ch-app .ch-ai-slider-scale{color:#b8b8b8 !important}
 #ch-app .ch-intro-pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
 #ch-app .ch-intro-piece-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 @media (max-width:360px){#ch-app .ch-intro-piece-grid{grid-template-columns:1fr}}
-#ch-app .ch-intro-piece{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.3}
+#ch-app .ch-intro-piece{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+#ch-app .ch-intro-piece:hover{border-color:rgba(251,191,36,.55)}
+#ch-app .ch-intro-piece.active{border-color:#fbbf24;background:rgba(251,191,36,.18);box-shadow:0 0 0 1.5px rgba(251,191,36,.5)}
 #ch-app .ch-intro-piece svg{width:30px;height:30px;flex:0 0 auto}
+#ch-app .ch-intro-hint{margin:8px 0 0;font-size:12px;font-weight:700;color:#fde68a}
 #ch-app .ch-intro-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.45;display:grid;gap:4px}
 html[data-theme="dark"] #ch-app .ch-intro-piece{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
 #ch-app .ch-sq.tut-hint-from{box-shadow:inset 0 0 0 3px #38bdf8,inset 0 0 0 999px rgba(56,189,248,.28)}
@@ -2234,7 +2237,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.0.6 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.0.8 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -13712,6 +13715,7 @@ let tutDoneBeg = window.PartygamesChessTutorial ? window.PartygamesChessTutorial
 let tutDoneAdv = window.PartygamesChessTutorial ? window.PartygamesChessTutorial.loadDone('advanced') : [];
 let chIntroActive = false;
 let chIntroPage = 0;
+let chIntroPieceType = 'P';
 let practiceColor = 'w'; // 'w' | 'b'
 let practiceAiLevel = 4; // 1..10
 let coachHintMove = null; // { fr, fc, tr, tc, san, tags }
@@ -15151,16 +15155,9 @@ function chGetIntroPages() {
   {
    id: 'pieces-main',
    title: L('2. Die Figuren', '2. The Pieces', '2. De Figuren'),
-   fen: '8/8/4k3/8/3Q4/2N1B3/5R2/4K3 w - - 0 1',
+   fen: '8/8/4k3/8/3Q4/2NpB3/4P2R/4K3 w - - 0 1',
+   interactivePieces: true,
    body: `<p style="margin:0;font-size:13px">${esc(L('Jede Figur zieht auf ihre eigene Weise. Außer dem Springer darf keine Figur über andere hinwegspringen.', 'Each piece moves in its own way. Only the knight can jump over other pieces.', 'Jede Figur treckt up ehr egen Oort. Bloots de Springer darf över anner Figuren springen.'))}</p>`
-    + `<div class="ch-intro-piece-grid">`
-    + `<div class="ch-intro-piece">${pieceSVG('wK', false)}<div><strong>${esc(L('König', 'King', 'König'))}</strong><br>${esc(L('1 Feld in alle Richtungen.', '1 square any direction.', '1 Feld in all Richtungen.'))}</div></div>`
-    + `<div class="ch-intro-piece">${pieceSVG('wQ', false)}<div><strong>${esc(L('Dame', 'Queen', 'Dame'))}</strong><br>${esc(L('Beliebig weit gerade & diagonal.', 'Any distance straight & diagonal.', 'Beloovig wiet graad & diagonal.'))}</div></div>`
-    + `<div class="ch-intro-piece">${pieceSVG('wR', false)}<div><strong>${esc(L('Turm', 'Rook', 'Toorn'))}</strong><br>${esc(L('Beliebig weit waagerecht/senkrecht.', 'Any distance horizontally/vertically.', 'Beloovig wiet graadut.'))}</div></div>`
-    + `<div class="ch-intro-piece">${pieceSVG('wB', false)}<div><strong>${esc(L('Läufer', 'Bishop', 'Löper'))}</strong><br>${esc(L('Beliebig weit diagonal.', 'Any distance diagonally.', 'Beloovig wiet diagonal.'))}</div></div>`
-    + `<div class="ch-intro-piece">${pieceSVG('wN', false)}<div><strong>${esc(L('Springer', 'Knight', 'Springer'))}</strong><br>${esc(L('L-Form (2+1), darf springen.', 'L-shape (2+1), can jump.', 'L-Form (2+1), darf springen.'))}</div></div>`
-    + `<div class="ch-intro-piece">${pieceSVG('wP', false)}<div><strong>${esc(L('Bauer', 'Pawn', 'Buer'))}</strong><br>${esc(L('Gerade vorwärts, schlägt diagonal.', 'Forward straight, captures diagonally.', 'Graad vörut, sleit diagonal.'))}</div></div>`
-    + `</div>`
   },
   {
    id: 'special',
@@ -15176,6 +15173,15 @@ function chGetIntroPages() {
  ];
 }
 
+function chFindIntroPieceSquare(board, pieceType) {
+ for (let r = 0; r < 8; r++) {
+  for (let c = 0; c < 8; c++) {
+   if (board[r][c] === 'w' + pieceType) return { r, c };
+  }
+ }
+ return null;
+}
+
 function renderChessIntro() {
  const lessons = chGetTrackLessons('beginner');
  const doneArr = chGetTrackDone('beginner');
@@ -15184,18 +15190,53 @@ function renderChessIntro() {
  chIntroPage = Math.max(0, Math.min(pages.length - 1, chIntroPage));
  const p = pages[chIntroPage];
  const previewGame = makeNewGame({ mode: 'tutorial', names: { w: 'W', b: 'B' }, fen: p.fen });
+ const isPiecePage = !!p.interactivePieces;
+ const selPos = isPiecePage ? chFindIntroPieceSquare(previewGame.board, chIntroPieceType) : null;
+ const targetMap = new Map();
+ if (selPos) {
+  for (const m of legalMovesForSquare(previewGame, selPos.r, selPos.c)) {
+   targetMap.set(`${m.tr},${m.tc}`, m);
+  }
+ }
+
  let sqHtml = '';
  for (let r = 0; r < 8; r++) {
   for (let c = 0; c < 8; c++) {
    const isLight = (r + c) % 2 === 0;
    const piece = previewGame.board[r][c];
-   sqHtml += `<div class="ch-sq ${isLight ? 'light' : 'dark'}">`
+   const isSel = selPos && selPos.r === r && selPos.c === c;
+   const tgt = targetMap.get(`${r},${c}`);
+   const cls = ['ch-sq', isLight ? 'light' : 'dark'];
+   if (isSel) cls.push('selected');
+   const clickAttr = (isPiecePage && piece && piece[0] === 'w')
+    ? ` data-ch="intro-piece" data-piece="${piece[1]}" style="cursor:pointer"`
+    : '';
+   sqHtml += `<div class="ch-sq ${cls.join(' ')}"${clickAttr}>`
     + (c === 0 ? `<span class="ch-coord ch-coord-rank">${8 - r}</span>` : '')
     + (r === 7 ? `<span class="ch-coord ch-coord-file">${FILES[c]}</span>` : '')
     + (piece ? pieceSVG(piece, false) : '')
+    + (tgt ? (tgt.capture ? '<span class="ch-ring"></span>' : '<span class="ch-dot"></span>') : '')
     + `</div>`;
   }
  }
+
+ let cardHtml = p.body;
+ if (isPiecePage) {
+  const pieceCards = [
+   { t: 'K', code: 'wK', name: L('König', 'King', 'König'), rule: L('1 Feld in alle Richtungen.', '1 square any direction.', '1 Feld in all Richtungen.') },
+   { t: 'Q', code: 'wQ', name: L('Dame', 'Queen', 'Dame'), rule: L('Beliebig weit gerade & diagonal.', 'Any distance straight & diagonal.', 'Beloovig wiet graad & diagonal.') },
+   { t: 'R', code: 'wR', name: L('Turm', 'Rook', 'Toorn'), rule: L('Beliebig weit waagerecht/senkrecht.', 'Any distance horizontally/vertically.', 'Beloovig wiet graadut.') },
+   { t: 'B', code: 'wB', name: L('Läufer', 'Bishop', 'Löper'), rule: L('Beliebig weit diagonal.', 'Any distance diagonally.', 'Beloovig wiet diagonal.') },
+   { t: 'N', code: 'wN', name: L('Springer', 'Knight', 'Springer'), rule: L('L-Form (2+1), darf springen.', 'L-shape (2+1), can jump.', 'L-Form (2+1), darf springen.') },
+   { t: 'P', code: 'wP', name: L('Bauer', 'Pawn', 'Buer'), rule: L('Gerade vorwärts, schlägt diagonal.', 'Forward straight, captures diagonally.', 'Graad vörut, sleit diagonal.') }
+  ];
+  cardHtml += `<div class="ch-intro-piece-grid">`
+   + pieceCards.map(pc => `<button type="button" class="ch-intro-piece${chIntroPieceType === pc.t ? ' active' : ''}" data-ch="intro-piece" data-piece="${pc.t}">`
+    + `${pieceSVG(pc.code, false)}<div><strong>${esc(pc.name)}</strong><br>${esc(pc.rule)}</div></button>`).join('')
+   + `</div>`
+   + `<p class="ch-intro-hint">👆 ${esc(L('Klick auf die Figuren, um Dir die möglichen Züge anzeigen zu lassen', 'Tap the pieces to see their possible moves', 'Tipp up de Figuren, üm di de mööglichen Töög wiesen to laten'))}</p>`;
+ }
+
  const dotsHtml = pages.map((pg, i) => `<button type="button" class="ch-tut-dot${i === chIntroPage ? ' cur' : ''}" data-ch="intro-page" data-idx="${i}">i${i + 1}</button>`).join('')
   + lessons.map((l, i) => {
    const isDone = doneArr.includes(l.id);
@@ -15210,7 +15251,7 @@ function renderChessIntro() {
   + `<h2 style="margin:0;font-size:19px">📖 ${esc(p.title)}</h2>`
   + `<span class="ch-tut-prog">${doneCount} / ${lessons.length} ${esc(L('gelöst', 'done', 'löst'))}</span></div>`
   + `<div class="ch-tut-dots">${dotsHtml}</div>`
-  + `<div class="ch-tut-card">${p.body}</div>`
+  + `<div class="ch-tut-card">${cardHtml}</div>`
   + `<div class="ch-board-frame"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
@@ -15385,6 +15426,7 @@ out.addEventListener('click', e => {
   chRender(); return;
  }
  if (act === 'intro-page') { chIntroPage = Math.max(0, Math.min(2, Number(btn.dataset.idx) || 0)); chRender(); return; }
+ if (act === 'intro-piece') { const pt = String(btn.dataset.piece || '').toUpperCase(); if (['K','Q','R','B','N','P'].includes(pt)) { chIntroPieceType = pt; chRender(); } return; }
  if (act === 'intro-prev') { chIntroPage = Math.max(0, chIntroPage - 1); chRender(); return; }
  if (act === 'intro-next') { chIntroPage = Math.min(2, chIntroPage + 1); chRender(); return; }
  if (act === 'intro-start-beg') { chIntroActive = false; chLoadTutorialLesson(0, 'beginner'); return; }
@@ -18611,13 +18653,13 @@ function renderGameView() {
 function bgRenderDirectionOverlaySvg() {
  return `<svg class="bg-tut-dir-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">`
   // White (Weiss, outer): top-right (24) -> left -> down -> right into bottom-right (1)
-  + `<polyline points="91,12 12,12 12,88 84,88" fill="none" stroke="#09090b" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
-  + `<polygon points="83,82.5 92.5,88 83,93.5" fill="#ffffff" stroke="#09090b" stroke-width="1.5" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
-  + `<polyline points="91,12 12,12 12,88 84,88" fill="none" stroke="#ffffff" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
+  + `<polyline points="90,12 12,12 12,88 85.5,88" fill="none" stroke="#09090b" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+  + `<polygon points="84.5,84 92.2,88 84.5,92" fill="#ffffff" stroke="#09090b" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+  + `<polyline points="90,12 12,12 12,88 85.5,88" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
   // Black (Schwarz, inner): bottom-right (1) -> left -> up -> right into top-right (24)
-  + `<polyline points="91,77 19,77 19,23 84,23" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
-  + `<polygon points="83,17.5 92.5,23 83,28.5" fill="#18181b" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
-  + `<polyline points="91,77 19,77 19,23 84,23" fill="none" stroke="#18181b" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>`
+  + `<polyline points="90,77 19.5,77 19.5,23 85.5,23" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+  + `<polygon points="84.5,19 92.2,23 84.5,27" fill="#18181b" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+  + `<polyline points="90,77 19.5,77 19.5,23 85.5,23" fill="none" stroke="#18181b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
   + `</svg>`;
 }
 

@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.8",
+    "changes": {
+      "de": [
+        "Schach Einsteiger-Tutorial (Seite 2 „Die Figuren“): Bauern auf dem Brett ergänzt, Figuren-Karten und weiße Figuren interaktiv gemacht (zeigen per Klick die möglichen Zielfelder mit Punkten/Ringen ohne die Figur zu versetzen) sowie den Hinweistext „Klick auf die Figuren, um Dir die möglichen Züge anzeigen zu lassen“ ergänzt."
+      ],
+      "en": [
+        "Chess Beginner Tutorial (Page 2 “The Pieces”): Added a pawn to the board, made piece cards and white pieces clickable to preview legal target dots/rings without moving the piece, and added the prompt to tap pieces for possible moves."
+      ],
+      "pd": [
+        "Schach Instieger-Tutorial (Sied 2 „De Figuren“): Buern up’t Brett toföögt, Figuren-Korten un witte Figuren klickbor maakt (wiest möögliche Teelfeller ahn Versetten) un den Henwies to’n Anticken anhangt."
+      ]
+    }
+  },
+  {
+    "version": "9.0.7",
+    "changes": {
+      "de": [
+        "Backgammon Dark Mode & Tutorial-Pfeile: Spielfeld-Elemente (.bg-board-shell / .bg-board-stage) von der globalen Dark-Mode-Übersteuerung ausgenommen und die Richtungspfeile etwas kräftiger, mit kleineren Spitzen und leicht abgerundeten Ecken gestaltet."
+      ],
+      "en": [
+        "Backgammon Dark Mode & tutorial arrows: Excluded board elements (.bg-board-shell / .bg-board-stage) from the global dark-mode override and refined the direction arrows with slightly thicker lines, smaller tips, and subtly rounded corners."
+      ],
+      "pd": [
+        "Backgammon Dark Mode & Tutorial-Pielen: Spölbrett (.bg-board-shell / .bg-board-stage) vun de globale Dark-Mode-Överschrieven utnahmen un de Toogpielen wat kräftiger, mit lüttere Spitzen un licht afrunnte Ecken maakt."
+      ]
+    }
+  },
+  {
     "version": "9.0.6",
     "changes": {
       "de": [
