@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.0",
+    "changes": {
+      "de": [
+        "Backgammon: Einheitliche Würfelposition auf dem Brett (vertikal mittig; links bei Schwarz, rechts bei Weiß) in regulären Partien, Coach-Matches und Tutorial-Lektionen sichergestellt."
+      ],
+      "en": [
+        "Backgammon: Ensured consistent dice placement on the board (vertically centered; left for Black, right for White) across regular matches, coached practice games, and tutorial lessons."
+      ],
+      "pd": [
+        "Backgammon: Eenheitliche Wörpelpositschoon up’t Brett (in de Hööch in de Midd; links bi Swatt, rechts bi Witt) in reguläre Partien, Coach-Spölen un Tutorial-Lektschoonen sekert."
+      ]
+    }
+  },
+  {
+    "version": "9.0.9",
+    "changes": {
+      "de": [
+        "Backgammon: Würfel-Positionierung korrigiert – `.bg-board-dice` von der `position:relative`-Regel für `.bg-board-stage`-Kinder ausgenommen, sodass die Würfel wieder mittig auf dem Brett (links für Schwarz, rechts für Weiß) liegen."
+      ],
+      "en": [
+        "Backgammon: Fixed dice positioning by excluding `.bg-board-dice` from the `position:relative` rule on `.bg-board-stage` children, restoring centered dice placement (left for Black, right for White)."
+      ],
+      "pd": [
+        "Backgammon: Wörpel-Positschoon in Ordnung brocht – `.bg-board-dice` vun `position:relative` för `.bg-board-stage`-Kinners utnahmen, so dat de Wörpels wedder in de Midd up’t Brett liggt (links för Swatt, rechts för Witt)."
+      ]
+    }
+  },
+  {
     "version": "9.0.8",
     "changes": {
       "de": [
