@@ -25,5 +25,8 @@
       "purpose": "maskable"
     }
   ],
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
 }

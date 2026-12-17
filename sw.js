@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.3",
+    "changes": {
+      "de": [
+        "Schach- & Backgammon-Tutorials: Wischgesten zusätzlich auf den oberen Tutorial-Bereich (außerhalb von Buttons und Spielbrett) ausgeweitet und dezente linke/rechte Swipe-Klammern (`‹` / `›`) als visuelle Orientierung ergänzt."
+      ],
+      "en": [
+        "Chess & Backgammon tutorials: Extended swipe gestures to the upper tutorial area (outside buttons and boards) and added subtle left/right swipe brackets (`‹` / `›`) as visual cues."
+      ],
+      "pd": [
+        "Schach- & Backgammon-Tutorials: Wieken nu ok in den baven Tutorial-Ruum (buten Knööp un Brett) mööglich maakt un lütte, feine Klammern (`‹` / `›`) links un rechts toföögt."
+      ]
+    }
+  },
+  {
+    "version": "9.1.2",
+    "changes": {
+      "de": [
+        "PWA-Manifest: `launch_handler` mit `client_mode: \"navigate-existing\"` ergänzt, damit unterstützte Browser (z. B. Chrome auf Android/Desktop) beim Öffnen eines Links ein bereits laufendes App-Fenster nutzen statt eine zweite Instanz zu öffnen."
+      ],
+      "en": [
+        "PWA manifest: Added `launch_handler` with `client_mode: \"navigate-existing\"` so supported browsers (e.g. Chrome on Android/desktop) reuse an existing app window instead of opening a duplicate instance."
+      ],
+      "pd": [
+        "PWA-Manifest: `launch_handler` mit `client_mode: \"navigate-existing\"` toföögt, so dat ünnerstütt Browser (t. B. Chrome) een al lopen App-Fenster bruukt statt een tweetet aptomaken."
+      ]
+    }
+  },
+  {
     "version": "9.1.1",
     "changes": {
       "de": [
