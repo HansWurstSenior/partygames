@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.0.5",
+    "changes": {
+      "de": [
+        "Backgammon Einsteiger-Tutorial: Zugrichtungspfeile auf dem Startbrett durch dünnere, begradigte Pfeile im rechten Winkel ersetzt (Weiß außen mit schwarzer Kontur: 24 → 1, Schwarz innen mit weißer Kontur: 1 → 24)."
+      ],
+      "en": [
+        "Backgammon Beginner Tutorial: Replaced the direction arrows on the starting board with thinner, crisp right-angle arrows (White outer with black outline: 24 → 1, Black inner with white outline: 1 → 24)."
+      ],
+      "pd": [
+        "Backgammon Instieger-Tutorial: Toogrichtungspielen op’t Startbrett dör dünnere, graad Pielen in rechten Winkel uttuscht (Witt buten mit swatte Kontur: 24 → 1, Swatt binnen mit witte Kontur: 1 → 24)."
+      ]
+    }
+  },
+  {
     "version": "9.0.4",
     "changes": {
       "de": [
