@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.2.0",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): „Netzwerkdiagnose“-Button einheitlich nach unten rechts neben den TURN-Worker-Badge in eine gemeinsame Abschlusszeile verschoben."
+      ],
+      "en": [
+        "Online lobbies (Schwimmen, Yahtzee, Poker, Chess, Backgammon): Moved the “Network diagnostics” button into a unified bottom footer row right next to the TURN worker badge."
+      ],
+      "pd": [
+        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): „Nettwarkdiagnose“-Knopp eenheitlich na ünnen rechts blangen den TURN-Worker-Badge schaven."
+      ]
+    }
+  },
+  {
+    "version": "9.1.9",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): MutationObserver in `mountLobbyBadges()` ergänzt, damit das TURN-Worker-Badge nach jedem Neuzeichnen der Lobby zuverlässig am unteren Ende erscheint."
+      ],
+      "en": [
+        "Online lobbies (Yahtzee, Poker, Chess, Backgammon, Schwimmen): Added a MutationObserver in `mountLobbyBadges()` so the TURN worker badge reliably stays at the bottom after lobby re-renders."
+      ],
+      "pd": [
+        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): MutationObserver in `mountLobbyBadges()` inboot, so dat de TURN-Worker-Badge ok na’t Niegteken ünnen blifft."
+      ]
+    }
+  },
+  {
     "version": "9.1.8",
     "changes": {
       "de": [
