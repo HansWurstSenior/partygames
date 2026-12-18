@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.2.1",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): TURN-Worker-Badge und „Netzwerkdiagnose“-Button einheitlich außerhalb der Lobby-Box darunter platziert."
+      ],
+      "en": [
+        "Online lobbies (Yahtzee, Poker, Chess, Backgammon, Schwimmen): Placed the TURN worker badge and “Network diagnostics” button outside below each lobby box just like Schwimmen."
+      ],
+      "pd": [
+        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): TURN-Worker-Badge un „Nettwarkdiagnose“-Knopp eenheitlich buten ünner de Lobby-Box sett."
+      ]
+    }
+  },
+  {
     "version": "9.2.0",
     "changes": {
       "de": [
