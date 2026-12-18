@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.12",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Rahmen des grünen 10er-Würfels wieder dunkel wie bei den anderen Würfeln (damit „gehalten“ klar erkennbar bleibt) und die 8 Punkte symmetrisch (3-2-3) zentriert."
+      ],
+      "en": [
+        "Kniffel Extreme: Restored the standard dark border on the green d10 (so held state stays unmistakable) and centered the 8 pips symmetrically (3-2-3)."
+      ],
+      "pd": [
+        "Kniffel Extreme: Rahmen vun’n grönen 10er-Wörpel wedder düster (so blifft „gehalten“ düütlich) un de 8 Punkten symmetrisch (3-2-3) zentreert."
+      ]
+    }
+  },
+  {
     "version": "10.0.11",
     "changes": {
       "de": [
