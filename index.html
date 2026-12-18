@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="9.1.5" name="application-version"/>
-<meta name="application-build" content="9.1.5-night-review-0205"/>
+<meta content="9.1.7" name="application-version"/>
+<meta name="application-build" content="9.1.7-online-turn-and-leave-modal"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 9.1.5 · Zehn Partyspiele</title>
+<title>Partygames 9.1.7 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2244,7 +2244,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.1.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v9.1.7 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3833,7 +3833,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
     }
 
     function mountLobbyBadges() {
-        const containers = document.querySelectorAll('[id$="-online-status"], [id^="inet-status"], #ch-net-status, #bg-net-status');
+        const containers = document.querySelectorAll('[id$="-online-status"], [id^="inet-status"], #ch-net-status, #bg-net-status, #kn-online-name, #pk-online-name, #ch-online-name, #bg-online-name');
         containers.forEach(host => {
             if (!(host instanceof Element) || !host.parentElement) return;
             const next = host.nextElementSibling;
@@ -3901,23 +3901,49 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
 
 
     const appRuntimeErrors = [];
+    const appDebugLogs = [];
+    let appDiagLogLevel = 'error'; // 'error' | 'debug'
+    function pushAppDebugLog(kind, detail) {
+        if (appDiagLogLevel !== 'debug') return;
+        appDebugLogs.push({
+            ts: new Date().toISOString(),
+            kind: String(kind || 'debug'),
+            ...(detail && typeof detail === 'object' ? detail : { msg: String(detail || '') })
+        });
+        if (appDebugLogs.length > 120) appDebugLogs.splice(0, appDebugLogs.length - 120);
+    }
     if (typeof window !== 'undefined') {
+        window.PartygamesAppDiagLog = Object.freeze({
+            getLevel: () => appDiagLogLevel,
+            setLevel: lvl => {
+                appDiagLogLevel = (lvl === 'debug') ? 'debug' : 'error';
+                pushAppDebugLog('level-change', { level: appDiagLogLevel });
+            },
+            log: pushAppDebugLog
+        });
         window.addEventListener('error', ev => {
-            appRuntimeErrors.push({
+            const entry = {
                 ts: new Date().toISOString(),
                 kind: 'error',
                 msg: String(ev?.message || 'Error').slice(0, 180),
                 line: Number(ev?.lineno) || 0
-            });
+            };
+            appRuntimeErrors.push(entry);
             if (appRuntimeErrors.length > 25) appRuntimeErrors.splice(0, appRuntimeErrors.length - 25);
+            pushAppDebugLog('error', entry);
         });
         window.addEventListener('unhandledrejection', ev => {
-            appRuntimeErrors.push({
+            const entry = {
                 ts: new Date().toISOString(),
                 kind: 'rejection',
                 msg: String(ev?.reason?.message || ev?.reason || 'Rejection').slice(0, 180)
-            });
+            };
+            appRuntimeErrors.push(entry);
             if (appRuntimeErrors.length > 25) appRuntimeErrors.splice(0, appRuntimeErrors.length - 25);
+            pushAppDebugLog('rejection', entry);
+        });
+        document.addEventListener('visibilitychange', () => {
+            pushAppDebugLog('visibilitychange', { hidden: !!document.hidden, screen: detectActiveGameLabel() });
         });
     }
 
@@ -4019,14 +4045,32 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
                 domContentLoadedMs: Math.round(navEntry.domContentLoadedEventEnd || 0),
                 loadEventMs: Math.round(navEntry.loadEventEnd || 0)
             } : null,
-            runtimeErrors: appRuntimeErrors
+            logLevel: appDiagLogLevel,
+            runtimeErrors: appRuntimeErrors,
+            ...(appDiagLogLevel === 'debug' ? { debugLogs: appDebugLogs } : {})
         };
         return JSON.stringify(report, null, 2);
     }
 
     let appDiagReturn = null, appDiagOverflow = '';
 
+    function syncAppDiagLogLevelBtn() {
+        const btn = document.getElementById('btn-app-diag-loglevel');
+        if (!btn) return;
+        const isDebug = appDiagLogLevel === 'debug';
+        btn.textContent = isDebug ? 'Log: Debug' : 'Log: Error';
+        btn.setAttribute('aria-pressed', isDebug ? 'true' : 'false');
+    }
+    window.toggleAppDiagLogLevel = async function toggleAppDiagLogLevel() {
+        appDiagLogLevel = (appDiagLogLevel === 'debug') ? 'error' : 'debug';
+        if (appDiagLogLevel === 'debug') {
+            pushAppDebugLog('debug-enabled', { screen: detectActiveGameLabel(), version: document.querySelector('meta[name="application-version"]')?.content || '' });
+        }
+        syncAppDiagLogLevelBtn();
+        await renderAppDiagnostics();
+    };
     async function renderAppDiagnostics() {
+        syncAppDiagLogLevelBtn();
         const field = document.getElementById('app-diagnostic-text');
         const titleEl = document.getElementById('app-diag-title');
         const closeBtn = document.getElementById('btn-app-diag-close');
@@ -7110,7 +7154,7 @@ function saveManualName(input){
 <div class="rules-panel"><div class="rules-header"><h2 id="app-diag-title">App-Diagnose</h2><button class="rules-close" id="btn-app-diag-close" onclick="closeAppDiagnostics()" type="button">Schließen</button></div>
 <div class="rules-scroll"><p class="rules-note" id="app-diag-note">System-, PWA-, Service-Worker-, Speicher- und TURN/WebRTC-Status auf einen Blick. Enthält keine Passwörter, Tokens, Zugangscodes oder Spielernamen.</p>
 <textarea aria-label="App-Diagnoseprotokoll" id="app-diagnostic-text" readonly="" spellcheck="false"></textarea><p id="app-diag-feedback" role="status"></p></div>
-<div class="net-diag-actions"><button class="rules-close" id="btn-app-diag-copy" onclick="copyAppDiagnostics()" type="button">Kopieren</button><button class="rules-close" id="btn-app-diag-save" onclick="downloadAppDiagnostics()" type="button">Speichern / Datei teilen</button><button class="rules-close" id="btn-app-diag-refresh" onclick="renderAppDiagnostics()" type="button">Aktualisieren</button></div></div></div>
+<div class="net-diag-actions"><button class="rules-close" id="btn-app-diag-copy" onclick="copyAppDiagnostics()" type="button">Kopieren</button><button class="rules-close" id="btn-app-diag-save" onclick="downloadAppDiagnostics()" type="button">Speichern / Datei teilen</button><button class="rules-close" id="btn-app-diag-refresh" onclick="renderAppDiagnostics()" type="button">Aktualisieren</button><button class="rules-close" id="btn-app-diag-loglevel" onclick="toggleAppDiagLogLevel()" type="button">Log: Error</button></div></div></div>
 <div aria-labelledby="net-diag-title" aria-modal="true" class="rules-overlay hidden" id="modal-net-diagnostics" onkeydown="handleNetDiagnosticKeys(event)" role="dialog">
 <div class="rules-panel"><div class="rules-header"><h2 id="net-diag-title">Netzwerkdiagnose</h2><button class="rules-close" id="btn-net-diag-close" onclick="closeNetDiagnostics()" type="button">Schließen</button></div>
 <div class="rules-scroll"><p class="rules-note">Automatisches Protokoll nur im Arbeitsspeicher. Keine Zugangscodes, Namen, Sitzungstokens, Karten oder IP-Adressen. Enthält Browserfamilie und Zeitstempel. Vor dem Teilen ansehen. Nach Schließen/Neuladen der Datei ist es weg.</p>
@@ -13105,7 +13149,7 @@ window.CollectionGameNav.pk={
  open(view){if(view==='rules')window.openPokernRules();else window.openPokern();}
 };
 
-document.getElementById('pk-exit').onclick=()=>leave('hide');
+document.getElementById('pk-exit').onclick=()=>{const active=(g&&!g.over)||(typeof pkOnline!=='undefined'&&pkOnline&&(pkOnline.view==='host-wait'||pkOnline.view==='guest-wait'||pkOnline.inGame));if(active&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Pokern-Lobby/Partie verlassen?','Leave Poker lobby/game?','Pokern-Lobby/Partie verlaten?'),()=>leave('hide'));return;}leave('hide');};
 document.getElementById('pk-rules-button').onclick=window.openPokernRules;
 document.getElementById('pk-rules-close').onclick=()=>rules.close();
 rules.addEventListener('close',()=>{
@@ -15700,7 +15744,7 @@ window.CollectionGameNav.ch = {
  open(view) { if (view === 'rules') window.openSchachRules(); else window.openSchach(); }
 };
 
-document.getElementById('ch-exit').onclick = () => chLeave('hide');
+document.getElementById('ch-exit').onclick = () => {const active = (g && g.mode !== 'tutorial' && g.status === 'playing') || (chOnline && (chOnline.view === 'host-wait' || chOnline.view === 'guest-wait' || g));if (active && typeof window.pgConfirm === 'function') {window.pgConfirm(L('Schach-Lobby/Partie verlassen?', 'Leave Chess lobby/game?', 'Schach-Lobby/Partie verlaten?'), () => chLeave('force'));return;}chLeave('hide');};
 document.getElementById('ch-rules-button').onclick = window.openSchachRules;
 document.getElementById('ch-rules-close').onclick = () => rules.close();
 rules.addEventListener('close', () => {
@@ -19167,7 +19211,7 @@ window.CollectionGameNav.bg = {
 };
 
 document.getElementById('bg-orient-btn').onclick = () => bgSetLandscape(!bgLandscapeMode);
-document.getElementById('bg-exit').onclick = () => bgLeave('hide');
+document.getElementById('bg-exit').onclick = () => {const active = (g && g.mode !== 'tutorial' && (g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer')) || (bgOnline && (bgOnline.view === 'host-wait' || bgOnline.view === 'guest-wait' || g));if (active && typeof window.pgConfirm === 'function') {window.pgConfirm(L('Backgammon-Lobby/Partie verlassen?', 'Leave Backgammon lobby/game?', 'Backgammon-Lobby/Partie verlaten?'), () => bgLeave('force'));return;}bgLeave('hide');};
 document.getElementById('bg-rules-button').onclick = window.openBackgammonRules;
 document.getElementById('bg-rules-close').onclick = () => rules.close();
 const bgStatsCloseBtn = document.getElementById('bg-stats-close');

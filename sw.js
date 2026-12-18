@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.7",
+    "changes": {
+      "de": [
+        "Online-Spiele (Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge in den Online-Lobbys ergänzt und beim Klick auf „Zum Menü“ in aktiven Online-Räumen/Partien den Bestätigungsdialog (`pgConfirm`) wie bei Schwimmen eingebaut."
+      ],
+      "en": [
+        "Online games (Yahtzee, Poker, Chess, Backgammon): Mounted the TURN worker status badge in online lobbies and added the `pgConfirm` leave modal on “Main menu” in active online rooms/matches just like Schwimmen."
+      ],
+      "pd": [
+        "Online-Spölen (Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge in de Online-Lobbys toföögt un bi „To’n Menü“ in aktive Online-Rüüm/Partien den Bestätigungsdialog (`pgConfirm`) as bi Schwimmen inboot."
+      ]
+    }
+  },
+  {
+    "version": "9.1.6",
+    "changes": {
+      "de": [
+        "App-Diagnose: Umschaltbares Log-Level (`Log: Error` als Standard, per Klick auf `Log: Debug`) im Diagnose-Modal ergänzt; im Debug-Modus werden zusätzliche Laufzeit-Events (`debugLogs`) im Bericht erfasst."
+      ],
+      "en": [
+        "App diagnostics: Added a switchable log level (`Log: Error` by default, toggleable to `Log: Debug`) in the diagnostics modal, capturing extra runtime events (`debugLogs`) in debug mode."
+      ],
+      "pd": [
+        "App-Diagnose: Ümschaltbor Log-Level (`Log: Error` as Standard, per Klick up `Log: Debug`) in’t Diagnose-Modal inboot."
+      ]
+    }
+  },
+  {
     "version": "9.1.5",
     "changes": {
       "de": [
