@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.14",
+    "changes": {
+      "de": [
+        "Kniffeln (Englisch): Varianten-Dropdown, Hinweistexte, Statistik und Spielregeln einheitlich auf „Yahtzee“, „Yahtzee Pro“ und „Yahtzee Extreme“ umgestellt."
+      ],
+      "en": [
+        "Yahtzee (English): Updated variant dropdowns, setup notes, stats, and rules consistently to “Yahtzee”, “Yahtzee Pro”, and “Yahtzee Extreme”."
+      ],
+      "pd": [
+        "Kniffeln (Engelsch): Varianten-Dropdown, Henwies, Statistik un Spölregeln up „Yahtzee“, „Yahtzee Pro“ un „Yahtzee Extreme“ anpasst."
+      ]
+    }
+  },
+  {
     "version": "10.0.13",
     "changes": {
       "de": [
