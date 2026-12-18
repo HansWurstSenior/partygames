@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.7",
+    "changes": {
+      "de": [
+        "Kniffel Extreme vollständig gehärtet: 6. Würfel jetzt haltbar (`knHold` & dynamische `g.held`-Resets), Online-Sync (`KN_LOBBY`/`KN_ROLLING`/`KN_ACT`) für 6 Würfel & Variante, 6-Würfel-KI (`AI_FACT` bis 6!, `AI_AVG` für alle Extreme-Kategorien), Rundenanzahl & CSV-Export/-Import sauber nach Variante (13 vs. 18), 2× Kniffel Extrem (+150 Pkt.) sowie eigene Statistik (`kniffeln_extreme`) inkl. Umschalter im Statistik-Modal."
+      ],
+      "en": [
+        "Kniffel Extreme full hardening: 6th die can now be held (`knHold` & dynamic `g.held` resets), online sync (`KN_LOBBY`/`KN_ROLLING`/`KN_ACT`) for 6 dice & variant, 6-dice AI (`AI_FACT` up to 6!, `AI_AVG` for all Extreme categories), variant-aware round count & CSV export/import (13 vs. 18), 2× Kniffel Extreme (+150 pts) bonus, and dedicated `kniffeln_extreme` stats with a modal switcher."
+      ],
+      "pd": [
+        "Kniffel Extreme kumplett fixt: 6. Wörpel lett sik nu holen, Online-Sync & KI för 6 Wörpels, Runden & CSV för 13/18 Felder, 2× Extrem (+150 Pkt.) un egen Statistik (`kniffeln_extreme`) mit Ümschalter."
+      ]
+    }
+  },
+  {
+    "version": "10.0.6",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: `validDice()` für 5 und 6 Würfel geöffnet, `isFiveOfAKind()` auf 5+ gleiche Augen erweitert und `jokerActive()` bei `scratch-100` korrigiert, damit Kategorien nicht fälschlich als „Jokerregel“ gesperrt werden."
+      ],
+      "en": [
+        "Kniffel Extreme: Updated `validDice()` for 5 and 6 dice, extended `isFiveOfAKind()` to 5+ matching dice, and fixed `jokerActive()` for `scratch-100` so categories are no longer wrongly blocked with “Joker rule”."
+      ],
+      "pd": [
+        "Kniffel Extreme: `validDice()` för 5 un 6 Wörpels freegeven un `jokerActive()` bi `scratch-100` korrigeert."
+      ]
+    }
+  },
+  {
     "version": "10.0.5",
     "changes": {
       "de": [
