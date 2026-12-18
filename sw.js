@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.8",
+    "changes": {
+      "de": [
+        "Kniffeln: Bisheriges „Kniffel Extreme“ (6× W6) in „Kniffel Pro“ umbenannt und neue Variante „Kniffel Extreme“ (5× W6 + 1× W10 mit Augen 0–9, inkl. 0/7/8/9-Punkte-Rendering, erweiterten Straßen/Highway 0–9 und eigenem Statistik-Tab) eingebaut.",
+        "Kniffeln Setup: Hinweistext unter den Dropdowns („Mehrere Kniffel: …“) passt sich jetzt dynamisch an Kniffel Pro / Kniffel Extreme (+75 Pkt. / 2× 6er: +150 Pkt.) an."
+      ],
+      "en": [
+        "Yahtzee: Renamed previous “Kniffel Extreme” (6× d6) to “Kniffel Pro” and added the new “Kniffel Extreme” mode (5× d6 + 1× d10 [0–9] with 0/7/8/9 pip rendering, expanded 0–9 straights/Highway, and separate stats tab).",
+        "Yahtzee setup: Fixed the helper note below the dropdowns (“Extra Yahtzees: …”) to dynamically reflect Kniffel Pro / Extreme (+75 pts / 2× 6-of-a-kind: +150 pts)."
+      ],
+      "pd": [
+        "Kniffeln: Dat bitherige „Kniffel Extreme“ (6× W6) heet nu „Kniffel Pro“, un de niege Variante „Kniffel Extreme“ (5× W6 + 1× W10 [0–9], 0/7/8/9-Punkten, Straaten/Highway 0–9 un egen Statistik-Tab) is inboot.",
+        "Kniffeln Setup: Henwiestext ünner de Dropdowns („Mehrere Kniffel: …“) passt sik nu an Pro / Extreme (+75 Pkt. / 2× 6er: +150 Pkt.) an."
+      ]
+    }
+  },
+  {
     "version": "10.0.7",
     "changes": {
       "de": [
