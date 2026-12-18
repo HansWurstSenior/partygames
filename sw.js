@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.5",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Klasse `kn-dice-extreme` beim Rendern ergänzt, damit alle 6 Würfel in einer Reihe sitzen; Abstand (`4px`), Button-Padding und Würfelgröße (`38px`) kompakt angepasst."
+      ],
+      "en": [
+        "Kniffel Extreme: Applied `kn-dice-extreme` when rendering so all 6 dice stay on a single row; tightened gap (`4px`), button padding, and die size (`38px`)."
+      ],
+      "pd": [
+        "Kniffel Extreme: Klass `kn-dice-extreme` bi’t Teken toföögt, dat all 6 Wörpels in een Reeg blievt; Abstand (`4px`) un Grött (`38px`) kompakt maakt."
+      ]
+    }
+  },
+  {
     "version": "10.0.4",
     "changes": {
       "de": [
