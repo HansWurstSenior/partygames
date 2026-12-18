@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.5",
+    "changes": {
+      "de": [
+        "Code-Review (02:05 Uhr): Beim Wischen aus der Backgammon-Regeleinführung oder beim Zurückwischen von Lektion 1 dorthin werden Hinweis- und Feedback-Zustand sauber zurückgesetzt; Versions- und Paket-Integrität geprüft."
+      ],
+      "en": [
+        "Code review (02:05): Cleared tutorial hint and feedback state cleanly when swiping into or back to the Backgammon rules intro; verified version and package integrity."
+      ],
+      "pd": [
+        "Code-Review (02:05 Uhr): Bi’t Wieken in de Backgammon-Regelinföhrung oder trügg vun Lektschoon 1 warrt Tipp- un Feedback-Status sauber trüggsett; Versions-Integrität prövt."
+      ]
+    }
+  },
+  {
+    "version": "9.1.4",
+    "changes": {
+      "de": [
+        "Code-Review & Feinschliff: Swipe-Klammern (`‹` / `›`) auf schmalen Displays (320–400 px) noch dezenter ausgerichtet sowie Versions- und Release-Integrität geprüft."
+      ],
+      "en": [
+        "Code review & polish: Made swipe brackets (`‹` / `›`) even more subtle on narrow screens (320–400 px) and verified version and release integrity."
+      ],
+      "pd": [
+        "Code-Review & Fienarbeit: Swipe-Klammern (`‹` / `›`) up smalle Schärme (320–400 px) noch feiner maakt un Versions-Integrität prövt."
+      ]
+    }
+  },
+  {
     "version": "9.1.3",
     "changes": {
       "de": [
