@@ -1,6 +1,76 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.4",
+    "changes": {
+      "de": [
+        "App-Diagnose (Debug-Modus): Opt-in-Erfassung für `net-status`, `online`/`offline` und `sw-controllerchange`, `debugMeta`-Kontext (Puffergröße, `knVariant`, aktiver Screen) sowie Button „Debug-Log leeren“ im Modal ergänzt."
+      ],
+      "en": [
+        "App diagnostics (debug mode): Added opt-in logging for `net-status`, `online`/`offline`, and `sw-controllerchange`, a `debugMeta` context snapshot (buffer size, `knVariant`, active screen), and a “Clear debug log” button in the modal."
+      ],
+      "pd": [
+        "App-Diagnose (Debug-Modus): Opt-in-Logs för `net-status`, `online`/`offline` un `sw-controllerchange`, `debugMeta`-Kontext un den Knopp „Debug-Log leeren“ in’t Modal inboot."
+      ]
+    }
+  },
+  {
+    "version": "10.0.3",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Folge-Kniffel-Bonus auf 75 Pkt. (statt 100 Pkt.) angepasst und in den Setup-Dropdowns (online & offline) kontextabhängig inklusive Hinweis auf 2× Kniffel Extrem (+150 Pkt.) ausgewiesen."
+      ],
+      "en": [
+        "Kniffel Extreme: Adjusted extra Yahtzee bonus to 75 pts (down from 100 pts) and updated the online/offline setup dropdown labels with the 2× Kniffel Extreme (+150 pts) note."
+      ],
+      "pd": [
+        "Kniffel Extreme: Folge-Kniffel-Bonus up 75 Pkt. (statt 100 Pkt.) sett un in de Dropdowns (online & offline) mit Henwies up 2× Extrem (+150 Pkt.) wiest."
+      ]
+    }
+  },
+  {
+    "version": "10.0.2",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: 6 Würfel mit engerem Raster, angepasstem Bonus (ab 73 Pkt. +45), zusätzlichen Kategorien (Zwei Paare, Drei Paare, Großes Full House, Highway, Kniffel Extrem), angepasstem CSV-Dateinamen und eigener Statistik (`kniffeln_extreme`)."
+      ],
+      "en": [
+        "Kniffel Extreme: 6 dice with tighter spacing, adjusted bonus (+45 at 73 pts), extra categories (Two Pairs, Three Pairs, Big Full House, Highway, Kniffel Extreme), updated CSV filename, and separate stats (`kniffeln_extreme`)."
+      ],
+      "pd": [
+        "Kniffel Extreme: 6 Wörpels dichter tosamen, Bonus (73 Pkt. / +45), extra Kategorien, niegen CSV-Naam un egen Statistik (`kniffeln_extreme`)."
+      ]
+    }
+  },
+  {
+    "version": "10.0.1",
+    "changes": {
+      "de": [
+        "Kniffeln: „Kleine Straße mit Schlagloch“ vollständig entfernt und online wie offline durch die Varianten-Auswahl „Kniffel Extreme“ (Standard: „Kniffel“) ersetzt."
+      ],
+      "en": [
+        "Yahtzee: Removed “Pothole Small Straight” completely and replaced it online and offline with the “Kniffel Extreme” variant selector (default: “Kniffel”)."
+      ],
+      "pd": [
+        "Kniffeln: „Lütte Straße mit Schlagloch“ ganz rutnahmen un online as offline dörch „Kniffel Extreme“ (Standard: „Kniffel“) uttuuscht."
+      ]
+    }
+  },
+  {
+    "version": "10.0.0",
+    "changes": {
+      "de": [
+        "Kniffeln Online-Setup: Dropdown-Auswahl „Variante“ (Standard: „Kniffel“, Option: „Kniffel Extreme“) ergänzt und persistent gespeichert."
+      ],
+      "en": [
+        "Yahtzee online setup: Added a “Variant” dropdown (default: “Kniffel”, option: “Kniffel Extreme”) with persistent storage."
+      ],
+      "pd": [
+        "Kniffeln Online-Setup: Dropdown „Variante“ (Standard: „Kniffel“, Option: „Kniffel Extreme“) toföögt un spiekert."
+      ]
+    }
+  },
+  {
     "version": "9.2.1",
     "changes": {
       "de": [
