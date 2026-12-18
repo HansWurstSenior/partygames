@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.13",
+    "changes": {
+      "de": [
+        "Kniffeln: Variantenname wird jetzt farbig in der Kopfzeile angezeigt („Pro“ in Gelb, „Extreme“ im Grünton des 10er-Würfels)."
+      ],
+      "en": [
+        "Yahtzee: The active variant name is now shown in color in the header (“Pro” in yellow, “Extreme” in the green of the d10)."
+      ],
+      "pd": [
+        "Kniffeln: De Variantennaam steiht nu farvig in de Koppzeil („Pro“ in Geel, „Extreme“ in’t Gröön vun’n 10er-Wörpel)."
+      ]
+    }
+  },
+  {
     "version": "10.0.12",
     "changes": {
       "de": [
