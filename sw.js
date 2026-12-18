@@ -1,19 +1,64 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.11",
+    "changes": {
+      "de": [
+        "Kniffeln: Spielregeln um Kniffel Pro und Kniffel Extreme ergänzt, 2×-Extrem-Bonus (+150 Pkt.) im Block und CSV-Export sichtbar gemacht und Statistik-Zählung vervollständigt.",
+        "Changelog aufgeräumt: v9.0.0–v9.2.1 kompakt zusammengefasst und aktuelle Einträge übersichtlicher formuliert."
+      ],
+      "en": [
+        "Yahtzee: Added Kniffel Pro and Kniffel Extreme to the rules dialog, displayed the 2× Extreme bonus (+150 pts) in the score sheet and CSV export, and completed stats counting.",
+        "Cleaned up the changelog: compacted v9.0.0–v9.2.1 and shortened recent entries for readability."
+      ],
+      "pd": [
+        "Kniffeln: Spölregeln för Kniffel Pro un Kniffel Extreme toföögt, 2×-Extrem-Bonus (+150 Pkt.) in Block/CSV wiest un Statistik kumplett maakt.",
+        "Changelog opgrümt: v9.0.0–v9.2.1 kompakt tosamenfaat un niege Indrääg körter maakt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.10",
+    "changes": {
+      "de": [
+        "Kniffeln: Wertungsdetails bei 6 Würfeln und W10 verfeinert (u. a. zählt 3+3 nun auch als Full House, Joker-Regel und CSV-Import für alle neuen Felder korrigiert)."
+      ],
+      "en": [
+        "Yahtzee: Refined scoring edge cases for 6 dice and the d10 (3+3 now also counts as Full House, plus Joker rule and CSV import fixes for all new categories)."
+      ],
+      "pd": [
+        "Kniffeln: Weerten för 6 Wörpels un W10 fienjusteert (3+3 tellt nu ok as Full House, Joker-Regel un CSV-Import korrigeert)."
+      ]
+    }
+  },
+  {
+    "version": "10.0.9",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Der 6. Würfel (W10, 0–9) ist jetzt im hellen und dunklen Design klar grün hervorgehoben."
+      ],
+      "en": [
+        "Kniffel Extreme: The 6th die (d10, 0–9) is now clearly highlighted in green in both light and dark themes."
+      ],
+      "pd": [
+        "Kniffel Extreme: De 6. Wörpel (W10, 0–9) is nu in’t helle un düstere Design düütlich gröön."
+      ]
+    }
+  },
+  {
     "version": "10.0.8",
     "changes": {
       "de": [
-        "Kniffeln: Bisheriges „Kniffel Extreme“ (6× W6) in „Kniffel Pro“ umbenannt und neue Variante „Kniffel Extreme“ (5× W6 + 1× W10 mit Augen 0–9, inkl. 0/7/8/9-Punkte-Rendering, erweiterten Straßen/Highway 0–9 und eigenem Statistik-Tab) eingebaut.",
-        "Kniffeln Setup: Hinweistext unter den Dropdowns („Mehrere Kniffel: …“) passt sich jetzt dynamisch an Kniffel Pro / Kniffel Extreme (+75 Pkt. / 2× 6er: +150 Pkt.) an."
+        "Kniffeln: Drei Spielvarianten verfügbar – klassisches Kniffel (5× W6), Kniffel Pro (6× W6) und neu Kniffel Extreme (5× W6 + 10-seitiger Würfel von 0–9 mit mehr Straßen- und Highway-Kombinationen).",
+        "Kniffeln-Setup: Hinweistext zu den Kniffel-Boni passt sich automatisch an die gewählte Variante an."
       ],
       "en": [
-        "Yahtzee: Renamed previous “Kniffel Extreme” (6× d6) to “Kniffel Pro” and added the new “Kniffel Extreme” mode (5× d6 + 1× d10 [0–9] with 0/7/8/9 pip rendering, expanded 0–9 straights/Highway, and separate stats tab).",
-        "Yahtzee setup: Fixed the helper note below the dropdowns (“Extra Yahtzees: …”) to dynamically reflect Kniffel Pro / Extreme (+75 pts / 2× 6-of-a-kind: +150 pts)."
+        "Yahtzee: Three variants now available — Classic (5× d6), Kniffel Pro (6× d6), and the new Kniffel Extreme (5× d6 + 10-sided die from 0–9 with extra straight and Highway combinations).",
+        "Yahtzee setup: Bonus summary note now updates automatically for the selected variant."
       ],
       "pd": [
-        "Kniffeln: Dat bitherige „Kniffel Extreme“ (6× W6) heet nu „Kniffel Pro“, un de niege Variante „Kniffel Extreme“ (5× W6 + 1× W10 [0–9], 0/7/8/9-Punkten, Straaten/Highway 0–9 un egen Statistik-Tab) is inboot.",
-        "Kniffeln Setup: Henwiestext ünner de Dropdowns („Mehrere Kniffel: …“) passt sik nu an Pro / Extreme (+75 Pkt. / 2× 6er: +150 Pkt.) an."
+        "Kniffeln: Dree Varianten klaar – klassisch Kniffel (5× W6), Kniffel Pro (6× W6) un nieg Kniffel Extreme (5× W6 + 10-sietigen Wörpel 0–9 mit mehr Straaten un Highway).",
+        "Kniffeln-Setup: Henwies to de Kniffel-Boni passt sik nu automaatsch an de Variante an."
       ]
     }
   },
@@ -21,13 +66,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.7",
     "changes": {
       "de": [
-        "Kniffel Extreme vollständig gehärtet: 6. Würfel jetzt haltbar (`knHold` & dynamische `g.held`-Resets), Online-Sync (`KN_LOBBY`/`KN_ROLLING`/`KN_ACT`) für 6 Würfel & Variante, 6-Würfel-KI (`AI_FACT` bis 6!, `AI_AVG` für alle Extreme-Kategorien), Rundenanzahl & CSV-Export/-Import sauber nach Variante (13 vs. 18), 2× Kniffel Extrem (+150 Pkt.) sowie eigene Statistik (`kniffeln_extreme`) inkl. Umschalter im Statistik-Modal."
+        "Kniffeln (6 Würfel): 6. Würfel lässt sich jetzt halten, KI-Gegner und Online-Sync unterstützen 6 Würfel, 2× Kniffel Extrem bringt +150 Punkte, und jede Variante hat eine eigene Statistik."
       ],
       "en": [
-        "Kniffel Extreme full hardening: 6th die can now be held (`knHold` & dynamic `g.held` resets), online sync (`KN_LOBBY`/`KN_ROLLING`/`KN_ACT`) for 6 dice & variant, 6-dice AI (`AI_FACT` up to 6!, `AI_AVG` for all Extreme categories), variant-aware round count & CSV export/import (13 vs. 18), 2× Kniffel Extreme (+150 pts) bonus, and dedicated `kniffeln_extreme` stats with a modal switcher."
+        "Yahtzee (6 dice): The 6th die can now be held, AI and online sync support 6 dice, a second Kniffel Extreme awards +150 points, and each variant tracks separate stats."
       ],
       "pd": [
-        "Kniffel Extreme kumplett fixt: 6. Wörpel lett sik nu holen, Online-Sync & KI för 6 Wörpels, Runden & CSV för 13/18 Felder, 2× Extrem (+150 Pkt.) un egen Statistik (`kniffeln_extreme`) mit Ümschalter."
+        "Kniffeln (6 Wörpels): De 6. Wörpel lett sik nu holen, KI un Online-Sync lopen mit 6 Wörpels, 2× Extrem gifft +150 Pkt. un jede Variante hett sien egen Statistik."
       ]
     }
   },
@@ -35,13 +80,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.6",
     "changes": {
       "de": [
-        "Kniffel Extreme: `validDice()` für 5 und 6 Würfel geöffnet, `isFiveOfAKind()` auf 5+ gleiche Augen erweitert und `jokerActive()` bei `scratch-100` korrigiert, damit Kategorien nicht fälschlich als „Jokerregel“ gesperrt werden."
+        "Kniffeln (6 Würfel): Fehler behoben, durch den Felder im Block fälschlich als „Jokerregel“ gesperrt wurden."
       ],
       "en": [
-        "Kniffel Extreme: Updated `validDice()` for 5 and 6 dice, extended `isFiveOfAKind()` to 5+ matching dice, and fixed `jokerActive()` for `scratch-100` so categories are no longer wrongly blocked with “Joker rule”."
+        "Yahtzee (6 dice): Fixed an issue that wrongly locked score boxes with “Joker rule”."
       ],
       "pd": [
-        "Kniffel Extreme: `validDice()` för 5 un 6 Wörpels freegeven un `jokerActive()` bi `scratch-100` korrigeert."
+        "Kniffeln (6 Wörpels): Fehler behoben, bi den Felder fälschlich mit „Jokerregel“ sperrt weern."
       ]
     }
   },
@@ -49,13 +94,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.5",
     "changes": {
       "de": [
-        "Kniffel Extreme: Klasse `kn-dice-extreme` beim Rendern ergänzt, damit alle 6 Würfel in einer Reihe sitzen; Abstand (`4px`), Button-Padding und Würfelgröße (`38px`) kompakt angepasst."
+        "Kniffeln (6 Würfel): Alle 6 Würfel sitzen jetzt kompakt nebeneinander in einer Reihe."
       ],
       "en": [
-        "Kniffel Extreme: Applied `kn-dice-extreme` when rendering so all 6 dice stay on a single row; tightened gap (`4px`), button padding, and die size (`38px`)."
+        "Yahtzee (6 dice): All 6 dice now fit cleanly on a single row."
       ],
       "pd": [
-        "Kniffel Extreme: Klass `kn-dice-extreme` bi’t Teken toföögt, dat all 6 Wörpels in een Reeg blievt; Abstand (`4px`) un Grött (`38px`) kompakt maakt."
+        "Kniffeln (6 Wörpels): All 6 Wörpels sitt nu kompakt in een Reeg."
       ]
     }
   },
@@ -63,13 +108,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.4",
     "changes": {
       "de": [
-        "App-Diagnose (Debug-Modus): Opt-in-Erfassung für `net-status`, `online`/`offline` und `sw-controllerchange`, `debugMeta`-Kontext (Puffergröße, `knVariant`, aktiver Screen) sowie Button „Debug-Log leeren“ im Modal ergänzt."
+        "App-Diagnose: Erweiterter Debug-Modus mit Netzwerk-/Update-Ereignissen und Button zum Leeren des Debug-Logs."
       ],
       "en": [
-        "App diagnostics (debug mode): Added opt-in logging for `net-status`, `online`/`offline`, and `sw-controllerchange`, a `debugMeta` context snapshot (buffer size, `knVariant`, active screen), and a “Clear debug log” button in the modal."
+        "App Diagnostics: Enhanced debug mode with network/update events and a button to clear the debug log."
       ],
       "pd": [
-        "App-Diagnose (Debug-Modus): Opt-in-Logs för `net-status`, `online`/`offline` un `sw-controllerchange`, `debugMeta`-Kontext un den Knopp „Debug-Log leeren“ in’t Modal inboot."
+        "App-Diagnose: Debug-Modus mit Nettwark-/Update-Logs un Knopp to’n Leeren verbetert."
       ]
     }
   },
@@ -77,13 +122,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.3",
     "changes": {
       "de": [
-        "Kniffel Extreme: Folge-Kniffel-Bonus auf 75 Pkt. (statt 100 Pkt.) angepasst und in den Setup-Dropdowns (online & offline) kontextabhängig inklusive Hinweis auf 2× Kniffel Extrem (+150 Pkt.) ausgewiesen."
+        "Kniffeln (6 Würfel): Folge-Kniffel-Bonus auf +75 Punkte angepasst (2× 6er: +150 Punkte)."
       ],
       "en": [
-        "Kniffel Extreme: Adjusted extra Yahtzee bonus to 75 pts (down from 100 pts) and updated the online/offline setup dropdown labels with the 2× Kniffel Extreme (+150 pts) note."
+        "Yahtzee (6 dice): Adjusted extra Yahtzee bonus to +75 points (2× 6-of-a-kind: +150 points)."
       ],
       "pd": [
-        "Kniffel Extreme: Folge-Kniffel-Bonus up 75 Pkt. (statt 100 Pkt.) sett un in de Dropdowns (online & offline) mit Henwies up 2× Extrem (+150 Pkt.) wiest."
+        "Kniffeln (6 Wörpels): Folge-Kniffel-Bonus up +75 Pkt. anpasst (2× 6er: +150 Pkt.)."
       ]
     }
   },
@@ -91,13 +136,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.2",
     "changes": {
       "de": [
-        "Kniffel Extreme: 6 Würfel mit engerem Raster, angepasstem Bonus (ab 73 Pkt. +45), zusätzlichen Kategorien (Zwei Paare, Drei Paare, Großes Full House, Highway, Kniffel Extrem), angepasstem CSV-Dateinamen und eigener Statistik (`kniffeln_extreme`)."
+        "Kniffeln (6 Würfel): Neue Kategorien (Zwei Paare, Drei Paare, Großes Full House, Highway, Kniffel Extrem), Bonus ab 73 Punkten (+45) und eigener CSV-Dateiname ergänzt."
       ],
       "en": [
-        "Kniffel Extreme: 6 dice with tighter spacing, adjusted bonus (+45 at 73 pts), extra categories (Two Pairs, Three Pairs, Big Full House, Highway, Kniffel Extreme), updated CSV filename, and separate stats (`kniffeln_extreme`)."
+        "Yahtzee (6 dice): Added extra categories (Two Pairs, Three Pairs, Big Full House, Highway, Kniffel Extreme), upper bonus at 73 points (+45), and dedicated CSV filenames."
       ],
       "pd": [
-        "Kniffel Extreme: 6 Wörpels dichter tosamen, Bonus (73 Pkt. / +45), extra Kategorien, niegen CSV-Naam un egen Statistik (`kniffeln_extreme`)."
+        "Kniffeln (6 Wörpels): Niege Kategorien (Twee Paare, Dree Paare, Groot Full House, Highway, Kniffel Extrem), Bonus af 73 Pkt. (+45) un egen CSV-Naam toföögt."
       ]
     }
   },
@@ -105,13 +150,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.1",
     "changes": {
       "de": [
-        "Kniffeln: „Kleine Straße mit Schlagloch“ vollständig entfernt und online wie offline durch die Varianten-Auswahl „Kniffel Extreme“ (Standard: „Kniffel“) ersetzt."
+        "Kniffeln: Option „Kleine Straße mit Schlagloch“ entfernt und durch die Varianten-Auswahl (online & offline) ersetzt."
       ],
       "en": [
-        "Yahtzee: Removed “Pothole Small Straight” completely and replaced it online and offline with the “Kniffel Extreme” variant selector (default: “Kniffel”)."
+        "Yahtzee: Removed “Pothole Small Straight” and replaced it with the variant selector (online & offline)."
       ],
       "pd": [
-        "Kniffeln: „Lütte Straße mit Schlagloch“ ganz rutnahmen un online as offline dörch „Kniffel Extreme“ (Standard: „Kniffel“) uttuuscht."
+        "Kniffeln: „Lütte Straße mit Schlagloch“ rutnahmen un dörch de Varianten-Utwahl (online & offline) uttuuscht."
       ]
     }
   },
@@ -119,13 +164,13 @@ const RELEASE_HISTORY=[
     "version": "10.0.0",
     "changes": {
       "de": [
-        "Kniffeln Online-Setup: Dropdown-Auswahl „Variante“ (Standard: „Kniffel“, Option: „Kniffel Extreme“) ergänzt und persistent gespeichert."
+        "Kniffeln: Varianten-Auswahl im Setup eingeführt (Standard bleibt klassisches Kniffel)."
       ],
       "en": [
-        "Yahtzee online setup: Added a “Variant” dropdown (default: “Kniffel”, option: “Kniffel Extreme”) with persistent storage."
+        "Yahtzee: Introduced the variant selector in setup (Classic remains the default)."
       ],
       "pd": [
-        "Kniffeln Online-Setup: Dropdown „Variante“ (Standard: „Kniffel“, Option: „Kniffel Extreme“) toföögt un spiekert."
+        "Kniffeln: Varianten-Utwahl in’t Setup inföhrt (Standard blifft klassisch Kniffel)."
       ]
     }
   },
@@ -133,307 +178,13 @@ const RELEASE_HISTORY=[
     "version": "9.2.1",
     "changes": {
       "de": [
-        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): TURN-Worker-Badge und „Netzwerkdiagnose“-Button einheitlich außerhalb der Lobby-Box darunter platziert."
+        "Zusammenfassung v9.0.0–v9.2.1: Schach- und Backgammon-Tutorials mit Regeleinführung und Wischgesten ausgebaut, Backgammon-Brett im Dark Mode und Würfelposition verbessert, einheitlicher „Partie verlassen?“-Dialog für alle Spiele, überarbeitete Online-Lobbys mit übersichtlicher Status- und Diagnosezeile sowie umschaltbarem Log-Level in der App-Diagnose."
       ],
       "en": [
-        "Online lobbies (Yahtzee, Poker, Chess, Backgammon, Schwimmen): Placed the TURN worker badge and “Network diagnostics” button outside below each lobby box just like Schwimmen."
+        "Summary v9.0.0–v9.2.1: Expanded Chess and Backgammon tutorials with rule intros and swipe navigation, improved Backgammon dark mode and dice placement, unified “Leave game?” confirmation across all games, cleaner online lobbies with a consistent status/diagnostics footer, and toggleable logging in App Diagnostics."
       ],
       "pd": [
-        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): TURN-Worker-Badge un „Nettwarkdiagnose“-Knopp eenheitlich buten ünner de Lobby-Box sett."
-      ]
-    }
-  },
-  {
-    "version": "9.2.0",
-    "changes": {
-      "de": [
-        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): „Netzwerkdiagnose“-Button einheitlich nach unten rechts neben den TURN-Worker-Badge in eine gemeinsame Abschlusszeile verschoben."
-      ],
-      "en": [
-        "Online lobbies (Schwimmen, Yahtzee, Poker, Chess, Backgammon): Moved the “Network diagnostics” button into a unified bottom footer row right next to the TURN worker badge."
-      ],
-      "pd": [
-        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): „Nettwarkdiagnose“-Knopp eenheitlich na ünnen rechts blangen den TURN-Worker-Badge schaven."
-      ]
-    }
-  },
-  {
-    "version": "9.1.9",
-    "changes": {
-      "de": [
-        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): MutationObserver in `mountLobbyBadges()` ergänzt, damit das TURN-Worker-Badge nach jedem Neuzeichnen der Lobby zuverlässig am unteren Ende erscheint."
-      ],
-      "en": [
-        "Online lobbies (Yahtzee, Poker, Chess, Backgammon, Schwimmen): Added a MutationObserver in `mountLobbyBadges()` so the TURN worker badge reliably stays at the bottom after lobby re-renders."
-      ],
-      "pd": [
-        "Online-Lobbys (Kniffeln, Pokern, Schach, Backgammon, Schwimmen): MutationObserver in `mountLobbyBadges()` inboot, so dat de TURN-Worker-Badge ok na’t Niegteken ünnen blifft."
-      ]
-    }
-  },
-  {
-    "version": "9.1.8",
-    "changes": {
-      "de": [
-        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge an das Ende der jeweiligen Lobby-Maske verschoben, damit es beim Beitritt/Ausklappen sauber nach unten rutscht."
-      ],
-      "en": [
-        "Online lobbies (Schwimmen, Yahtzee, Poker, Chess, Backgammon): Moved the TURN worker badge to the bottom of each lobby card so it flows naturally below expanded room lists."
-      ],
-      "pd": [
-        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge an’t Enn vun de Lobby-Maske schaven."
-      ]
-    }
-  },
-  {
-    "version": "9.1.7",
-    "changes": {
-      "de": [
-        "Online-Spiele (Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge in den Online-Lobbys ergänzt und beim Klick auf „Zum Menü“ in aktiven Online-Räumen/Partien den Bestätigungsdialog (`pgConfirm`) wie bei Schwimmen eingebaut."
-      ],
-      "en": [
-        "Online games (Yahtzee, Poker, Chess, Backgammon): Mounted the TURN worker status badge in online lobbies and added the `pgConfirm` leave modal on “Main menu” in active online rooms/matches just like Schwimmen."
-      ],
-      "pd": [
-        "Online-Spölen (Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge in de Online-Lobbys toföögt un bi „To’n Menü“ in aktive Online-Rüüm/Partien den Bestätigungsdialog (`pgConfirm`) as bi Schwimmen inboot."
-      ]
-    }
-  },
-  {
-    "version": "9.1.6",
-    "changes": {
-      "de": [
-        "App-Diagnose: Umschaltbares Log-Level (`Log: Error` als Standard, per Klick auf `Log: Debug`) im Diagnose-Modal ergänzt; im Debug-Modus werden zusätzliche Laufzeit-Events (`debugLogs`) im Bericht erfasst."
-      ],
-      "en": [
-        "App diagnostics: Added a switchable log level (`Log: Error` by default, toggleable to `Log: Debug`) in the diagnostics modal, capturing extra runtime events (`debugLogs`) in debug mode."
-      ],
-      "pd": [
-        "App-Diagnose: Ümschaltbor Log-Level (`Log: Error` as Standard, per Klick up `Log: Debug`) in’t Diagnose-Modal inboot."
-      ]
-    }
-  },
-  {
-    "version": "9.1.5",
-    "changes": {
-      "de": [
-        "Code-Review (02:05 Uhr): Beim Wischen aus der Backgammon-Regeleinführung oder beim Zurückwischen von Lektion 1 dorthin werden Hinweis- und Feedback-Zustand sauber zurückgesetzt; Versions- und Paket-Integrität geprüft."
-      ],
-      "en": [
-        "Code review (02:05): Cleared tutorial hint and feedback state cleanly when swiping into or back to the Backgammon rules intro; verified version and package integrity."
-      ],
-      "pd": [
-        "Code-Review (02:05 Uhr): Bi’t Wieken in de Backgammon-Regelinföhrung oder trügg vun Lektschoon 1 warrt Tipp- un Feedback-Status sauber trüggsett; Versions-Integrität prövt."
-      ]
-    }
-  },
-  {
-    "version": "9.1.4",
-    "changes": {
-      "de": [
-        "Code-Review & Feinschliff: Swipe-Klammern (`‹` / `›`) auf schmalen Displays (320–400 px) noch dezenter ausgerichtet sowie Versions- und Release-Integrität geprüft."
-      ],
-      "en": [
-        "Code review & polish: Made swipe brackets (`‹` / `›`) even more subtle on narrow screens (320–400 px) and verified version and release integrity."
-      ],
-      "pd": [
-        "Code-Review & Fienarbeit: Swipe-Klammern (`‹` / `›`) up smalle Schärme (320–400 px) noch feiner maakt un Versions-Integrität prövt."
-      ]
-    }
-  },
-  {
-    "version": "9.1.3",
-    "changes": {
-      "de": [
-        "Schach- & Backgammon-Tutorials: Wischgesten zusätzlich auf den oberen Tutorial-Bereich (außerhalb von Buttons und Spielbrett) ausgeweitet und dezente linke/rechte Swipe-Klammern (`‹` / `›`) als visuelle Orientierung ergänzt."
-      ],
-      "en": [
-        "Chess & Backgammon tutorials: Extended swipe gestures to the upper tutorial area (outside buttons and boards) and added subtle left/right swipe brackets (`‹` / `›`) as visual cues."
-      ],
-      "pd": [
-        "Schach- & Backgammon-Tutorials: Wieken nu ok in den baven Tutorial-Ruum (buten Knööp un Brett) mööglich maakt un lütte, feine Klammern (`‹` / `›`) links un rechts toföögt."
-      ]
-    }
-  },
-  {
-    "version": "9.1.2",
-    "changes": {
-      "de": [
-        "PWA-Manifest: `launch_handler` mit `client_mode: \"navigate-existing\"` ergänzt, damit unterstützte Browser (z. B. Chrome auf Android/Desktop) beim Öffnen eines Links ein bereits laufendes App-Fenster nutzen statt eine zweite Instanz zu öffnen."
-      ],
-      "en": [
-        "PWA manifest: Added `launch_handler` with `client_mode: \"navigate-existing\"` so supported browsers (e.g. Chrome on Android/desktop) reuse an existing app window instead of opening a duplicate instance."
-      ],
-      "pd": [
-        "PWA-Manifest: `launch_handler` mit `client_mode: \"navigate-existing\"` toföögt, so dat ünnerstütt Browser (t. B. Chrome) een al lopen App-Fenster bruukt statt een tweetet aptomaken."
-      ]
-    }
-  },
-  {
-    "version": "9.1.1",
-    "changes": {
-      "de": [
-        "Schach- & Backgammon-Tutorials: Einführungsseiten und Lektionen lassen sich neben den Zurück-/Weiter-Buttons jetzt auch per horizontaler Wischgeste (außerhalb des Bretts) durchblättern."
-      ],
-      "en": [
-        "Chess & Backgammon tutorials: Added horizontal swipe navigation (outside the board) alongside the Prev/Next buttons to browse intro pages and lessons."
-      ],
-      "pd": [
-        "Schach- & Backgammon-Tutorials: Inföhrsieden un Lektschoonen laat sik blangen de Trügg-/Wieter-Knööp nu ok dörch Wieken (buten dat Brett) dörchbläddern."
-      ]
-    }
-  },
-  {
-    "version": "9.1.0",
-    "changes": {
-      "de": [
-        "Backgammon: Einheitliche Würfelposition auf dem Brett (vertikal mittig; links bei Schwarz, rechts bei Weiß) in regulären Partien, Coach-Matches und Tutorial-Lektionen sichergestellt."
-      ],
-      "en": [
-        "Backgammon: Ensured consistent dice placement on the board (vertically centered; left for Black, right for White) across regular matches, coached practice games, and tutorial lessons."
-      ],
-      "pd": [
-        "Backgammon: Eenheitliche Wörpelpositschoon up’t Brett (in de Hööch in de Midd; links bi Swatt, rechts bi Witt) in reguläre Partien, Coach-Spölen un Tutorial-Lektschoonen sekert."
-      ]
-    }
-  },
-  {
-    "version": "9.0.9",
-    "changes": {
-      "de": [
-        "Backgammon: Würfel-Positionierung korrigiert – `.bg-board-dice` von der `position:relative`-Regel für `.bg-board-stage`-Kinder ausgenommen, sodass die Würfel wieder mittig auf dem Brett (links für Schwarz, rechts für Weiß) liegen."
-      ],
-      "en": [
-        "Backgammon: Fixed dice positioning by excluding `.bg-board-dice` from the `position:relative` rule on `.bg-board-stage` children, restoring centered dice placement (left for Black, right for White)."
-      ],
-      "pd": [
-        "Backgammon: Wörpel-Positschoon in Ordnung brocht – `.bg-board-dice` vun `position:relative` för `.bg-board-stage`-Kinners utnahmen, so dat de Wörpels wedder in de Midd up’t Brett liggt (links för Swatt, rechts för Witt)."
-      ]
-    }
-  },
-  {
-    "version": "9.0.8",
-    "changes": {
-      "de": [
-        "Schach Einsteiger-Tutorial (Seite 2 „Die Figuren“): Bauern auf dem Brett ergänzt, Figuren-Karten und weiße Figuren interaktiv gemacht (zeigen per Klick die möglichen Zielfelder mit Punkten/Ringen ohne die Figur zu versetzen) sowie den Hinweistext „Klick auf die Figuren, um Dir die möglichen Züge anzeigen zu lassen“ ergänzt."
-      ],
-      "en": [
-        "Chess Beginner Tutorial (Page 2 “The Pieces”): Added a pawn to the board, made piece cards and white pieces clickable to preview legal target dots/rings without moving the piece, and added the prompt to tap pieces for possible moves."
-      ],
-      "pd": [
-        "Schach Instieger-Tutorial (Sied 2 „De Figuren“): Buern up’t Brett toföögt, Figuren-Korten un witte Figuren klickbor maakt (wiest möögliche Teelfeller ahn Versetten) un den Henwies to’n Anticken anhangt."
-      ]
-    }
-  },
-  {
-    "version": "9.0.7",
-    "changes": {
-      "de": [
-        "Backgammon Dark Mode & Tutorial-Pfeile: Spielfeld-Elemente (.bg-board-shell / .bg-board-stage) von der globalen Dark-Mode-Übersteuerung ausgenommen und die Richtungspfeile etwas kräftiger, mit kleineren Spitzen und leicht abgerundeten Ecken gestaltet."
-      ],
-      "en": [
-        "Backgammon Dark Mode & tutorial arrows: Excluded board elements (.bg-board-shell / .bg-board-stage) from the global dark-mode override and refined the direction arrows with slightly thicker lines, smaller tips, and subtly rounded corners."
-      ],
-      "pd": [
-        "Backgammon Dark Mode & Tutorial-Pielen: Spölbrett (.bg-board-shell / .bg-board-stage) vun de globale Dark-Mode-Överschrieven utnahmen un de Toogpielen wat kräftiger, mit lüttere Spitzen un licht afrunnte Ecken maakt."
-      ]
-    }
-  },
-  {
-    "version": "9.0.6",
-    "changes": {
-      "de": [
-        "Backgammon Einsteiger-Tutorial: Sichtbarkeit des Spielbretts unter der Zugrichtungs-Grafik sichergestellt und die SVG-Pfeile mit vector-effect=\"non-scaling-stroke\" scharf ausgerichtet."
-      ],
-      "en": [
-        "Backgammon Beginner Tutorial: Ensured the board remains visible beneath the direction overlay and refined the SVG arrows with non-scaling strokes."
-      ],
-      "pd": [
-        "Backgammon Instieger-Tutorial: Sekert, dat dat Spölbrett ünner de Toogrichtungspielen to sehn is, un de SVG-Pielen sauber utricht."
-      ]
-    }
-  },
-  {
-    "version": "9.0.5",
-    "changes": {
-      "de": [
-        "Backgammon Einsteiger-Tutorial: Zugrichtungspfeile auf dem Startbrett durch dünnere, begradigte Pfeile im rechten Winkel ersetzt (Weiß außen mit schwarzer Kontur: 24 → 1, Schwarz innen mit weißer Kontur: 1 → 24)."
-      ],
-      "en": [
-        "Backgammon Beginner Tutorial: Replaced the direction arrows on the starting board with thinner, crisp right-angle arrows (White outer with black outline: 24 → 1, Black inner with white outline: 1 → 24)."
-      ],
-      "pd": [
-        "Backgammon Instieger-Tutorial: Toogrichtungspielen op’t Startbrett dör dünnere, graad Pielen in rechten Winkel uttuscht (Witt buten mit swatte Kontur: 24 → 1, Swatt binnen mit witte Kontur: 1 → 24)."
-      ]
-    }
-  },
-  {
-    "version": "9.0.4",
-    "changes": {
-      "de": [
-        "Changelog-Bereinigung: Alle Einträge von v8.0.0 bis v8.9.9 zu einem übersichtlichen Sammel-Eintrag zusammengefasst, um sw.js deutlich schlanker zu halten."
-      ],
-      "en": [
-        "Changelog cleanup: Consolidated all v8.0.0–v8.9.9 entries into a single concise summary entry to keep sw.js slim."
-      ],
-      "pd": [
-        "Changelog-Uprumen: All Indrääg vun v8.0.0 bet v8.9.9 in eenen översichtlichen Sammel-Indrag tosamenfaat, üm sw.js wedder slanker to maken."
-      ]
-    }
-  },
-  {
-    "version": "9.0.3",
-    "changes": {
-      "de": [
-        "Schach Einsteiger-Tutorial: 3-seitige Regeleinführung vor Lektion 1 eingebaut (1. Ziel & Grundstellung, 2. Alle 6 Figuren mit SVG-Symbolen, 3. Sonderregeln wie Rochade, En passant, Umwandlung sowie Schach/Matt/Patt) – mit passendem Brettbeispiel und jederzeit über den „i“-Punkt erreichbar."
-      ],
-      "en": [
-        "Chess Beginner Tutorial: Added a 3-page rules introduction before lesson 1 (1. Goal & starting setup, 2. All 6 pieces with SVG icons, 3. Special rules including castling, en passant, promotion, check/mate/stalemate) with live board diagrams and an “i” button."
-      ],
-      "pd": [
-        "Schach Instieger-Tutorial: 3-siedige Regelinföhrung vör Lektschoon 1 inboot (1. Teel & Grundstellung, 2. All 6 Figuren mit SVG-Bildern, 3. Sünnerregeln as Rochade, En passant, Ümwanneln un Schach/Matt/Patt) mit Brettbispeel un „i“-Knopp."
-      ]
-    }
-  },
-  {
-    "version": "9.0.2",
-    "changes": {
-      "de": [
-        "Backgammon Einsteiger-Tutorial: Vor Lektion 1 eine Regeleinführung mit Startaufstellung, Erklärung von Spielziel & Grundregeln sowie klaren SVG-Pfeilen für die Zugrichtung von Weiß (24 → 1) und Schwarz (1 → 24) eingebaut; über den „i“-Punkt jederzeit wieder aufrufbar."
-      ],
-      "en": [
-        "Backgammon Beginner Tutorial: Added a rules introduction before lesson 1 showing the starting position, core rules, and clear SVG direction arrows for White (24 → 1) and Black (1 → 24), always accessible via the “i” dot."
-      ],
-      "pd": [
-        "Backgammon Instieger-Tutorial: Vör Lektschoon 1 eene Regelinföhrung mit Startstellung, Grundregeln un düütliche SVG-Pielen för de Toogrichtung vun Witt (24 → 1) un Swatt (1 → 24) inboot; över den „i“-Punkt jümmers wedder up to ropen."
-      ]
-    }
-  },
-  {
-    "version": "9.0.1",
-    "changes": {
-      "de": [
-        "Einheitlicher „Partie verlassen?“-Dialog: Alle Spiele (Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern) nutzen beim Klick auf „Zum Menü“ bzw. Verlassen nun denselben App-Dialog (`pgConfirm`) wie Backgammon und Schach statt des Browser-Popups."
-      ],
-      "en": [
-        "Unified “Leave match?” dialog: All games (Schwimmen, Impostor, Werewolf, Secret Hitler, Mia, Yahtzee, Perudo, Poker) now use the same styled in-app dialog (`pgConfirm`) as Backgammon and Chess instead of the native browser confirm popup."
-      ],
-      "pd": [
-        "Eenheitlichen „Partie verlaten?“-Dialog: All Spölen (Swimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern) bruukt nu densülven App-Dialog (`pgConfirm`) as Backgammon un Schach."
-      ]
-    }
-  },
-  {
-    "version": "9.0.0",
-    "changes": {
-      "de": [
-        "Meilenstein-Release v9.0.0 nach zweitem Gesamt-Audit: Fehlende plattdeutsche (PD) Übersetzungen in Meiern, Kniffeln, Perudo und Texas Hold'em Poker ergänzt sowie alle zehn Spiele, KI-Engines und Farbschemata abschließend geprüft."
-      ],
-      "en": [
-        "Milestone release v9.0.0 following second full audit: Completed missing Low German (PD) strings in Mia, Yahtzee, Perudo, and Texas Hold'em Poker, and verified all ten games, AI engines, and themes."
-      ],
-      "pd": [
-        "Mielensteen-Release v9.0.0 na tweeten Gesamt-Audit: Fehlende plattdüütsche (PD) Översetten in Meiern, Kniffeln, Perudo un Texas Hold'em Poker vervullstännigt un all teihn Spölen, KI-Engines un Farvschemas afsluten pröövt."
+        "Tosamenfaten v9.0.0–v9.2.1: Schach- un Backgammon-Tutorials mit Regelinleiden un Wischgesten utboot, Backgammon-Brett in’n Dark Mode un Wörpelplatz verbetert, eenheitliche „Partie verlaten?“-Fraag för all Spölen, opgrümte Online-Lobbys mit Status-/Diagnosezeil un ümschaltbaar Log-Level in de App-Diagnose."
       ]
     }
   },
