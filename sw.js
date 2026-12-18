@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "9.1.8",
+    "changes": {
+      "de": [
+        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge an das Ende der jeweiligen Lobby-Maske verschoben, damit es beim Beitritt/Ausklappen sauber nach unten rutscht."
+      ],
+      "en": [
+        "Online lobbies (Schwimmen, Yahtzee, Poker, Chess, Backgammon): Moved the TURN worker badge to the bottom of each lobby card so it flows naturally below expanded room lists."
+      ],
+      "pd": [
+        "Online-Lobbys (Schwimmen, Kniffeln, Pokern, Schach, Backgammon): TURN-Worker-Badge an’t Enn vun de Lobby-Maske schaven."
+      ]
+    }
+  },
+  {
     "version": "9.1.7",
     "changes": {
       "de": [
