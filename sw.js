@@ -1,6 +1,65 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.26",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Folge-Bonus für normale 5er-Kniffel gestrichen und Bonus für weitere Kniffel Extrem (6 Gleiche) auf +100 Punkte angepasst. Kniffel und Kniffel Pro bleiben unverändert."
+      ],
+      "en": [
+        "Yahtzee Extreme: Removed the extra bonus for 5-of-a-kind Yahtzees and adjusted the bonus for additional Yahtzee Extremes (6 of a kind) to +100 points. Classic and Pro remain unchanged."
+      ],
+      "pd": [
+        "Kniffel Extreme: Folge-Bonus för normale 5er-Kniffel streeken un Bonus för wiedere Kniffel Extrem (6 Glieke) op +100 Punkten anpasst. Kniffel un Kniffel Pro blievt unverännert."
+      ]
+    }
+  },
+  {
+    "version": "10.0.25",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: 3 Extra-Wurf-Chips pro Spieler eingebaut – nach dem 3. Wurf per Tipp auf „Extra-Wurf“ für einen 4. Wurf einsetzbar (max. 1 Chip pro Runde, inkl. KI-, Online- und CSV-Unterstützung).",
+        "Kniffeln: Doppeltes „(KI …)“-Kürzel bei KI-Spielernamen behoben."
+      ],
+      "en": [
+        "Yahtzee Extreme: Added 3 Extra-roll chips per player — tap “Extra roll” after the 3rd roll to unlock a 4th roll (max 1 chip per turn, including AI, online, and CSV support).",
+        "Yahtzee: Fixed duplicate “(KI …)” suffix on AI player names."
+      ],
+      "pd": [
+        "Kniffel Extreme: 3 Extra-Wörp-Chips pro Speler inboot – na den 3. Worp op „Extra-Wörp“ tippen för eenen 4. Worp (max. 1 Chip pro Runn, inkl. KI, Online un CSV).",
+        "Kniffeln: Dubbelt „(KI …)“ bi KI-Spelernamen behaben."
+      ]
+    }
+  },
+  {
+    "version": "10.0.24",
+    "changes": {
+      "de": [
+        "Kniffel Pro & Extreme: Jeder weitere 5er-Kniffel bringt jetzt +50 Punkte Bonus; zusätzliche Kniffel Extrem (6 Gleiche) bleiben bei +100 Punkten in Pro und +150 Punkten in Extreme."
+      ],
+      "en": [
+        "Yahtzee Pro & Extreme: Each additional 5-of-a-kind Yahtzee now awards a +50 point bonus; extra Yahtzee Extremes (6 of a kind) stay at +100 in Pro and +150 in Extreme."
+      ],
+      "pd": [
+        "Kniffel Pro & Extreme: Jeede wiedere 5er-Kniffel gifft nu +50 Punkten Bonus; wiedere Kniffel Extrem (6 Glieke) blievt bi +100 in Pro un +150 in Extreme."
+      ]
+    }
+  },
+  {
+    "version": "10.0.23",
+    "changes": {
+      "de": [
+        "Kniffel Pro & Extreme: Folge-Bonus für normale 5er-Kniffel entfernt; jeder zusätzliche Kniffel Extrem (6 Gleiche) bringt jetzt +100 Punkte in Pro und +150 Punkte in Extreme."
+      ],
+      "en": [
+        "Yahtzee Pro & Extreme: Removed the extra bonus for 5-of-a-kind Yahtzees; each additional Yahtzee Extreme (6 of a kind) now awards +100 points in Pro and +150 points in Extreme."
+      ],
+      "pd": [
+        "Kniffel Pro & Extreme: Folge-Bonus för normale 5er-Kniffel wegfallen; jeede wiedere Kniffel Extrem (6 Glieke) gifft nu +100 Punkten in Pro un +150 Punkten in Extreme."
+      ]
+    }
+  },
+  {
     "version": "10.0.22",
     "changes": {
       "de": [
