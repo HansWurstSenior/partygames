@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.30",
+    "changes": {
+      "de": [
+        "Kniffel Extreme-KI: Bei 5 gleichen Würfeln und noch offenen Versuchen hält die KI jetzt die 5 Gleichen und nutzt den freien Wurf auf den 6. Würfel für die Chance auf Kniffel Extrem."
+      ],
+      "en": [
+        "Yahtzee Extreme AI: With 5 of a kind and rolls left, the AI now holds all 5 and takes the risk-free roll on the 6th die for a shot at Yahtzee Extreme."
+      ],
+      "pd": [
+        "Kniffel Extreme-KI: Bi 5 glieke Wörpels un noch apene Wörp hollt de KI nu de 5 Glieken un wörpelt den 6. Wörpel risikofree op Kniffel Extrem."
+      ]
+    }
+  },
+  {
     "version": "10.0.29",
     "changes": {
       "de": [
