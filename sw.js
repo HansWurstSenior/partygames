@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.20",
+    "changes": {
+      "de": [
+        "App-Updates: Sicherheitsabfrage vor „Jetzt aktualisieren“ nutzt jetzt ebenfalls den einheitlichen App-Dialog statt der Browser-Meldung."
+      ],
+      "en": [
+        "App updates: The confirmation before “Update now” now uses the unified app dialog instead of the native browser prompt."
+      ],
+      "pd": [
+        "App-Updates: De Sekerheitsfraag vör „Nu aktualiseeren“ bruukt nu ok den eenheitlichen App-Dialog statt de Browser-Meldung."
+      ]
+    }
+  },
+  {
     "version": "10.0.19",
     "changes": {
       "de": [
