@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.19",
+    "changes": {
+      "de": [
+        "Kniffeln-Statistik: Bei Pro und Extreme werden 5er-Kniffel, 6er-Kniffel Extrem und Highways jetzt getrennt gezählt und angezeigt.",
+        "CSV-Import: Bereits beendete Partien lassen sich wiederholt zum Anschauen laden, ohne die Statistik erneut hochzuzählen."
+      ],
+      "en": [
+        "Yahtzee stats: Pro and Extreme now track and display 5-of-a-kind Yahtzees, 6-of-a-kind Extremes, and Highways separately.",
+        "CSV import: Reloading a completed game to review it no longer increments stats a second time."
+      ],
+      "pd": [
+        "Kniffeln-Statistik: Bi Pro un Extreme warrt 5er-Kniffel, 6er-Kniffel Extrem un Highways nu trennt tellt un wiest.",
+        "CSV-Import: Al beendete Partien köönt to’n Ankieken nochmaal laadt warrn, ahn dat de Statistik dubbelt tellt."
+      ]
+    }
+  },
+  {
     "version": "10.0.18",
     "changes": {
       "de": [
