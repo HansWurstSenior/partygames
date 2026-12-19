@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.16",
+    "changes": {
+      "de": [
+        "Kniffeln Feinschliff: Online-Wartelobby zeigt Gästen direkt die gewählte Variante an, CSV-Import prüft jetzt auch den 2×-Extrem-Bonus sauber, und Statistik-Details sind vollständig auf DE/EN/PD übersetzt."
+      ],
+      "en": [
+        "Yahtzee polish: Online waiting lobby now displays the selected variant to guests, CSV import validates the 2× Extreme bonus, and stats details are fully localized in DE/EN/PD."
+      ],
+      "pd": [
+        "Kniffeln Fienarbeit: De Online-Wartelobby wiest Gäst nu direkt de Variante, CSV-Import pröövt ok den 2×-Extrem-Bonus un Statistik-Details sünd op DE/EN/PD översett."
+      ]
+    }
+  },
+  {
+    "version": "10.0.15",
+    "changes": {
+      "de": [
+        "Kniffeln Online: Doppeltes Varianten-Dropdown entfernt und die gewählte Variante (Kniffeln, Kniffel Pro oder Kniffel Extreme) direkt in den Einladungstext beim Teilen aufgenommen."
+      ],
+      "en": [
+        "Yahtzee Online: Removed the duplicate variant dropdown and included the selected variant (Yahtzee, Yahtzee Pro, or Yahtzee Extreme) directly in the share/invite text."
+      ],
+      "pd": [
+        "Kniffeln Online: Dat dubbelte Varianten-Dropdown rutnahmen un de wählte Variante (Kniffeln, Kniffel Pro oder Kniffel Extreme) direkt in den Inladungstext bi’t Delen opnahmen."
+      ]
+    }
+  },
+  {
     "version": "10.0.14",
     "changes": {
       "de": [
