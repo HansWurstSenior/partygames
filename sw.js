@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.27",
+    "changes": {
+      "de": [
+        "Kniffel Extreme-KI: Trägt Super Chance nicht mehr voreilig im ersten Wurf ein, sondern würfelt niedrige Würfel weiter und hebt sich die Super Chance für hohe Würfe oder spätere Runden auf."
+      ],
+      "en": [
+        "Yahtzee Extreme AI: No longer locks in Super Chance prematurely on the first roll; rerolls low dice and saves Super Chance for high totals or later turns."
+      ],
+      "pd": [
+        "Kniffel Extreme-KI: Schrifft Super Chance nich mehr to fröh na’n eersten Worp in, man wörpelt lütte Wörpels wieder un hollt sik de Super Chance för hoge Wörp op."
+      ]
+    }
+  },
+  {
     "version": "10.0.26",
     "changes": {
       "de": [
