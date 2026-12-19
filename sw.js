@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.22",
+    "changes": {
+      "de": [
+        "Kniffeln-KI: Tempo feinjustiert – Würfelanimation wieder flott, mit moderaten Pausen nach dem Halten und zwischen den Würfen."
+      ],
+      "en": [
+        "Yahtzee AI: Fine-tuned pacing — crisp dice roll animation with moderate pauses after holding and between rolls."
+      ],
+      "pd": [
+        "Kniffeln-KI: Tempo fienjusteert – Wörpelanimation wedder flott, mit moderate Pausen na’t Holen un twüschen de Wörp."
+      ]
+    }
+  },
+  {
+    "version": "10.0.21",
+    "changes": {
+      "de": [
+        "Kniffeln-KI: Tempo zwischen den Würfen und beim Halten etwas verlangsamt, damit die Züge der KI besser mitverfolgt werden können."
+      ],
+      "en": [
+        "Yahtzee AI: Slightly slowed down the pacing between rolls and holds so AI turns are easier to follow."
+      ],
+      "pd": [
+        "Kniffeln-KI: Tempo twüschen de Wörp un bi’t Holen wat langsamer maakt, dat man de Töög beter mitverfolgen kann."
+      ]
+    }
+  },
+  {
     "version": "10.0.20",
     "changes": {
       "de": [
