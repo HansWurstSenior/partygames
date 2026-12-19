@@ -1,6 +1,34 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.18",
+    "changes": {
+      "de": [
+        "Kniffel Pro & Extreme vereinheitlicht: Großes Full House zählt jetzt in beiden Varianten als 4+2 Gleiche (45 Pkt.), normales Full House erkennt auch 4+2, und Kniffel steht in Pro wie in Extreme einheitlich vor Kniffel Extrem."
+      ],
+      "en": [
+        "Yahtzee Pro & Extreme unified: Big Full House now counts as 4+2 of a kind (45 pts) in both modes, regular Full House also accepts 4+2, and Yahtzee consistently appears before Yahtzee Extreme."
+      ],
+      "pd": [
+        "Kniffel Pro & Extreme eenheitlich maakt: Groot Full House tellt nu in beide Varianten as 4+2 Glieke (45 Pkt.), normaal Full House nimmt ok 4+2 un Kniffel steiht nu jümmer vör Kniffel Extrem."
+      ]
+    }
+  },
+  {
+    "version": "10.0.17",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Original-Block mit 22 Kategorien eingebaut – neu sind Zwei Dreier (45), Großes Full House als 4+2 (45), 10 oder weniger (40), 33 oder mehr (40) und Super Chance (Augen × 2). Kniffel und Kniffel Pro bleiben unverändert."
+      ],
+      "en": [
+        "Yahtzee Extreme: Expanded to the full 22-category sheet — added Two Triples (45), Big Full House as 4+2 (45), 10 or Less (40), 33 or More (40), and Super Chance (sum × 2). Classic and Pro remain unchanged."
+      ],
+      "pd": [
+        "Kniffel Extreme: Original-Block mit 22 Kategorien inboot – nieg sünd Twee Dreiers (45), Groot Full House as 4+2 (45), 10 oder weniger (40), 33 oder mehr (40) un Super Chance (Ogen × 2). Kniffel un Pro blievt unverännert."
+      ]
+    }
+  },
+  {
     "version": "10.0.16",
     "changes": {
       "de": [
