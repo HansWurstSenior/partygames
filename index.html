@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.0.27" name="application-version"/>
-<meta name="application-build" content="10.0.27-kniffel-extreme-ai-superchance-fix"/>
+<meta content="10.0.29" name="application-version"/>
+<meta name="application-build" content="10.0.29-kniffel-last-move-all-players"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.0.27 · Zehn Partyspiele</title>
+<title>Partygames 10.0.29 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2264,7 +2264,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.27 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.29 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -9604,7 +9604,7 @@ function aiStep(){
   const decision=aiDecide(g.dice,sheet,1,level);
   const bestNow=aiBest(g.dice,sheet,level);
   const openLeft=activeCatsForSheet(sheet).filter(c=>sheet[c]===null).length;
-  if(decision.hold&&(bestNow.pts===0||(bestNow.score<-4&&openLeft<=14)||(sheet.extraChips||0)>=openLeft)){
+  if(decision.hold&&(bestNow.pts===0||(bestNow.gain<-4&&openLeft<=14)||(sheet.extraChips||0)>=openLeft)){
    sheet.extraChips=Math.max(0,(sheet.extraChips||0)-1);
    g.extraRollUsed=true;
    g.rollsLeft=1;
@@ -9617,8 +9617,6 @@ function aiStep(){
  }
  const best=aiBest(g.dice,sheet,level);
  if(!best.cat){return}
- const aiIsSix=isExtremeKniffel(sheet)&&g.dice.length===6&&g.dice.every(d=>d===g.dice[0]);
- g.aiNote={player:g.current,cat:best.cat,pts:best.pts,bonus:aiIsSix&&sheet.extremeKniffel===75&&extremeBonusPoints(sheet)>0?extremeBonusPoints(sheet):(isFiveOfAKind(g.dice)&&sheet.yahtzee===50&&extraYahtzeePoints(sheet)>0?extraYahtzeePoints(sheet):0)};
  scoreCategoryDigital(best.cat);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isAITurn()&&!rolling&&!aiTimer)queueAI(300)});
@@ -9675,7 +9673,6 @@ function undoLastEntry(){
 
 function scoreCategoryDigital(cat){
  if(!g||!['digital','online'].includes(g.mode)||!g.hasRolled||rolling||g.over||!ALL_CATS.includes(cat))return;
- if(!isAITurn())g.aiNote=null;
  const s=g.sheets[g.current];
  if(s[cat]!==null||!scoringCategories(g.dice,s).includes(cat))return;
  if(g.mode==='online'){
@@ -9688,13 +9685,18 @@ function scoreCategoryDigital(cat){
  pushUndoSnapshot();
  const isSix=isExtremeKniffel(s)&&g.dice.length===6&&g.dice.every(d=>d===g.dice[0]);
  const isFive=isFiveOfAKind(g.dice);
+ let bonusPts=0;
  if(isSix&&s.extremeKniffel===75&&extremeBonusPoints(s)>0){
   s.extremeBonus=(s.extremeBonus||0)+1;
+  bonusPts=extremeBonusPoints(s);
  }else if(isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){
   s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;
+  bonusPts=extraYahtzeePoints(s);
  }
  const pts=calcScore(cat,g.dice,s);
  s[cat]=pts;
+ const usedRolls=Math.max(1,(g.extraRollUsed?4:3)-g.rollsLeft);
+ g.aiNote={player:g.current,cat,pts,rolls:usedRolls,bonus:bonusPts,isAI:!!isAITurn()};
  buzz(pts>0?35:15);
  advanceTurn();
  if(g.mode==='online'&&knOnline?.isHost)knBroadcastState();
@@ -9729,7 +9731,10 @@ function undoManualYahtzeeBonus(){
 
 function aiNoteHTML(){
  const n=g&&g.aiNote;if(!n||!CAT_META[n.cat])return '';
- return '<p class="kn-note kn-ai-note" role="status">🤖 '+esc(L('Letzter KI-Zug: ','Last AI move: ','Letzter KI-Toog: '))+person(n.player)+' → '+esc(L(CAT_META[n.cat].de,CAT_META[n.cat].en))+': '+n.pts+(n.bonus?' (+'+n.bonus+' '+esc(L('Bonus','bonus','Bonus'))+')':'')+'</p>';
+ const isAi=typeof n.isAI==='boolean'?n.isAI:!!aiLevelOf(n.player);
+ const prefix=isAi?('🤖 '+esc(L('Letzter KI-Zug: ','Last AI move: ','Letzter KI-Toog: '))):('🎲 '+esc(L('Letzter Zug: ','Last move: ','Letzter Toog: ')));
+ const rTxt=n.rolls?' ('+n.rolls+' '+esc(n.rolls===1?L('Wurf','roll','Worp'):L('Würfe','rolls','Wörp'))+')':'';
+ return '<p class="kn-note kn-ai-note" role="status">'+prefix+person(n.player)+' → '+esc(L(CAT_META[n.cat].de,CAT_META[n.cat].en))+': '+n.pts+(n.bonus?' (+'+n.bonus+' '+esc(L('Bonus','bonus','Bonus'))+')':'')+rTxt+'</p>';
 }
 function canUndoEntries(){return !!g&&Array.isArray(g.history)&&g.history.length>0&&!(g.ai||[]).some(Boolean)}
 function renderScoreSheet(){
@@ -9893,10 +9898,14 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
   pushUndoSnapshot();
   const isSix=isExtremeKniffel(s)&&g.dice.length===6&&g.dice.every(d=>d===g.dice[0]);
   const isFive=isFiveOfAKind(g.dice);
-  if(isSix&&s.extremeKniffel===75&&extremeBonusPoints(s)>0)s.extremeBonus=(s.extremeBonus||0)+1;
-  else if(isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0)s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;
-  s[cat]=calcScore(cat,g.dice,s);
-  buzz(s[cat]>0?35:15);
+  let bonusPts=0;
+  if(isSix&&s.extremeKniffel===75&&extremeBonusPoints(s)>0){s.extremeBonus=(s.extremeBonus||0)+1;bonusPts=extremeBonusPoints(s);}
+  else if(isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;bonusPts=extraYahtzeePoints(s);}
+  const pts=calcScore(cat,g.dice,s);
+  s[cat]=pts;
+  const usedRolls=Math.max(1,(g.extraRollUsed?4:3)-g.rollsLeft);
+  g.aiNote={player:g.current,cat,pts,rolls:usedRolls,bonus:bonusPts,isAI:false};
+  buzz(pts>0?35:15);
   advanceTurn();
   knBroadcastState();
   render(true);

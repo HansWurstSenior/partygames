@@ -1,6 +1,37 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.29",
+    "changes": {
+      "de": [
+        "Kniffeln: Der letzte Zug (Kategorie, Punkte, Bonus und Anzahl Würfe) wird jetzt auch bei menschlichen Spielern angezeigt – offline und im Online-Duell."
+      ],
+      "en": [
+        "Yahtzee: The last move banner (category, points, bonus, and roll count) is now also shown for human players — both offline and in online matches."
+      ],
+      "pd": [
+        "Kniffeln: De letzte Toog (Kategorie, Punkten, Bonus un Antall Wörp) warrt nu ok bi minschliche Spelers wiest – offline un in’t Online-Duell."
+      ]
+    }
+  },
+  {
+    "version": "10.0.28",
+    "changes": {
+      "de": [
+        "Kniffeln-KI: Beim letzten KI-Zug wird jetzt auch die Anzahl der genutzten Würfe angezeigt (z. B. „Vierer: 12 (3 Würfe)“).",
+        "Kniffel Extreme-KI: Extra-Wurf-Chips werden jetzt auch bei schwachen Zwischenergebnissen zuverlässig eingesetzt."
+      ],
+      "en": [
+        "Yahtzee AI: The last AI move banner now also shows how many rolls were used (e.g. “Fours: 12 (3 rolls)”).",
+        "Yahtzee Extreme AI: Extra-roll chips are now reliably used on weak intermediate rolls as well."
+      ],
+      "pd": [
+        "Kniffeln-KI: Bi’n letzten KI-Toog warrt nu ok de Antall vun de Wörp wiest (t. B. „Veerers: 12 (3 Wörp)“).",
+        "Kniffel Extreme-KI: Extra-Wörp-Chips warrt nu ok bi swacke Twüschenergevnissen toverlässig insett."
+      ]
+    }
+  },
+  {
     "version": "10.0.27",
     "changes": {
       "de": [
