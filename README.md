@@ -36,7 +36,7 @@ Der Würfelklassiker für 1–8 Spieler in drei wählbaren Varianten – jeweils
 
 - **Kniffel / Yahtzee:** Klassisch mit fünf 6-seitigen Würfeln, 13 Kategorien und 63er-Bonus (+35).
 - **Kniffel Pro / Yahtzee Pro:** Mit sechs 6-seitigen Würfeln, 18 Kategorien (inklusive *Zwei Paare*, *Drei Paare*, *Großes Full House*, *Highway* und *Kniffel Extrem*) sowie Bonus ab 73 Punkten (+45).
-- **Kniffel Extreme / Yahtzee Extreme:** Mit fünf 6-seitigen Würfeln, einem grünen 10-seitigen Würfel (0–9) und 22 Kategorien (zusätzlich *Zwei Dreier*, *10 oder weniger*, *33 oder mehr* und *Super Chance*) für noch mehr Straßen- und Highway-Kombinationen.
+- **Kniffel Extreme / Yahtzee Extreme:** Mit fünf 6-seitigen Würfeln, einem grünen 10-seitigen Würfel (0–9) und 22 Kategorien (zusätzlich *Zwei Dreier*, *10 oder weniger*, *33 oder mehr* und *Super Chance*) sowie 3 Extra-Wurf-Chips pro Spieler für einen optionalen 4. Wurf.
 
 Spielbar komplett digital inklusive Halten, KI-Gegnern und optionalem Schütteln, online mit Freunden auf eigenen Geräten oder als digitaler Kniffel-Block für eigene Würfel am Tisch – samt CSV-Export und -Import zum Sichern oder Fortsetzen von Partien.
 

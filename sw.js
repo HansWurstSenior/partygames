@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.31",
+    "changes": {
+      "de": [
+        "Kniffeln: Beim Rückgängig-Machen (Undo) wird jetzt auch die Anzeige des letzten Zugs sauber zurückgesetzt.",
+        "Kniffel Extreme: Nach dem Einlösen eines Extra-Wurf-Chips zeigt der Wurf-Button klar „4. Wurf ausführen (Extra-Wurf)“ an."
+      ],
+      "en": [
+        "Yahtzee: Undoing a turn now also restores the previous “Last move” banner cleanly.",
+        "Yahtzee Extreme: After activating an Extra-roll chip, the roll button now clearly reads “Roll 4th time (Extra roll)”."
+      ],
+      "pd": [
+        "Kniffeln: Bi’t Trüggnehmen (Undo) warrt nu ok de Anzeige vun’n letzten Toog sauber trüggsett.",
+        "Kniffel Extreme: Na’t Inlösen vun eenen Extra-Wörp-Chip wiest de Worp-Button klar „4. Worp ausführen (Extra-Wörp)“ an."
+      ]
+    }
+  },
+  {
     "version": "10.0.30",
     "changes": {
       "de": [
