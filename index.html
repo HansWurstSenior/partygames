@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.0.31" name="application-version"/>
-<meta name="application-build" content="10.0.31-nightly-review-fixes"/>
+<meta content="10.0.32" name="application-version"/>
+<meta name="application-build" content="10.0.32-kniffel-extreme-chips-per-player"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.0.31 · Zehn Partyspiele</title>
+<title>Partygames 10.0.32 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1138,8 +1138,8 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-app .kn-sheet th,#kn-app .kn-sheet td{padding:7px 8px;border-bottom:1px solid #24573d;text-align:center;vertical-align:middle}
 #kn-app .kn-sheet th:first-child,#kn-app .kn-sheet td:first-child{text-align:left;position:sticky;left:0;background:#07311e;z-index:1;min-width:132px;font-weight:700}
 #kn-app .kn-sheet thead th{background:#093d25;color:#fde68a;font-weight:800;border-bottom:2px solid #4d8e6b}
-#kn-app .kn-cat-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#kn-app .kn-chips-btn{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:999px;border:1px solid #4d8e6b;background:rgba(6,51,31,.75);color:#bbf7d0;font-size:11px;font-weight:800;line-height:1;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+#kn-app .kn-player-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#kn-app .kn-chips-btn{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;border:1px solid #4d8e6b;background:rgba(6,51,31,.78);color:#bbf7d0;font-size:10px;font-weight:800;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
 #kn-app .kn-chips-btn:disabled{opacity:.72;cursor:default}
 #kn-app .kn-chips-btn.kn-chips-ready{border-color:#fbbf24;background:#14532d;color:#fde68a;box-shadow:0 0 0 2px rgba(251,191,36,.35)}
 #kn-app .kn-chips-btn.kn-chips-ready:active{transform:scale(.96)}
@@ -2264,7 +2264,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><h2>Schach</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><h2>Backgammon</h2><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.31 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.32 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -9748,15 +9748,17 @@ function renderScoreSheet(){
  const active=g.current;
  const totals=g.sheets.map(sheetTotals);
  const totalRounds=activeCatsForSheet(g.sheets[0]).length;
- const curChips=isD10Kniffel(g)&&['digital','online'].includes(g.mode)?Math.max(0,g.sheets[active]?.extraChips||0):0;
- const chipReady=canUseExtraChip(g)&&!rolling&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx));
- const chipHTML=(isD10Kniffel(g)&&['digital','online'].includes(g.mode)&&curChips>0)
-  ?'<button type="button" data-kn="extra-chip" class="kn-chips-btn'+(chipReady?' kn-chips-ready':'')+'"'+(chipReady?'':' disabled')+' title="'+esc(L('Extra-Wurf (4. Wurf)','Extra roll (4th roll)','Extra-Wörp (4. Worp)'))+'"><span>'+esc(L('Extra-Wurf','Extra roll','Extra-Wörp'))+'</span><span class="kn-chip-dots">'+'<span class="kn-chip-dot"></span>'.repeat(curChips)+'</span></button>'
-  :'';
- let html='<div class="kn-sheet-wrap"><table class="kn-sheet"><thead><tr><th><div class="kn-cat-head"><span>'+esc(L('Kategorie','Category','Kategorie'))+'</span>'+chipHTML+'</div></th>';
+ const showChips=isD10Kniffel(g)&&['digital','online'].includes(g.mode);
+ const activeChipReady=canUseExtraChip(g)&&!rolling&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx));
+ let html='<div class="kn-sheet-wrap"><table class="kn-sheet"><thead><tr><th>'+esc(L('Kategorie','Category','Kategorie'))+'</th>';
  g.names.forEach((_,i)=>{
   const isAct=i===active&&!g.over;
-  html+='<th class="'+(isAct?'kn-active-col':'')+'" style="border-top:3px solid '+knPal(i).color+'">'+(isAct?'<span class="kn-col-pill">'+person(i)+'</span>':person(i))+'</th>';
+  const pChips=showChips?Math.max(0,g.sheets[i]?.extraChips||0):0;
+  const isReady=isAct&&activeChipReady;
+  const pChipHTML=(showChips&&pChips>0)
+   ?'<button type="button" data-kn="extra-chip" class="kn-chips-btn'+(isReady?' kn-chips-ready':'')+'"'+(isReady?'':' disabled')+' title="'+esc(L('Extra-Wurf (4. Wurf)','Extra roll (4th roll)','Extra-Wörp (4. Worp)'))+'"><span>'+esc(L('Extra-Wurf','Extra roll','Extra-Wörp'))+'</span><span class="kn-chip-dots">'+'<span class="kn-chip-dot"></span>'.repeat(pChips)+'</span></button>'
+   :'';
+  html+='<th class="'+(isAct?'kn-active-col':'')+'" style="border-top:3px solid '+knPal(i).color+'"><div class="kn-player-head">'+(isAct?'<span class="kn-col-pill">'+person(i)+'</span>':'<span>'+person(i)+'</span>')+pChipHTML+'</div></th>';
  });
  html+='</tr></thead><tbody>';
 

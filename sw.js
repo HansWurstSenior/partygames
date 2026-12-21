@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.32",
+    "changes": {
+      "de": [
+        "Kniffel Extreme: Die verbleibenden Extra-Wurf-Chips werden jetzt direkt in der jeweiligen Spielerspalte angezeigt, sodass man jederzeit sieht, wer noch wie viele Chips hat."
+      ],
+      "en": [
+        "Yahtzee Extreme: Remaining Extra-roll chips are now displayed directly in each player's column header for an instant overview."
+      ],
+      "pd": [
+        "Kniffel Extreme: De överigen Extra-Wörp-Chips warrt nu direkt in jede Spelerspalte wiest, dat man jümmer süht, wecker noch wo veel Chips hett."
+      ]
+    }
+  },
+  {
     "version": "10.0.31",
     "changes": {
       "de": [
