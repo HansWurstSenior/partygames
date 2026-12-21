@@ -1,6 +1,23 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.33",
+    "changes": {
+      "de": [
+        "Hauptmenü: Die Statistik-Buttons aller Spiele mit Statistik stehen jetzt direkt hinter dem Spielnamen auf der Startseite (statt in den einzelnen Setup-Menüs).",
+        "Statistik-Modal: Das Statistik-Fenster ist bei allen Spielen jetzt fest oben ausgerichtet, damit es beim Wechsel zwischen Kniffeln, Pro und Extreme nicht mehr hüpft."
+      ],
+      "en": [
+        "Main menu: Statistics buttons for all tracked games now sit right next to the game title on the start screen (instead of inside individual setup menus).",
+        "Statistics modal: The stats dialog is now top-aligned across all games so it no longer jumps vertically when switching between Yahtzee, Pro, and Extreme."
+      ],
+      "pd": [
+        "Hööftmenü: De Statistik-Buttons vun all Spölen mit Statistik staht nu direkt achter den Spölnaam op de Startsied (statt in de enkelten Setup-Menüs).",
+        "Statistik-Modal: Dat Statistik-Finster is bi all Spölen nu fast baven utricht, dat dat bi’n Wessel twüschen Kniffeln, Pro un Extreme nich mehr hüppt."
+      ]
+    }
+  },
+  {
     "version": "10.0.32",
     "changes": {
       "de": [
