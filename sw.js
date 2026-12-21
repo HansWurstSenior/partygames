@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.34",
+    "changes": {
+      "de": [
+        "Kniffel Extreme (Online): Fehler behoben, durch den Gäste (Spieler 2+) ihre Extra-Wurf-Chips nicht auslösen konnten."
+      ],
+      "en": [
+        "Yahtzee Extreme (Online): Fixed a bug where guest players (Player 2+) could not activate their Extra-roll chips."
+      ],
+      "pd": [
+        "Kniffel Extreme (Online): Fehler behaben, dör den Gäste (Speler 2+) ehr Extra-Wörp-Chips nich utlösen kunnen."
+      ]
+    }
+  },
+  {
     "version": "10.0.33",
     "changes": {
       "de": [
