@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.0.40" name="application-version"/>
-<meta name="application-build" content="10.0.40-kniffel-scratch100-and-bonus-fix"/>
+<meta content="10.0.44" name="application-version"/>
+<meta name="application-build" content="10.0.44-kniffeln-review-fixes"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.0.40 · Zehn Partyspiele</title>
+<title>Partygames 10.0.44 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1756,6 +1756,13 @@ html[data-theme="dark"] #ch-app .ch-coach-box.blunder{border-color:#f87171 !impo
 #bg-app input{user-select:text;-webkit-user-select:text}
 #bg-app input[type="range"]{width:100%;padding:0 !important;min-height:30px !important;accent-color:#fbbf24;background:transparent !important;border:0 !important;cursor:pointer}
 #bg-app .bg-setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bg-app .bg-prefs-section{margin-top:12px;padding-top:10px;border-top:1px solid rgba(113,172,137,.35)}
+#bg-app .bg-prefs-title{font-size:12px;font-weight:800;letter-spacing:.02em;color:#fde68a;margin:0 0 6px}
+#bg-app .bg-prefs-details{margin-top:10px;border:1px solid rgba(113,172,137,.4);border-radius:12px;background:rgba(4,28,17,.55);padding:8px 10px}
+#bg-app .bg-prefs-details>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#fde68a;list-style-position:inside;padding:2px 0}
+#bg-app .bg-prefs-details[open]>summary{margin-bottom:8px}
+html[data-theme="dark"] #bg-app .bg-prefs-section{border-top-color:rgba(255,255,255,.16)}
+html[data-theme="dark"] #bg-app .bg-prefs-details{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
 #bg-app .bg-room-list{display:grid;gap:8px;margin:10px 0}
 #bg-app .bg-room-btn{width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #56836b;background:#0a3820;color:#ecfdf5}
 #bg-app .bg-code-box{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:28px;font-weight:900;letter-spacing:.22em;padding:10px 14px;border-radius:12px;border:1px solid #689d7d;background:#062415;color:#fde68a;text-align:center;margin:10px 0;user-select:all;-webkit-user-select:all}
@@ -2012,7 +2019,7 @@ html[data-theme="dark"] #bg-app .bg-board-shell.bg-theme-tournament .bg-chk.b{bo
 #bg-app .bg-actions-secondary{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding-top:8px;border-top:1px solid rgba(154,196,168,.24)}
 #bg-app .bg-actions-secondary button{flex:1 1 90px;min-height:32px !important;padding:4px 8px !important;font-size:11.5px !important;opacity:.88}
 #bg-app .bg-board-stage{position:relative;overflow:hidden;border-radius:14px}#bg-app .bg-board-stage > :not(.bg-tut-dir-svg):not(.bg-board-dice):not(.bg-quick-confirm){position:relative;z-index:1;visibility:visible !important;opacity:1 !important}
-#bg-app .bg-board-dice{position:absolute !important;left:75.5%;top:50% !important;transform:translate(-50%,-50%) !important;z-index:21 !important;pointer-events:auto;background:transparent !important;border:0 !important;padding:0 !important}#bg-app .bg-board-dice.side-b{left:25% !important;top:50% !important;transform:translate(-50%,-50%) !important}#bg-app .bg-board-dice.side-w{left:75.5% !important;top:50% !important;transform:translate(-50%,-50%) !important}#bg-app .bg-quick-confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:23;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;background:transparent !important;border:0 !important;box-shadow:none !important;pointer-events:none}#bg-app .bg-quick-confirm button{pointer-events:auto;min-width:36px;width:36px;min-height:36px !important;height:36px;padding:0 !important;border-radius:10px !important;display:inline-flex;align-items:center;justify-content:center;font-size:18px !important;font-weight:900 !important;line-height:1 !important;box-shadow:0 5px 14px rgba(0,0,0,.68)}#bg-app .bg-quick-confirm button.bg-primary{background:#fbbf24 !important;color:#1c1917 !important;border:1.5px solid #fef08a !important;text-shadow:0 0 0.5px currentColor;transform:translateY(-2px)}#bg-app .bg-quick-confirm button:not(.bg-primary){background:#1e293b !important;color:#f8fafc !important;border:1.5px solid #94a3b8 !important;text-shadow:0 0 0.5px currentColor;transform:translateY(2px)}html[data-theme="dark"] #bg-app .bg-board-dice{background:transparent !important;border:0 !important}#bg-app .bg-board-dice .bg-dice-btn{background:rgba(6,36,21,.84) !important;padding:5px 8px !important;border-radius:14px !important;border:1.5px solid rgba(255,255,255,.22) !important;box-shadow:0 4px 14px rgba(0,0,0,.45)}html[data-theme="dark"] #bg-app .bg-board-dice .bg-dice-btn{background:rgba(20,20,24,.90) !important;border-color:rgba(255,255,255,.20) !important}#bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important;box-shadow:0 6px 20px rgba(0,0,0,.58)}html[data-theme="dark"] #bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important}#bg-app .bg-board-dice .bg-die-wrap{width:34px;height:34px}#bg-app.bg-landscape .bg-board-dice .bg-die-wrap{width:28px;height:28px}html[data-theme="dark"] #bg-app .bg-quick-confirm{background:transparent !important;border:0 !important;box-shadow:none !important}html[data-theme="dark"] #bg-app .bg-quick-confirm button.bg-primary{background:#fbbf24 !important;color:#18181b !important;border-color:#fde68a !important}html[data-theme="dark"] #bg-app .bg-quick-confirm button:not(.bg-primary){background:#27272a !important;color:#fafafa !important;border-color:#a1a1aa !important}html[data-theme="dark"] #bg-app .bg-actions-secondary{border-top-color:rgba(255,255,255,.14)}#bg-app.bg-landscape .bg-actions-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:3px 0}
+#bg-app .bg-board-dice{position:absolute !important;left:75.5%;top:50% !important;transform:translate(-50%,-50%) !important;z-index:21 !important;pointer-events:auto;background:transparent !important;border:0 !important;padding:0 !important}#bg-app .bg-board-dice.side-b{left:25% !important;top:50% !important;transform:translate(-50%,-50%) !important}#bg-app .bg-board-dice.side-w{left:75.5% !important;top:50% !important;transform:translate(-50%,-50%) !important}#bg-app .bg-quick-confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:23;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;background:transparent !important;border:0 !important;box-shadow:none !important;pointer-events:none}#bg-app .bg-quick-confirm button{pointer-events:auto;min-width:36px;width:36px;min-height:36px !important;height:36px;padding:0 !important;border-radius:10px !important;display:inline-flex;align-items:center;justify-content:center;font-size:18px !important;font-weight:900 !important;line-height:1 !important;box-shadow:0 5px 14px rgba(0,0,0,.68)}#bg-app .bg-quick-confirm button.bg-primary{background:#fbbf24 !important;color:#1c1917 !important;border:1.5px solid #fef08a !important;text-shadow:0 0 0.5px currentColor;transform:translateY(-2px)}#bg-app .bg-quick-confirm button:not(.bg-primary){background:#1e293b !important;color:#f8fafc !important;border:1.5px solid #94a3b8 !important;text-shadow:0 0 0.5px currentColor;transform:translateY(2px)}html[data-theme="dark"] #bg-app .bg-board-dice{background:transparent !important;border:0 !important}#bg-app .bg-board-dice .bg-dice-btn{background:rgba(6,36,21,.84) !important;padding:5px 8px !important;border-radius:14px !important;border:1.5px solid rgba(255,255,255,.22) !important;box-shadow:0 4px 14px rgba(0,0,0,.45)}html[data-theme="dark"] #bg-app .bg-board-dice .bg-dice-btn{background:rgba(20,20,24,.90) !important;border-color:rgba(255,255,255,.20) !important}#bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important;box-shadow:0 6px 20px rgba(0,0,0,.58)}html[data-theme="dark"] #bg-app .bg-board-dice.has-moves .bg-dice-btn{border:1.5px solid #fbbf24 !important}#bg-app .bg-board-dice.no-moves .bg-dice-btn,html[data-theme="dark"] #bg-app .bg-board-dice.no-moves .bg-dice-btn{border:1.5px solid #f87171 !important;box-shadow:0 6px 20px rgba(127,29,29,.55)}#bg-app .bg-quick-confirm button:disabled,html[data-theme="dark"] #bg-app .bg-quick-confirm button:disabled{opacity:.38 !important;background:#1e293b !important;color:#94a3b8 !important;border-color:#64748b !important;cursor:default !important;box-shadow:0 3px 8px rgba(0,0,0,.4) !important}#bg-app .bg-board-dice .bg-die-wrap{width:34px;height:34px}#bg-app.bg-landscape .bg-board-dice .bg-die-wrap{width:28px;height:28px}html[data-theme="dark"] #bg-app .bg-quick-confirm{background:transparent !important;border:0 !important;box-shadow:none !important}html[data-theme="dark"] #bg-app .bg-quick-confirm button.bg-primary{background:#fbbf24 !important;color:#18181b !important;border-color:#fde68a !important}html[data-theme="dark"] #bg-app .bg-quick-confirm button:not(.bg-primary){background:#27272a !important;color:#fafafa !important;border-color:#a1a1aa !important}html[data-theme="dark"] #bg-app .bg-actions-secondary{border-top-color:rgba(255,255,255,.14)}#bg-app.bg-landscape .bg-actions-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:3px 0}
 #bg-app.bg-landscape .bg-actions-primary button{min-height:34px;padding:5px 6px;font-size:12px}
 #bg-app.bg-landscape .bg-actions-secondary{margin:6px 0 2px;padding-top:6px}
 #bg-app.bg-landscape .bg-actions-secondary button{min-height:28px !important;font-size:11px !important}
@@ -2275,7 +2282,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.40 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.44 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2752,7 +2759,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 
   let eloDelta = 0;
   if (aiLvl >= 1 || data.isOnline) {
-   const oppElo = aiLvl >= 1 ? (750 + aiLvl * 165) : 1550;
+   const oppElo = aiLvl >= 1 ? (300 + aiLvl * 150) : 1550;
    const expected = 1 / (1 + Math.pow(10, (oppElo - c.elo) / 400));
    const actual = res === 'win' ? 1 : (res === 'draw' ? 0.5 : 0);
    eloDelta = Math.round(28 * (actual - expected));
@@ -4522,7 +4529,7 @@ function escapeHTML(str) {
         function renderPlayerInputs() {
             const list = document.getElementById('player-inputs-list');
             if (!list) return;
-            for (const input of list.querySelectorAll('input[id^="input-p-"],input[id^="ch-local-"],input[id="ch-online-name"],input[id^="bg-local-"],input[id="bg-online-name"],input[id^="ch-"]')) {
+            for (const input of list.querySelectorAll('input[id^="input-p-"]')) {
                 localNameDrafts.set(input.id, input.value);
             }
 
@@ -4627,15 +4634,26 @@ function swimAITick(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)swimQueueAI()});
 
 function startLocalGame() {
- resetMatchHistory();
-            teardownNetwork();
-            mode = 'local';
-            players = [];
+            const nextPlayers = [];
+            const seenNames = new Set();
             for (let i = 1; i <= playerCount; i++) {
                 const input = document.getElementById(`input-p-${i}`);
-                const name = input && input.value.trim() ? input.value.trim() : `Spieler ${i}`;
-                players.push({id:i,name:name.slice(0,40)+(i>1&&localAITypes.get(i)==='ai'?' (KI)':''),isAI:i>1&&localAITypes.get(i)==='ai',lives:3,hand:[],isSwimming:false,isOut:false});
+                const rawName = input && input.value.trim() ? input.value.trim() : `Spieler ${i}`;
+                const isAI = i > 1 && localAITypes.get(i) === 'ai';
+                const fullName = rawName.slice(0, isAI ? 35 : 40) + (isAI ? ' (KI)' : '');
+                const normName = fullName.trim().toLocaleLowerCase();
+                if (seenNames.has(normName)) {
+                    showNotice('Doppelter Name', 'Bitte für jeden Spieler einen eindeutigen Namen eingeben.');
+                    return;
+                }
+                seenNames.add(normName);
+                nextPlayers.push({id:i,name:fullName,isAI,lives:3,hand:[],isSwimming:false,isOut:false});
             }
+            resetMatchHistory();
+            teardownNetwork();
+            leftNotices = []; statsRecorded = false; lastGameKey = '';
+            mode = 'local';
+            players = nextPlayers;
             roundNumber = 1;
             currentPlayerIdx = 0;
             hasMovedLocal = false;
@@ -4995,12 +5013,6 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (conn) conn.lastRx = Date.now();
             if (recoveryHostMessage(data,conn)) return;
             if (data.type === 'PONG') return;
-            if(data.type==='LOBBY_ACK'){
-                const p=conn&&players.find(x=>x.peerId===conn.peer);
-                if(!gameStarted&&gamePhase==='lobby'&&p&&peerConns.includes(conn)&&data.playerId===p.id&&!conn.lobbyReady){
-                    conn.lobbyReady=true;p.ready=true;broadcastLobbyState();
-                }return;
-            }
             if (data.type === 'PLAYER_ACTION') {
                 if (netBlocked()) return;
                 if (gamePhase !== 'playing' || data.roundId !== roundId || data.turnId !== turnId) return;
@@ -5098,9 +5110,6 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                         knockerIdx = data.playerIdx;
                         playKnock();
                         advanceTurn();
-                    } else {
-                        // Wenn bereits geklopft wurde, zählt Klopfen wie Schieben!
-                        return;
                     }
                 }
             }
@@ -5159,8 +5168,8 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             }
 
             if (data.type === 'PLAYER_LEFT_NOTICE') {
-                const hintEl=document.getElementById('rematch-hint');
-                if(hintEl)hintEl.textContent=data.msg;
+                if(data.msg && !leftNotices.includes(data.msg))leftNotices.push(data.msg);
+                syncRematchButton();
                 return;
             }
             if (data.type === 'GAME_ABORTED') { resetGameToSetup(); showNotice('Partie beendet', 'Ein Mitspieler hat die Verbindung verloren. Bitte eine neue Lobby erstellen.'); return; }
@@ -5185,7 +5194,8 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             } else if (data.type === 'ROUND_END_EVENT') {
                 applyReceivedRoundEnd(data);
             } else if (data.type === 'GAME_OVER_EVENT') {
- if(validStats(data.matchHistory))matchHistory=JSON.parse(JSON.stringify(data.matchHistory));
+                if(validStats(data.matchHistory))matchHistory=JSON.parse(JSON.stringify(data.matchHistory));
+                if(typeof data.gameKey==='string' && data.gameKey.length<=140)lastGameKey=data.gameKey;
                 showWinnerModal(data.winnerName);
             } else if (data.type === 'NEXT_ROUND_START') {
                 document.getElementById('modal-round-end').classList.add('hidden');
@@ -5392,9 +5402,12 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         function checkInstant31Or33() {
             let winner = null, best = 30;
-            players.forEach((p,i) => { const sc = p.isOut ? 0 : calculateScore(p.hand);
+            for (let offset = 0; offset < players.length; offset++) {
+                const i = (roundStartPlayerIdx + offset) % players.length;
+                const p = players[i];
+                const sc = (!p || p.isOut) ? 0 : calculateScore(p.hand);
                 if (sc >= 31 && sc > best) { best = sc; winner = i; }
-            });
+            }
             return winner;
         }
 
@@ -5495,11 +5508,14 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (mode === 'online' && currentPlayerIdx !== myPlayerIdx) return;
 
             if (mode === 'local') {
+                turnId++;
                 replaceCenterCards();
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = true;
                 consecutivePasses = 0;
+                resetSelections();
                 renderBoard(); // derselbe Spieler bleibt am Zug
+                triggerNewCenterAnimation();
             } else {
                 if (isHost) {
                     handleHostReceivedData({ type: 'PLAYER_ACTION', roundId: roundId, turnId: turnId, action: 'SWAP_789', playerIdx: myPlayerIdx }, null);
@@ -5587,6 +5603,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
+                resetSelections();
                 advanceTurn(true);
             } else {
                 if (isHost) {
@@ -5613,6 +5630,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 } else {
                     isNewCenterCards = false;
                 }
+                resetSelections();
                 advanceTurn();
             } else {
                 if (isHost) {
@@ -5641,6 +5659,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     knockerIdx = currentPlayerIdx;
                     document.getElementById('knocker-badge').classList.remove('hidden');
                     playKnock();
+                    resetSelections();
                     advanceTurn();
                 } else {
                     // Wenn bereits geklopft wurde, zählt Klopfen für Nachfolgende wie Schieben
@@ -6052,11 +6071,11 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             hand789Decision = null;
             hideHand789Dialog();
             players = data.payload.players;
+            recordMatchRound(data.payload);
             renderRoundEndModal(data.payload);
         }
 
         function renderRoundEndModal(payload) {
- recordMatchRound(payload);
             document.getElementById('round-end-reason').innerText = payload.reasonText + (swimHumansOut() ? '\n\nAlle menschlichen Spieler sind ausgeschieden – die Partie endet jetzt.' : '');
 
             if (payload.isBlitz) {
@@ -6135,8 +6154,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 const winnerName = alive.length===0?'Unentschieden':(swimHumansOut()&&alive.length>1?(window.gameLanguage==='en'?'AI opponents':window.gameLanguage==='pd'?'KI-Gegners':'KI-Gegner'):alive[0].name);
                 
                 if (mode === 'online' && isHost) {
+                    lastGameKey = currentSwimGameKey();
                     peerConns.forEach(c => {
-                        if (c.open) c.send({ type: 'GAME_OVER_EVENT', winnerName: winnerName,matchHistory });
+                        if (c.open) c.send({ type: 'GAME_OVER_EVENT', winnerName: winnerName, matchHistory, gameKey: lastGameKey });
                     });
                 }
                 showWinnerModal(winnerName);
@@ -6280,12 +6300,17 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
 
         function showWinnerModal(winnerName) {
             lastWinnerName=winnerName;
-            if(gamePhase!=='gameOver'&&window.PartygamesStats&&Array.isArray(players)){
+            const gKey=currentSwimGameKey();
+            const isDraw=players.length>0&&players.every(p=>p.isOut);
+            const humansAllOut=!isDraw&&swimHumansOut();
+            if(gamePhase!=='gameOver'&&!statsRecorded&&!isSwimGameRecorded(gKey)&&window.PartygamesStats&&Array.isArray(players)){
+                statsRecorded=true;
+                if(gKey)markSwimGameRecorded(gKey);
                 window.PartygamesStats.recordMultiGame('schwimmen',{
                     winner:winnerName,
                     rounds:Array.isArray(matchHistory)?matchHistory.length:0,
                     detail:(Array.isArray(matchHistory)?matchHistory.length:0)+' Runden · '+players.length+' Spieler',
-                    players:players.filter(p=>!p.isAI).map(p=>({name:p.name,won:p.name===winnerName}))
+                    players:players.filter(p=>!p.isAI).map(p=>({name:p.name,won:!isDraw&&!humansAllOut&&p.name===winnerName}))
                 });
             }
             gamePhase = 'gameOver';
@@ -6303,7 +6328,8 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
         }
 
         function resetGameToSetup() {
- resetMatchHistory();
+            resetMatchHistory();
+            leftNotices = []; statsRecorded = false; lastGameKey = '';
             stopWinnerCelebration();
             teardownNetwork();
             resetInternetUI();
@@ -6408,7 +6434,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 case 'PLAYER_LEFT_NOTICE': return typeof d.msg==='string'&&d.msg.length<=300;
                 case 'REMATCH_START': return typeof d.id==='string'&&d.id.length>0&&d.id.length<=64;
                 case 'ERROR': return typeof d.msg === 'string' && d.msg.length <= 1000;
-                case 'GAME_OVER_EVENT': return typeof d.winnerName === 'string' && d.winnerName.length <= 40;
+                case 'GAME_OVER_EVENT': return typeof d.winnerName === 'string' && d.winnerName.length <= 40 && (d.matchHistory === undefined || validStats(d.matchHistory)) && (d.gameKey === undefined || (typeof d.gameKey === 'string' && d.gameKey.length <= 140));
                 case 'ASSIGN_PLAYER_IDX':
                     return validPublicPlayers(d.players) && Number.isInteger(d.idx) && d.idx >= 0 && d.idx < d.players.length && typeof d.roomName === 'string' && d.roomName.length <= 60;
                 case 'LOBBY_UPDATE': return validPublicPlayers(d.players) && typeof d.roomName === 'string' && d.roomName.length <= 60;
@@ -6584,7 +6610,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             syncRematchButton();
         }
         function hostNetPaused() {
-            return document.hidden || !peer || peer.destroyed || !!netSession?.claiming || players.slice(1).some(p=>p.ready===false||p.away||!peerConns.some(c=>c.open&&c.lobbyReady&&c.peer===p.peerId));
+            return document.hidden || !peer || peer.destroyed || !!netSession?.claiming || players.slice(1).some(p=>!p.left&&(p.ready===false||p.away||!peerConns.some(c=>c.open&&c.lobbyReady&&c.peer===p.peerId)));
         }
         function sendNetStatus() {
             if(!netActive()||!isHost)return;
@@ -6692,6 +6718,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
         function onInternetHostOpen(p,code,myName) {
             currentRoomCode=code;customRoomName=`Raum${roomNumber(code)}`;
             gameStarted=false;gamePhase='lobby';
+            leftNotices=[];statsRecorded=false;lastGameKey='';
             players=[{id:1,name:myName.slice(0,40),lives:3,hand:[],isSwimming:false,isOut:false,peerId:p.id,ready:true}];peerConns=[];
             netSession={role:'host',instance:netToken(),name:myName,nextSignal:0};
             attachHostTransport(p);showLobbyBox();updateLobbyUI();updateNetworkStatus('online');saveNetSession();sendNetStatus();
@@ -6708,7 +6735,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             }else if(gamePhase==='roundEnded'&&lastRoundPayload){
                 const visible=publicPlayers(idx, true);
                 netSend(c,{type:'ROUND_END_EVENT',payload:{...lastRoundPayload,players:visible,activeRes:lastRoundPayload.activeRes.map(r=>({...r,player:visible[r.idx]}))}});
-            }else if(gamePhase==='gameOver')netSend(c,{type:'GAME_OVER_EVENT',winnerName:lastWinnerName,matchHistory});
+            }else if(gamePhase==='gameOver'){lastGameKey=currentSwimGameKey();netSend(c,{type:'GAME_OVER_EVENT',winnerName:lastWinnerName,matchHistory,gameKey:lastGameKey});}
             netSend(c,{type:'NET_SYNC_DONE'});sendNetStatus();
         }
         function recoveryHostMessage(d,c) {
@@ -6724,6 +6751,8 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 let idx=players.findIndex(p=>p.resumeToken===d.resumeToken);
                 if(idx<0){
                     if(d.instance||gamePhase!=='lobby'||players.length>=6){netSend(c,{type:'NET_SESSION_GONE'});networkLater(()=>c.close(),500);return true;}
+                    const wantedName=d.playerName.trim().toLocaleLowerCase();
+                    if(players.some(p=>p.name.trim().toLocaleLowerCase()===wantedName)){rejectJoin(c,'Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.');return true;}
                     idx=players.length;players.push({id:Math.max(...players.map(p=>p.id))+1,name:d.playerName.trim(),lives:3,hand:[],isSwimming:false,isOut:false,resumeToken:d.resumeToken});
                 }
                 const pl=players[idx];
@@ -6752,10 +6781,9 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                         member.ready=false;member.left=true;member.disconnectedAt=0;
                         try{c.close();}catch(_){}
                         const note=`${member.name} hat das Spiel verlassen.`;
+                        if(!leftNotices.includes(note))leftNotices.push(note);
                         for(const rem of peerConns)netSend(rem,{type:'PLAYER_LEFT_NOTICE',msg:note});
-                        const hintEl=document.getElementById('rematch-hint');
-                        if(hintEl&&!document.getElementById('modal-game-over')?.classList.contains('hidden'))hintEl.textContent=note+' '+hintEl.textContent;
-                        syncRematchButton();saveNetSession();
+                        sendNetStatus();syncRematchButton();saveNetSession();
                     }else if(gamePhase!=='lobby'){abortOnlineGame(`${member.name} hat die Partie verlassen.`);}
                     else{c.intentionalClose=true;peerConns=peerConns.filter(x=>x!==c);players=players.filter(p=>p!==member);try{c.close();}catch(_){}broadcastLobbyState();sendNetStatus();saveNetSession();}
                 }return true;
@@ -6791,6 +6819,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const name=requireOnlineName('inet-online-player-name');
             if(!name)return;
             teardownNetwork();mode='online';isHost=false;players=[];
+            leftNotices=[];statsRecorded=false;lastGameKey='';
             currentRoomCode=String(slotCode);roomPin=String(pin);joinInProgress=true;
             netSession={role:'guest',name,token:netToken(),instance:'',nextTry:0,attempt:0,since:Date.now(),synced:false};
             setNetPause(true);await ensureGuestTransport();
@@ -6960,6 +6989,32 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
         /* v4.5.4 */
         const localNameDrafts = new Map();
         let lastRematchId = '';
+        let leftNotices = [];
+        let statsRecorded = false;
+        let lastGameKey = '';
+        const SWIM_RECORDED_KEY = 'schwimmen_recorded_games_v1';
+        function isSwimGameRecorded(key) {
+            if (!key) return false;
+            try {
+                const arr = JSON.parse(sessionStorage.getItem(SWIM_RECORDED_KEY) || '[]');
+                return Array.isArray(arr) && arr.includes(key);
+            } catch (_) { return false; }
+        }
+        function markSwimGameRecorded(key) {
+            if (!key) return;
+            try {
+                const arr = JSON.parse(sessionStorage.getItem(SWIM_RECORDED_KEY) || '[]');
+                const next = Array.isArray(arr) ? arr.filter(x => x !== key) : [];
+                next.push(key);
+                while (next.length > 30) next.shift();
+                sessionStorage.setItem(SWIM_RECORDED_KEY, JSON.stringify(next));
+            } catch (_) {}
+        }
+        function currentSwimGameKey() {
+            if (lastGameKey) return lastGameKey;
+            if (mode === 'online' && netSession?.instance) return netSession.instance + ':' + (roundId || String(roundNumber));
+            return '';
+        }
         function clubCornerSymbol() {
             return '<svg class="club-corner-352" viewBox="0 0 24 24" width="20" height="21" aria-hidden="true" focusable="false"><path d="M12 2C9.5 2 7.6 3.9 7.6 6.3C7.6 7.9 8.4 9.2 9.6 10C8.7 9.6 7.8 9.1 6.4 9.1C3.9 9.1 2 11 2 13.5C2 16 3.9 17.9 6.4 17.9C8.3 17.9 9.9 16.7 10.6 15C10.5 17.7 9.6 20.1 8.1 22H15.9C14.4 20.1 13.5 17.7 13.4 15C14.1 16.7 15.7 17.9 17.6 17.9C20.1 17.9 22 16 22 13.5C22 11 20.1 9.1 17.6 9.1C16.2 9.1 15.3 9.6 14.4 10C15.6 9.2 16.4 7.9 16.4 6.3C16.4 3.9 14.5 2 12 2Z" fill="#101010"/></svg>';
         }
@@ -6996,21 +7051,32 @@ function saveManualName(input){
         }
         function syncRematchButton() {
             const button=document.getElementById('btn-rematch');if(!button)return;
+            const hintEl=document.getElementById('rematch-hint');
             const guest=mode==='online'&&!isHost;
-            button.disabled=gamePhase!=='gameOver'||guest||netBlocked();
-            document.getElementById('rematch-hint').textContent=guest?'Der Host kann im gleichen Raum eine neue Partie starten.':netBlocked()?'Warte auf die Wiederverbindung aller Spieler.':'Gleiche Spieler · neue Karten · alle starten mit drei Leben.';
+            const remaining=players.filter(p=>!p.left);
+            const tooFew=mode==='online'&&remaining.length<2;
+            button.disabled=gamePhase!=='gameOver'||guest||netBlocked()||tooFew;
+            const baseHint=guest?'Der Host kann im gleichen Raum eine neue Partie starten.':tooFew?'Zu wenige Spieler übrig – bitte eine neue Lobby erstellen.':netBlocked()?'Warte auf die Wiederverbindung aller Spieler.':'Gleiche Spieler · neue Karten · alle starten mit drei Leben.';
+            if(hintEl)hintEl.textContent=leftNotices.length?(leftNotices.join(' ')+' '+baseHint):baseHint;
         }
         function clearEndOverlays() {
- resetMatchHistory();
+            resetMatchHistory();
+            leftNotices=[];statsRecorded=false;lastGameKey='';
             stopWinnerCelebration();
             ['modal-game-over','modal-round-end','modal-confirm-swap','modal-lives-overview','screen-pass'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             hand789Decision=null;hideHand789Dialog();resetSelections();
         }
         function restartSameRoom() {
             if(gamePhase!=='gameOver'||netBlocked()||(mode==='online'&&!isHost))return;
-            if(mode==='online'&&!players.slice(1).every(p=>p.ready!==false&&peerConns.some(c=>c.peer===p.peerId&&c.open&&c.lobbyReady)))return;
+            const staying=mode==='online'?players.filter(p=>!p.left):players;
+            if(mode==='online'&&(staying.length<2||!staying.slice(1).every(p=>p.ready!==false&&peerConns.some(c=>c.peer===p.peerId&&c.open&&c.lobbyReady))))return;
             const id=newRoundId();
-            if(mode==='online')for(const c of peerConns)if(c.open)c.send({type:'REMATCH_START',id});
+            const shrunk=mode==='online'&&staying.length!==players.length;
+            if(mode==='online'){
+                players=staying;
+                for(const c of peerConns)if(c.open)c.send({type:'REMATCH_START',id});
+                if(shrunk)broadcastLobbyState();
+            }
             clearEndOverlays();
             players.forEach(p=>{p.lives=3;p.hand=[];p.isSwimming=false;p.isOut=false;p.hand789Declined=false;});
             roundNumber=1;roundStartPlayerIdx=0;currentPlayerIdx=0;knockerIdx=null;playerTurnCounts=players.map(()=>0);consecutivePasses=0;turnId=0;hasMovedLocal=false;
@@ -8908,15 +8974,15 @@ const CAT_META={
  sixes:{de:'Sechser',en:'Sixes',hintDe:'Alle 6er',hintEn:'All 6s',fullDe:'Zählt die Summe aller gewürfelten Sechsen.',fullEn:'Counts the sum of all rolled 6s.',options:[0,6,12,18,24,30,36]},
  threeKind:{de:'Dreierpasch',en:'3 of a Kind',hintDe:'Alle Augen (3+ Gl.)',hintEn:'All dice (3+ same)',fullDe:'Mindestens 3 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 3 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
  fourKind:{de:'Viererpasch',en:'4 of a Kind',hintDe:'Alle Augen (4+ Gl.)',hintEn:'All dice (4+ same)',fullDe:'Mindestens 4 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 4 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
- twoPairs:{de:'Zwei Paare',en:'Two Pairs',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',fullDe:'Zwei verschiedene Paare (oder 4 Gleiche) – zählt die Augensumme aller Würfel.',fullEn:'Two distinct pairs (or 4 of a kind) — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
- threePairs:{de:'Drei Paare',en:'Three Pairs',hintDe:'35 Pkt. (3 Paare)',hintEn:'35 pts (3 pairs)',fullDe:'Drei Paare (auch 4+2 oder 6 Gleiche) – bringt fest 35 Punkte.',fullEn:'Three pairs (including 4+2 or 6 of a kind) — scores a fixed 35 points.',options:[0,35]},
+ twoPairs:{de:'Zwei Paare',en:'Two Pairs',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',fullDe:'Zwei verschiedene Paare – zählt die Augensumme aller Würfel (4 Gleiche zählen nicht).',fullEn:'Two distinct pairs — scores the sum of all dice (4 of a kind does not count).',options:[0,...SUM_5_TO_39]},
+ threePairs:{de:'Drei Paare',en:'Three Pairs',hintDe:'35 Pkt. (3 Paare)',hintEn:'35 pts (3 pairs)',fullDe:'Drei verschiedene Paare – bringt fest 35 Punkte (4+2 oder 6 Gleiche zählen nicht).',fullEn:'Three distinct pairs — scores a fixed 35 points (4+2 or 6 of a kind do not count).',options:[0,35]},
  fullHouse:{de:'Full House',en:'Full House',hintDe:'25 Pkt. (3 + 2 Gl.)',hintEn:'25 pts (3 + 2 same)',fullDe:'Ein Drilling und ein Paar (3 + 2 Gleiche) – bringt fest 25 Punkte.',fullEn:'Three of a kind plus a pair (3 + 2) — scores a fixed 25 points.',options:[0,25]},
- twoTriples:{de:'Zwei Dreier',en:'Two Triples',hintDe:'45 Pkt. (3 + 3 Gl.)',hintEn:'45 pts (3 + 3 same)',fullDe:'Zwei Drillinge (3 + 3 Gleiche oder 6 Gleiche) – bringt fest 45 Punkte.',fullEn:'Two triples (3 + 3 of a kind, or 6 of a kind) — scores a fixed 45 points.',options:[0,45]},
- bigFullHouse:{de:'Großes Full House',en:'Big Full House',hintDe:'45 Pkt. (4 + 2 Gl.)',hintEn:'45 pts (4 + 2 same)',fullDe:'Ein Vierling und ein Paar (4 + 2 Gleiche oder 6 Gleiche) – bringt fest 45 Punkte.',fullEn:'Four of a kind plus a pair (4 + 2, or 6 of a kind) — scores a fixed 45 points.',options:[0,45]},
+ twoTriples:{de:'Zwei Dreier',en:'Two Triples',hintDe:'45 Pkt. (3 + 3 Gl.)',hintEn:'45 pts (3 + 3 same)',fullDe:'Zwei verschiedene Drillinge (3 + 3 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Two distinct triples (3 + 3 of a kind) — scores a fixed 45 points (6 of a kind does not count).',options:[0,45]},
+ bigFullHouse:{de:'Großes Full House',en:'Big Full House',hintDe:'45 Pkt. (4 + 2 Gl.)',hintEn:'45 pts (4 + 2 same)',fullDe:'Ein Vierling und ein Paar (4 + 2 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Four of a kind plus a pair (4 + 2) — scores a fixed 45 points (6 of a kind does not count).',options:[0,45]},
  smallStraight:{de:'Kleine Straße',en:'Small Straight',hintDe:'30 Pkt. (4er-Folge)',hintEn:'30 pts (4 in a row)',fullDe:'Vier aufeinanderfolgende Zahlen (z. B. 1–4, 2–5, 3–6; in Extreme auch 0–3 / 4–7) – bringt 30 Punkte.',fullEn:'Four consecutive numbers (e.g. 1–4, 2–5, 3–6; in Extreme also 0–3 / 4–7) — scores 30 points.',options:[0,30]},
  largeStraight:{de:'Große Straße',en:'Large Straight',hintDe:'40 Pkt. (5er-Folge)',hintEn:'40 pts (5 in a row)',fullDe:'Fünf aufeinanderfolgende Zahlen (1–5 oder 2–6; in Extreme auch 0–4 / 3–7) – bringt 40 Punkte.',fullEn:'Five consecutive numbers (1–5 or 2–6; in Extreme also 0–4 / 3–7) — scores 40 points.',options:[0,40]},
  highway:{de:'Highway',en:'Highway',hintDe:'50 Pkt. (6er-Folge)',hintEn:'50 pts (6 in a row)',fullDe:'Sechs aufeinanderfolgende Zahlen (1–6; in Extreme auch 0–5 oder 2–7) – bringt 50 Punkte.',fullEn:'Six consecutive numbers (1–6; in Extreme also 0–5 or 2–7) — scores 50 points.',options:[0,50]},
- extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',hintDe:'75 Pkt. (6 Gleiche)',hintEn:'75 pts (6 of a kind)',fullDe:'Alle 6 Würfel zeigen dieselbe Zahl – bringt 75 Punkte (jeder weitere bringt +100 Bonus).',fullEn:'All 6 dice show the same number — scores 75 points (+100 bonus for each additional one).',options:[0,75]},
+ extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',hintDe:'75 Pkt. (6 Gleiche)',hintEn:'75 pts (6 of a kind)',fullDe:'Alle 6 Würfel zeigen dieselbe Zahl – bringt 75 Punkte (Folge-Bonus je nach gewählter Bonusregel).',fullEn:'All 6 dice show the same number — scores 75 points (extra bonus depends on selected rule).',options:[0,75]},
  yahtzee:{de:'Kniffel',en:'Yahtzee',hintDe:'50 Pkt. (5 Gleiche)',hintEn:'50 pts (5 of a kind)',fullDe:'Mindestens 5 Würfel zeigen dieselbe Zahl – bringt 50 Punkte.',fullEn:'At least 5 dice show the same number — scores 50 points.',options:[0,50]},
  tenOrLess:{de:'10 oder weniger',en:'10 or Less',hintDe:'40 Pkt. (Summe ≤ 10)',hintEn:'40 pts (sum ≤ 10)',fullDe:'Die Augensumme aller 6 Würfel beträgt höchstens 10 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 10 or less — scores a fixed 40 points.',options:[0,40]},
  thirtyThreeOrMore:{de:'33 oder mehr',en:'33 or More',hintDe:'40 Pkt. (Summe ≥ 33)',hintEn:'40 pts (sum ≥ 33)',fullDe:'Die Augensumme aller 6 Würfel beträgt mindestens 33 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 33 or more — scores a fixed 40 points.',options:[0,40]},
@@ -8956,6 +9022,14 @@ function rowActiveCats(sheet){
 
 function validDice(dice){return Array.isArray(dice)&&(dice.length===5||dice.length===6)&&dice.every((d,i)=>Number.isInteger(d)&&(i===5?(d>=0&&d<=9):(d>=1&&d<=6)))}
 function isFiveOfAKind(dice){if(!validDice(dice))return false;const c=Array(10).fill(0);for(const d of dice)c[d]++;return c.some(n=>n>=5);}
+function allowedOptionsForCat(cat,sheet){
+ const base=CAT_META[cat]?.options||[];
+ if(['threeKind','fourKind','twoPairs','chance'].includes(cat)){
+  if(!isExtremeKniffel(sheet))return [0,...Array.from({length:26},(_,i)=>i+5)];
+  if(!isD10Kniffel(sheet))return [0,...Array.from({length:31},(_,i)=>i+6)];
+ }
+ return base;
+}
 function activeMultiRule(sheet){return MULTI_RULES.includes(sheet?.multiRule)?sheet.multiRule:'scratch-100';}
 function extraYahtzeePoints(sheet){
  if(isD10Kniffel(sheet))return 0;
@@ -8977,12 +9051,11 @@ function jokerActive(dice,sheet){
  if(rule==='none')return false;
  const isSix=isSixOfAKind(dice,sheet);
  const extFollow=isSix&&sheet.extremeKniffel===75&&extremeBonusPoints(sheet)>0;
- const fiveFollow=!isSix&&sheet.yahtzee===50&&extraYahtzeePoints(sheet)>0;
- const fiveFollowWhenExtOpen=isSix&&sheet.extremeKniffel===null;
- if(rule==='scratch-100')return !fiveFollowWhenExtOpen&&(extFollow||fiveFollow);
- if(rule==='bonus-50-free')return !fiveFollowWhenExtOpen&&(extFollow||fiveFollow);
- if(isD10Kniffel(sheet))return extFollow||(sheet.yahtzee===0||sheet.yahtzee===50);
- return extFollow||sheet.yahtzee===0||sheet.yahtzee===50;
+ const extOpen=isSix&&sheet.extremeKniffel===null;
+ const fiveFollow=!extFollow&&!extOpen&&!isD10Kniffel(sheet)&&sheet.yahtzee===50&&extraYahtzeePoints(sheet)>0;
+ if(rule==='scratch-100'||rule==='bonus-50-free')return extFollow||fiveFollow;
+ if(isD10Kniffel(sheet))return extFollow;
+ return extFollow||fiveFollow||(!extOpen&&sheet.yahtzee===0);
 }
 function scoringCategories(dice,sheet){
  if(!validDice(dice)||!sheet)return [];
@@ -9085,7 +9158,7 @@ function aiBest(dice,sheet,level='strong'){
  let sum=0,open=0;UPPER.forEach((c,i)=>{if(typeof sheet[c]==='number')sum+=sheet[c];else open+=maxDie*(i+1)});
  const bonusLive=sum<bonusTarget&&sum+open>=bonusTarget;
  const isSix=isExtremeKniffel(sheet)&&dice.length===6&&dice.every(d=>d===dice[0]);
- const extra=isSix&&sheet.extremeKniffel===75?extremeBonusPoints(sheet):(isFiveOfAKind(dice)&&sheet.yahtzee===50?extraYahtzeePoints(sheet):0);
+ const extra=isSix&&sheet.extremeKniffel===75?extremeBonusPoints(sheet):(!(isSix&&sheet.extremeKniffel===null)&&isFiveOfAKind(dice)&&sheet.yahtzee===50?extraYahtzeePoints(sheet):0);
  const scored=[];
  for(const cat of cats){
   const pts=calcScore(cat,dice,sheet);
@@ -9234,7 +9307,7 @@ function knResetOnline(destroyPeer=true){
   if(knOnline.scanController){knOnline.scanController.cancel('reset');knOnline.scanController=null;}
   for(const t of knOnline.timers)clearTimeout(t);
   knOnline.timers.clear();
-  for(const c of knOnline.conns){c.intentionalClose=true;try{c.close();}catch(_){}}
+  for(const c of knOnline.conns){if(c){c.intentionalClose=true;try{c.close();}catch(_){}}}
   if(destroyPeer&&knOnline.peer){try{knOnline.peer.destroy();}catch(_){}}
  }
  knOnline={
@@ -9255,6 +9328,11 @@ function knResetOnline(destroyPeer=true){
   joinExpanded:false,pinModal:null,pinModalError:'',onlineName:knDefaultOnlineName()
  };
 }
+function knNotifyLeave(){
+ if(!knOnline)return;
+ const msg={type:'KN_LEFT',protocol:KN_PROTOCOL,name:knOnline.onlineName||knOnline.hostName||'',isHost:!!knOnline.isHost,msg:(knOnline.onlineName||knOnline.hostName||L('Ein Mitspieler','A player','Een Mitspieler'))+' '+L('hat das Spiel verlassen.','left the game.','hat das Spöl verlaten.')};
+ for(const c of knOnline.conns){if(c&&c.open){try{c.send(msg);}catch(_){}}}
+}
 knResetOnline(false);
 
 function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes}))}catch(e){}}
@@ -9273,7 +9351,7 @@ try{
 }catch(e){}
 
 function knPal(i){return window.collectionPlayerPalette(i);}
-function pName(i){const raw=g?g.names[i]:names[i];return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw;}
+function pName(i){const raw=g?g.names[i]:names[i];return (!g||g.mode!=='online')&&!edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw;}
 const person=i=>'<span data-no-translate style="color:'+knPal(i).color+';font-weight:800">'+esc(pName(i))+'</span>';
 
 function makeEmptySheet(opts={}){
@@ -9400,7 +9478,7 @@ function importKniffelnCSVText(text,overrideMode){
    for(let p=0;p<pCount;p++){
     const raw=(row[p+1]||'').trim();
     const cnt=raw===''?0:Number(raw);
-    if(!Number.isInteger(cnt)||cnt<0||cnt>12)throw Error(L('Ungültiger Extrem-Bonus-Zähler in CSV.','Invalid Extreme bonus count in CSV.','Ungültiger Extrem-Bonus-Zähler in CSV.'));
+    if(!Number.isInteger(cnt)||cnt<0||cnt>12||(cnt>0&&!isExtremeKniffel(sheets[p])))throw Error(L('Ungültiger Extrem-Bonus-Zähler in CSV.','Invalid Extreme bonus count in CSV.','Ungültiger Extrem-Bonus-Zähler in CSV.'));
     sheets[p].extremeBonus=cnt;
    }
    continue;
@@ -9409,7 +9487,7 @@ function importKniffelnCSVText(text,overrideMode){
    for(let p=0;p<pCount;p++){
     const raw=(row[p+1]||'').trim();
     const cnt=raw===''?0:Number(raw);
-    if(!Number.isInteger(cnt)||cnt<0||cnt>3)throw Error(L('Ungültige Extra-Wurf-Chips in CSV.','Invalid extra-roll chips in CSV.','Ungültige Extra-Wörp-Chips in CSV.'));
+    if(!Number.isInteger(cnt)||cnt<0||cnt>3||(cnt>0&&!isD10Kniffel(sheets[p])))throw Error(L('Ungültige Extra-Wurf-Chips in CSV.','Invalid extra-roll chips in CSV.','Ungültige Extra-Wörp-Chips in CSV.'));
     sheets[p].extraChips=cnt;
    }
    continue;
@@ -9417,7 +9495,7 @@ function importKniffelnCSVText(text,overrideMode){
   if(!ALL_CATS.includes(key))continue;
   if(seenCats.has(key))throw Error(L('Doppelte Kategorie in CSV: ','Duplicate category in CSV: ','Doppelte Kategorie in CSV: ')+key);
   seenCats.add(key);
-  const allowed=CAT_META[key]?.options||[];
+  const allowed=allowedOptionsForCat(key,sheets[0]);
   for(let p=0;p<pCount;p++){
    const raw=(row[p+1]||'').trim();
    if(raw===''||raw==='-'||raw==='·'){sheets[p][key]=null;continue;}
@@ -9505,7 +9583,7 @@ function importKniffelnCSVText(text,overrideMode){
   }
  }
  g={
-  turnId:prevTurnId+1,manualBonusAdded:false,
+  turnId:prevTurnId+1,manualBonusAdded:false,manualExtremeBonusAdded:false,
   mode:targetMode,multiRule:importedRule,
   knVariant:importedVariant,entryOrder:importedOrder,
   names:effectiveNames,
@@ -9535,7 +9613,7 @@ function createGame(playerNames,mode,ai){
  if(!Array.isArray(playerNames)||playerNames.length<1||playerNames.length>8||!['digital','sheet'].includes(mode))throw Error('Invalid setup');
  const clean=playerNames.map(n=>String(n).trim().slice(0,24));
  if(clean.some(n=>!n)||new Set(clean.map(n=>n.toLocaleLowerCase())).size!==clean.length)throw Error('Invalid names');
- return {turnId:0,manualBonusAdded:false,
+ return {turnId:0,manualBonusAdded:false,manualExtremeBonusAdded:false,
   mode,multiRule:multiYahtzeeRule,
   knVariant,entryOrder,
   names:clean,
@@ -9648,7 +9726,7 @@ function aiStep(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isAITurn()&&!rolling&&!aiTimer)queueAI(300)});
 
 function advanceTurn(){
- g.turnId++;g.manualBonusAdded=false;
+ g.turnId++;g.manualBonusAdded=false;g.manualExtremeBonusAdded=false;
  const nextIdx=(g.current+1)%g.names.length;
  if(nextIdx===0)g.round++;
  g.current=nextIdx;
@@ -9675,7 +9753,10 @@ function pushUndoSnapshot(){
   held:g.held.slice(),
   hasRolled:g.hasRolled,
   over:g.over,
+  statsRecorded:!!g.statsRecorded,
+  celebrated:!!g.celebrated,
   manualBonusAdded:!!g.manualBonusAdded,
+  manualExtremeBonusAdded:!!g.manualExtremeBonusAdded,
   aiNote:g.aiNote?{...g.aiNote}:null,
   sheets:g.sheets.map(sh=>({...sh}))
  });
@@ -9720,7 +9801,10 @@ function undoLastEntry(){
  g.held=snap.held.slice();
  g.hasRolled=snap.hasRolled;
  g.over=snap.over;
- g.manualBonusAdded=snap.manualBonusAdded;
+ g.statsRecorded=!!snap.statsRecorded;
+ g.celebrated=!!snap.celebrated;
+ g.manualBonusAdded=!!snap.manualBonusAdded;
+ g.manualExtremeBonusAdded=!!snap.manualExtremeBonusAdded;
  g.aiNote=snap.aiNote?{...snap.aiNote}:null;
  buzz(20);
  if(g.mode==='online'&&knOnline?.isHost)knBroadcastState();
@@ -9739,18 +9823,19 @@ function scoreCategoryDigital(cat){
   }
  }
  pushUndoSnapshot();
- const isSix=isExtremeKniffel(s)&&g.dice.length===6&&g.dice.every(d=>d===g.dice[0]);
+ const isSix=isSixOfAKind(g.dice,s);
  const isFive=isFiveOfAKind(g.dice);
  let bonusPts=0;
  if(isSix&&s.extremeKniffel===75&&extremeBonusPoints(s)>0){
   s.extremeBonus=(s.extremeBonus||0)+1;
   bonusPts=extremeBonusPoints(s);
- }else if(cat!=='extremeKniffel'&&isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){
+ }else if(cat!=='extremeKniffel'&&!(isSix&&s.extremeKniffel===null)&&isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){
   s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;
   bonusPts=extraYahtzeePoints(s);
  }
  const pts=calcScore(cat,g.dice,s);
  s[cat]=pts;
+ if(g.extraRollUsed&&g.rollsLeft>0&&isD10Kniffel(s)){s.extraChips=Math.min(3,(s.extraChips||0)+1);}
  const usedRolls=Math.max(1,(g.extraRollUsed?4:3)-g.rollsLeft);
  g.aiNote={player:g.current,cat,pts,rolls:usedRolls,bonus:bonusPts,isAI:!!isAITurn()};
  buzz(pts>0?35:15);
@@ -9765,8 +9850,8 @@ function scoreCategoryManual(cat,val){
  if(s[cat]!==null)return;
  if(isTopDown(s)&&nextTopDownCat(s)!==cat)return;
  const num=Number(val);
- const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!g.manualBonusAdded;
- const allowed=scratchOnly?[0]:(CAT_META[cat]?.options||[]);
+ const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!(g.manualBonusAdded||g.manualExtremeBonusAdded);
+ const allowed=scratchOnly?[0]:allowedOptionsForCat(cat,s);
  if(!allowed.includes(num))return;
  pushUndoSnapshot();
  s[cat]=num;
@@ -9776,13 +9861,22 @@ function scoreCategoryManual(cat,val){
 }
 
 function addManualYahtzeeBonus(){
- if(!g||g.mode!=='sheet'||g.over||g.manualBonusAdded)return;
- const sheet=g.sheets[g.current];if(sheet.yahtzee!==50)return;
+ if(!g||g.mode!=='sheet'||g.over||g.manualBonusAdded||g.manualExtremeBonusAdded)return;
+ const sheet=g.sheets[g.current];if(sheet.yahtzee!==50||extraYahtzeePoints(sheet)<=0)return;
  sheet.yahtzeeBonus++;g.manualBonusAdded=true;buzz(45);render();
 }
 function undoManualYahtzeeBonus(){
  if(!g||g.mode!=='sheet'||g.over||!g.manualBonusAdded)return;
  const sheet=g.sheets[g.current];sheet.yahtzeeBonus=Math.max(0,sheet.yahtzeeBonus-1);g.manualBonusAdded=false;render();
+}
+function addManualExtremeBonus(){
+ if(!g||g.mode!=='sheet'||g.over||g.manualBonusAdded||g.manualExtremeBonusAdded)return;
+ const sheet=g.sheets[g.current];if(sheet.extremeKniffel!==75||extremeBonusPoints(sheet)<=0)return;
+ sheet.extremeBonus=(sheet.extremeBonus||0)+1;g.manualExtremeBonusAdded=true;buzz(45);render();
+}
+function undoManualExtremeBonus(){
+ if(!g||g.mode!=='sheet'||g.over||!g.manualExtremeBonusAdded)return;
+ const sheet=g.sheets[g.current];sheet.extremeBonus=Math.max(0,(sheet.extremeBonus||0)-1);g.manualExtremeBonusAdded=false;render();
 }
 
 function aiNoteHTML(){
@@ -9837,8 +9931,8 @@ function renderScoreSheet(){
     }
    }else if(isCurrent&&g.mode==='sheet'){
     if(!rowActiveCats(s).includes(cat)){html+='<span class="kn-note">'+esc(L('Reihenfolge','Order','Reihenfolge'))+'</span>';html+='</td>';return;}
-    const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!g.manualBonusAdded;
-    const opts=scratchOnly?[0]:(meta.options||[]);
+    const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!(g.manualBonusAdded||g.manualExtremeBonusAdded);
+    const opts=scratchOnly?[0]:allowedOptionsForCat(cat,s);
     html+='<select class="kn-manual-select" data-kn-turn="'+g.turnId+'" data-kn-manual-select="'+cat+'" aria-label="'+esc(L(meta.de,meta.en))+'">'
      +'<option value="">'+esc(L('Wählen …','Select …','Wählen …'))+'</option>'
      +opts.map(v=>'<option value="'+v+'">'+(v===0?L('0 (Streichen)','0 (Scratch)','0 (Streichen)'):v)+'</option>').join('')
@@ -9857,8 +9951,12 @@ function renderScoreSheet(){
  html+='<tr><td>'+esc(L('Folge-Kniffel-Bonus','Extra Yahtzee Bonus','Folge-Kniffel-Bonus'))+'</td>'+colOrder.map(pIdx=>{const s=g.sheets[pIdx];
   const step=extraYahtzeePoints(s);
   const bonusPts=(s.yahtzeeBonus||0)*step+(s.extremeBonus||0)*extremeBonusPoints(s);
-  if(!g.over&&pIdx===active&&g.mode==='sheet'&&s.yahtzee===50&&step>0){
-   return '<td class="kn-active-col">'+bonusPts+' <button type="button" class="kn-pick-btn" style="width:auto!important;margin-left:4px" data-kn-turn="'+g.turnId+'" data-kn="'+(g.manualBonusAdded?'undo-ybonus':'add-ybonus')+'">'+esc(g.manualBonusAdded?L('Zurücknehmen','Undo','Zurücknehmen'):'+'+step)+'</button></td>';
+  const eStep=extremeBonusPoints(s);
+  if(!g.over&&pIdx===active&&g.mode==='sheet'&&((s.yahtzee===50&&step>0)||(s.extremeKniffel===75&&eStep>0))){
+   let btns='';
+   if(s.yahtzee===50&&step>0&&!g.manualExtremeBonusAdded)btns+=' <button type="button" class="kn-pick-btn" style="width:auto!important;margin-left:4px" data-kn-turn="'+g.turnId+'" data-kn="'+(g.manualBonusAdded?'undo-ybonus':'add-ybonus')+'">'+esc(g.manualBonusAdded?L('Zurücknehmen','Undo','Zurücknehmen'):(isExtremeKniffel(s)?'5er +'+step:'+'+step))+'</button>';
+   if(s.extremeKniffel===75&&eStep>0&&!g.manualBonusAdded)btns+=' <button type="button" class="kn-pick-btn" style="width:auto!important;margin-left:4px" data-kn-turn="'+g.turnId+'" data-kn="'+(g.manualExtremeBonusAdded?'undo-ebonus':'add-ebonus')+'">'+esc(g.manualExtremeBonusAdded?L('Zurücknehmen','Undo','Zurücknehmen'):'6er +'+eStep)+'</button>';
+   return '<td class="kn-active-col">'+bonusPts+btns+'</td>';
   }
   return '<td class="'+(!g.over&&pIdx===active?'kn-active-col':'')+'">'+bonusPts+'</td>';
  }).join('')+'</tr>';
@@ -9914,7 +10012,7 @@ function knBroadcastLobby(){
  const list=knOnline.players.map(p=>({name:p.name,ready:p.ready!==false}));
  knOnline.conns.forEach((c,i)=>{
   if(c&&c.open){
-   try{c.send({type:'KN_LOBBY',protocol:KN_PROTOCOL,idx:i+1,resumeToken:knOnline.players[i+1].resumeToken,roomCode:knOnline.roomCode,pin:knOnline.pin,hostName:knOnline.hostName,knVariant,players:list});}catch(_){}
+   try{c.send({type:'KN_LOBBY',protocol:KN_PROTOCOL,idx:i+1,resumeToken:knOnline.players[i+1].resumeToken,roomCode:knOnline.roomCode,pin:knOnline.pin,hostName:knOnline.hostName,knVariant,multiYahtzeeRule,entryOrder,players:list});}catch(_){}
   }
  });
 }
@@ -9923,6 +10021,7 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
   if(g.current!==fromIdx||msg.turnId!==g.turnId)return;
   if(msg.action==='extra-chip'){
    if(!canUseExtraChip(g))return;
+   pushRollSnapshot();
    const sh=g.sheets[g.current];
    sh.extraChips=Math.max(0,(sh.extraChips||0)-1);
    g.extraRollUsed=true;
@@ -9960,13 +10059,14 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
   const s=g.sheets[g.current];
   if(!s||s[cat]!==null||!scoringCategories(g.dice,s).includes(cat))return;
   pushUndoSnapshot();
-  const isSix=isExtremeKniffel(s)&&g.dice.length===6&&g.dice.every(d=>d===g.dice[0]);
+  const isSix=isSixOfAKind(g.dice,s);
   const isFive=isFiveOfAKind(g.dice);
   let bonusPts=0;
   if(isSix&&s.extremeKniffel===75&&extremeBonusPoints(s)>0){s.extremeBonus=(s.extremeBonus||0)+1;bonusPts=extremeBonusPoints(s);}
-  else if(cat!=='extremeKniffel'&&isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;bonusPts=extraYahtzeePoints(s);}
+  else if(cat!=='extremeKniffel'&&!(isSix&&s.extremeKniffel===null)&&isFive&&s.yahtzee===50&&extraYahtzeePoints(s)>0){s.yahtzeeBonus=(s.yahtzeeBonus||0)+1;bonusPts=extraYahtzeePoints(s);}
   const pts=calcScore(cat,g.dice,s);
   s[cat]=pts;
+  if(g.extraRollUsed&&g.rollsLeft>0&&isD10Kniffel(s)){s.extraChips=Math.min(3,(s.extraChips||0)+1);}
   const usedRolls=Math.max(1,(g.extraRollUsed?4:3)-g.rollsLeft);
   g.aiNote={player:g.current,cat,pts,rolls:usedRolls,bonus:bonusPts,isAI:false};
   buzz(pts>0?35:15);
@@ -10013,7 +10113,7 @@ async function knCreateRoom(){
   const p=knMakePeer('kn-host',KN_ROOM_PREFIX+slot);
   knOnline.peer=p;
   let opened=false;
-  const t=knLater(()=>{if(!opened&&knOnline?.peer===p){try{p.destroy();}catch(_){}knOnline.status=L('Zeitüberschreitung beim Raumaufbau.','Room setup timed out.','Zeitüberschreitung beim Raumaufbau.');render();}},15000);
+  const t=knLater(()=>{if(!opened&&knOnline?.peer===p){try{p.destroy();}catch(_){}knOnline.view='lobby';knOnline.status=L('Zeitüberschreitung beim Raumaufbau.','Room setup timed out.','Zeitüberschreitung beim Raumaufbau.');render();}},15000);
   p.on('open',()=>{
    if(knOnline?.peer!==p)return;
    opened=true;if(t)clearTimeout(t);
@@ -10042,16 +10142,37 @@ async function knCreateRoom(){
      try{conn.send({type:'KN_PONG',protocol:KN_PROTOCOL});}catch(_){}
      return;
     }
+    if(d.type==='KN_LEFT'){
+     const li=knOnline.conns.indexOf(conn);
+     if(li>=0){
+      const seat=knOnline.players[li+1];
+      const leftName=String(d.name||seat?.name||L('Ein Mitspieler','A player','Een Mitspieler')).slice(0,24);
+      const note=leftName+' '+L('hat das Spiel verlassen.','left the game.','hat das Spöl verlaten.');
+      conn.intentionalClose=true;try{conn.close();}catch(_){}
+      if(!g){
+       knOnline.conns.splice(li,1);knOnline.players.splice(li+1,1);
+       knOnline.leftNotice=note;knOnline.status=note;
+       for(const rem of knOnline.conns){if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}}
+       knBroadcastLobby();
+      }else{
+       if(seat){seat.offline=true;seat.resumeToken='';}
+       knOnline.leftNotice=note;knOnline.status=note;
+       for(const rem of knOnline.conns){if(rem&&rem!==conn&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}}
+      }
+      render(true);
+     }
+     return;
+    }
     if(d.type==='KN_RESUME'){
      if(knOnline.conns.includes(conn)||typeof d.token!=='string'||!d.token)return;
      const i=knOnline.players.findIndex((seat,index)=>index>0&&seat.resumeToken===d.token&&seat.offline);
      if(i<1)return;
      const old=knOnline.conns[i-1];
-     try{conn.send({type:'KN_RESUMED',protocol:KN_PROTOCOL,idx:i,state:g?JSON.parse(JSON.stringify(g)):null});}
+     try{conn.send({type:'KN_RESUMED',protocol:KN_PROTOCOL,idx:i,state:g?JSON.parse(JSON.stringify({...g,history:[],rollHistory:[]})):null});}
      catch(_){return;}
      knOnline.conns[i-1]=conn;
      knOnline.players[i].offline=false;
-     try{old.close();}catch(_){}
+     if(old&&old!==conn){old.intentionalClose=true;try{old.close();}catch(_){}}
      knOnline.status=L('Spieler wieder verbunden.','Player reconnected.','Speler wieder verbunden.');
      if(!g)knBroadcastLobby();
      render(true);return;
@@ -10062,6 +10183,10 @@ async function knCreateRoom(){
      if(g){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(_){}return;}
      if(String(d.pin||'')!==knOnline.pin){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.')});conn.close();}catch(_){}return;}
      const guestName=String(d.name||'').trim().slice(0,24)||('Spieler '+(knOnline.players.length+1));
+     if(knOnline.players.some(pl=>String(pl.name||'').trim().toLocaleLowerCase()===guestName.toLocaleLowerCase())){
+      try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(_){}
+      return;
+     }
      if(!knOnline.conns.includes(conn))knOnline.conns.push(conn);
      knOnline.players.push({name:guestName,ready:true,peerId:conn.peer,resumeToken:knSeatToken(),offline:false});
      knBroadcastLobby();
@@ -10097,7 +10222,12 @@ async function knCreateRoom(){
     seat.offline=true;
     session.status=L('Mitspieler getrennt – Sitz bleibt reserviert.','Player disconnected — seat reserved.','Mitspieler getrennt – Sitz bleibt reserviert.');
     knLater(()=>{
-     if(knOnline===session&&!g&&seat.offline&&session.conns.includes(conn))drop();
+     if(knOnline!==session||!seat.offline||!session.conns.includes(conn))return;
+     if(!g){drop();}
+     else{
+      const note=seat.name+' '+L('ist dauerhaft getrennt (Wiederverbindung abgelaufen).','disconnected permanently (reconnect timed out).','is op Duur trennt (Wedderverbindung aflopen).');
+      session.status=note;if(g.over)session.leftNotice=note;render(true);
+     }
     },KN_RETRY_WINDOW);
     render(true);
    };
@@ -10260,6 +10390,7 @@ async function knJoinRoom(slot,pin,resume=null){
    if(d.type==='KN_LEFT'){
      const leftName=String(d.name||'').slice(0,24)||L('Ein Mitspieler','A player','Een Mitspieler');
      const note=String(d.msg||(leftName+' '+L('hat das Spiel verlassen.','left the game.','hat das Spöl verlaten.'))).slice(0,160);
+     if(d.isHost){session.resumeToken='';session.retryDeadline=0;if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}}
      knOnline.leftNotice=note;
      knOnline.status=note;
      render(true);
@@ -10269,7 +10400,10 @@ async function knJoinRoom(slot,pin,resume=null){
     joined=true;if(joinTimer)clearTimeout(joinTimer);
     knOnline.myIdx=Number(d.idx)||1;
     if(typeof d.resumeToken==='string')session.resumeToken=d.resumeToken;
-    knOnline.hostName=String(d.hostName||'Host');if(KN_VARIANTS.includes(d.knVariant))knVariant=d.knVariant;
+    knOnline.hostName=String(d.hostName||'Host');
+    if(KN_VARIANTS.includes(d.knVariant))knVariant=d.knVariant;
+    if(MULTI_RULES.includes(d.multiYahtzeeRule))multiYahtzeeRule=d.multiYahtzeeRule;
+    if(ENTRY_ORDERS.includes(d.entryOrder))entryOrder=d.entryOrder;
     knOnline.players=Array.isArray(d.players)?d.players:[];
     knOnline.view='guest-wait';
     knOnline.status=L('In der Lobby – warte auf Spielstart durch den Host …','In lobby — waiting for host to start game …','In der Lobby – warte up Spielstart durch den Host …');
@@ -10282,6 +10416,7 @@ async function knJoinRoom(slot,pin,resume=null){
      return;
     }
     if(d.type==='KN_STATE'&&d.state){
+     if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;}
      if(Number.isInteger(d.idx)&&d.idx>=1)knOnline.myIdx=d.idx;
      const wasOver=!!g?.over;
      const prevTurn=g?.turnId;
@@ -10379,6 +10514,7 @@ function renderOnlineSetup(){
    +'<p class="kn-note">'+esc(L('Raum ','Room ','Ruum '))+'<strong>'+(o.roomCode?(Number(o.roomCode)-999):'…')+'</strong> · '+esc(L('Zugangscode','Access code','Togangscode'))+'</p>'
    +'<div class="kn-code-box">'+esc(o.pin)+'</div>'
    +'<button type="button" class="pg-share-btn" data-kn="online-copy-host" style="width:100%;margin-top:4px"><svg aria-hidden="true"><use href="#fa-share"></use></svg><span>'+esc(L('Code teilen & einladen','Share code & invite','Code delen & inladen'))+'</span></button>'
+   +'<p class="kn-note">'+esc((knVariant==='extreme'?L('Kniffel Extreme','Yahtzee Extreme','Kniffel Extreme'):knVariant==='pro'?L('Kniffel Pro','Yahtzee Pro','Kniffel Pro'):L('Kniffel','Yahtzee','Kniffel'))+' · '+(entryOrder==='top-down'?L('Von oben nach unten','Top to bottom','Van baven na ünnen'):L('Freie Wahl','Free choice','Freie Wahl'))+' · '+(multiYahtzeeRule==='none'?L('Ohne Zusatzbonus','No extra bonus','Ahn Zusatzbonus'):multiYahtzeeRule==='joker-100'?L('Joker','Joker','Joker'):multiYahtzeeRule==='bonus-50-free'?L('Freies Feld (Max.)','Open box (max)','Freies Feld (Max.)'):L('Feld streichen (0)','Scratch box (0)','Feld strieken (0)')))+'</p>'
    +'<p class="kn-note">'+esc(L('Spieler in der Lobby: ','Players in lobby: ','Speler in der Lobby: '))+o.players.length+'/8</p>'
    +'<ul style="padding-left:18px;margin:8px 0">'+o.players.map((p,i)=>'<li><span style="color:'+knPal(i).color+';font-weight:800">'+esc(p.name)+'</span>'+(i===0?' ('+esc(L('Host','Host','Host'))+')':'')+'</li>').join('')+'</ul>'
    +'<button type="button" data-kn="online-start" class="kn-primary" style="width:100%;margin-top:8px" '+(o.players.length<2?'disabled':'')+'>'+esc(L('Spiel jetzt starten','Start game now','Spöl jetzt starten'))+'</button>'
@@ -10387,6 +10523,7 @@ function renderOnlineSetup(){
  }else if(o.view==='guest-wait'){
   body='<div class="kn-online-box">'
    +'<p><strong>'+esc(L('Raum ','Room ','Ruum '))+(Number(o.roomCode)-999)+'</strong> · '+esc(L('Host: ','Host: ','Host: '))+esc(o.hostName||'')+' · '+esc(knVariant==='extreme'?L('Kniffel Extreme','Yahtzee Extreme','Kniffel Extreme'):(knVariant==='pro'?L('Kniffel Pro','Yahtzee Pro','Kniffel Pro'):L('Kniffel','Yahtzee','Kniffel')))+'</p>'
+   +'<p class="kn-note">'+esc((entryOrder==='top-down'?L('Von oben nach unten','Top to bottom','Van baven na ünnen'):L('Freie Wahl','Free choice','Freie Wahl'))+' · '+(multiYahtzeeRule==='none'?L('Ohne Zusatzbonus','No extra bonus','Ahn Zusatzbonus'):multiYahtzeeRule==='joker-100'?L('Joker','Joker','Joker'):multiYahtzeeRule==='bonus-50-free'?L('Freies Feld (Max.)','Open box (max)','Freies Feld (Max.)'):L('Feld streichen (0)','Scratch box (0)','Feld strieken (0)')))+'</p>'
    +'<ul style="padding-left:18px;margin:8px 0">'+o.players.map((p,i)=>'<li><span style="color:'+knPal(i).color+';font-weight:800">'+esc(p.name)+'</span></li>').join('')+'</ul>'
    +'<button type="button" data-kn="online-leave" style="width:100%;margin-top:8px">'+esc(L('Raum verlassen','Leave room','Ruum verlaten'))+'</button>'
    +'</div>';
@@ -10482,7 +10619,7 @@ function render(focus=false){
  app.dataset.navPage=g?'play':'setup';app.dataset.knVariant=knVariant;
 
  if(!g){
-  if(gameMode==='online'){const ae=document.activeElement;if(!focus&&ae&&out.contains(ae)&&(ae.id==='kn-online-name'||ae.id==='kn-pin-input'||ae.id==='kn-join-pin-modal'||ae.id==='kn-manual-room'||ae.id==='kn-manual-pin'))return;renderOnlineSetup();if(focus){app.scrollTop=0;out.focus({preventScroll:true});}window.CollectionNav?.sync();return;}
+  if(gameMode==='online'){const ae=document.activeElement;if(!focus&&ae&&out.contains(ae)&&(ae.id==='kn-online-name'||ae.id==='kn-pin-input'||ae.id==='kn-join-pin-modal'||ae.id==='kn-join-room-modal'))return;renderOnlineSetup();if(focus){app.scrollTop=0;out.focus({preventScroll:true});}window.CollectionNav?.sync();return;}
   out.innerHTML='<p class="kn-note">'+esc(L('Offline · 1–8 Spieler · Digital oder mit echten Würfeln','Offline · 1–8 players · Digital or with physical dice','Offline · 1–8 Speler · Digital oder mit echten Wörpeln'))+'</p>'
   +'<div class="kn-box"><div class="pg-setup-head-row"><h2>'+esc(L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen'))+'</h2></div>'
   +'<div class="kn-setup-grid">'
@@ -10502,7 +10639,7 @@ function render(focus=false){
   +'</select></div>'
   +'<div><label for="kn-variant">'+esc(L('Variante','Variant','Variante'))+'</label><select id="kn-variant" data-kn-setting="variant"><option value="classic"'+(knVariant==='classic'?' selected':'')+'>'+esc(L('Kniffel','Yahtzee','Kniffel'))+'</option><option value="pro"'+(knVariant==='pro'?' selected':'')+'>'+esc(L('Kniffel Pro','Yahtzee Pro','Kniffel Pro'))+'</option><option value="extreme"'+(knVariant==='extreme'?' selected':'')+'>'+esc(L('Kniffel Extreme','Yahtzee Extreme','Kniffel Extreme'))+'</option></select></div></div>'
   +'<p class="kn-note">'+esc(entryOrder==='top-down'?L('Reihenfolge: streng von oben nach unten.','Order: strictly top to bottom.','Reihenfolge: streng van baven na ünnen.'):L('Reihenfolge: freie Wahl.','Order: free choice.','Reihenfolge: freie Wahl.'))+' · '+esc(knVariant==='extreme'?L('Variante: Kniffel Extreme (5× W6 + 1× W10 [0–9]).','Variant: Yahtzee Extreme (5× d6 + 1× d10 [0–9]).','Variante: Kniffel Extreme (5× W6 + 1× W10 [0–9]).'):knVariant==='pro'?L('Variante: Kniffel Pro (6× W6).','Variant: Yahtzee Pro (6× d6).','Variante: Kniffel Pro (6× W6).'):L('Variante: Kniffel.','Variant: Yahtzee.','Variante: Kniffel.'))+'</p>'
-  +'<p class="kn-note">'+esc(multiYahtzeeRule==='scratch-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & freies Feld streichen (0) · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & scratch open box (0) · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & freies Feld strieken (0) · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt.'):L('Mehrere Kniffel: +100 Pkt. & freies Feld streichen (0).','Extra Yahtzees: +100 pts & scratch open box (0).','Mehrere Kniffel: +100 Pkt. & freies Feld strieken (0).')):multiYahtzeeRule==='joker-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & Joker rule · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: Joker-Regel, 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: Joker rule, no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: Joker-Regel, 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt.'):L('Mehrere Kniffel: +100 Pkt. & Joker-Regel.','Extra Yahtzees: +100 pts & Joker rule.','Mehrere Kniffel: +100 Pkt. & Joker-Regel.')):multiYahtzeeRule==='bonus-50-free'?L('Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.','Extra Yahtzees: +50 pts & any open box at max score.','Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.'):L('Mehrere Kniffel: kein Zusatzbonus.','Extra Yahtzees: no extra bonus.','Mehrere Kniffel: keen Zusatzbonus.'))+'</p>'
+  +'<p class="kn-note">'+esc(multiYahtzeeRule==='scratch-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & freies Feld streichen (0) · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & scratch open box (0) · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & freies Feld strieken (0) · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt.'):L('Mehrere Kniffel: +100 Pkt. & freies Feld streichen (0).','Extra Yahtzees: +100 pts & scratch open box (0).','Mehrere Kniffel: +100 Pkt. & freies Feld strieken (0).')):multiYahtzeeRule==='joker-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & Joker rule · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: Joker-Regel nur bei 2× 6er (Extrem: +100 Pkt.) · 5er ohne Bonus.','Extra Yahtzees: Joker rule for 2× 6-of-a-kind only (+100 pts) · no 5-of-a-kind bonus.','Mehrere Kniffel: Joker-Regel bloots bi 2× 6er (Extrem: +100 Pkt.) · 5er ahn Bonus.'):L('Mehrere Kniffel: +100 Pkt. & Joker-Regel.','Extra Yahtzees: +100 pts & Joker rule.','Mehrere Kniffel: +100 Pkt. & Joker-Regel.')):multiYahtzeeRule==='bonus-50-free'?(knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts & any open box (max).','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).'):L('Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.','Extra Yahtzees: +50 pts & any open box at max score.','Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.')):L('Mehrere Kniffel: kein Zusatzbonus.','Extra Yahtzees: no extra bonus.','Mehrere Kniffel: keen Zusatzbonus.'))+'</p>'
   
   +'<h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">'+esc(L('Spielernamen & Farben','Player names & colors','Spielernamen & Farben'))+'</h3>'
   +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);return '<div class="kn-player-setup" style="--p-color:'+pal.color+'"><span class="kn-swatch" style="background:'+pal.color+'"></span><div style="flex:1;min-width:0"><label for="kn-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false">'+(gameMode==='digital'?'<select id="kn-type-'+i+'" class="kn-player-type" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'" style="margin-top:6px"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'')+'</div></div>';}).join('')+'</div>'
@@ -10558,7 +10695,7 @@ function render(focus=false){
     :'')
    +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px">'
    +'<button type="button" data-kn="rematch" class="kn-primary"'+(g.mode==='online'&&(!knOnline||!knOnline.isHost||knOnline.players.length<2)?' disabled':'')+'>↻ '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
-   +'<button type="button" onclick="window.PartygamesStats?.open(\'kniffeln\')">▤ '+esc(L('Statistik','Stats','Statistik'))+'</button>'
+   +'<button type="button" onclick="window.PartygamesStats?.open(\''+(g.knVariant==='extreme'?'kniffeln_extreme':(g.knVariant==='pro'?'kniffeln_pro':'kniffeln'))+'\')">▤ '+esc(L('Statistik','Stats','Statistik'))+'</button>'
    +'<button type="button" data-kn="setup">'+esc(g.mode==='online'?L('Raum verlassen','Leave room','Ruum verlaten'):L('Einstellungen','Setup','Einstellungen'))+'</button>'
    +'</div>'
    +(canUndoEntries()?'<button type="button" data-kn="undo-entry" style="width:100%;margin-top:8px">'+esc(L('↩ Letzten Eintrag korrigieren','↩ Undo last entry','↩ Letzten Eintrag korrigieren'))+'</button>':'')
@@ -10598,7 +10735,7 @@ function render(focus=false){
    +'<p class="kn-note">'+(tdCat?esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en)):esc(L('Würfle mit echten Würfeln und wähle unten dein Feld zum Eintragen aus.','Roll your physical dice and pick a category below to enter your score.','Würfle mit echten Wörpeln un wähle ünnen dien Feld zum Eintragen ut.')))+'</p>'
    +'</div>';
   }
-  const jokerInfo=g.mode==='digital'&&g.hasRolled&&!g.over&&!isAITurn()&&jokerActive(g.dice,g.sheets[g.current]);
+  const jokerInfo=['digital','online'].includes(g.mode)&&g.hasRolled&&!g.over&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx))&&jokerActive(g.dice,g.sheets[g.current]);
   const jokerFace=(()=>{if(!jokerInfo)return -1;const c=Array(10).fill(0);g.dice.forEach(d=>c[d]++);return c.findIndex(n=>n>=5);})();
   const matching=jokerFace>=1&&jokerFace<=6?UPPER[jokerFace-1]:null;
   const curSh=g.sheets[g.current];
@@ -10608,10 +10745,11 @@ function render(focus=false){
   if(canUndoRoll())undoBtns.push('<button type="button" data-kn="undo-roll">'+esc(L('↩ Wurf rückgängig','↩ Undo roll','↩ Worp trüggnehmen'))+'</button>');
   if(canUndoEntries())undoBtns.push('<button type="button" data-kn="undo-entry">'+esc(L('↩ Eintrag rückgängig','↩ Undo entry','↩ Indrag trüggnehmen'))+'</button>');
   const undoBtn=undoBtns.length?'<div style="display:grid;grid-template-columns:'+(undoBtns.length>1?'1fr 1fr':'1fr')+';gap:8px;margin-bottom:8px">'+undoBtns.join('')+'</div>':'';
+   const canCsvImport=g.mode!=='online'||(knOnline&&knOnline.isHost);
    const csvBar='<div class="kn-box" style="padding:12px;margin-top:12px">'+undoBtn
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+    +'<div style="display:grid;grid-template-columns:'+(canCsvImport?'1fr 1fr':'1fr')+';gap:8px">'
     +'<button type="button" data-kn="export-csv">'+esc(L('⤓ Block als CSV sichern','⤓ Export sheet (CSV)','⤓ Block als CSV sichern'))+'</button>'
-    +'<button type="button" data-kn="import-csv">'+esc(L('📂 CSV laden / fortsetzen','📂 Import CSV','📂 CSV laden / fortsetzen'))+'</button>'
+    +(canCsvImport?'<button type="button" data-kn="import-csv">'+esc(L('📂 CSV laden / fortsetzen','📂 Import CSV','📂 CSV laden / fortsetzen'))+'</button>':'')
     +'</div>'
     +'<input type="file" id="kn-csv-file-play" data-kn-csv-input accept=".csv,text/csv" hidden>'
     +'<p class="kn-note" id="kn-csv-feedback-play" data-kn-csv-feedback role="status" style="margin:6px 0 0"></p>'
@@ -10650,13 +10788,13 @@ function leave(destination,force=false){
  const active=(g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')));
  if(!force&&active&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Kniffeln-Lobby/Partie verlassen?','Leave Yahtzee lobby/game?','Kniffeln-Lobby/Partie verlaten?'),()=>leave(destination,true));return false;}
  if(!force&&active&&!collectionConfirm(L('Kniffeln-Lobby/Partie verlassen?','Leave Yahtzee lobby/game?','Kniffeln-Lobby/Partie verlaten?')))return false;
- cancelRoll();g=null;knResetOnline(true);
+ cancelRoll();knNotifyLeave();g=null;knResetOnline(true);
  if(destination==='setup')render(true);
  else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus();}
  return true;
 }
 
-window.openKniffeln=(mode)=>{if(!app||!app.hidden)return;try{cancelRoll();previousFocus=document.activeElement;g=null;if(mode==='digital'||mode==='online'||mode==='sheet'){gameMode=mode;multiYahtzeeRule='scratch-100';if(mode==='online')knResetOnline(true);saveSetup();}app.hidden=false;app.removeAttribute('hidden');menu.inert=true;render(true)}catch(error){app.hidden=true;menu.inert=false;window.PartygamesHealth?.fail(error);window.PartygamesHealth?.show();}};
+window.openKniffeln=(mode)=>{if(!app||!app.hidden)return;try{cancelRoll();previousFocus=document.activeElement;g=null;if(mode==='digital'||mode==='online'||mode==='sheet'){gameMode=mode;if(mode==='online')knResetOnline(true);saveSetup();}app.hidden=false;app.removeAttribute('hidden');menu.inert=true;render(true)}catch(error){app.hidden=true;menu.inert=false;window.PartygamesHealth?.fail(error);window.PartygamesHealth?.show();}};
 
 window.CollectionGameNav??={};
 window.CollectionGameNav.kn={within(){return false},leave,open(){window.openKniffeln(gameMode)}};
@@ -10672,7 +10810,7 @@ out.addEventListener('change',e=>{
  if(!out.contains(e.target))return;
  if(e.target.matches?.('[data-kn-csv-input]')){
   const file=e.target.files?.[0];e.target.value='';
-  if(!file)return;
+  if(!file||(gameMode==='online'&&knOnline&&!knOnline.isHost))return;
   const reader=new FileReader();
   reader.onload=()=>{
    try{importKniffelnCSVText(String(reader.result||''),gameMode);}
@@ -10693,8 +10831,8 @@ out.addEventListener('change',e=>{
   if(raw==='')return;
   const val=Number(raw);
   const s=g.sheets[g.current];
-  const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!g.manualBonusAdded;
-  const allowed=scratchOnly?[0]:(CAT_META[cat]?.options||[]);
+  const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!(g.manualBonusAdded||g.manualExtremeBonusAdded);
+  const allowed=scratchOnly?[0]:allowedOptionsForCat(cat,s);
   if(allowed.includes(val))scoreCategoryManual(cat,val);
   return;
  }
@@ -10704,7 +10842,7 @@ out.addEventListener('change',e=>{
  if(e.target.dataset.knSetting==='multi-rule'){const fid=e.target.id;if(MULTI_RULES.includes(e.target.value))multiYahtzeeRule=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
  if(e.target.dataset.knSetting==='entry-order'){const fid=e.target.id;if(ENTRY_ORDERS.includes(e.target.value))entryOrder=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}if(e.target.dataset.knSetting==='variant'){const fid=e.target.id;if(KN_VARIANTS.includes(e.target.value))knVariant=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
 });
-out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-kn-name],#kn-online-name,#kn-pin-input,#kn-manual-pin')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});
+out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-kn-name],#kn-online-name,#kn-pin-input,#kn-join-pin-modal')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});
 let knTipEl=null,knTipCat=null;
 function knCloseCatTip(){if(knTipEl){knTipEl.remove();knTipEl=null;}knTipCat=null;}
 function knToggleCatTip(cell,cat){
@@ -10726,6 +10864,12 @@ function knToggleCatTip(cell,cat){
 }
 document.addEventListener('click',e=>{if(knTipEl&&!e.target.closest('[data-kn-cat-tip],.kn-cat-tip'))knCloseCatTip();});
 window.addEventListener('scroll',knCloseCatTip,{passive:true,capture:true});
+out.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&knTipEl){knCloseCatTip();return;}
+ if((e.key==='Enter'||e.key===' ')&&e.target?.matches?.('[data-kn-cat-tip]')){
+  e.preventDefault();knToggleCatTip(e.target,e.target.dataset.knCatTip);
+ }
+});
 out.addEventListener('click',async e=>{
  const tipCell=e.target.closest('[data-kn-cat-tip]');
  if(tipCell){knToggleCatTip(tipCell,tipCell.dataset.knCatTip);return;}
@@ -10746,7 +10890,7 @@ out.addEventListener('click',async e=>{
  }
  if(act==='online-scan'){knScanRooms();return;}
  if(act==='online-open-manual-modal'){knOpenPinOverlay({mode:'manual',roomNum:1});return;}
- if(act==='online-leave'){knResetOnline(true);render(true);return;}
+ if(act==='online-leave'){knNotifyLeave();knResetOnline(true);render(true);return;}
  if(act==='online-start'){knStartOnlineHostGame();return;}
  if(act==='online-pick-room'){knOpenPinOverlay({mode:'room',slot:btn.dataset.knRoom||''});return;}
  if(act==='online-cancel-pin'){if(knOnline){knOnline.pinModal=null;knOnline.pinModalError='';render();}return;}
@@ -10779,6 +10923,7 @@ out.addEventListener('click',async e=>{
    knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'extra-chip'});
    return;
   }
+  pushRollSnapshot();
   const sh=g.sheets[g.current];
   sh.extraChips=Math.max(0,(sh.extraChips||0)-1);
   g.extraRollUsed=true;
@@ -10790,6 +10935,8 @@ out.addEventListener('click',async e=>{
  }
  if(act==='undo-ybonus'){undoManualYahtzeeBonus();return;}
  if(act==='add-ybonus'){addManualYahtzeeBonus();return;}
+ if(act==='undo-ebonus'){undoManualExtremeBonus();return;}
+ if(act==='add-ebonus'){addManualExtremeBonus();return;}
  if(act==='rematch'&&g.over){
   if(g.mode==='online'){
    if(!knOnline||!knOnline.isHost)return;
@@ -10850,11 +10997,11 @@ function rulesHTML(){return L(
 <li><strong>Chance:</strong> Beliebiger Wurf → alle 5 Würfel werden addiert.</li>
 <li><strong>Von oben nach unten (optional):</strong> Jede Person füllt den Block streng von oben nach unten aus (Einser bis Chance); passt der Wurf nicht, wird das aktuell fällige Feld mit <strong>0 Punkten</strong> gestrichen.</li>
 </ul>
-<h3>4. Kniffel-Bonus & Joker-Regel</h3>
+<h3>4. Kniffel-Bonus & Zusatzregeln</h3>
 <ul>
-<li>Würfelt man nach einem bereits gewerteten 50er-Kniffel einen weiteren Kniffel, erhält man automatisch <strong>+100 Bonuspunkte</strong>.</li>
-<li>Joker-Regel: Ist das Kniffel-Feld bereits mit 50 oder 0 belegt, muss ein weiterer Fünferpasch zuerst im passenden freien oberen Zahlenfeld eingetragen werden. Ist dieses belegt, muss ein freies unteres Feld gewählt werden: Pasche und Chance zählen die Augensumme, Full House 25, kleine Straße 30 und große Straße 40. Erst wenn alle unteren Felder belegt sind, wird ein beliebiges freies oberes Feld mit 0 gestrichen. Nach gestrichenem Kniffel gibt es keinen 100er-Bonus. Ein erstmaliger Fünferpasch ist ohne Joker kein Full House.</li>
-</ul><p>Im manuellen Block wird die Wertung mit echten Würfeln von euch kontrolliert. Den 100er-Bonus könnt ihr vor dem Eintrag einmal je Zug hinzufügen und bis zum Eintrag zurücknehmen. Schüttelzugriff ist optional; der Würfelbutton funktioniert auch ohne Sensorfreigabe.</p><h3>5. Varianten: Kniffel Pro &amp; Kniffel Extreme</h3><ul><li><strong>Kniffel Pro (6× W6):</strong> Gespielt wird mit 6 normalen Würfeln und 18 Kategorien. Der Bonus oben startet ab <strong>73 Punkten (+45)</strong>. Zusätzliche Felder: <strong>Zwei Paare</strong> (alle Augen), <strong>Drei Paare</strong> (35), <strong>Großes Full House</strong> (4+2 Gleiche, 45), <strong>Highway</strong> (6er-Straße, 50) und <strong>Kniffel Extrem</strong> (6 Gleiche, 75). Folge-Kniffel (5 Gleiche) bringen <strong>+50 Punkte</strong>; jeder weitere Kniffel Extrem (6 Gleiche) bringt <strong>+100 Punkte</strong>.</li><li><strong>Kniffel Extreme (5× W6 + grüner W10):</strong> 22 Kategorien mit 10-seitigem grünem 6. Würfel (<strong>0 bis 9</strong> – 0 = leer, 7–9 mit zusätzlichen Mittelpunkten) für erweiterte Straßen/Highway (0–9). Zusätzliche Felder gegenüber Pro: <strong>Zwei Dreier</strong> (3+3 Gleiche, 45), <strong>10 oder weniger</strong> (40), <strong>33 oder mehr</strong> (40) und <strong>Super Chance</strong> (alle Augen × 2). Kein Folge-Bonus für normale 5er-Kniffel; jeder weitere Kniffel Extrem (6 Gleiche) bringt <strong>+100 Punkte</strong>. Außerdem hat jeder Spieler <strong>3 Extra-Wurf-Chips</strong> (max. 1 Chip pro Runde für einen 4. Wurf nach dem 3. Wurf).</li></ul><h3>6. CSV-Export &amp; Import</h3><p>In beiden Spielvarianten lässt sich der aktuelle Kniffelblock jederzeit als <strong>CSV-Datei</strong> sichern und vor Spielstart oder während einer Partie wieder laden, um gespielte Runden zu archivieren oder unterbrochene Spiele fortzusetzen.</p>`,
+<li>In den Einstellungen wählt ihr das Verhalten bei weiteren Kniffeln: <strong>+100 Pkt. &amp; Feld streichen (0)</strong> (Standard im klassischen Kniffel), <strong>Joker + 100 Pkt.</strong>, <strong>+50 Pkt. &amp; freies Feld (Höchstpunktzahl)</strong> oder <strong>Ohne Zusatzbonus / Joker</strong>.</li>
+<li><strong>Joker-Regel:</strong> Ist das Kniffel-Feld bereits mit 50 oder 0 belegt, muss ein weiterer Fünferpasch zuerst im passenden freien oberen Zahlenfeld eingetragen werden. Ist dieses belegt, muss ein freies unteres Feld gewählt werden: Pasche und Chance zählen die Augensumme, Full House 25, kleine Straße 30 und große Straße 40. Erst wenn alle unteren Felder belegt sind, wird ein beliebiges freies oberes Feld mit 0 gestrichen. Nach gestrichenem Kniffel gibt es keinen Zusatzbonus. Ein erstmaliger Fünferpasch ist ohne Joker kein Full House.</li>
+</ul><p>Im manuellen Block wird die Wertung mit echten Würfeln von euch kontrolliert. Den Folge-Bonus (Klassisch: +100/+50, Pro: 5er +50 / 6er +100, Extreme: nur 6er +100) könnt ihr vor dem Eintrag einmal je Zug hinzufügen und bis zum Eintrag zurücknehmen.</p><h3>5. Varianten: Kniffel Pro &amp; Kniffel Extreme</h3><ul><li><strong>Kniffel Pro (6× W6):</strong> Gespielt wird mit 6 normalen Würfeln und 18 Kategorien. Der Bonus oben startet ab <strong>73 Punkten (+45)</strong>. Zusätzliche Felder: <strong>Zwei Paare</strong> (alle Augen), <strong>Drei Paare</strong> (35), <strong>Großes Full House</strong> (4+2 Gleiche, 45), <strong>Highway</strong> (6er-Straße, 50) und <strong>Kniffel Extrem</strong> (6 Gleiche, 75). Folge-Kniffel (5 Gleiche) bringen <strong>+50 Punkte</strong>; jeder weitere Kniffel Extrem (6 Gleiche) bringt <strong>+100 Punkte</strong>.</li><li><strong>Kniffel Extreme (5× W6 + grüner W10):</strong> 22 Kategorien mit 10-seitigem grünem 6. Würfel (<strong>0 bis 9</strong> – 0 = leer, 7–9 mit zusätzlichen Mittelpunkten) für erweiterte Straßen/Highway (0–9). Zusätzliche Felder gegenüber Pro: <strong>Zwei Dreier</strong> (3+3 Gleiche, 45), <strong>10 oder weniger</strong> (40), <strong>33 oder mehr</strong> (40) und <strong>Super Chance</strong> (alle Augen × 2). Kein Folge-Bonus für normale 5er-Kniffel; jeder weitere Kniffel Extrem (6 Gleiche) bringt <strong>+100 Punkte</strong>. Außerdem hat jeder Spieler <strong>3 Extra-Wurf-Chips</strong> (max. 1 Chip pro Runde für einen 4. Wurf nach dem 3. Wurf).</li></ul><h3>6. CSV-Export &amp; Import</h3><p>In allen Varianten und Spielmodi lässt sich der aktuelle Kniffelblock jederzeit als <strong>CSV-Datei</strong> sichern und vor Spielstart oder (offline bzw. als Online-Host) während einer Partie wieder laden, um gespielte Runden zu archivieren oder unterbrochene Spiele fortzusetzen.</p>`,
 `<p>Classic dice game for 1–8 players — either fully digital with built-in dice or as a digital score sheet for physical dice.</p>
 <h3>1. Gameplay</h3>
 <ul>
@@ -10878,11 +11025,11 @@ function rulesHTML(){return L(
 <li><strong>Chance:</strong> Any combination → sum of all 5 dice.</li>
 <li><strong>Top to bottom (optional):</strong> Each player completes categories strictly from top to bottom (Aces through Chance); if no score fits, the current box is scratched with <strong>0 points</strong>.</li>
 </ul>
-<h3>4. Yahtzee Bonus & Joker Rule</h3>
+<h3>4. Yahtzee Bonus & Extra-Roll Rules</h3>
 <ul>
-<li>If you roll another Yahtzee after already scoring 50 in the Yahtzee box, you earn a <strong>+100 point bonus</strong>.</li>
-<li>Joker rule: once the Yahtzee box contains 50 or 0, another five-of-a-kind must first fill its matching open upper box. If that box is filled, choose an open lower box: kinds and Chance score the dice sum, Full House 25, Small Straight 30 and Large Straight 40. Only when every lower box is filled may an open upper box be scratched for 0. A scratched Yahtzee earns no 100-point bonus. Without an active Joker, a first five-of-a-kind is not a Full House.</li>
-</ul><p>In manual mode you verify the physical dice yourselves. Add a 100-point bonus at most once per turn before entering a category; undo it before committing if needed. Motion access is optional; the roll button works without sensor permission.</p><h3>5. Variants: Yahtzee Pro &amp; Yahtzee Extreme</h3><ul><li><strong>Yahtzee Pro (6× d6):</strong> Played with 6 standard dice and 18 categories. Upper bonus starts at <strong>73 points (+45)</strong>. Extra boxes: <strong>Two Pairs</strong> (sum of all dice), <strong>Three Pairs</strong> (35), <strong>Big Full House</strong> (4+2 of a kind, 45), <strong>Highway</strong> (6-die straight, 50), and <strong>Yahtzee Extreme</strong> (6 of a kind, 75). Extra 5-of-a-kind Yahtzees award <strong>+50 pts</strong>; each additional Yahtzee Extreme awards <strong>+100 pts</strong>.</li><li><strong>Yahtzee Extreme (5× d6 + green d10):</strong> 22 categories with a green 10-sided 6th die (<strong>0 to 9</strong> — 0 is blank, 7–9 add center pips) for expanded 0–9 straights/Highway. Extra boxes over Pro: <strong>Two Triples</strong> (3+3 of a kind, 45), <strong>10 or Less</strong> (40), <strong>33 or More</strong> (40), and <strong>Super Chance</strong> (sum × 2). No extra bonus for 5-of-a-kind Yahtzees; each additional Yahtzee Extreme awards <strong>+100 pts</strong>. Each player also gets <strong>3 Extra-roll chips</strong> (max 1 per turn for a 4th roll after the 3rd roll).</li></ul><h3>6. CSV Export &amp; Import</h3><p>In both game modes you can export the score sheet as a <strong>CSV file</strong> at any time and import it before starting or mid-game to archive completed games or resume interrupted sessions.</p>`
+<li>In Setup you can choose how extra Yahtzees are handled: <strong>+100 pts &amp; scratch box (0)</strong> (default in Classic), <strong>Joker + 100 pts</strong>, <strong>+50 pts &amp; any open box (max score)</strong>, or <strong>No extra bonus / joker</strong>.</li>
+<li><strong>Joker rule:</strong> once the Yahtzee box contains 50 or 0, another five-of-a-kind must first fill its matching open upper box. If that box is filled, choose an open lower box: kinds and Chance score the dice sum, Full House 25, Small Straight 30 and Large Straight 40. Only when every lower box is filled may an open upper box be scratched for 0. A scratched Yahtzee earns no extra bonus. Without an active Joker, a first five-of-a-kind is not a Full House.</li>
+</ul><p>In manual mode you verify the physical dice yourselves. Add an eligible extra bonus (Classic: +100/+50, Pro: 5× +50 / 6× +100, Extreme: 6× +100 only) at most once per turn before entering a category; undo it before committing if needed.</p><h3>5. Variants: Yahtzee Pro &amp; Yahtzee Extreme</h3><ul><li><strong>Yahtzee Pro (6× d6):</strong> Played with 6 standard dice and 18 categories. Upper bonus starts at <strong>73 points (+45)</strong>. Extra boxes: <strong>Two Pairs</strong> (sum of all dice), <strong>Three Pairs</strong> (35), <strong>Big Full House</strong> (4+2 of a kind, 45), <strong>Highway</strong> (6-die straight, 50), and <strong>Yahtzee Extreme</strong> (6 of a kind, 75). Extra 5-of-a-kind Yahtzees award <strong>+50 pts</strong>; each additional Yahtzee Extreme awards <strong>+100 pts</strong>.</li><li><strong>Yahtzee Extreme (5× d6 + green d10):</strong> 22 categories with a green 10-sided 6th die (<strong>0 to 9</strong> — 0 is blank, 7–9 add center pips) for expanded 0–9 straights/Highway. Extra boxes over Pro: <strong>Two Triples</strong> (3+3 of a kind, 45), <strong>10 or Less</strong> (40), <strong>33 or More</strong> (40), and <strong>Super Chance</strong> (sum × 2). No extra bonus for 5-of-a-kind Yahtzees; each additional Yahtzee Extreme awards <strong>+100 pts</strong>. Each player also gets <strong>3 Extra-roll chips</strong> (max 1 per turn for a 4th roll after the 3rd roll).</li></ul><h3>6. CSV Export &amp; Import</h3><p>In all variants and modes you can export the score sheet as a <strong>CSV file</strong> at any time and import it before starting or mid-game (offline or as online host) to archive completed games or resume interrupted sessions.</p>`
 );}
 
 function renderRules(){
@@ -13836,6 +13983,7 @@ const buzz = window.PartygamesUI.buzz;
 const CH_PROTOCOL = 424;
 const CH_ROOM_PREFIX = 'CHESS77-424-';
 const CH_ROOM_SLOTS = window.PartygamesNet.ROOM_SLOTS;
+const CH_RETRY_WINDOW = 45000;
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const FILES = ['a','b','c','d','e','f','g','h'];
 const PIECE_VAL = { P:1, N:3, B:3, R:5, Q:9, K:0 };
@@ -14211,15 +14359,28 @@ function chCelebrateWin() {
  if (!window.PartygamesCelebration || !g) return;
  const wName = g.winner === 'w' ? g.names.w : (g.winner === 'b' ? g.names.b : '');
  if (wName) {
-  window.PartygamesCelebration.celebrate(app, ['♔', '♕', '★', '🏆'], {
-   kicker: L('SCHACHMATT · SIEGER', 'CHECKMATE · WINNER', 'SCHACHMATT · WINNER'),
+  const isResign = g.status === 'resigned';
+  window.PartygamesCelebration.celebrate(app, isResign ? ['♔', '♕', '🏳️', '🏆'] : ['♔', '♕', '★', '🏆'], {
+   icon: isResign ? '🏳️' : '🏆',
+   kicker: isResign
+    ? L('AUFGABE · SIEGER', 'RESIGNATION · WINNER', 'UPGAAV · WINNER')
+    : L('SCHACHMATT · SIEGER', 'CHECKMATE · WINNER', 'SCHACHMATT · WINNER'),
    title: wName
   });
  } else {
+  const drawTitle = g.status === 'stalemate'
+   ? L('Patt – Unentschieden', 'Stalemate — Draw', 'Patt – Unentscheden')
+   : g.status === 'draw-50'
+    ? L('Remis (50-Züge-Regel)', 'Draw (50-move rule)', 'Remis (50-Töög-Regel)')
+    : g.status === 'draw-rep'
+     ? L('Remis (3× Wiederholung)', 'Draw (3-fold repetition)', 'Remis (3× Wedderhalen)')
+     : g.status === 'draw-insuff'
+      ? L('Remis (Material)', 'Draw (insufficient material)', 'Remis (to wenig Material)')
+      : L('Unentschieden (Remis)', 'Draw', 'Unentscheden (Remis)');
   window.PartygamesCelebration.celebrate(app, ['♔', '♕', '🤝'], {
    icon: '🤝',
    kicker: L('PARTIE BEENDET', 'GAME OVER', 'PARTIE BEENDT'),
-   title: L('Unentschieden (Remis)', 'Draw', 'Unentscheden (Remis)')
+   title: drawTitle
   });
  }
 }
@@ -14468,10 +14629,10 @@ function saveCfg() {
 }
 loadCfg();
 
-function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, turnId = 1, aiColor = null, aiLevel = 5 }) {
+function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, drawDeclinedBy = null, drawDeclinedTurnId = -1, rematchOffer = null, posCounts = null, statsRecorded = false, turnId = 1, aiColor = null, aiLevel = 5 }) {
  const st = fromFEN(fen);
- const posCounts = {};
- posCounts[posKeyFromState(st)] = 1;
+ const pc = (posCounts && typeof posCounts === 'object' && Object.keys(posCounts).length) ? { ...posCounts } : {};
+ if (!Object.keys(pc).length) pc[posKeyFromState(st)] = 1;
  return {
   mode,
   names: { w: String(names?.w || 'Weiß').slice(0, 24), b: String(names?.b || 'Schwarz').slice(0, 24) },
@@ -14481,7 +14642,11 @@ function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null
   status: status || 'playing',
   winner: winner || null,
   drawOffer: drawOffer || null,
-  posCounts,
+  drawDeclinedBy: drawDeclinedBy || null,
+  drawDeclinedTurnId: Number.isInteger(drawDeclinedTurnId) ? drawDeclinedTurnId : -1,
+  rematchOffer: rematchOffer || null,
+  posCounts: pc,
+  statsRecorded: !!statsRecorded,
   turnId,
   aiColor: (mode === 'local' || mode === 'practice') ? aiColor : null,
   aiLevel: (mode === 'local' || mode === 'practice') ? chNormalizeAiLevel(aiLevel) : 5,
@@ -14566,6 +14731,10 @@ function undoLocalMove() {
  g.winner = prev.winner;
  g.posCounts = prev.posCounts;
  g.drawOffer = null;
+ g.drawDeclinedBy = null;
+ g.drawDeclinedTurnId = -1;
+ g.rematchOffer = null;
+ g.turnId = (g.turnId || 0) + 1;
  selectedSq = null;
  legalTargets = [];
  pendingPromo = null;
@@ -14611,6 +14780,9 @@ function buildChessCSV() {
  const lm = g.lastMove ? `${g.lastMove.fr},${g.lastMove.fc},${g.lastMove.tr},${g.lastMove.tc}` : '';
  lines.push(['LAST_MOVE', lm].map(chCsvCell).join(';'));
  lines.push(['TYPE', 'PLY', 'SAN', 'FROM', 'TO', 'PROMO'].join(';'));
+ for (const [pk, cnt] of Object.entries(g.posCounts || {})) {
+  if (Number.isInteger(cnt) && cnt > 0) lines.push(['POS_COUNT', pk, String(cnt)].map(chCsvCell).join(';'));
+ }
  g.moves.forEach((m, idx) => {
   lines.push(['MOVE', String(idx + 1), m.san, m.from || '', m.to || '', m.promo || ''].map(chCsvCell).join(';'));
  });
@@ -14660,6 +14832,7 @@ function importChessCSVText(text) {
 
  let fen = '';
  let lastMove = null;
+ const posCounts = {};
  const moves = [];
  for (let i = 1; i < rows.length; i++) {
   const k = (rows[i][0] || '').trim();
@@ -14667,6 +14840,9 @@ function importChessCSVText(text) {
   else if (k === 'LAST_MOVE' && rows[i][1]?.trim()) {
    const pts = rows[i][1].trim().split(',').map(Number);
    if (pts.length === 4 && pts.every(Number.isInteger)) lastMove = { fr: pts[0], fc: pts[1], tr: pts[2], tc: pts[3] };
+  } else if (k === 'POS_COUNT' && rows[i][1]?.trim()) {
+   const cnt = parseInt(rows[i][2], 10);
+   if (Number.isInteger(cnt) && cnt > 0) posCounts[rows[i][1].trim()] = cnt;
   } else if (k === 'MOVE') {
    moves.push({ san: String(rows[i][2] || ''), from: String(rows[i][3] || ''), to: String(rows[i][4] || ''), promo: String(rows[i][5] || '') });
   }
@@ -14714,11 +14890,15 @@ function importChessCSVText(text) {
   status: savedStatus,
   winner: savedWinner,
   drawOffer: savedDrawOffer,
+  posCounts: Object.keys(posCounts).length ? posCounts : null,
+  statsRecorded: savedStatus !== 'playing',
   turnId: prevTurnId + 1
  });
  chStopCelebration();
  selectedSq = null; legalTargets = []; pendingPromo = null;
- csvFeedback = L('CSV importiert – weiter am Zug: ', 'CSV imported — to move: ', 'CSV importeert – wieter an’n Toog: ') + (g.turn === 'w' ? g.names.w : g.names.b);
+ csvFeedback = savedStatus === 'playing'
+  ? L('CSV importiert – weiter am Zug: ', 'CSV imported — to move: ', 'CSV importeert – wieter an’n Toog: ') + (g.turn === 'w' ? g.names.w : g.names.b)
+  : L('CSV importiert (beendete Partie).', 'CSV imported (finished game).', 'CSV importeert (afslaten Partie).');
  if (targetMode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
 }
@@ -14737,7 +14917,7 @@ function chResetOnline(destroyPeer = true) {
   if (chOnline.scanController) { chOnline.scanController.cancel('reset'); chOnline.scanController = null; }
   for (const t of chOnline.timers) clearTimeout(t);
   chOnline.timers.clear();
-  for (const c of chOnline.conns) { c.intentionalClose = true; try { c.close(); } catch (_) {} }
+  for (const c of chOnline.conns) { if (c) { c.intentionalClose = true; try { c.close(); } catch (_) {} } }
   if (destroyPeer && chOnline.peer) { try { chOnline.peer.destroy(); } catch (_) {} }
  }
  chOnline = {
@@ -14760,8 +14940,17 @@ function chResetOnline(destroyPeer = true) {
   pinModalError: '',
   onlineName: window.PartygamesNet.getOnlineName(24),
   resumeToken: '',
+  retryDeadline: 0,
   retryTimer: null
  };
+}
+
+function chNotifyLeave() {
+ if (!chOnline) return;
+ const msg = { type: 'CH_LEFT', protocol: CH_PROTOCOL, name: chOnline.onlineName || '' };
+ for (const c of chOnline.conns) {
+  if (c && c.open) { try { c.send(msg); } catch (_) {} }
+ }
 }
 
 function chLater(fn, ms) {
@@ -14816,6 +15005,9 @@ function chBroadcastState() {
   status: g.status,
   winner: g.winner,
   drawOffer: g.drawOffer,
+  drawDeclinedBy: g.drawDeclinedBy || null,
+  drawDeclinedTurnId: Number.isInteger(g.drawDeclinedTurnId) ? g.drawDeclinedTurnId : -1,
+  rematchOffer: g.rematchOffer || null,
   posCounts: g.posCounts,
   turnId: g.turnId
  };
@@ -14848,12 +15040,16 @@ function chApplyStateFromHost(state, myColor) {
   status: state.status || 'playing',
   winner: state.winner || null,
   drawOffer: state.drawOffer || null,
+  drawDeclinedBy: state.drawDeclinedBy || null,
+  drawDeclinedTurnId: Number.isInteger(state.drawDeclinedTurnId) ? state.drawDeclinedTurnId : -1,
+  rematchOffer: state.rematchOffer || null,
   posCounts: state.posCounts || {},
+  statsRecorded: prevStatus !== 'playing' && state.status !== 'playing' ? !!g?.statsRecorded : false,
   turnId: state.turnId || 1,
   history: []
  };
  selectedSq = null; legalTargets = []; pendingPromo = null;
- if (prevStatus === 'playing' && (g.status === 'checkmate' || g.status === 'resigned') && g.winner) chCelebrateWin();
+ if (prevStatus === 'playing' && g.status !== 'playing') chCelebrateWin();
  else if (g.status === 'playing') chStopCelebration();
  chRender();
 }
@@ -14865,15 +15061,18 @@ function chApplyRemoteAction(msg, guestColor) {
   executeMove({ fr: Number(msg.fr), fc: Number(msg.fc), tr: Number(msg.tr), tc: Number(msg.tc), promo: msg.promo || '' });
   return;
  }
- if (msg.action === 'offerDraw' && g.status === 'playing' && !g.drawOffer) {
+ if (msg.action === 'offerDraw' && g.status === 'playing' && !g.drawOffer && !(g.drawDeclinedBy === guestColor && g.drawDeclinedTurnId === g.turnId)) {
   g.drawOffer = guestColor;
   chBroadcastState(); chRender(); return;
  }
  if (msg.action === 'acceptDraw' && g.status === 'playing' && g.drawOffer && g.drawOffer !== guestColor) {
   g.status = 'draw-agreed'; g.winner = null; g.drawOffer = null;
+  chCelebrateWin();
   chBroadcastState(); chRender(); return;
  }
  if (msg.action === 'declineDraw' && g.drawOffer && g.drawOffer !== guestColor) {
+  g.drawDeclinedBy = g.drawOffer;
+  g.drawDeclinedTurnId = g.turnId;
   g.drawOffer = null;
   chBroadcastState(); chRender(); return;
  }
@@ -14883,7 +15082,17 @@ function chApplyRemoteAction(msg, guestColor) {
   chBroadcastState(); chRender(); return;
  }
  if (msg.action === 'rematch' && g.status !== 'playing') {
+  if (g.rematchOffer && g.rematchOffer !== guestColor) { chStartOnlineMatch(true); }
+  else if (!g.rematchOffer) { g.rematchOffer = guestColor; chBroadcastState(); chRender(); }
+  return;
+ }
+ if (msg.action === 'acceptRematch' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== guestColor) {
   chStartOnlineMatch(true);
+  return;
+ }
+ if (msg.action === 'declineRematch' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== guestColor) {
+  g.rematchOffer = null;
+  chBroadcastState(); chRender(); return;
  }
 }
 
@@ -14976,12 +15185,36 @@ async function chCreateRoom() {
      return;
     }
     if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (_) {} return; }
+    if (d.type === 'CH_PONG') return;
+    if (d.type === 'CH_LEFT') {
+     const idxL = chOnline.conns.indexOf(conn);
+     if (idxL >= 0) {
+      const pl = chOnline.players[idxL + 1];
+      const leftName = String(d.name || pl?.name || L('Gegenspieler', 'Opponent', 'Gegenspeler')).slice(0, 24);
+      conn.intentionalClose = true;
+      try { conn.close(); } catch (_) {}
+      if (g) {
+       if (pl) { pl.offline = true; pl.resumeToken = ''; }
+       chOnline.conns[idxL] = null;
+       chOnline.status = leftName + L(' hat die Partie verlassen.', ' left the match.', ' hett de Partie verlaten.');
+      } else {
+       chOnline.conns.splice(idxL, 1);
+       chOnline.players.splice(idxL + 1, 1);
+       chOnline.status = leftName + L(' hat die Lobby verlassen.', ' left the lobby.', ' hett de Lobby verlaten.');
+      }
+      chRender();
+     }
+     return;
+    }
     if (d.type === 'CH_RESUME' && typeof d.token === 'string') {
      const pIdx = chOnline.players.findIndex((pl, k) => k > 0 && pl.resumeToken === d.token);
      if (pIdx < 1) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'expired' }); } catch (_) {} return; }
+     const oldConn = chOnline.conns[pIdx - 1];
      chOnline.conns[pIdx - 1] = conn;
      chOnline.players[pIdx].peerId = conn.peer;
      chOnline.players[pIdx].offline = false;
+     chOnline.status = chOnline.players[pIdx].name + L(' ist wieder verbunden.', ' reconnected.', ' is wedder verbunden.');
+     if (oldConn && oldConn !== conn) { oldConn.intentionalClose = true; try { oldConn.close(); } catch (_) {} }
      chBroadcastLobby();
      if (g) chBroadcastState();
      chRender();
@@ -15011,8 +15244,17 @@ async function chCreateRoom() {
     const idxC = chOnline.conns.indexOf(conn);
     if (idxC < 0) return;
     if (g) {
-     if (chOnline.players[idxC + 1]) chOnline.players[idxC + 1].offline = true;
+     const pl = chOnline.players[idxC + 1];
+     if (pl) pl.offline = true;
      chOnline.status = L('Gegenspieler kurz getrennt – warte auf Wiederverbindung …', 'Opponent disconnected — waiting for reconnect …', 'Gegenspeler kort trennt – warte up Wedderverbindung …');
+     if (pl?.resumeToken) {
+      chLater(() => {
+       if (chOnline === session && pl.offline && pl.resumeToken) {
+        chOnline.status = L('Gegenspieler getrennt (Wiederverbindung abgelaufen).', 'Opponent disconnected (reconnect timed out).', 'Gegenspeler trennt (Wedderverbindung aflopen).');
+        chRender();
+       }
+      }, CH_RETRY_WINDOW);
+     }
     } else {
      chOnline.conns.splice(idxC, 1);
      chOnline.players.splice(idxC + 1, 1);
@@ -15079,6 +15321,14 @@ async function chScanRooms() {
 
 function chRetryGuest(session) {
  if (chOnline !== session || !session.resumeToken || session.retryTimer) return;
+ session.retryDeadline ||= Date.now() + CH_RETRY_WINDOW;
+ if (Date.now() >= session.retryDeadline) {
+  session.resumeToken = '';
+  session.retryDeadline = 0;
+  session.status = L('Wiederverbindung nicht gelungen. Bitte neu beitreten.', 'Could not reconnect. Please rejoin.', 'Wedderverbindung nich gelungen. Bitte nieg bitreden.');
+  chRender();
+  return;
+ }
  session.status = L('Verbindung unterbrochen – verbinde neu …', 'Connection lost — reconnecting …', 'Verbindung ünnerbroken – verbinn nieg …');
  chRender();
  session.retryTimer = chLater(() => {
@@ -15151,16 +15401,36 @@ async function chJoinRoom(slot, pin, resume = null) {
   });
   conn.on('data', d => {
    if (chOnline !== session || !d || d.protocol !== CH_PROTOCOL) return;
+   if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (_) {} return; }
+   if (d.type === 'CH_PONG') return;
+   if (d.type === 'CH_LEFT') {
+    clearTimeout(joinT);
+    session.resumeToken = ''; session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    conn.intentionalClose = true;
+    try { conn.close(); } catch (_) {}
+    const leftName = String(d.name || session.hostName || 'Host').slice(0, 24);
+    chOnline.status = leftName + L(' hat den Raum geschlossen.', ' closed the room.', ' hett den Ruum dichtmaakt.');
+    chRender(); return;
+   }
    if (d.type === 'CH_REJECT') {
     clearTimeout(joinT);
+    session.resumeToken = ''; session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    conn.intentionalClose = true;
+    try { conn.close(); } catch (_) {}
     chOnline.status = d.reason === 'pin'
      ? L('Falscher Zugangscode.', 'Wrong access code.', 'Falscher Togangscode.')
-     : L('Raum ist bereits voll oder Partie läuft schon.', 'Room is already full or match has started.', 'Ruum is al vull oder Partie löppt al.');
+     : d.reason === 'expired'
+      ? L('Sitzung abgelaufen – bitte neu beitreten.', 'Session expired — please rejoin.', 'Sitzung aflopen – bitte nieg bitreden.')
+      : L('Raum ist bereits voll oder Partie läuft schon.', 'Room is already full or match has started.', 'Ruum is al vull oder Partie löppt al.');
     chOnline.view = 'lobby';
     chRender(); return;
    }
    if (d.type === 'CH_LOBBY') {
     joined = true; clearTimeout(joinT);
+    session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
     if (d.color === 'w' || d.color === 'b') chOnline.myColor = d.color;
     if (typeof d.resumeToken === 'string') session.resumeToken = d.resumeToken;
     chOnline.hostName = String(d.hostName || 'Host');
@@ -15170,7 +15440,11 @@ async function chJoinRoom(slot, pin, resume = null) {
     chRender(); return;
    }
    if (d.type === 'CH_STATE' && d.state) {
+    const wasResuming = !!resume || session.retryDeadline > 0;
     joined = true; clearTimeout(joinT);
+    session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    if (wasResuming) session.status = L('Wieder verbunden.', 'Reconnected.', 'Wedder verbunden.');
     chApplyStateFromHost(d.state, d.color);
    }
   });
@@ -15208,8 +15482,10 @@ async function chShareCode(fromHostRoom = false) {
 }
 
 setInterval(() => {
- if (app.hidden || !chOnline || chOnline.isHost || !chOnline.conns[0]?.open) return;
- try { chOnline.conns[0].send({ type: 'CH_PING', protocol: CH_PROTOCOL }); } catch (_) {}
+ if (app.hidden || !chOnline) return;
+ for (const c of chOnline.conns) {
+  if (c && c.open) { try { c.send({ type: 'CH_PING', protocol: CH_PROTOCOL }); } catch (_) {} }
+ }
 }, 8000);
 
 window.chOnlineSnapshot = () => chOnline ? {
@@ -15287,24 +15563,37 @@ function submitMove(mv) {
 // ============================================================================
 function statusBannerHTML() {
  if (!g) return '';
+ let endBanner = '';
  if (g.status === 'checkmate') {
   const wName = g.winner === 'w' ? g.names.w : g.names.b;
-  return `<div class="ch-banner">🏆 ${esc(L('Schachmatt! Gewinner: ', 'Checkmate! Winner: ', 'Schachmatt! Winner: ') + wName)}</div>`;
- }
- if (g.status === 'resigned') {
+  endBanner = `<div class="ch-banner">🏆 ${esc(L('Schachmatt! Gewinner: ', 'Checkmate! Winner: ', 'Schachmatt! Winner: ') + wName)}</div>`;
+ } else if (g.status === 'resigned') {
   const wName = g.winner === 'w' ? g.names.w : g.names.b;
-  return `<div class="ch-banner">🏳️ ${esc(L('Aufgabe! Gewinner: ', 'Resignation! Winner: ', 'Upgaav! Winner: ') + wName)}</div>`;
+  endBanner = `<div class="ch-banner">🏳️ ${esc(L('Aufgabe! Gewinner: ', 'Resignation! Winner: ', 'Upgaav! Winner: ') + wName)}</div>`;
+ } else if (g.status === 'stalemate') endBanner = `<div class="ch-banner">🤝 ${esc(L('Patt – Unentschieden!', 'Stalemate — Draw!', 'Patt – Unentscheden!'))}</div>`;
+ else if (g.status === 'draw-50') endBanner = `<div class="ch-banner">🤝 ${esc(L('Remis (50-Züge-Regel)', 'Draw (50-move rule)', 'Remis (50-Töög-Regel)'))}</div>`;
+ else if (g.status === 'draw-rep') endBanner = `<div class="ch-banner">🤝 ${esc(L('Remis (3× Stellungswiederholung)', 'Draw (threefold repetition)', 'Remis (3× Stellungswedderhalen)'))}</div>`;
+ else if (g.status === 'draw-insuff') endBanner = `<div class="ch-banner">🤝 ${esc(L('Remis (ungenügendes Material)', 'Draw (insufficient material)', 'Remis (to wenig Material)'))}</div>`;
+ else if (g.status === 'draw-agreed') endBanner = `<div class="ch-banner">🤝 ${esc(L('Remis vereinbart!', 'Draw agreed!', 'Remis afmaakt!'))}</div>`;
+ if (endBanner) {
+  if (g.mode === 'online' && g.rematchOffer) {
+   const fromName = g.rematchOffer === 'w' ? g.names.w : g.names.b;
+   const canAnswer = chOnline && g.rematchOffer !== chOnline.myColor;
+   endBanner += canAnswer
+    ? `<div class="ch-banner">${esc(fromName + L(' möchte eine Revanche.', ' wants a rematch.', ' will een Revanche.'))}`
+      + `<div style="display:flex;gap:8px;justify-content:center;margin-top:8px">`
+      + `<button type="button" class="ch-primary" data-ch="accept-rematch" style="min-height:36px;padding:5px 12px">${esc(L('Annehmen', 'Accept', 'Annehmen'))}</button>`
+      + `<button type="button" data-ch="decline-rematch" style="min-height:36px;padding:5px 12px">${esc(L('Ablehnen', 'Decline', 'Aflehnen'))}</button>`
+      + `</div></div>`
+    : `<div class="ch-banner">${esc(L('Revanche-Anfrage gesendet …', 'Rematch request sent …', 'Revanche-Anfraag schickt …'))}</div>`;
+  }
+  return endBanner;
  }
- if (g.status === 'stalemate') return `<div class="ch-banner">🤝 ${esc(L('Patt – Unentschieden!', 'Stalemate — Draw!', 'Patt – Unentscheden!'))}</div>`;
- if (g.status === 'draw-50') return `<div class="ch-banner">🤝 ${esc(L('Remis (50-Züge-Regel)', 'Draw (50-move rule)', 'Remis (50-Töög-Regel)'))}</div>`;
- if (g.status === 'draw-rep') return `<div class="ch-banner">🤝 ${esc(L('Remis (3× Stellungswiederholung)', 'Draw (threefold repetition)', 'Remis (3× Stellungswedderhalen)'))}</div>`;
- if (g.status === 'draw-insuff') return `<div class="ch-banner">🤝 ${esc(L('Remis (ungenügendes Material)', 'Draw (insufficient material)', 'Remis (to wenig Material)'))}</div>`;
- if (g.status === 'draw-agreed') return `<div class="ch-banner">🤝 ${esc(L('Remis vereinbart!', 'Draw agreed!', 'Remis afmaakt!'))}</div>`;
  if (isInCheck(g.board, g.turn)) {
   const who = g.turn === 'w' ? g.names.w : g.names.b;
   return `<div class="ch-banner ch-check-banner">⚠️ ${esc(L('Schach! ', 'Check! ', 'Schach! ') + who + L(' muss den König schützen.', ' must defend the king.', ' mutt den König schütten.'))}</div>`;
  }
- if (g.drawOffer) {
+ if (g.drawOffer && !g.aiColor) {
   const fromName = g.drawOffer === 'w' ? g.names.w : g.names.b;
   const canAnswer = g.mode === 'local' || (chOnline && g.drawOffer !== chOnline.myColor);
   if (canAnswer) {
@@ -15441,6 +15730,7 @@ function renderLocalSetup() {
      + `<option value="tabletop"${localLayout==='tabletop'?' selected':''}>${esc(L('Gegenüber am Tisch (Schwarz 180° gedreht)', 'Face-to-face tabletop (Black rotated 180°)', 'Gegenöver an’n Disch (Swatt 180° dreiht)'))}</option>`
      + `<option value="autoflip"${localLayout==='autoflip'?' selected':''}>${esc(L('Brett nach jedem Zug automatisch drehen', 'Auto-flip board after each move', 'Brett na jeden Toog automatisch dreihn'))}</option>`
      + `</select>`
+     + `<p class="ch-note">${esc(L('Statistik wird lokal aus Sicht von Weiß (ohne Elo-Änderung) gezählt.', 'Local 2-player stats are tracked from White’s perspective (no Elo change).', 'Statistik warrt lokal ut Sicht vun Witt (ahn Elo-Ännern) tellt.'))}</p>`
    : `<p class="ch-note">${esc(L('Deine Figuren stehen automatisch unten. Die KI rechnet lokal im Browser – komplett offline.', 'Your pieces are automatically at the bottom. The AI runs locally in your browser — 100% offline.', 'Diene Figuren staht automatisch ünnen. De KI rekent lokal in’n Browser – komplett offline.'))}</p>`)
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="ch-primary" data-ch="local-start">${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
@@ -15523,7 +15813,9 @@ function renderGameBoard() {
   pairs.push(`<span>${Math.floor(i / 2) + 1}. ${esc(wM)}${bM ? ' ' + esc(bM) : ''}</span>`);
  }
 
- const canDrawOffer = g.status === 'playing' && !g.drawOffer;
+ const myDrawColor = isOnline ? chOnline?.myColor : g.turn;
+ const drawBlockedThisTurn = !!(g.drawDeclinedBy && g.drawDeclinedBy === myDrawColor && g.drawDeclinedTurnId === g.turnId);
+ const canDrawOffer = g.status === 'playing' && !g.drawOffer && !g.aiColor && !drawBlockedThisTurn;
  const canResign = g.status === 'playing';
  const canCsvImport = !isOnline || (chOnline?.isHost);
 
@@ -15545,9 +15837,9 @@ function renderGameBoard() {
   + (isPractice ? `<button type="button" data-ch="learn-back">← ${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</button>` : '')
   + (!isOnline ? `<button type="button" data-ch="undo"${g.history.length ? '' : ' disabled'}>↩️ ${esc(L('Zurück', 'Undo', 'Trügg'))}</button>` : '')
   + (g.status === 'playing'
-   ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
+   ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}${g.aiColor ? ` title="${esc(L('Gegen KI nicht verfügbar', 'Not available vs. AI', 'Gegen KI nich verfügbar'))}"` : (drawBlockedThisTurn ? ` title="${esc(L('Erst im nächsten Zug wieder möglich', 'Available again next move', 'Eerst in’n nächsten Toog wedder mööglich'))}"` : '')}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
      + `<button type="button" class="ch-danger" data-ch="resign"${canResign ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
-   : `<button type="button" class="ch-primary" data-ch="rematch">↻ ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
+   : `<button type="button" class="ch-primary" data-ch="rematch"${(isOnline && g.rematchOffer === chOnline?.myColor) ? ' disabled' : ''}>↻ ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
   + `<button type="button" data-ch="csv-export">⤓ ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isOnline ? `<button type="button" data-ch="online-diag">📡 ${esc(L('Diagnose', 'Diagnostics', 'Diagnose'))}</button>` : '')
@@ -15949,20 +16241,25 @@ out.addEventListener('click', e => {
   return;
  }
  if (act === 'undo') { undoLocalMove(); return; }
- if (act === 'offer-draw' && g && g.status === 'playing') {
+ if (act === 'offer-draw' && g && g.status === 'playing' && !g.aiColor && !g.drawOffer) {
+  const myCol = g.mode === 'online' ? chOnline?.myColor : g.turn;
+  if (g.drawDeclinedBy === myCol && g.drawDeclinedTurnId === g.turnId) return;
   if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'offerDraw' }); return; }
-  g.drawOffer = g.mode === 'online' ? chOnline.myColor : g.turn;
+  g.drawOffer = myCol;
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
- if (act === 'accept-draw' && g && g.status === 'playing') {
+ if (act === 'accept-draw' && g && g.status === 'playing' && !g.aiColor && g.drawOffer) {
   if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptDraw' }); return; }
   g.status = 'draw-agreed'; g.winner = null; g.drawOffer = null;
+  chCelebrateWin();
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
- if (act === 'decline-draw' && g) {
+ if (act === 'decline-draw' && g && g.drawOffer) {
   if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineDraw' }); return; }
+  g.drawDeclinedBy = g.drawOffer;
+  g.drawDeclinedTurnId = g.turnId;
   g.drawOffer = null;
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
@@ -15976,10 +16273,21 @@ out.addEventListener('click', e => {
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
+ if (act === 'accept-rematch' && g && g.mode === 'online' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== chOnline?.myColor) {
+  if (chOnline.isHost) chStartOnlineMatch(true);
+  else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptRematch' });
+  return;
+ }
+ if (act === 'decline-rematch' && g && g.mode === 'online' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== chOnline?.myColor) {
+  if (chOnline.isHost) { g.rematchOffer = null; chBroadcastState(); chRender(); }
+  else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineRematch' });
+  return;
+ }
  if (act === 'rematch' && g) {
   if (g.mode === 'online') {
-   if (chOnline.isHost) chStartOnlineMatch(true);
-   else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'rematch' });
+   if (!chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'rematch' }); return; }
+   if (g.rematchOffer && g.rematchOffer !== chOnline.myColor) chStartOnlineMatch(true);
+   else if (!g.rematchOffer) { g.rematchOffer = chOnline.myColor; chBroadcastState(); chRender(); }
   } else {
    chClearAiTimer();
    chStopCelebration();
@@ -16015,7 +16323,7 @@ out.addEventListener('click', e => {
   const pin = document.getElementById('ch-join-pin')?.value.trim() || '';
   chJoinRoom(slot, pin); return;
  }
- if (act === 'online-leave') { chStopCelebration(); g = null; chResetOnline(true); chRender(); return; }
+ if (act === 'online-leave') { chNotifyLeave(); chStopCelebration(); g = null; chResetOnline(true); chRender(); return; }
 });
 
 out.addEventListener('focusin', e => {
@@ -16029,7 +16337,6 @@ out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'ch-local-opponent') { localOpponent = t.value; saveCfg(); chRender(); return; }
  if (t.id === 'ch-practice-color') { practiceColor = t.value === 'b' ? 'b' : 'w'; return; }
- if (t.id === 'ch-practice-ai-level') { practiceAiLevel = chNormalizeAiLevel(t.value); return; }
  if (t.id === 'ch-practice-ai-level') {
   practiceAiLevel = chNormalizeAiLevel(t.value);
   const ro = document.getElementById('ch-practice-level-readout');
@@ -16123,7 +16430,7 @@ function chLeave(mode = 'hide') {
  chClearAiTimer();
  chStopCelebration();
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
- if (chOnline) chResetOnline(true);
+ if (chOnline) { chNotifyLeave(); chResetOnline(true); }
  app.hidden = true;
  menu.inert = false;
  window.CollectionNav?.sync();
@@ -17238,7 +17545,7 @@ function bgMaybeAutoBearOff() {
  }, 380);
 }
 function bgSwapDice() {
- if (!g || g.phase !== 'move' || !bgCanActNow()) return;
+ if (!g || g.phase !== 'move' || g.noMoves || !bgCanActNow()) return;
  if (g.remDice.length < 2) return;
  // Only swap if at least two distinct values remain
  if (g.remDice.every(d => d === g.remDice[0])) return;
@@ -17305,6 +17612,7 @@ function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget =
   dice: [],
   remDice: [],
   usedDice: [],
+  noMoves: false,
   scores: { w: Number(scores?.w) || 0, b: Number(scores?.b) || 0 },
   matchTarget: [1,3,5].includes(Number(matchTarget)) ? Number(matchTarget) : 1,
   useCube: !!useCube,
@@ -17396,15 +17704,15 @@ function bgDoRoll(skipBroadcast = false) {
  if (!turns.length) {
   const who = g.turn === 'w' ? g.names.w : g.names.b;
   bgRecordTurnSteps(g.turn, [d1, d2], []);
-  g.lastNotice = who + L(' würfelt ', ' rolls ', ' wörpelt ') + d1 + '–' + d2 + L(' – kein Zug möglich, Zug wechselt.', ' — no legal move, turn passes.', ' – keen Toog mööglich, Toog wesselt.');
-  g.turn = bgOppCol(g.turn);
-  g.phase = 'roll';
-  g.remDice = [];
+  g.lastNotice = who + L(' würfelt ', ' rolls ', ' wörpelt ') + d1 + '–' + d2 + L(' – kein Zug möglich.', ' — no legal move.', ' – keen Toog mööglich.');
+  g.phase = 'move';
+  g.noMoves = true;
   g.turnId++; if (g.timeLimitSec > 0) { g.delaySec = 10; g.clockKey = g.turnId + ':' + g.turn; }
   turnBackup = null;
   buzz(18);
  } else {
   g.phase = 'move';
+  g.noMoves = false;
   g.turnId++; if (g.timeLimitSec > 0) { g.delaySec = 10; g.clockKey = g.turnId + ':' + g.turn; }
   buzz(22);
  }
@@ -17560,7 +17868,7 @@ function bgRequestPracticeHint() {
 
 function bgCommitTurn(skipBroadcast = false) {
  if (!g || g.phase !== 'move') return;
- if (g.mode !== 'tutorial' && turnBackup) {
+ if (g.mode !== 'tutorial' && turnBackup && !g.noMoves) {
   const tracked = bgTrackHumanTurnQuality(turnBackup, bgCloneBoardState(g), g.turn, g.dice);
   if (g.mode === 'practice' && g.turn !== g.aiColor) {
    bgEvaluatePracticeTurn(turnBackup, bgCloneBoardState(g), g.turn, g.dice, tracked, coachHintUsed);
@@ -17576,6 +17884,7 @@ function bgCommitTurn(skipBroadcast = false) {
  else {
   g.turn = bgOppCol(g.turn);
   g.phase = 'roll';
+  g.noMoves = false;
   g.remDice = [];
   g.turnId++; if (g.timeLimitSec > 0) { g.delaySec = 10; g.clockKey = g.turnId + ':' + g.turn; }
   selectedFrom = null;
@@ -17738,6 +18047,15 @@ function bgScheduleAiTurn() {
 
   if (g.phase === 'move') {
    const legalTurns = bgComputeLegalTurns(g, g.turn, g.remDice);
+   if (g.noMoves || !legalTurns.length) {
+    aiTimer = setTimeout(() => {
+     aiTimer = null;
+     if (!g || g.turnId !== expectedTurn || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
+     aiThinking = false;
+     bgCommitTurn();
+    }, 950);
+    return;
+   }
    const playChosen = chosen => {
     if (!g || g.turnId !== expectedTurn || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
     const seq = Array.isArray(chosen) && chosen.length ? chosen : (legalTurns[0]?.moves || []);
@@ -17983,7 +18301,8 @@ function importBackgammonCSVText(text) {
  g.phase = (phase === 'move' && remDice.length) ? 'move' : (phase === 'game-over' || phase === 'match-over' ? phase : 'roll');
  g.dice = dice; g.remDice = g.phase === 'move' ? remDice : []; g.usedDice = usedDice;
  g.cubeVal = cubeVal; g.cubeOwner = cubeOwner; g.timeLimitSec = tlSec; g.clocks = clocks;
- selectedFrom = null; pendingSteps = []; turnBackup = g.phase === 'move' ? bgCloneBoardState(g) : null;
+ selectedFrom = null; pendingSteps = []; g.noMoves = g.phase === 'move' && bgComputeLegalTurns(g, g.turn, g.remDice).length === 0;
+ turnBackup = (g.phase === 'move' && !g.noMoves) ? bgCloneBoardState(g) : null;
  csvFeedback = L('CSV importiert ✓', 'CSV imported ✓', 'CSV importeert ✓');
  if (targetMode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
@@ -18010,7 +18329,7 @@ function bgResetOnline(destroyPeer = true) {
   view: 'lobby', isHost: false, myColor: 'w', roomCode: '', pin: '1111', hostName: '',
   players: [], peer: null, conns: [], timers: new Set(), status: '',
   knownRooms: {}, probeState: {}, scanning: false, joinExpanded: false,
-  pinModalCode: null, pinModalError: '',
+  pinModalCode: null, pinModalError: '', prefsOpen: false,
   onlineName: window.PartygamesNet.getOnlineName(24), resumeToken: '', retryTimer: null
  };
 }
@@ -18061,7 +18380,7 @@ function bgBroadcastState() {
  if (!bgOnline?.isHost || !g) return;
  const payload = {
   names: g.names, points: g.points, bar: g.bar, off: g.off,
-  turn: g.turn, phase: g.phase, dice: g.dice, remDice: g.remDice, usedDice: g.usedDice,
+  turn: g.turn, phase: g.phase, noMoves: !!g.noMoves, dice: g.dice, remDice: g.remDice, usedDice: g.usedDice,
   scores: g.scores, matchTarget: g.matchTarget, useCube: g.useCube, timeLimitSec: g.timeLimitSec || 0, clocks: g.clocks || { w: 0, b: 0 },
   openingPending: g.openingPending, crawfordGame: g.crawfordGame,
   cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, doubleOfferBy: g.doubleOfferBy,
@@ -18097,6 +18416,7 @@ function bgApplyStateFromHost(state, myColor) {
   dice: Array.isArray(state.dice) ? state.dice.slice() : [],
   remDice: Array.isArray(state.remDice) ? state.remDice.slice() : [],
   usedDice: Array.isArray(state.usedDice) ? state.usedDice.slice() : [],
+  noMoves: !!state.noMoves,
   scores: { ...state.scores },
   matchTarget: state.matchTarget || 1,
   useCube: !!state.useCube,
@@ -18118,7 +18438,7 @@ function bgApplyStateFromHost(state, myColor) {
  };
  selectedFrom = null;
  pendingSteps = [];
- turnBackup = g.phase === 'move' ? bgCloneBoardState(g) : null;
+ turnBackup = (g.phase === 'move' && !g.noMoves) ? bgCloneBoardState(g) : null;
  if ((prevPhase === 'roll' || prevPhase === 'move' || prevPhase === 'double-offer') && (g.phase === 'game-over' || g.phase === 'match-over')) {
   bgRecordFinishedGame(g);
   bgCelebrateWin();
@@ -18144,6 +18464,10 @@ function bgApplyRemoteAction(msg, guestCol) {
  }
  if (msg.action === 'commitMoves' && g.phase === 'move' && g.turn === guestCol && Array.isArray(msg.steps)) {
   const legalTurns = bgComputeLegalTurns(g, guestCol, g.remDice);
+  if (legalTurns.length === 0 && msg.steps.length === 0) {
+   bgCommitTurn();
+   return;
+  }
   let cur = bgCloneBoardState(g);
   const rem = g.remDice.slice();
   const appliedSteps = [];
@@ -18836,6 +19160,17 @@ function bgRenderBoardMarkup(flipForBlack, hintFrom = null, hintTo = null) {
  return `<div class="bg-board-shell${themeCls}">${renderNumRow(topPts, 'top')}<div class="bg-board-grid">${cells}${barHtml}</div>${renderNumRow(botPts, 'bot')}</div>`;
 }
 
+function bgRenderLocalPrefsHtml() {
+ return `<div class="bg-setup-grid">`
+  + `<div><label for="bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="bg-one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo)', '1-Click (Turbo)', '1-Klick (Turbo)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>1-Klick</option><option value="0"${!cfgOneClick?' selected':''}>2-Klick</option></select></div>`
+  + `<div><label for="bg-auto-roll">${esc(L('Auto-Würfeln', 'Auto-roll', 'Auto-Wörpeln'))}</label><select id="bg-auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgAutoRoll?' selected':''}>${esc(L('An', 'On', 'An'))}</option></select></div>`
+  + `</div>`
+  + `<div class="bg-setup-grid" style="margin-top:8px">`
+  + `<div><label for="bg-board-theme">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</label><select id="bg-board-theme"><option value="classic"${cfgBoardTheme==='classic'?' selected':''}>${esc(L('Klassisch', 'Classic', 'Klassisch'))}</option><option value="tournament"${cfgBoardTheme==='tournament'?' selected':''}>${esc(L('Turnier (Blau/Rot)', 'Tournament (Blue/Red)', 'Turnier (Blau/Root)'))}</option></select></div>`
+  + `<div><label for="bg-last-move-mark">${esc(L('Letzter Zug', 'Last move', 'Letzten Toog'))}</label><select id="bg-last-move-mark"><option value="on"${cfgLastMoveMark==='on'?' selected':''}>${esc(L('Ein', 'On', 'An'))}</option><option value="off"${cfgLastMoveMark==='off'?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="opponent"${cfgLastMoveMark==='opponent'?' selected':''}>${esc(L('Nur Gegner', 'Opponent only', 'Bloots Gegner'))}</option></select></div>`
+  + `</div>`;
+}
+
 function renderOnlineLobby() {
  const o = bgOnline;
  let body = '';
@@ -18848,18 +19183,14 @@ function renderOnlineLobby() {
    + `<button type="button" class="pg-share-btn" data-bg="online-share-host" style="width:100%;margin-top:4px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>`
    + `<p class="bg-note" style="margin-top:10px">${esc(L('Spieler in der Lobby: ', 'Players in lobby: ', 'Spelers in de Lobby: ') + o.players.length + '/2')}</p>`
    + `<ul style="margin:6px 0 10px;padding-left:18px">${o.players.map((p, i) => `<li><strong>${esc(p.name)}</strong>${i === 0 ? ' (Host)' : ''}</li>`).join('')}</ul>`
+   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Match-Regeln (für beide)', 'Match rules (both players)', 'Match-Regeln (för beide)'))}</p>`
    + `<div class="bg-setup-grid">`
    + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option></select></div>`
    + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
-   + `</div>`
-   + `<div class="bg-setup-grid" style="margin-top:8px">`
-   + `<div><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>1 Min</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>3 Min</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>5 Min</option></select></div>`
-   + `<div><label for="bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="bg-one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo)', '1-Click (Turbo)', '1-Klick (Turbo)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>1-Klick</option><option value="0"${!cfgOneClick?' selected':''}>2-Klick</option></select></div>`
-   + `</div>`
-   + `<div class="bg-setup-grid" style="margin-top:8px">`
-   + `<div><label for="bg-auto-roll">${esc(L('Auto-Würfeln', 'Auto-roll', 'Auto-Wörpeln'))}</label><select id="bg-auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgAutoRoll?' selected':''}>${esc(L('An', 'On', 'An'))}</option></select></div>`
-   + `<div><label for="bg-board-theme">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</label><select id="bg-board-theme"><option value="classic"${cfgBoardTheme==='classic'?' selected':''}>${esc(L('Klassisch', 'Classic', 'Klassisch'))}</option><option value="tournament"${cfgBoardTheme==='tournament'?' selected':''}>${esc(L('Turnier (Blau/Rot)', 'Tournament (Blue/Red)', 'Turnier (Blau/Root)'))}</option></select></div>`
-+ `<div><label for="bg-last-move-mark">${esc(L('Letzter Zug', 'Last move', 'Letzten Toog'))}</label><select id="bg-last-move-mark"><option value="on"${cfgLastMoveMark==='on'?' selected':''}>${esc(L('Ein', 'On', 'An'))}</option><option value="off"${cfgLastMoveMark==='off'?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="opponent"${cfgLastMoveMark==='opponent'?' selected':''}>${esc(L('Nur Gegner', 'Opponent only', 'Bloots Gegner'))}</option></select></div>`
+   + `<div style="grid-column:1 / -1"><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>1 Min</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>3 Min</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>5 Min</option></select></div>`
+   + `</div></div>`
+   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Deine Einstellungen (nur auf deinem Gerät)', 'Your settings (this device only)', 'Dien Instelln (bloots op dien Gerät)'))}</p>`
+   + bgRenderLocalPrefsHtml()
    + `</div>`
    + `<div style="display:grid;gap:8px;margin-top:12px">`
    + `<button type="button" class="bg-primary" data-bg="online-start"${canStart ? '' : ' disabled'}>${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
@@ -18870,7 +19201,10 @@ function renderOnlineLobby() {
   body = `<div class="bg-online-box">`
    + `<p><strong>${esc(L('Raum ', 'Room ', 'Ruum ') + (Number(o.roomCode) - 999))}</strong> · Host: <strong>${esc(o.hostName)}</strong></p>`
    + `<p class="bg-note">${esc(o.status)}</p>`
-   + `<button type="button" data-bg="online-leave" style="width:100%;margin-top:8px">${esc(L('Raum verlassen', 'Leave room', 'Ruum verlaten'))}</button>`
+   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Deine Einstellungen (nur auf deinem Gerät)', 'Your settings (this device only)', 'Dien Instelln (bloots op dien Gerät)'))}</p>`
+   + bgRenderLocalPrefsHtml()
+   + `</div>`
+   + `<button type="button" data-bg="online-leave" style="width:100%;margin-top:12px">${esc(L('Raum verlassen', 'Leave room', 'Ruum verlaten'))}</button>`
    + `</div>`;
  } else {
   let roomsHtml = '';
@@ -18914,7 +19248,9 @@ function renderOnlineLobby() {
    + `<div class="pg-lobby-actions">`
    + `<button type="button" class="bg-primary pg-lobby-action-btn" data-bg="online-create"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>${esc(L('Lobby Erstellen', 'Create lobby', 'Lobby erstellen'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</span></button>`
    + `<button type="button" class="pg-lobby-action-btn" data-bg="online-join-menu"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>${esc(L('Lobby beitreten', 'Join lobby', 'Lobby bitreden'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Raum1 bis Raum4 anzeigen', 'Show Room1 to Room4', 'Ruum1 bet Ruum4 wiesen'))}</span></button>`
-   + `</div>${modalHtml}${roomsHtml}</div>`;
+   + `</div>${modalHtml}${roomsHtml}`
+   + `<details id="bg-online-local-prefs" class="bg-prefs-details"${o.prefsOpen ? ' open' : ''}><summary>${esc(L('⚙ Deine lokalen Einstellungen', '⚙ Your local settings', '⚙ Dien lokalen Instelln'))}</summary>${bgRenderLocalPrefsHtml()}</details>`
+   + `</div>`;
  }
 
  return `<p class="bg-note">${esc(L('Online · 2 Spieler · Klassisches Brettspiel', 'Online · 2 players · Classic Board Game', 'Online · 2 Spelers · Klassisch Brettspöl'))}</p>`
@@ -19052,10 +19388,10 @@ function renderGameView() {
  const turnComplete = canAct && g.phase === 'move' && (g.remDice.length === 0 || allowed.length === 0);
 
  let diceHtml = '';
- const canSwapDice = canAct && g.phase === 'move' && g.remDice.length >= 2 && g.remDice.some(d => d !== g.remDice[0]);
+ const canSwapDice = canAct && g.phase === 'move' && !g.noMoves && g.remDice.length >= 2 && g.remDice.some(d => d !== g.remDice[0]);
  if (g.dice.length) {
   const diceCol = g.turn === 'b' ? 'b' : 'w';
-  const unusedHtml = g.remDice.map((d, i) => bgDieHTML(d, false, diceRollAnim, i === 0 && canAct && g.phase === 'move', diceCol)).join('');
+  const unusedHtml = g.remDice.map((d, i) => bgDieHTML(d, false, diceRollAnim, i === 0 && canAct && g.phase === 'move' && !g.noMoves, diceCol)).join('');
   const usedHtml = g.usedDice.map(d => bgDieHTML(d, true, false, false, diceCol)).join('');
   diceHtml = `<button type="button" class="bg-dice-btn${canSwapDice ? ' can-swap' : ''}" data-bg="swap-dice"${canSwapDice ? '' : ' disabled'} title="${esc(L('Klicken zum Tauschen der Würfel-Reihenfolge', 'Tap to swap dice order', 'Antippen to’n Tuschen vun de Wörpels'))}">`
    + unusedHtml + usedHtml
@@ -19081,7 +19417,7 @@ function renderGameView() {
   bannerHtml = `<div class="bg-banner">${esc(g.lastNotice)}</div>`;
  }
 
- const canHintNow = isPractice && canAct && g.phase === 'move' && g.remDice.length > 0;
+ const canHintNow = isPractice && canAct && g.phase === 'move' && !g.noMoves && g.remDice.length > 0;
  const coachHtml = isPractice
   ? `<div class="bg-coach-box${coachFeedback?.cls ? ' ' + coachFeedback.cls : ''}">`
     + `<div class="bg-coach-head"><span class="bg-coach-title">${esc(coachFeedback?.title || L('🎓 Backgammon-Coach bereit', '🎓 Backgammon Coach ready', '🎓 Backgammon-Coach klaar'))}</span>`
@@ -19099,11 +19435,11 @@ function renderGameView() {
   + renderBar(topCol)
   + `<div class="bg-board-stage">`
   + bgRenderBoardMarkup(flipForBlack, hFrom, hTo)
-  + (g.dice.length ? `<div class="bg-board-dice side-${g.turn === 'b' ? 'b' : 'w'}${g.remDice.length > 0 ? ' has-moves' : ''}">${diceHtml}</div>` : '')
-  + ((turnComplete && !cfgAutoConfirm)
+  + (g.dice.length ? `<div class="bg-board-dice side-${g.turn === 'b' ? 'b' : 'w'}${g.noMoves ? ' no-moves' : (g.remDice.length > 0 ? ' has-moves' : '')}">${diceHtml}</div>` : '')
+  + ((turnComplete && (!cfgAutoConfirm || g.noMoves))
      ? `<div class="bg-quick-confirm" role="region" aria-label="${esc(L('Zug bestätigen', 'Confirm turn', 'Toog bestätigen'))}">`
        + `<button type="button" class="bg-primary" data-bg="confirm-turn" title="${esc(L('Zug beenden', 'Confirm turn', 'Toog beennen'))}" aria-label="${esc(L('Zug beenden', 'Confirm turn', 'Toog beennen'))}">✓</button>`
-       + (pendingSteps.length ? `<button type="button" data-bg="undo-turn" title="${esc(L('Zug zurück', 'Undo move', 'Toog trügg'))}" aria-label="${esc(L('Zug zurück', 'Undo move', 'Toog trügg'))}">↩</button>` : '')
+       + ((pendingSteps.length || g.noMoves) ? `<button type="button" data-bg="undo-turn"${pendingSteps.length ? '' : ' disabled'} title="${esc(L('Zug zurück', 'Undo move', 'Toog trügg'))}" aria-label="${esc(L('Zug zurück', 'Undo move', 'Toog trügg'))}">↩</button>` : '')
        + `</div>`
      : '')
   + `</div>`
@@ -19484,11 +19820,13 @@ out.addEventListener('click', e => {
  if (act === 'online-leave') { bgStopCelebration(); g = null; bgResetOnline(true); bgRender(); return; }
 });
 
+out.addEventListener('toggle', e => {
+ if (e.target?.id === 'bg-online-local-prefs' && bgOnline) bgOnline.prefsOpen = !!e.target.open;
+}, true);
 out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'bg-local-opponent') { localOpponent = t.value; bgSaveCfg(); bgRender(); return; }
  if (t.id === 'bg-practice-color') { practiceColor = t.value === 'b' ? 'b' : 'w'; return; }
- if (t.id === 'bg-practice-ai-level') { practiceAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3)); return; }
  if (t.id === 'bg-practice-ai-level') {
   practiceAiLevel = Math.max(1, Math.min(7, Number(t.value) || 3));
   const ro = document.getElementById('bg-practice-level-readout');

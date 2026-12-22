@@ -1,6 +1,86 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.44",
+    "changes": {
+      "de": [
+        "Kniffeln (Tooltips & Regeln): Beschreibungen für Zwei Paare, Drei Paare, Zwei Dreier, Großes Full House und Kniffel Extrem an die strikte Spiellogik angepasst (4 Gleiche / 4+2 / 6 Gleiche zählen dort nicht); Regeltext und Setup-Hinweis in Extreme aktualisiert.",
+        "Kniffeln (Extra-Wurf, Bonus & Statistik): Beim Zurücknehmen des 4. Wurfs bleibt der Chip abgezogen, solange erneut gewürfelt wird – wird ohne 4. Wurf eingetragen (oder die Chip-Aktivierung selbst zurückgenommen), wird der Chip automatisch erstattet. Joker-Logik in Pro/Extreme vereinheitlicht, gespeicherte Bonusregel bleibt beim Öffnen erhalten, Undo nach Spielende setzt statsRecorded/celebrated zurück, und der Statistik-Button öffnet den passenden Varianten-Tab.",
+        "Kniffeln (Online, Block & Bedienung): Doppelte Namen in KN_JOIN abgefangen, KN_LEFT-Meldung & Timeout-Hinweis im laufenden Spiel, KN_STATE beendet laufende Wackel-Animation auf Gästen, KN_RESUMED ohne History-Ballast, Regel-Sync in KN_LOBBY, CSV-Import nur für Host, Fokus-Schutz im Beitritts-Modal repariert, manueller 6er-Extrem-Bonus und variantengerechte Summenbereiche ergänzt sowie Tastatursteuerung für Kategorie-Tooltips."
+      ],
+      "en": [
+        "Yahtzee (Tooltips & rules): Aligned descriptions for Two Pairs, Three Pairs, Two Triples, Big Full House, and Yahtzee Extreme with the strict scoring rules (4 of a kind / 4+2 / 6 of a kind do not count there); updated rule text and Extreme setup note.",
+        "Yahtzee (Extra-roll chip, bonuses & stats): Undoing the 4th roll keeps the chip spent if rolled again, and automatically refunds it if the player scores without taking the 4th roll (or undoes the chip activation itself). Unified Pro/Extreme joker logic, preserved saved bonus rule on reopen, reset statsRecorded/celebrated on undo after game over, and opened the matching variant stats tab.",
+        "Yahtzee (Online, sheet & accessibility): Rejected duplicate names in KN_JOIN, added KN_LEFT notices & in-game disconnect timeout status, cleared guest wobble timer on KN_STATE, stripped history from KN_RESUMED, synced rules in KN_LOBBY, restricted CSV import to host, fixed join-modal focus guard IDs, added manual 6-of-a-kind bonus and variant-specific sum ranges, plus keyboard support for category tooltips."
+      ],
+      "pd": [
+        "Kniffeln (Tooltips & Regeln): Beschrieven för Twee Paare, Dree Paare, Twee Dreier, Groot Full House un Kniffel Extrem an de strikte Logik anpasst; Regeltext un Extreme-Henwies aktualiseert.",
+        "Kniffeln (Extra-Wörp, Bonus & Statistik): Bi’t Trüggnehmen vun’n 4. Worp blifft de Chip aftrucken, wenn wedder wörpelt warrt – warrt ahn 4. Worp indragen (oder de Chip-Aktiveren trüggnahmen), kriggt man den Chip automatisch trügg. Joker-Logik, spiekert Bonusregel, Statistik-Reset bi Undo un Varianten-Tab repareert.",
+        "Kniffeln (Online, Block & Bedienung): Dubbelte Naams in KN_JOIN aflehnt, KN_LEFT un Timeout-Henwies, KN_STATE stoppt Wackel-Animatschoon, KN_RESUMED ahn History, Regel-Sync in KN_LOBBY, CSV-Import bloots för Host, Fokus-Schutz, manuellen 6er-Bonus, passende Summenreegen un Tastatuur-Tooltips toföögt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.43",
+    "changes": {
+      "de": [
+        "Schwimmen (Online): Verlässt ein Spieler nach Spielende die Runde, bleibt der Hinweis jetzt sichtbar, die Lobby pausiert nicht mehr dauerhaft und eine Revanche klappt mit den verbleibenden Spielern (inkl. korrekter Index-Synchronisation).",
+        "Schwimmen (Statistik & Namen): Doppelte Spielernamen werden lokal und online abgelehnt; doppelte Statistikzählung nach Reload/Reconnect in gameOver sowie fehlerhafte Siegzählung bei Unentschieden verhindert; optionale Validierung für GAME_OVER_EVENT ergänzt.",
+        "Schwimmen (Spiellogik & Cleanup): Banner-Animation und turnId/Auswahl-Reset bei lokalem 7-8-9-Tausch ergänzt, Kartenauswahl nach Tausch/Schieben/Klopfen geleert, Sofortsieg-Reihenfolge ab Startspieler im Uhrzeigersinn geprüft sowie toten Code und doppelten recordMatchRound-Aufruf bereinigt."
+      ],
+      "en": [
+        "Schwimmen (Online): When a guest leaves after game over, the leave notice stays visible, the lobby no longer stays permanently paused, and rematch works cleanly with the remaining players (including player index resync).",
+        "Schwimmen (Stats & names): Rejected duplicate player names locally and online; prevented double stat recording after reload/reconnect on gameOver and false win credit on draws; added optional GAME_OVER_EVENT schema validation.",
+        "Schwimmen (Gameplay & cleanup): Added banner animation and turnId/selection reset for local 7-8-9 center swap, cleared card selections after swap-all/pass/knock, ordered instant 31/33 checks clockwise from the round starter, and removed unreachable code and duplicate recordMatchRound call."
+      ],
+      "pd": [
+        "Schwimmen (Online): Geiht een Gast na’t Spölenenn rut, blifft de Mellen nu sichtbaar, de Lobby blifft nich mehr op Duur pauseert un een Revanche klappt mit de övrigen Spelers (inkl. Index-Afgliek).",
+        "Schwimmen (Statistik & Naams): Dubbelte Spelernaams warrt lokal un online aflehnt; dubbelt Tellen na Reload/Reconnect in gameOver un verkehrte Winner-Werten bi Unentscheden hinnert; GAME_OVER_EVENT-Prööv utbreidt.",
+        "Schwimmen (Spöl & Cleanup): Banner-Animatschoon un turnId/Utwahl-Reset bi lokalem 7-8-9-Tuusch, Kortenutwahl na Tuusch/Schuven/Knullen löscht, Sofortsieg-Reeg af Startspeler in’n Klockensinn pröövt un doden Code rutmakt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.42",
+    "changes": {
+      "de": [
+        "Schach (Regeln & Feier-Banner): Remis-Angebot gegen die KI deaktiviert (keine Selbst-Annahme mehr); Aufgabe und Remis/Patt zeigen jetzt jeweils den passenden Feier-Banner auf beiden Geräten.",
+        "Schach (Statistik & CSV): KI-Elo-Berechnung an die Anzeige (~450 bis ~1.750+) angeglichen, doppelte Zählung beim Laden bereits beendeter CSV-Dateien verhindert, Stellungswiederholungs-Zähler (POS_COUNT) in CSV gesichert und turnId bei Undo erhöht.",
+        "Schach (Online & UI): Begrenzter Reconnect (45 s), sauberes Schließen alter Verbindungen bei CH_RESUME, CH_LEFT-Benachrichtigung, beidseitiger Heartbeat, klare Meldung bei abgelaufener Sitzung, Remis-Anti-Spam (ein Angebot pro Halbzug), Revanche-Bestätigung sowie doppelten change-Handler entfernt."
+      ],
+      "en": [
+        "Chess (Rules & celebration banner): Disabled draw offers against the AI (no more self-accepting); resignations and draws/stalemates now display the matching celebration banner on both devices.",
+        "Chess (Stats & CSV): Aligned AI Elo calculation with displayed ratings (~450 to ~1,750+), prevented double-counting when importing already-finished CSVs, persisted threefold-repetition counts (POS_COUNT) in CSV, and bumped turnId on undo.",
+        "Chess (Online & UI): Added a 45 s reconnect cap, closed stale connections cleanly on CH_RESUME, added CH_LEFT leave notices, bidirectional heartbeat, clear expired-session rejection message, draw-offer cooldown (once per ply), rematch confirmation, and removed duplicate change handler."
+      ],
+      "pd": [
+        "Schach (Regeln & Fier-Banner): Remis-Anbott gegen de KI afschalt; Upgaav un Remis/Patt wiest nu jeweils dat passende Banner op beide Geräte.",
+        "Schach (Statistik & CSV): KI-Elo-Berechnung an de Anzeige (~450 bet ~1.750+) anpasst, dubbelt Tellen bi al afslaten CSV-Dateien hinnert, POS_COUNT för 3× Wedderhalen in CSV spiekert un turnId bi Trügg erhöht.",
+        "Schach (Online & UI): Reconnect op 45 s begrenzt, ole Verbinnen bi CH_RESUME sauber dichtmaakt, CH_LEFT-Mellen, Heartbeat in beide Richtungen, klare Mellen bi aflopen Sitzung, Remis-Kühlzeit, Revanche-Bestätigung un dubbelten change-Handler rutnahmen."
+      ]
+    }
+  },
+  {
+    "version": "10.0.41",
+    "changes": {
+      "de": [
+        "Backgammon (Online-Lobby): Match-Regeln für beide Spieler und lokale Komfort-Einstellungen (Steuerung, Auto-Würfeln, Brett-Design, Letzter Zug) beim Host sauber getrennt; Gäste sehen und ändern ihre eigenen lokalen Einstellungen jetzt direkt in der Lobby und im Warteraum.",
+        "Backgammon: Wenn nach einem Wurf kein Zug möglich ist, bleiben die Würfel jetzt mit rotem Rahmen stehen und warten bei menschlichen Spielern auf den gelben Bestätigungshaken (mit ausgegrautem Zurück-Button), auch bei aktivem Auto-Würfeln oder 1-Klick (Turbo); die KI pausiert kurz zur besseren Lesbarkeit.",
+        "Backgammon: Doppelte Abfrage im Change-Handler behoben, sodass sich die KI-Stufen-Anzeige beim Üben wieder direkt aktualisiert."
+      ],
+      "en": [
+        "Backgammon (Online lobby): Separated shared match rules from device-local settings (controls, auto-roll, board theme, last move) for hosts; guests can now view and change their own local settings right inside the lobby and waiting room.",
+        "Backgammon: When a roll has no legal move, the dice now stay visible with a red outline and wait for human players to confirm via the yellow checkmark (with a disabled undo button), even with auto-roll or 1-Click (Turbo) enabled; the AI pauses briefly for readability.",
+        "Backgammon: Removed a duplicate check in the change handler so the practice AI level readout updates properly."
+      ],
+      "pd": [
+        "Backgammon (Online-Lobby): Match-Regeln för beide Spelers un egen lokale Instelln (Stüern, Auto-Wörpeln, Brett-Design, Letzten Toog) bi’n Host düütlich trennt; Gäste köönt ehr egen Instelln nu direkt in de Lobby un in’n Wartruum ankieken un ännern.",
+        "Backgammon: Wenn na eenen Worp keen Toog mööglich is, blievt de Wörpels nu mit roden Rahmen stahn un töövt bi minschliche Spelers op den gelen Bestätigungshaken (mit utgrauten Trügg-Button), ok bi Auto-Wörpeln oder 1-Klick (Turbo); de KI höllt kort an.",
+        "Backgammon: Dubbelte Afraag in’n Change-Handler behaben, dat sik de KI-Stufen-Anzeige bi’t Öven wedder direkt aktualiseert."
+      ]
+    }
+  },
+  {
     "version": "10.0.40",
     "changes": {
       "de": [
