@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.0.34" name="application-version"/>
-<meta name="application-build" content="10.0.34-kniffel-online-extra-chip-fix"/>
+<meta content="10.0.37" name="application-version"/>
+<meta name="application-build" content="10.0.37-kniffel-category-tooltips"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.0.34 · Zehn Partyspiele</title>
+<title>Partygames 10.0.37 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1126,6 +1126,8 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-error{color:#fecaca}
 #kn-app .kn-title-pro{color:#fbbf24}
 #kn-app .kn-title-extreme{color:#86efac}
+#kn-app .kn-dice-sticky{position:sticky;top:0;z-index:20;background:rgba(7,49,30,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 8px;margin:8px 0;border:1px solid #2b6447;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#kn-app .kn-dice-sticky .kn-dice-row{margin:0 auto}
 #kn-app .kn-dice-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px;margin:12px auto}
 #kn-app .kn-dice-row.kn-dice-extreme{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:410px}
 #kn-app .kn-dice-row.kn-dice-extreme .kn-die-btn{padding:3px 2px !important;min-height:58px;border-radius:11px !important}
@@ -1138,9 +1140,14 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-app .kn-rolling .kn-die-btn:not(.kn-held) svg{animation:kn-wobble .12s ease-in-out infinite alternate}
 @keyframes kn-wobble{from{transform:rotate(-11deg) scale(.96)}to{transform:rotate(11deg) scale(1.04)}}
 #kn-app .kn-sheet-wrap{overflow-x:auto;border:1px solid #3f7c5c;border-radius:14px;background:#052818;margin-top:12px}
-#kn-app table.kn-sheet{width:100%;border-collapse:collapse;font-size:13px;min-width:320px}
-#kn-app .kn-sheet th,#kn-app .kn-sheet td{padding:7px 8px;border-bottom:1px solid #24573d;text-align:center;vertical-align:middle}
-#kn-app .kn-sheet th:first-child,#kn-app .kn-sheet td:first-child{text-align:left;position:sticky;left:0;background:#07311e;z-index:1;min-width:132px;font-weight:700}
+#kn-app table.kn-sheet{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.15;min-width:320px}
+#kn-app .kn-sheet th,#kn-app .kn-sheet td{padding:4px 6px;border-bottom:1px solid #24573d;text-align:center;vertical-align:middle}
+#kn-app .kn-sheet th:first-child,#kn-app .kn-sheet td:first-child{text-align:left;position:sticky;left:0;background:#07311e;z-index:1;min-width:124px;font-weight:700}
+#kn-app .kn-cat-hint{font-size:9.5px;line-height:1.15;font-weight:400;color:#9fc8b0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#kn-app .kn-cat-cell{cursor:pointer;touch-action:manipulation}
+#kn-app .kn-cat-cell:active{background:#0d422a}
+#kn-app .kn-cat-tip{position:fixed;z-index:1200;max-width:min(300px,calc(100vw - 24px));padding:9px 12px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(5,36,22,.97);color:#f4fff7;font:12.5px/1.38 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:auto}
+#kn-app .kn-cat-tip strong{display:block;color:#fde68a;font-size:13px;margin-bottom:2px}
 #kn-app .kn-sheet thead th{background:#093d25;color:#fde68a;font-weight:800;border-bottom:2px solid #4d8e6b}
 #kn-app .kn-player-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #kn-app .kn-chips-btn{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;border:1px solid #4d8e6b;background:rgba(6,51,31,.78);color:#bbf7d0;font-size:10px;font-weight:800;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
@@ -1155,7 +1162,7 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-app .kn-sheet tr.kn-sum td:first-child{background:#093b24}
 #kn-app .kn-sheet tr.kn-grand td{background:#124d31;font-weight:900;font-size:14px;color:#fde68a;border-top:2px solid #fbbf24}
 #kn-app .kn-sheet tr.kn-grand td:first-child{background:#124d31}
-#kn-app .kn-pick-btn{width:100%;min-height:36px !important;padding:5px 6px !important;font-size:12px !important;border-radius:8px !important;background:#165839 !important;border:1px solid #75b490 !important;color:#fff !important;font-weight:800 !important}
+#kn-app .kn-pick-btn{width:100%;min-height:30px !important;padding:3px 6px !important;font-size:11.5px !important;border-radius:7px !important;background:#165839 !important;border:1px solid #75b490 !important;color:#fff !important;font-weight:800 !important}
 #kn-app .kn-pick-btn.kn-zero{background:#2d3b35 !important;border-color:#5b7067 !important;color:#cbd5e1 !important;font-weight:600 !important}
 #kn-app .kn-pick-btn:hover:not(:disabled){border-color:#fbbf24 !important;filter:brightness(1.1)}
 #kn-app .kn-filled{font-weight:800;font-variant-numeric:tabular-nums;color:#ecfdf5}
@@ -2268,7 +2275,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.34 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.37 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -8893,28 +8900,28 @@ const ALL_CATS=[...UPPER,...LOWER];
 
 const SUM_5_TO_39=Array.from({length:35},(_,i)=>i+5);
 const CAT_META={
- ones:{de:'Einser',en:'Aces',hintDe:'Alle 1er zählen',hintEn:'Sum of all 1s',options:[0,1,2,3,4,5,6]},
- twos:{de:'Zweier',en:'Twos',hintDe:'Alle 2er zählen',hintEn:'Sum of all 2s',options:[0,2,4,6,8,10,12]},
- threes:{de:'Dreier',en:'Threes',hintDe:'Alle 3er zählen',hintEn:'Sum of all 3s',options:[0,3,6,9,12,15,18]},
- fours:{de:'Vierer',en:'Fours',hintDe:'Alle 4er zählen',hintEn:'Sum of all 4s',options:[0,4,8,12,16,20,24]},
- fives:{de:'Fünfer',en:'Fives',hintDe:'Alle 5er zählen',hintEn:'Sum of all 5s',options:[0,5,10,15,20,25,30]},
- sixes:{de:'Sechser',en:'Sixes',hintDe:'Alle 6er zählen',hintEn:'Sum of all 6s',options:[0,6,12,18,24,30,36]},
- threeKind:{de:'Dreierpasch',en:'3 of a Kind',hintDe:'Alle Augen (mind. 3 Gleiche)',hintEn:'Sum of all dice (3+ same)',options:[0,...SUM_5_TO_39]},
- fourKind:{de:'Viererpasch',en:'4 of a Kind',hintDe:'Alle Augen (mind. 4 Gleiche)',hintEn:'Sum of all dice (4+ same)',options:[0,...SUM_5_TO_39]},
- twoPairs:{de:'Zwei Paare',en:'Two Pairs',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',options:[0,...SUM_5_TO_39]},
- threePairs:{de:'Drei Paare',en:'Three Pairs',hintDe:'35 Punkte (3 Paare)',hintEn:'35 points (3 pairs)',options:[0,35]},
- fullHouse:{de:'Full House',en:'Full House',hintDe:'25 Punkte (3 + 2 Gleiche)',hintEn:'25 points (3 + 2 of a kind)',options:[0,25]},
- twoTriples:{de:'Zwei Dreier',en:'Two Triples',hintDe:'45 Punkte (3 + 3 Gleiche)',hintEn:'45 points (3 + 3 of a kind)',options:[0,45]},
- bigFullHouse:{de:'Großes Full House',en:'Big Full House',hintDe:'45 Punkte (4 + 2 Gleiche)',hintEn:'45 points (4 + 2 of a kind)',options:[0,45]},
- smallStraight:{de:'Kleine Straße',en:'Small Straight',hintDe:'30 Punkte (4 aufeinanderfolgend)',hintEn:'30 points (4 sequential)',options:[0,30]},
- largeStraight:{de:'Große Straße',en:'Large Straight',hintDe:'40 Punkte (5 aufeinanderfolgend)',hintEn:'40 points (5 sequential)',options:[0,40]},
- highway:{de:'Highway',en:'Highway',hintDe:'50 Punkte (6 aufeinanderfolgend)',hintEn:'50 points (6 sequential)',options:[0,50]},
- extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',hintDe:'75 Punkte (6 gleiche)',hintEn:'75 points (6 of a kind)',options:[0,75]},
- yahtzee:{de:'Kniffel',en:'Yahtzee',hintDe:'50 Punkte (5 Gleiche)',hintEn:'50 points (5 of a kind)',options:[0,50]},
- tenOrLess:{de:'10 oder weniger',en:'10 or Less',hintDe:'40 Punkte (Augensumme ≤ 10)',hintEn:'40 points (sum ≤ 10)',options:[0,40]},
- thirtyThreeOrMore:{de:'33 oder mehr',en:'33 or More',hintDe:'40 Punkte (Augensumme ≥ 33)',hintEn:'40 points (sum ≥ 33)',options:[0,40]},
- chance:{de:'Chance',en:'Chance',hintDe:'Alle Augen zusammen',hintEn:'Sum of all dice',options:[0,...SUM_5_TO_39]},
- superChance:{de:'Super Chance',en:'Super Chance',hintDe:'Alle Augen × 2',hintEn:'Sum of all dice × 2',options:[0,...SUM_5_TO_39.map(v=>v*2)]}
+ ones:{de:'Einser',en:'Aces',hintDe:'Alle 1er',hintEn:'All 1s',fullDe:'Zählt die Summe aller gewürfelten Einsen.',fullEn:'Counts the sum of all rolled 1s.',options:[0,1,2,3,4,5,6]},
+ twos:{de:'Zweier',en:'Twos',hintDe:'Alle 2er',hintEn:'All 2s',fullDe:'Zählt die Summe aller gewürfelten Zweien.',fullEn:'Counts the sum of all rolled 2s.',options:[0,2,4,6,8,10,12]},
+ threes:{de:'Dreier',en:'Threes',hintDe:'Alle 3er',hintEn:'All 3s',fullDe:'Zählt die Summe aller gewürfelten Dreien.',fullEn:'Counts the sum of all rolled 3s.',options:[0,3,6,9,12,15,18]},
+ fours:{de:'Vierer',en:'Fours',hintDe:'Alle 4er',hintEn:'All 4s',fullDe:'Zählt die Summe aller gewürfelten Vieren.',fullEn:'Counts the sum of all rolled 4s.',options:[0,4,8,12,16,20,24]},
+ fives:{de:'Fünfer',en:'Fives',hintDe:'Alle 5er',hintEn:'All 5s',fullDe:'Zählt die Summe aller gewürfelten Fünfen.',fullEn:'Counts the sum of all rolled 5s.',options:[0,5,10,15,20,25,30]},
+ sixes:{de:'Sechser',en:'Sixes',hintDe:'Alle 6er',hintEn:'All 6s',fullDe:'Zählt die Summe aller gewürfelten Sechsen.',fullEn:'Counts the sum of all rolled 6s.',options:[0,6,12,18,24,30,36]},
+ threeKind:{de:'Dreierpasch',en:'3 of a Kind',hintDe:'Alle Augen (3+ Gl.)',hintEn:'All dice (3+ same)',fullDe:'Mindestens 3 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 3 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
+ fourKind:{de:'Viererpasch',en:'4 of a Kind',hintDe:'Alle Augen (4+ Gl.)',hintEn:'All dice (4+ same)',fullDe:'Mindestens 4 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 4 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
+ twoPairs:{de:'Zwei Paare',en:'Two Pairs',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',fullDe:'Zwei verschiedene Paare (oder 4 Gleiche) – zählt die Augensumme aller Würfel.',fullEn:'Two distinct pairs (or 4 of a kind) — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
+ threePairs:{de:'Drei Paare',en:'Three Pairs',hintDe:'35 Pkt. (3 Paare)',hintEn:'35 pts (3 pairs)',fullDe:'Drei Paare (auch 4+2 oder 6 Gleiche) – bringt fest 35 Punkte.',fullEn:'Three pairs (including 4+2 or 6 of a kind) — scores a fixed 35 points.',options:[0,35]},
+ fullHouse:{de:'Full House',en:'Full House',hintDe:'25 Pkt. (3 + 2 Gl.)',hintEn:'25 pts (3 + 2 same)',fullDe:'Ein Drilling und ein Paar (3 + 2 Gleiche) – bringt fest 25 Punkte.',fullEn:'Three of a kind plus a pair (3 + 2) — scores a fixed 25 points.',options:[0,25]},
+ twoTriples:{de:'Zwei Dreier',en:'Two Triples',hintDe:'45 Pkt. (3 + 3 Gl.)',hintEn:'45 pts (3 + 3 same)',fullDe:'Zwei Drillinge (3 + 3 Gleiche oder 6 Gleiche) – bringt fest 45 Punkte.',fullEn:'Two triples (3 + 3 of a kind, or 6 of a kind) — scores a fixed 45 points.',options:[0,45]},
+ bigFullHouse:{de:'Großes Full House',en:'Big Full House',hintDe:'45 Pkt. (4 + 2 Gl.)',hintEn:'45 pts (4 + 2 same)',fullDe:'Ein Vierling und ein Paar (4 + 2 Gleiche oder 6 Gleiche) – bringt fest 45 Punkte.',fullEn:'Four of a kind plus a pair (4 + 2, or 6 of a kind) — scores a fixed 45 points.',options:[0,45]},
+ smallStraight:{de:'Kleine Straße',en:'Small Straight',hintDe:'30 Pkt. (4er-Folge)',hintEn:'30 pts (4 in a row)',fullDe:'Vier aufeinanderfolgende Zahlen (z. B. 1–4, 2–5, 3–6; in Extreme auch 0–3 / 4–7) – bringt 30 Punkte.',fullEn:'Four consecutive numbers (e.g. 1–4, 2–5, 3–6; in Extreme also 0–3 / 4–7) — scores 30 points.',options:[0,30]},
+ largeStraight:{de:'Große Straße',en:'Large Straight',hintDe:'40 Pkt. (5er-Folge)',hintEn:'40 pts (5 in a row)',fullDe:'Fünf aufeinanderfolgende Zahlen (1–5 oder 2–6; in Extreme auch 0–4 / 3–7) – bringt 40 Punkte.',fullEn:'Five consecutive numbers (1–5 or 2–6; in Extreme also 0–4 / 3–7) — scores 40 points.',options:[0,40]},
+ highway:{de:'Highway',en:'Highway',hintDe:'50 Pkt. (6er-Folge)',hintEn:'50 pts (6 in a row)',fullDe:'Sechs aufeinanderfolgende Zahlen (1–6; in Extreme auch 0–5 oder 2–7) – bringt 50 Punkte.',fullEn:'Six consecutive numbers (1–6; in Extreme also 0–5 or 2–7) — scores 50 points.',options:[0,50]},
+ extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',hintDe:'75 Pkt. (6 Gleiche)',hintEn:'75 pts (6 of a kind)',fullDe:'Alle 6 Würfel zeigen dieselbe Zahl – bringt 75 Punkte (jeder weitere bringt +100 Bonus).',fullEn:'All 6 dice show the same number — scores 75 points (+100 bonus for each additional one).',options:[0,75]},
+ yahtzee:{de:'Kniffel',en:'Yahtzee',hintDe:'50 Pkt. (5 Gleiche)',hintEn:'50 pts (5 of a kind)',fullDe:'Mindestens 5 Würfel zeigen dieselbe Zahl – bringt 50 Punkte.',fullEn:'At least 5 dice show the same number — scores 50 points.',options:[0,50]},
+ tenOrLess:{de:'10 oder weniger',en:'10 or Less',hintDe:'40 Pkt. (Summe ≤ 10)',hintEn:'40 pts (sum ≤ 10)',fullDe:'Die Augensumme aller 6 Würfel beträgt höchstens 10 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 10 or less — scores a fixed 40 points.',options:[0,40]},
+ thirtyThreeOrMore:{de:'33 oder mehr',en:'33 or More',hintDe:'40 Pkt. (Summe ≥ 33)',hintEn:'40 pts (sum ≥ 33)',fullDe:'Die Augensumme aller 6 Würfel beträgt mindestens 33 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 33 or more — scores a fixed 40 points.',options:[0,40]},
+ chance:{de:'Chance',en:'Chance',hintDe:'Alle Augen',hintEn:'All dice',fullDe:'Beliebiger Wurf – zählt die Augensumme aller Würfel.',fullEn:'Any roll — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
+ superChance:{de:'Super Chance',en:'Super Chance',hintDe:'Alle Augen × 2',hintEn:'All dice × 2',fullDe:'Beliebiger Wurf – zählt die doppelte Augensumme aller 6 Würfel.',fullEn:'Any roll — scores double the sum of all 6 dice.',options:[0,...SUM_5_TO_39.map(v=>v*2)]}
 };
 
 const MULTI_RULES=['scratch-100','joker-100','bonus-50-free','none'];
@@ -9507,7 +9514,8 @@ function importKniffelnCSVText(text,overrideMode){
   over,
   statsRecorded:!!over,
   celebrated:!!over,
-  history:[]
+  history:[],
+  rollHistory:[]
  };
  if(targetMode==='online'&&knOnline?.isHost)knBroadcastState();
  render(true);
@@ -9534,7 +9542,8 @@ function createGame(playerNames,mode,ai){
   held:Array.from({length:(knVariant==='pro'||knVariant==='extreme')?6:5},()=>false),
   hasRolled:false,
   over:false,
-  history:[]
+  history:[],
+  rollHistory:[]
  };
 }
 
@@ -9576,6 +9585,7 @@ function knTriggerLocalWobble(heldMask=null){
   rolling=true;
   buzz(reduced?30:[40,45,40,45,65]);
   render();
+  pushRollSnapshot();
   const ticket=++epoch;
   rollTimer=setTimeout(()=>{
    if(ticket!==epoch||!g)return;
@@ -9637,6 +9647,7 @@ function advanceTurn(){
  g.current=nextIdx;
  g.rollsLeft=3;
  g.extraRollUsed=false;
+ g.rollHistory=[];
  g.held=Array.from({length:g.dice.length},()=>false);
  g.hasRolled=false;
  if(g.sheets.every(s=>activeCatsForSheet(s).every(c=>s[c]!==null))){
@@ -9663,8 +9674,33 @@ function pushUndoSnapshot(){
  });
  if(g.history.length>120)g.history.shift();
 }
+function pushRollSnapshot(){
+ if(!g||!['digital','online'].includes(g.mode)||(g.ai||[]).some(Boolean))return;
+ if(g.mode==='online'&&(!knOnline||!knOnline.isHost))return;
+ if(!Array.isArray(g.rollHistory))g.rollHistory=[];
+ g.rollHistory.push({dice:g.dice.slice(),held:g.held.slice(),rollsLeft:g.rollsLeft,hasRolled:g.hasRolled,extraRollUsed:!!g.extraRollUsed,extraChips:g.sheets[g.current]?.extraChips||0});
+ if(g.rollHistory.length>12)g.rollHistory.shift();
+}
+function canUndoRoll(){
+ return !!g&&['digital','online'].includes(g.mode)&&!g.over&&!rolling&&Array.isArray(g.rollHistory)&&g.rollHistory.length>0&&!(g.ai||[]).some(Boolean)&&(g.mode!=='online'||(knOnline&&knOnline.isHost));
+}
+function undoLastRoll(){
+ if(!canUndoRoll())return;
+ const snap=g.rollHistory.pop();
+ g.turnId++;
+ g.dice=snap.dice.slice();
+ g.held=snap.held.slice();
+ g.rollsLeft=snap.rollsLeft;
+ g.hasRolled=snap.hasRolled;
+ g.extraRollUsed=!!snap.extraRollUsed;
+ if(g.sheets[g.current]&&typeof snap.extraChips==='number')g.sheets[g.current].extraChips=snap.extraChips;
+ buzz(20);
+ if(g.mode==='online'&&knOnline?.isHost)knBroadcastState();
+ render(true);
+}
 function undoLastEntry(){
  if(!g||rolling||!Array.isArray(g.history)||!g.history.length||(g.ai||[]).some(Boolean))return;
+ if(g.mode==='online'&&(!knOnline||!knOnline.isHost))return;
  const snap=g.history.pop();
  g.turnId++;
  g.sheets=snap.sheets.map(sh=>({...sh}));
@@ -9672,6 +9708,7 @@ function undoLastEntry(){
  g.round=snap.round;
  g.rollsLeft=snap.rollsLeft;
  g.extraRollUsed=!!snap.extraRollUsed;
+ g.rollHistory=[];
  g.dice=snap.dice.slice();
  g.held=snap.held.slice();
  g.hasRolled=snap.hasRolled;
@@ -9679,6 +9716,7 @@ function undoLastEntry(){
  g.manualBonusAdded=snap.manualBonusAdded;
  g.aiNote=snap.aiNote?{...snap.aiNote}:null;
  buzz(20);
+ if(g.mode==='online'&&knOnline?.isHost)knBroadcastState();
  render(true);
 }
 
@@ -9747,15 +9785,19 @@ function aiNoteHTML(){
  const rTxt=n.rolls?' ('+n.rolls+' '+esc(n.rolls===1?L('Wurf','roll','Worp'):L('Würfe','rolls','Wörp'))+')':'';
  return '<p class="kn-note kn-ai-note" role="status">'+prefix+person(n.player)+' → '+esc(L(CAT_META[n.cat].de,CAT_META[n.cat].en))+': '+n.pts+(n.bonus?' (+'+n.bonus+' '+esc(L('Bonus','bonus','Bonus'))+')':'')+rTxt+'</p>';
 }
-function canUndoEntries(){return !!g&&Array.isArray(g.history)&&g.history.length>0&&!(g.ai||[]).some(Boolean)}
+function canUndoEntries(){return !!g&&Array.isArray(g.history)&&g.history.length>0&&!(g.ai||[]).some(Boolean)&&(g.mode!=='online'||(knOnline&&knOnline.isHost))}
 function renderScoreSheet(){
  const active=g.current;
  const totals=g.sheets.map(sheetTotals);
  const totalRounds=activeCatsForSheet(g.sheets[0]).length;
  const showChips=isD10Kniffel(g)&&['digital','online'].includes(g.mode);
  const activeChipReady=canUseExtraChip(g)&&!rolling&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx));
+ const colOrder=g.names.map((_,i)=>i);
+ if(g.mode==='online'&&knOnline&&Number.isInteger(knOnline.myIdx)&&knOnline.myIdx>0&&knOnline.myIdx<colOrder.length){
+  colOrder.splice(knOnline.myIdx,1);colOrder.unshift(knOnline.myIdx);
+ }
  let html='<div class="kn-sheet-wrap"><table class="kn-sheet"><thead><tr><th>'+esc(L('Kategorie','Category','Kategorie'))+'</th>';
- g.names.forEach((_,i)=>{
+ colOrder.forEach(i=>{
   const isAct=i===active&&!g.over;
   const pChips=showChips?Math.max(0,g.sheets[i]?.extraChips||0):0;
   const isReady=isAct&&activeChipReady;
@@ -9768,8 +9810,9 @@ function renderScoreSheet(){
 
  const renderRow=(cat)=>{
   const meta=CAT_META[cat];
-  html+='<tr><td title="'+esc(L(meta.hintDe,meta.hintEn))+'">'+esc(L(meta.de,meta.en))+'<div class="kn-note" style="font-size:10px;font-weight:400">'+esc(L(meta.hintDe,meta.hintEn))+'</div></td>';
-  g.sheets.forEach((s,pIdx)=>{
+  const fullDesc=L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn);
+  html+='<tr><td class="kn-cat-cell" data-kn-cat-tip="'+cat+'" title="'+esc(fullDesc)+'" tabindex="0" role="button" aria-label="'+esc(L(meta.de,meta.en)+': '+fullDesc)+'">'+esc(L(meta.de,meta.en))+'<div class="kn-cat-hint">'+esc(L(meta.hintDe,meta.hintEn))+'</div></td>';
+  colOrder.forEach(pIdx=>{const s=g.sheets[pIdx];
    const val=s[cat];
    const isMyOnlineTurn=g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx);
    const isCurrent=!g.over&&pIdx===active&&isMyOnlineTurn;
@@ -9802,9 +9845,9 @@ function renderScoreSheet(){
  };
 
  UPPER.forEach(renderRow);
- html+='<tr><td>'+esc(L(isExtremeKniffel(g)?'Oben (Bonus +45 ab 73)':'Oben (Bonus +35 ab 63)',isExtremeKniffel(g)?'Upper (Bonus +45 at 73)':'Upper (Bonus +35 at 63)',isExtremeKniffel(g)?'Baven (Bonus +45 af 73)':'Baven (Bonus +35 af 63)'))+'</td>'+totals.map(t=>{const target=isExtremeKniffel(g)?73:63;const bPts=isExtremeKniffel(g)?45:35;return '<td>'+t.upper+' / '+target+(t.bonus?' (+'+bPts+')':'')+'</td>';}).join('')+'</tr>';
+ html+='<tr><td>'+esc(L(isExtremeKniffel(g)?'Oben (Bonus +45 ab 73)':'Oben (Bonus +35 ab 63)',isExtremeKniffel(g)?'Upper (Bonus +45 at 73)':'Upper (Bonus +35 at 63)',isExtremeKniffel(g)?'Baven (Bonus +45 af 73)':'Baven (Bonus +35 af 63)'))+'</td>'+colOrder.map(i=>{const t=totals[i];const target=isExtremeKniffel(g)?73:63;const bPts=isExtremeKniffel(g)?45:35;return '<td>'+t.upper+' / '+target+(t.bonus?' (+'+bPts+')':'')+'</td>';}).join('')+'</tr>';
  lowerCatsForSheet(g).forEach(renderRow);
- html+='<tr><td>'+esc(L('Folge-Kniffel-Bonus','Extra Yahtzee Bonus','Folge-Kniffel-Bonus'))+'</td>'+g.sheets.map((s,pIdx)=>{
+ html+='<tr><td>'+esc(L('Folge-Kniffel-Bonus','Extra Yahtzee Bonus','Folge-Kniffel-Bonus'))+'</td>'+colOrder.map(pIdx=>{const s=g.sheets[pIdx];
   const step=extraYahtzeePoints(s);
   const bonusPts=(s.yahtzeeBonus||0)*step+(s.extremeBonus||0)*extremeBonusPoints(s);
   if(!g.over&&pIdx===active&&g.mode==='sheet'&&s.yahtzee===50&&step>0){
@@ -9812,7 +9855,7 @@ function renderScoreSheet(){
   }
   return '<td class="'+(!g.over&&pIdx===active?'kn-active-col':'')+'">'+bonusPts+'</td>';
  }).join('')+'</tr>';
- html+='<tr class="kn-grand"><td>'+esc(L('Gesamtpunkte','Grand Total','Gesamtpunkte'))+'</td>'+totals.map(t=>'<td>'+t.grand+'</td>').join('')+'</tr>';
+ html+='<tr class="kn-grand"><td>'+esc(L('Gesamtpunkte','Grand Total','Gesamtpunkte'))+'</td>'+colOrder.map(i=>'<td>'+totals[i].grand+'</td>').join('')+'</tr>';
  html+='</tbody></table></div>';
  return html;
 }
@@ -9845,7 +9888,7 @@ function knSendToHost(payload){
 }
 function knBroadcastState(){
  if(!knOnline||!knOnline.isHost||!g)return;
- const snap=JSON.parse(JSON.stringify({...g,history:[]}));
+ const snap=JSON.parse(JSON.stringify({...g,history:[],rollHistory:[]}));
  knOnline.conns.forEach((c,i)=>{
   if(c&&c.open){try{c.send({type:'KN_STATE',protocol:KN_PROTOCOL,idx:i+1,state:snap});}catch(_){}}
  });
@@ -9891,6 +9934,7 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
    rolling=true;
    buzz(reduced?30:[40,45,40,45,65]);
    render();
+   pushRollSnapshot();
    const ticket=++epoch;
    rollTimer=setTimeout(()=>{
     if(ticket!==epoch||!g)return;
@@ -10522,14 +10566,15 @@ function render(focus=false){
    +'</div>'
    +tdHint
    +aiNoteHTML()
-   +'<div class="kn-dice-row'+(isExtremeKniffel(g)?' kn-dice-extreme':'')+'">'
+   +'</div>'
+   +'<div class="kn-dice-sticky'+(rolling?' kn-rolling':'')+'" style="border-color:'+knPal(g.current).color+'"><div class="kn-dice-row'+(isExtremeKniffel(g)?' kn-dice-extreme':'')+'">'
    +g.dice.map((d,idx)=>{
     const held=g.held[idx]&&g.hasRolled;
     const description=[L('Würfel ','Die ','Wörpel ')+(idx+1),String(d),held?L('gehalten','held','gehalten'):''].filter(Boolean).join(' · ');
     return '<button type="button" class="kn-die-btn'+(held?' kn-held':'')+((isD10Kniffel(g)&&idx===5)?' kn-die-d10':'')+'" data-kn-turn="'+g.turnId+'" data-kn-hold="'+idx+'"'+((g.hasRolled&&!rolling&&g.rollsLeft>0&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx)))?'':' disabled')+' aria-pressed="'+held+'" aria-label="'+esc(description)+'">'+dieSVG(d,isD10Kniffel(g)&&idx===5)+'<span class="kn-die-tag">'+(held?esc(L('Gehalten','Held','Gehalten')):'')+'</span></button>';
    }).join('')
-   +'</div>'
-   +'<button type="button" data-kn-turn="'+g.turnId+'" data-kn="roll" class="kn-primary" style="width:100%"'+((rolling||g.rollsLeft<=0||isAITurn()||(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx)))?' disabled':'')+'>'
+   +'</div></div>'
+   +'<div class="kn-box" style="padding:10px 12px;margin-top:0;border-color:'+knPal(g.current).color+'"><button type="button" data-kn-turn="'+g.turnId+'" data-kn="roll" class="kn-primary" style="width:100%"'+((rolling||g.rollsLeft<=0||isAITurn()||(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx)))?' disabled':'')+'>'
    +esc((g.mode==='online'&&knOnline&&g.current!==knOnline.myIdx)?(pName(g.current)+' '+L('ist am Zug …','is taking their turn …','is am Toog …')):isAITurn()?L('KI-Zug: ','AI turn: ','KI-Toog: ')+pName(g.current)+(rolling?L(' würfelt …',' is rolling …',' wörpelt …'):' …'):rolling?L('Würfelt …','Rolling …','Würfelt …'):!g.hasRolled?L('1. Wurf ausführen','Roll dice (1st roll)','1. Worp ausführen'):g.rollsLeft>0?(g.extraRollUsed?L('4. Wurf ausführen (Extra-Wurf)','Roll 4th time (Extra roll)','4. Worp ausführen (Extra-Wörp)'):L('Erneut würfeln ('+g.rollsLeft+' übrig)','Roll again ('+g.rollsLeft+' left)','Nochmaal wörpeln ('+g.rollsLeft+' över)')):L('Keine Würfe mehr – Kategorie wählen','No rolls left — choose a category','Keene Wörp mehr – Kategorie wählen'))
    +'</button>'
    
@@ -10548,7 +10593,10 @@ function render(focus=false){
   const jokerInfo=g.mode==='digital'&&g.hasRolled&&!g.over&&!isAITurn()&&jokerActive(g.dice,g.sheets[g.current]);
   const matching=jokerInfo?UPPER[g.dice[0]-1]:null;
   const hint=jokerInfo?'<p class="kn-note" role="status">'+esc(activeMultiRule(g.sheets[g.current])==='scratch-100'?L('Folge-Kniffel (+100 Pkt.): ein beliebiges freies Feld mit 0 streichen.','Extra Yahtzee (+100 pts): scratch any open box for 0.','Folge-Kniffel (+100 Pkt.): een beliebiges freies Feld mit 0 strieken.'):activeMultiRule(g.sheets[g.current])==='bonus-50-free'?L('Folge-Kniffel (+50 Pkt.): ein beliebiges freies Feld mit Höchstpunktzahl wählen.','Extra Yahtzee (+50 pts): choose any open box at its maximum score.','Folge-Kniffel (+50 Pkt.): een beliebiges freies Feld mit Höchstpunktzahl wählen.'):g.sheets[g.current][matching]===null?L('Joker: zuerst im Feld ','Joker: first score in ','Joker: zuerst im Feld ')+L(CAT_META[matching].de,CAT_META[matching].en):LOWER.some(c=>g.sheets[g.current][c]===null)?L('Joker: ein freies Feld im unteren Block wählen.','Joker: choose an open lower-section box.','Joker: een freies Feld im unteren Block wählen.'):L('Joker: ein freies oberes Feld mit 0 streichen.','Joker: scratch an open upper-section box for 0.','Joker: een freies oberes Feld mit 0 strieken.'))+'</p>':'';
-  const undoBtn=canUndoEntries()?'<button type="button" data-kn="undo-entry" style="width:100%;margin-bottom:8px">'+esc(L('↩ Letzten Eintrag korrigieren','↩ Undo last entry','↩ Letzten Eintrag korrigieren'))+'</button>':'';
+  const undoBtns=[];
+  if(canUndoRoll())undoBtns.push('<button type="button" data-kn="undo-roll">'+esc(L('↩ Wurf rückgängig','↩ Undo roll','↩ Worp trüggnehmen'))+'</button>');
+  if(canUndoEntries())undoBtns.push('<button type="button" data-kn="undo-entry">'+esc(L('↩ Eintrag rückgängig','↩ Undo entry','↩ Indrag trüggnehmen'))+'</button>');
+  const undoBtn=undoBtns.length?'<div style="display:grid;grid-template-columns:'+(undoBtns.length>1?'1fr 1fr':'1fr')+';gap:8px;margin-bottom:8px">'+undoBtns.join('')+'</div>':'';
    const csvBar='<div class="kn-box" style="padding:12px;margin-top:12px">'+undoBtn
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
     +'<button type="button" data-kn="export-csv">'+esc(L('⤓ Block als CSV sichern','⤓ Export sheet (CSV)','⤓ Block als CSV sichern'))+'</button>'
@@ -10687,6 +10735,7 @@ out.addEventListener('click',async e=>{
  if(!g)return;
  if(act==='export-csv'){exportKniffelnCSV();return;}
  if(act==='undo-entry'){undoLastEntry();return;}
+ if(act==='undo-roll'){undoLastRoll();return;}
  if(act==='ready-to-roll'&&g.phase==='pass'){g.phase='handoff';rollReadyAt=Date.now()+500;render(true);return;}
  if(act==='roll'){triggerRoll();return;}
  if(act==='extra-chip'){
@@ -13560,7 +13609,30 @@ out.addEventListener('focusin',e=>{
  }
 });
 
+let knTipEl=null,knTipCat=null;
+function knCloseCatTip(){if(knTipEl){knTipEl.remove();knTipEl=null;}knTipCat=null;}
+function knToggleCatTip(cell,cat){
+ const meta=CAT_META[cat];if(!meta)return;
+ if(knTipCat===cat&&knTipEl){knCloseCatTip();return;}
+ knCloseCatTip();
+ const el=document.createElement('div');
+ el.className='kn-cat-tip';el.setAttribute('role','tooltip');
+ el.innerHTML='<strong>'+esc(L(meta.de,meta.en))+'</strong>'+esc(L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn));
+ el.addEventListener('click',knCloseCatTip);
+ app.appendChild(el);
+ const r=cell.getBoundingClientRect();
+ const tw=el.offsetWidth,th=el.offsetHeight;
+ const left=Math.max(12,Math.min(window.innerWidth-tw-12,r.left));
+ let top=r.top-th-8;
+ if(top<12)top=Math.min(window.innerHeight-th-12,r.bottom+8);
+ el.style.left=left+'px';el.style.top=top+'px';
+ knTipEl=el;knTipCat=cat;
+}
+document.addEventListener('click',e=>{if(knTipEl&&!e.target.closest('[data-kn-cat-tip],.kn-cat-tip'))knCloseCatTip();});
+window.addEventListener('scroll',knCloseCatTip,{passive:true,capture:true});
 out.addEventListener('click',e=>{
+ const tipCell=e.target.closest('[data-kn-cat-tip]');
+ if(tipCell){knToggleCatTip(tipCell,tipCell.dataset.knCatTip);return;}
  const btn=e.target.closest?.('[data-pk]');
  if(!btn)return;
  const act=btn.dataset.pk;

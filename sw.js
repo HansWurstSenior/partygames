@@ -1,6 +1,54 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.37",
+    "changes": {
+      "de": [
+        "Kniffeln: Ein Tipp auf eine Kategorie im Punkteblock (oder Hover am Desktop) zeigt jetzt einen kompakten Tooltip mit der vollständigen Kategoriebeschreibung."
+      ],
+      "en": [
+        "Yahtzee: Tapping any category in the score sheet (or hovering on desktop) now opens a compact tooltip with the full category description."
+      ],
+      "pd": [
+        "Kniffeln: Een Tipp op eene Kategorie in’n Punkteblock (oder Hover an’n Desktop) wiest nu eenen kompakten Tooltip mit de vullstännige Beschrieven."
+      ]
+    }
+  },
+  {
+    "version": "10.0.36",
+    "changes": {
+      "de": [
+        "Kniffeln: Zeilen im Punkteblock deutlich kompakter gestaltet (einzeilige Kurz-Hinweise und reduziertes Zell-Padding), sodass besonders bei den 22 Kategorien in Kniffel Extreme deutlich weniger gescrollt werden muss."
+      ],
+      "en": [
+        "Yahtzee: Made score sheet rows noticeably more compact (single-line short hints and tighter cell padding) to reduce scrolling across all 22 categories in Yahtzee Extreme."
+      ],
+      "pd": [
+        "Kniffeln: Riegen in’n Punkteblock düütlich kompakter maakt (eenriegige Kort-Henwies un lütter Zellen-Afstand), dat man sünners bi de 22 Kategorien in Kniffel Extreme veel weniger scrollen mutt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.35",
+    "changes": {
+      "de": [
+        "Kniffeln (Online): Die eigene Spielerspalte steht jetzt auf jedem Gerät automatisch ganz links direkt neben den Kategorien.",
+        "Kniffeln: Die Würfelreihe bleibt beim Herunterscrollen der Kategorien kompakt oben eingeblendet (sticky).",
+        "Kniffeln: Neuer Button „Wurf rückgängig“ neben „Eintrag rückgängig“ (im Online-Modus exklusiv für den Host)."
+      ],
+      "en": [
+        "Yahtzee (Online): Your own player column now automatically appears first right next to the categories on every device.",
+        "Yahtzee: The compact dice row now stays pinned at the top while scrolling down the score sheet.",
+        "Yahtzee: Added an “Undo roll” button next to “Undo entry” (host-only in online matches)."
+      ],
+      "pd": [
+        "Kniffeln (Online): De egen Spelerspalte steiht nu op elk Gerät automatisch ganz links direkt neven de Kategorien.",
+        "Kniffeln: De Wörpelreeg blifft bi’t Daalscrollen vun de Kategorien kompakt baven inblendt.",
+        "Kniffeln: Neer Button „Worp trüggnehmen“ neven „Indrag trüggnehmen“ (online bloots för den Host)."
+      ]
+    }
+  },
+  {
     "version": "10.0.34",
     "changes": {
       "de": [
