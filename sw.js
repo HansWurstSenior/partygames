@@ -1,6 +1,37 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.40",
+    "changes": {
+      "de": [
+        "Kniffeln: Bug bei der Folge-Kniffel-Regel „+100 Pkt. & Feld streichen (0)“ behoben – ein weiterer Kniffel erzwingt jetzt wieder zuverlässig das Streichen eines freien Felds (0) statt doppelte Punkte einzutragen.",
+        "Kniffeln Pro & Extreme: Folge-Kniffel-Hinweise, Joker-Logik und Setup-Beschreibungen für alle Varianten präzisiert (in Extreme greifen Streichen/Höchstpunktzahl nur beim 2. 6er-Kniffel, da der 5er-Kniffel keinen Bonus gibt)."
+      ],
+      "en": [
+        "Yahtzee: Fixed a bug in the “+100 pts & scratch box (0)” extra-Yahtzee rule — rolling another Yahtzee now properly requires scratching an open box for 0 instead of scoring points twice.",
+        "Yahtzee Pro & Extreme: Refined extra-Yahtzee hints, joker logic, and setup descriptions across all variants (in Extreme, scratch/max-score rules only apply on a 2nd 6-of-a-kind since 5-of-a-kind has no bonus)."
+      ],
+      "pd": [
+        "Kniffeln: Bug bi de Folge-Kniffel-Regel „+100 Pkt. & Feld strieken (0)“ behaben – een wiederer Kniffel dwingt nu wedder to’t Strieken vun eenem freen Feld (0) statt dubbelt to tellen.",
+        "Kniffeln Pro & Extreme: Folge-Kniffel-Henwies, Joker-Logik un Setup-Beschrieven för all Varianten präziseert."
+      ]
+    }
+  },
+  {
+    "version": "10.0.39",
+    "changes": {
+      "de": [
+        "Kniffeln: Geöffnete Kategorie-Tooltips schließen sich jetzt automatisch auch bei Zugwechseln (Online/KI) oder beim Verlassen der Ansicht."
+      ],
+      "en": [
+        "Yahtzee: Open category tooltips now also close automatically on turn changes (online/AI) or when leaving the view."
+      ],
+      "pd": [
+        "Kniffeln: Apene Kategorie-Tooltips gaat nu ok bi Toogwessels (Online/KI) oder bi’t Verlaten vun de Ansicht automatisch to."
+      ]
+    }
+  },
+  {
     "version": "10.0.38",
     "changes": {
       "de": [
