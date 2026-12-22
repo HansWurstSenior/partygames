@@ -1,6 +1,20 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.38",
+    "changes": {
+      "de": [
+        "Kniffeln: Kategorie-Tooltips beim Antippen im Punkteblock korrigiert und Schriftgröße der Kurzbeschreibungen etwas besser lesbar vergrößert."
+      ],
+      "en": [
+        "Yahtzee: Fixed tap-to-open category tooltips in the score sheet and slightly increased the short hint font size for better readability."
+      ],
+      "pd": [
+        "Kniffeln: Kategorie-Tooltips bi’t Anticken in’n Punkteblock repareert un de Schriftgrött vun de Kortbeschrieven een Stück grötter maakt."
+      ]
+    }
+  },
+  {
     "version": "10.0.37",
     "changes": {
       "de": [
