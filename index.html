@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.0.44" name="application-version"/>
-<meta name="application-build" content="10.0.44-kniffeln-review-fixes"/>
+<meta content="10.0.52" name="application-version"/>
+<meta name="application-build" content="10.0.52-poker-network-stabilization"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.0.44 · Zehn Partyspiele</title>
+<title>Partygames 10.0.52 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1069,10 +1069,10 @@ html[data-theme="dark"] #app-exit-result{background:#202020 !important}
 #mx-app .mx-announcement{text-align:center;font-size:30px}
 #mx-app .mx-private-gate{text-align:center;padding-block:20px}
 #mx-app .mx-val-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-@media(min-width:520px){#mx-app .mx-val-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#mx-app .mx-action-row{grid-template-columns:1fr 1fr}#pr-app .pr-action-row.pr-has-calza{grid-template-columns:1fr 1fr 1fr}#pr-app .pr-action-row:not(.pr-has-calza){grid-template-columns:1fr 1fr}}
+#mx-app .mx-action-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:520px){#mx-app .mx-val-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#mx-app .mx-action-row{grid-template-columns:1fr 1fr}}
 #mx-app .mx-val-btn{min-height:42px;padding:6px 4px;border-radius:10px;font-weight:900;font-size:13px;line-height:1.2}
 #mx-app .mx-val-btn[aria-pressed="true"]{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
-#mx-app .mx-action-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 #mx-app button.mx-challenge{background:#b91c1c !important;border-color:#fca5a5 !important;color:#fff !important;font-weight:900}
 html[data-theme="dark"] #mx-app .mx-val-btn[aria-pressed="true"]{background:#f4f4f4 !important;color:#111 !important;border-color:#fff !important}
 html[data-theme="dark"] #mx-app button.mx-challenge{background:#6b2222 !important;border-color:#e08a8a !important;color:#fff !important}
@@ -1097,7 +1097,7 @@ html[data-theme="dark"] #mx-app :is(button,input,select),html[data-theme="dark"]
 html[data-theme="dark"] #mx-app .mx-note{color:#ccc}
 html[data-theme="dark"] #mx-app .mx-scores li{background:#282828}
 html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;border-color:#666 !important}
-@media(min-width:620px){#mx-app .mx-name-grid{grid-template-columns:1fr 1fr}#mx-app .mx-scores ol{grid-template-columns:repeat(3,1fr)}#mx-app .mx-box{padding:28px}#kn-app .kn-name-grid{grid-template-columns:1fr 1fr}#kn-app .kn-box{padding:24px}#pr-app .pr-setup-grid{grid-template-columns:1fr 1fr}#pr-app .pr-box{padding:24px}#screen-setup-local .kn-box{padding:24px}}
+@media(min-width:620px){#mx-app .mx-name-grid{grid-template-columns:1fr 1fr}#mx-app .mx-scores ol{grid-template-columns:repeat(3,1fr)}#mx-app .mx-box{padding:28px}#kn-app .kn-name-grid{grid-template-columns:1fr 1fr}#kn-app .kn-box{padding:24px}#screen-setup-local .kn-box{padding:24px}}
 #mx-app [hidden]{display:none !important}
 #mx-app .mx-private-gate h2{margin-bottom:12px}
 #panel-kniffeln>#btn-kniffeln{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;justify-content:start;text-align:left;gap:14px;min-height:80px;padding:14px 18px 14px 22px;border:1px solid #fde68a;border-radius:16px;background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#10251b;font:800 17px/1.3 system-ui}
@@ -1146,6 +1146,10 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-app .kn-cat-hint{font-size:11px;line-height:1.2;font-weight:400;color:#a9d4bc;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
 #kn-app .kn-cat-cell{cursor:pointer;touch-action:manipulation}
 #kn-app .kn-cat-cell:active{background:#0d422a}
+#kn-app .kn-conn-banner{margin:0 0 8px;padding:8px 11px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(120,53,15,.42);color:#fde68a;font:700 12.5px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+#kn-app .kn-conn-banner.kn-conn-ok{border-color:#4ade80;background:rgba(20,83,45,.5);color:#bbf7d0}
+html[data-theme="dark"] #kn-app .kn-conn-banner{background:#2b2110 !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #kn-app .kn-conn-banner.kn-conn-ok{background:#122a1b !important;border-color:#4ade80 !important;color:#bbf7d0 !important}
 #kn-app .kn-cat-tip{position:fixed;z-index:1200;max-width:min(300px,calc(100vw - 24px));padding:9px 12px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(5,36,22,.97);color:#f4fff7;font:12.5px/1.38 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:auto}
 #kn-app .kn-cat-tip strong{display:block;color:#fde68a;font-size:13px;margin-bottom:2px}
 #kn-app .kn-sheet thead th{background:#093d25;color:#fde68a;font-weight:800;border-bottom:2px solid #4d8e6b}
@@ -1236,6 +1240,7 @@ html[data-theme="dark"] #kn-app .kn-online-box,html[data-theme="dark"] #kn-app .
 #pr-app .pr-die-slot svg{width:46px;height:46px;display:block}
 #pr-app .pr-die-slot.pr-die-hidden{color:#fde68a;font-size:22px;font-weight:900;border-style:dashed}
 #pr-app .pr-die-slot.pr-die-hidden svg{width:46px;height:46px;display:block}
+@media(max-width:360px){#pr-app .pr-dice-row{gap:5px}#pr-app .pr-die-slot{padding:4px 2px;min-height:54px;border-radius:10px}#pr-app .pr-die-slot svg,#pr-app .pr-die-slot.pr-die-hidden svg{width:100%;height:auto;max-width:40px;aspect-ratio:1/1}}
 #pr-app.pr-rolling .pr-die-slot svg{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) infinite}
 #pr-app.pr-rolling .pr-die-slot:nth-child(even) svg{animation-delay:.05s}
 #pr-app .pr-bid-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -1247,6 +1252,8 @@ html[data-theme="dark"] #kn-app .kn-online-box,html[data-theme="dark"] #kn-app .
 #pr-app .pr-face-btn{min-height:42px;padding:4px;border-radius:10px;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 #pr-app .pr-face-btn[aria-pressed="true"]{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
 #pr-app .pr-action-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:520px){#pr-app .pr-action-row.pr-has-calza{grid-template-columns:1fr 1fr 1fr}#pr-app .pr-action-row:not(.pr-has-calza){grid-template-columns:1fr 1fr}}
+@media(min-width:620px){#pr-app .pr-setup-grid{grid-template-columns:1fr 1fr}#pr-app .pr-box{padding:24px}}
 #pr-app .pr-players-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
 #pr-app .pr-player-chip{padding:9px 10px;border-radius:12px;background:#062d1b;border:2px solid var(--pr-p-color,#3f7c5c);font-size:12px}
 #pr-app .pr-player-chip.pr-is-turn{background:#12452b;box-shadow:0 0 0 2px #fbbf24}
@@ -1445,6 +1452,10 @@ html[data-theme="dark"] #screen-menu .collection-panel>button.pg-menu-action .te
 #pk-app button.pk-allin{background:#b45309 !important;border-color:#fcd34d !important;color:#fff !important;font-weight:900}
 #pk-app button:disabled{opacity:.42;cursor:default}
 #pk-app .pk-box{padding:14px;border:1px solid #438261;border-radius:18px;background:#0a3820;margin:8px 0}
+#pk-app .pk-conn-banner{margin:0 0 6px;padding:7px 11px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(120,53,15,.42);color:#fde68a;font:700 12.5px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+#pk-app .pk-conn-banner.pk-conn-ok{border-color:#4ade80;background:rgba(20,83,45,.5);color:#bbf7d0}
+html[data-theme="dark"] #pk-app .pk-conn-banner{background:#2b2110 !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #pk-app .pk-conn-banner.pk-conn-ok{background:#122a1b !important;border-color:#4ade80 !important;color:#bbf7d0 !important}
 #pk-app .pk-online-box{padding:14px;border:1px solid #438261;border-radius:16px;background:#062d1b;margin:10px 0}
 #pk-app h2{font:800 21px/1.3 system-ui;margin:0 0 8px;color:#fcd34d;overflow-wrap:anywhere}
 #pk-app p{margin:8px 0}
@@ -1631,6 +1642,10 @@ html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !impo
 #ch-app .ch-promo-btn{width:54px;height:54px;padding:4px !important;display:flex;align-items:center;justify-content:center;background:#e7dfc8 !important;border:2px solid #fbbf24 !important;border-radius:10px !important}
 #ch-app .ch-promo-btn svg{width:42px;height:42px}
 #ch-app .ch-banner{padding:9px 12px;border-radius:12px;background:#08331e;border:1.5px solid #fbbf24;text-align:center;font-weight:800;font-size:13.5px;color:#fde68a;margin:6px 0}
+#ch-app .ch-conn-banner{margin:0 0 6px;padding:7px 11px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(120,53,15,.42);color:#fde68a;font:700 12.5px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+#ch-app .ch-conn-banner.ch-conn-ok{border-color:#4ade80;background:rgba(20,83,45,.5);color:#bbf7d0}
+html[data-theme="dark"] #ch-app .ch-conn-banner{background:#2b2110 !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #ch-app .ch-conn-banner.ch-conn-ok{background:#122a1b !important;border-color:#4ade80 !important;color:#bbf7d0 !important}
 #ch-app .ch-banner.ch-check-banner{background:#5c1818;border-color:#f87171;color:#fee2e2}
 #ch-app .ch-actions-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 #ch-app .ch-actions-row button{flex:1 1 110px;min-height:38px;padding:7px 8px;font-size:12.5px}
@@ -1782,6 +1797,10 @@ html[data-theme="dark"] #bg-app .bg-prefs-details{border-color:rgba(255,255,255,
 #bg-app .bg-pill{padding:2px 7px;border-radius:999px;background:#052415;border:1px solid #438261;color:#d1fae5;font-weight:700}
 #bg-app .bg-pill.turn{background:#fbbf24;color:#10251b;border-color:#fde68a;font-weight:900}
 #bg-app .bg-banner{padding:8px 11px;border-radius:12px;background:#08331e;border:1.5px solid #fbbf24;text-align:center;font-weight:800;font-size:13px;color:#fde68a;margin:5px 0}
+#bg-app .bg-conn-banner{margin:0 0 6px;padding:7px 11px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(120,53,15,.42);color:#fde68a;font:700 12.5px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+#bg-app .bg-conn-banner.bg-conn-ok{border-color:#4ade80;background:rgba(20,83,45,.5);color:#bbf7d0}
+html[data-theme="dark"] #bg-app .bg-conn-banner{background:#2b2110 !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #bg-app .bg-conn-banner.bg-conn-ok{background:#122a1b !important;border-color:#4ade80 !important;color:#bbf7d0 !important}
 #bg-app .bg-board-shell{background:#2d1c10;border:2.5px solid #785334;border-radius:14px;padding:4px 3px;margin:5px 0;box-shadow:0 8px 24px rgba(0,0,0,.42);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #bg-app .bg-num-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(28px,0.72fr) repeat(6,minmax(0,1fr));align-items:center;padding:2px 2px;background:#22140a;border-radius:5px}
 #bg-app .bg-num-row.top{margin-bottom:3px}
@@ -2282,7 +2301,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.44 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.0.52 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3275,7 +3294,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
         });
         c.on('close', () => { closed = true; clearTimeout(watchTimer); netLog('channel.close', { role, room, ms: Date.now() - started }); });
         c.on('error', e => netLog('channel.error', { role, room, type: netSafeWord(e?.type || e?.name) }));
-        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR'];
+        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','KN_RESUME','KN_RESUMED','KN_ACT','KN_STATE','KN_ROLLING','KN_LEFT','BG_DISCOVER','BG_ROOM_INFO','BG_JOIN','BG_LOBBY','BG_REJECT','BG_RESUME','BG_ACT','BG_STATE','BG_LEFT','CH_DISCOVER','CH_ROOM_INFO','CH_JOIN','CH_LOBBY','CH_REJECT','CH_RESUME','CH_ACT','CH_STATE','CH_LEFT','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR','PK_RESUME','PK_RESUMED','PK_ACT','PK_STATE','PK_LEFT'];
         const record = (direction, d) => {
             if (d && types.includes(d.type)) netLog('message.' + direction, { role, room, type: d.type, protocol: Number.isInteger(d.protocol) ? d.protocol : ONLINE_PROTOCOL });
         };
@@ -4578,11 +4597,13 @@ function escapeHTML(str) {
 
 
 function swimIsAITurn(){return mode==='local'&&gamePhase==='playing'&&!!players[currentPlayerIdx]?.isAI;}
+function swimIsSoloVsAI(){return mode==='local'&&players.some(p=>p.isAI)&&players.filter(p=>!p.isAI&&!p.isOut).length<=1;}
 function swimHumansOut(){return mode==='local'&&players.some(p=>p.isAI)&&players.some(p=>!p.isOut)&&players.filter(p=>!p.isAI).every(p=>p.isOut);}
 function renderBoard(){
+ if(swimIsSoloVsAI()){const hIdx=players.findIndex(p=>!p.isAI&&!p.isOut);if(hIdx>=0)swimAIObserver=hIdx;}
  renderBoardBase();
  const bot=swimIsAITurn();
- document.getElementById('swim-ai-events').hidden=mode!=='local'||!players.some(p=>p.isAI);
+ document.getElementById('swim-ai-events').hidden=mode!=='local'||!players.some(p=>p.isAI)||!swimAIPublic.length;
  if(bot){
   if(players.filter(p=>!p.isAI&&!p.isOut).length>1||players[swimAIObserver]?.isOut){
    const box=document.getElementById('player-cards-container');box.replaceChildren();
@@ -5342,9 +5363,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             playerTurnCounts[currentPlayerIdx] = (playerTurnCounts[currentPlayerIdx] || 0) + 1;
             const winner=checkInstant31Or33();
             if(winner!==null){endRoundImmediate(winner);return;}
-            starterPreviewPending = mode==='local' && swap;
+            starterPreviewPending = mode==='local' && swap && !swimIsSoloVsAI();
             advanceTurn(false, false);
-            if(mode==='local' && !starterPreviewPending && gamePhase==='playing') finishLocalTurnAndPass();
+            if(mode==='local' && hasMovedLocal && !starterPreviewPending && gamePhase==='playing') finishLocalTurnAndPass();
         }
         function renderStarterUI() {
             const mine=(mode==='local'&&!swimIsAITurn())||currentPlayerIdx===myPlayerIdx;
@@ -5413,7 +5434,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         function showPassScreen() {
  if(swimIsAITurn()){document.getElementById('screen-pass').classList.add('hidden');renderBoard();return;}
- if(mode==='local'&&players.some(p=>p.isAI)&&players.filter(p=>!p.isAI&&!p.isOut).length<=1){revealHand();return;}
+ if(swimIsSoloVsAI()){revealHand();return;}
 
             cancelCardSwipe();
             hideHand789Dialog();
@@ -5460,6 +5481,24 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             }
 
             if (mode === 'local') {
+                if (swimIsSoloVsAI() && !swimIsAITurn()) {
+                    starterPreviewPending = false;
+                    hasMovedLocal = false;
+                    swimAIObserver = currentPlayerIdx;
+                    turnId++;
+                    let nextIdx = (currentPlayerIdx + 1) % players.length;
+                    while (players[nextIdx].isOut) {
+                        nextIdx = (nextIdx + 1) % players.length;
+                    }
+                    if (knockerIdx !== null && nextIdx === knockerIdx) {
+                        endRound();
+                        return;
+                    }
+                    currentPlayerIdx = nextIdx;
+                    prepareHand789Decision('before');
+                    renderBoard();
+                    return;
+                }
                 hasMovedLocal = true;
                 renderBoard();
             } else {
@@ -8321,50 +8360,55 @@ function cover(){if(!app.hidden&&privateActive){privateActive=false;gate(gateNam
  constructor(names,lives=3,random=MiaGame.random,mode='lives'){
   if(!Array.isArray(names)||names.length<2||names.length>12||![3,5,6].includes(lives)||!['lives','drinks'].includes(mode))throw Error('Invalid setup');
   const clean=names.map(n=>String(n).trim().slice(0,24));if(clean.some(n=>!n)||new Set(clean.map(n=>n.toLocaleLowerCase())).size!==clean.length)throw Error('Invalid names');
-  this.mode=mode;this.drinks=clean.map(()=>0);this.names=clean;this.lives=clean.map(()=>lives);this.random=random;this.current=this.draw(clean.length);this.phase='roll';this.round=1;this.bid=null;this.bidder=null;this.dice=null;this.mayPeek=false;this.result=null;this.winner=null;this.history=[];
+  this.mode=mode;this.drinks=clean.map(()=>0);this.names=clean;this.lives=clean.map(()=>lives);this.random=random;this.current=this.draw(clean.length);this.phase='roll';this.round=1;this.bid=null;this.bidder=null;this.dice=null;this.mayPeek=false;this.result=null;this.winner=null;this.history=[];this.blindHigher=false;this.blindChain=0;this.blindBaseBid=null;this.unbeatenMia=false;this._allowBlindThreshold=false;
  }
  draw(n){const value=this.random(n);if(!Number.isInteger(value)||value<0||value>=n)throw Error('Invalid random result');return value}
  next(from){for(let step=1;step<=this.names.length;step++){const i=(from+step)%this.names.length;if(this.lives[i]>0)return i}throw Error('No active player')}
  roll(){
-  if(this.phase!=='roll'&&this.phase!=='claim'&&!(this.phase==='respond'&&this.bid!==21))throw Error('Cannot roll');
+  if(this.phase!=='roll'&&this.phase!=='claim'&&!(this.phase==='respond'&&(this.bid!==21||this.blindHigher)))throw Error('Cannot roll');
   this.dice=[this.draw(6)+1,this.draw(6)+1];this.mayPeek=true;this.phase='claim';return true;
  }
- blind(){if(this.phase!=='respond'||this.bid===21)throw Error('Cannot pass blind');this.mayPeek=false;this.phase='claim'}
+ blind(){if(this.phase!=='respond'||(this.bid===21&&!this.blindHigher))throw Error('Cannot pass blind');this.mayPeek=false;this.phase='claim'}
  announce(value){
-  if(this.phase!=='claim'||!this.dice||MiaGame.rank(value)<0||(this.bid!==null&&!this._allowBlindThreshold&&MiaGame.rank(value)<=MiaGame.rank(this.bid)))throw Error('Bid must rise');this._allowBlindThreshold=false;
+  if(this.phase!=='claim'||!this.dice||MiaGame.rank(value)<0||(this.bid!==null&&!this._allowBlindThreshold&&!this.unbeatenMia&&MiaGame.rank(value)<=MiaGame.rank(this.bid)))throw Error('Bid must rise');this._allowBlindThreshold=false;
   this.bid=value;this.bidder=this.current;this.current=this.next(this.current);this.phase='respond';this.mayPeek=false;
  }
  challenge(){
   if(this.phase!=='respond')throw Error('Cannot challenge');
-  const actual=MiaGame.value(...this.dice),truth=MiaGame.rank(actual)>=MiaGame.rank(this.bid);
-  this.finish(truth?this.current:this.bidder,this.bid===21?2:1,{dice:this.dice.slice(),actual,truth,accepted:false,blindChain:this.blindChain||0,blindBaseBid:this.blindBaseBid??null,blindReqBid:this.bid});
+  const actual=MiaGame.value(...this.dice);
+  if(this.unbeatenMia){
+   this.finish(this.bidder,1,{dice:this.dice.slice(),actual,truth:false,accepted:false,unbeatenMia:true,blindChain:this.blindChain||0,blindBaseBid:this.blindBaseBid??null,blindReqBid:this.bid});
+   return;
+  }
+  const truth=MiaGame.rank(actual)>=MiaGame.rank(this.bid);
+  this.finish(truth?this.current:this.bidder,this.bid===21?2:1,{dice:this.dice.slice(),actual,truth,accepted:false,unbeatenMia:false,blindChain:this.blindChain||0,blindBaseBid:this.blindBaseBid??null,blindReqBid:this.bid});
  }
- acceptMia(){if(this.phase!=='respond'||this.bid!==21)throw Error('No Mia');this.finish(this.current,1,{dice:null,actual:null,truth:null,accepted:true})}
+ acceptMia(){if(this.phase!=='respond'||this.bid!==21||this.blindHigher)throw Error('No Mia');this.finish(this.current,1,{dice:null,actual:null,truth:null,accepted:true,unbeatenMia:false})}
  finish(loser,penalty,extra){
   if(this.mode==='drinks'){
    this.drinks[loser]++;
    this.result={...extra,loser,penalty:1,lost:0,drinks:1,bid:this.bid,bidder:this.bidder,challenger:this.current};
-   this.history.push({round:this.round,loser,penalty:1,drinks:1,bid:this.bid,bidder:this.bidder,challenger:this.current,dice:extra.dice?extra.dice.slice():null,actual:extra.actual??null,truth:extra.truth??null,accepted:!!extra.accepted,blindChain:extra.blindChain||0,blindBaseBid:extra.blindBaseBid??null});
+   this.history.push({round:this.round,loser,penalty:1,drinks:1,bid:this.bid,bidder:this.bidder,challenger:this.current,dice:extra.dice?extra.dice.slice():null,actual:extra.actual??null,truth:extra.truth??null,accepted:!!extra.accepted,unbeatenMia:!!extra.unbeatenMia,blindChain:extra.blindChain||0,blindBaseBid:extra.blindBaseBid??null});
    this.winner=null;this.phase='round';this.mayPeek=false;return;
   }
   const lost=Math.min(penalty,this.lives[loser]);this.lives[loser]-=lost;
   this.result={...extra,loser,penalty,lost,bid:this.bid,bidder:this.bidder,challenger:this.current};
   const survivors=this.lives.map((v,i)=>v>0?i:-1).filter(i=>i>=0);this.winner=survivors.length===1?survivors[0]:null;
-  this.history.push({round:this.round,loser,penalty:lost,bid:this.bid,bidder:this.bidder,challenger:this.current,dice:extra.dice?extra.dice.slice():null,actual:extra.actual??null,truth:extra.truth??null,accepted:!!extra.accepted,blindChain:extra.blindChain||0,blindBaseBid:extra.blindBaseBid??null});this.phase=this.winner===null?'round':'over';this.mayPeek=false;
+  this.history.push({round:this.round,loser,penalty:lost,bid:this.bid,bidder:this.bidder,challenger:this.current,dice:extra.dice?extra.dice.slice():null,actual:extra.actual??null,truth:extra.truth??null,accepted:!!extra.accepted,unbeatenMia:!!extra.unbeatenMia,blindChain:extra.blindChain||0,blindBaseBid:extra.blindBaseBid??null});this.phase=this.winner===null?'round':'over';this.mayPeek=false;
  }
- nextRound(){if(this.phase!=='round')throw Error('Round not finished');this.current=this.lives[this.result.loser]>0?this.result.loser:this.next(this.result.loser);this.round++;this.phase='roll';this.bid=null;this.bidder=null;this.dice=null;this.result=null;this.mayPeek=false;this.blindHigher=false;this.blindChain=0;this.blindBaseBid=null;this._allowBlindThreshold=false}
+ nextRound(){if(this.phase!=='round')throw Error('Round not finished');this.current=this.lives[this.result.loser]>0?this.result.loser:this.next(this.result.loser);this.round++;this.phase='roll';this.bid=null;this.bidder=null;this.dice=null;this.result=null;this.mayPeek=false;this.blindHigher=false;this.blindChain=0;this.blindBaseBid=null;this.unbeatenMia=false;this._allowBlindThreshold=false}
 }
 window.MiaGame=MiaGame;</script><script  id="mia-ui">(()=>{ 'use strict';
 const app=document.getElementById('mx-app'),out=document.getElementById('mx-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('mx-rules');
 const PALETTE=window.COLLECTION_PLAYER_PALETTE;
 let names=Array.from({length:12},(_,i)=>'Spieler '+(i+1)),edited=Array(12).fill(false),count=4,startLives=3,mode='lives',g=null,view='setup',rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
-let draftBid=null,hasRolledThisTurn=false;
+let draftBid=null,hasRolledThisTurn=false,peekHidden=false,pendingBlindFinish=null;
 const L=window.collectionL;
 const drinking=()=>g?g.mode==='drinks':mode==='drinks';
 const esc=window.escapeHTML;
 function palOf(i){return PALETTE[i%PALETTE.length];}
 const buzz=window.PartygamesUI.buzz;
-function name(i){const raw=g?g.names[i]:names[i];return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw}
+function name(i){if(g)return g.names[i];const raw=names[i];return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw}
 const person=i=>'<span data-no-translate>'+esc(name(i))+'</span>';
 function button(label,action,primary=false){return '<button type="button" data-mx="'+action+'"'+(primary?' class="mx-primary"':'')+'>'+esc(label)+'</button>'}
 function save(){try{localStorage.setItem('collection-meiern-setup',JSON.stringify({names,edited,count,startLives,mode}))}catch(e){}}
@@ -8372,6 +8416,7 @@ try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(
 
 function allowedBids(){
  if(!g)return MiaGame.order;
+ if(g.unbeatenMia&&g.bid===21)return MiaGame.order;
  return MiaGame.order.filter(v=>g.bid===null||MiaGame.rank(v)>MiaGame.rank(g.bid));
 }
 function syncDraftBid(){
@@ -8380,24 +8425,24 @@ function syncDraftBid(){
  if(!list.length){draftBid=null;return;}
  if(!list.includes(draftBid))draftBid=list[0];
 }
-function diceForValue(val){
- const s=String(val);
- return [Number(s[0]),Number(s[1])];
-}
 function cancelRoll(){
  epoch++;
  clearTimeout(rollTimer);
  rollTimer=null;
  rolling=false;
+ pendingBlindFinish=null;
  app.classList.remove('mx-rolling');
 }
 function canRollNow(){
- return !app.hidden&&!document.hidden&&!document.querySelector('dialog[open]')&&!rolling&&!!g&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&g.bid!==21));
+ return !app.hidden&&!document.hidden&&!document.querySelector('dialog[open]')&&!rolling&&!!g&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&(g.bid!==21||g.blindHigher)));
 }
 function triggerRoll(){
  if(!canRollNow())return;
  try{
-  if(g){g.blindHigher=false;g.blindChain=0;g.blindBaseBid=null;g._allowBlindThreshold=false;}
+  const missedBlindMia=g.phase==='respond'&&g.bid===21&&!!g.blindHigher;
+  g.unbeatenMia=missedBlindMia;
+  g.blindHigher=false;g.blindChain=0;g.blindBaseBid=null;g._allowBlindThreshold=false;
+  peekHidden=false;
   g.roll();
   hasRolledThisTurn=true;
   rolling=true;
@@ -8417,27 +8462,27 @@ function triggerRoll(){
  }catch(_){cancelRoll();render(true);}
 }
 function triggerBlindHigherRoll(){
- if(!canRollNow()||g.phase!=='respond'||g.bid===21)return;
+ if(!canRollNow()||g.phase!=='respond'||(g.bid===21&&!g.blindHigher))return;
  try{
+  const missedBlindMia=g.bid===21&&!!g.blindHigher;
   const prevRank=MiaGame.rank(g.bid);
   const nextReqRank=Math.min(MiaGame.order.length-1,prevRank+1);
   const reqTargetVal=MiaGame.order[nextReqRank];
   const baseBid=(g.blindChain>0&&g.blindBaseBid!==null)?g.blindBaseBid:g.bid;
   const nextChain=(g.blindChain||0)+1;
+  peekHidden=false;
   g.blind();
   g.roll();
   g.mayPeek=false;
   hasRolledThisTurn=true;
   rolling=true;
   app.classList.add('mx-rolling');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  buzz(reduced?35:[45,55,45,55,65,70,90]);
-  render();
-  const ticket=++epoch;
-  rollTimer=setTimeout(()=>{
-   if(ticket!==epoch||!g)return;
+  const finishBlind=()=>{
+   if(!g)return;
+   pendingBlindFinish=null;
    rolling=false;
    app.classList.remove('mx-rolling');
+   g.unbeatenMia=missedBlindMia;
    g.blindHigher=true;
    g.blindChain=nextChain;
    g.blindBaseBid=baseBid;
@@ -8449,6 +8494,15 @@ function triggerBlindHigherRoll(){
    hasRolledThisTurn=false;
    view='handoff';
    render(true);
+  };
+  pendingBlindFinish=finishBlind;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  buzz(reduced?35:[45,55,45,55,65,70,90]);
+  render();
+  const ticket=++epoch;
+  rollTimer=setTimeout(()=>{
+   if(ticket!==epoch||!g)return;
+   finishBlind();
   },reduced?90:780);
  }catch(_){cancelRoll();render(true);}
 }
@@ -8486,11 +8540,11 @@ function bidSelectorHTML(){
  syncDraftBid();
  const activeVal=draftBid??choices[0];
  return '<div style="margin-top:12px">'
-  +'<label style="margin:0 0 4px">'+(g.bid===null?L('Ansage wählen','Choose bid','Ansage wählen'):L('Höher ansagen als ','Bid higher than ','Hööger ansagen as ')+label(g.bid))+'</label>'
+  +'<label style="margin:0 0 4px">'+((g.bid===null||(g.unbeatenMia&&g.bid===21))?L('Ansage wählen','Choose bid','Ansage utsöken'):L('Höher ansagen als ','Bid higher than ','Hööger anseggen as ')+label(g.bid))+'</label>'
   +'<div class="mx-val-grid" role="group" aria-label="'+esc(L('Ansage wählen','Choose bid','Ansage wählen'))+'">'
   +choices.map(v=>'<button type="button" class="mx-val-btn" data-mx="pick-'+v+'" aria-pressed="'+(activeVal===v)+'"'+(rolling?' disabled':'')+'>'+esc(shortLabel(v))+'</button>').join('')
   +'</div>'
-  +'<button type="button" data-mx="announce" class="mx-primary" style="width:100%;margin-top:10px"'+(rolling?' disabled':'')+'>'+esc(L('Ansagen & weitergeben: ','Bid & pass: ','Ansagen & wiedergeven: ')+label(activeVal))+'</button>'
+  +'<button type="button" data-mx="announce" class="mx-primary" style="width:100%;margin-top:10px"'+(rolling?' disabled':'')+'>'+esc(L('Ansagen & weitergeben: ','Bid & pass: ','Anseggen & wiedergeven: ')+label(activeVal))+'</button>'
   +'</div>';
 }
 function heading(){
@@ -8502,31 +8556,34 @@ function render(focus=false){
  document.getElementById('mx-rules-button').textContent=L('Spielregeln','Rules','Spölregeln');document.getElementById('mx-exit').textContent=L('Zum Menü','Main menu','Zum Menü');
  app.dataset.navPage=g?'play':'setup';
  if(!g){
-  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spielmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spieleranzahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Speler & Würfelfarben'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);return '<div class="mx-player-setup"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><label for="mx-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Nur menschliche Mitspieler. Offline an eenen Gerät – keene echten Wörpel nötig.')+'</p></div>';
+  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spölmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spelertahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);return '<div class="mx-player-setup"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><label for="mx-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Bloots minschliche Mitspelers. Offline an een Gerät – keene echten Wörpel nödig.')+'</p></div>';
  }
  else if(view==='handoff'){
   const pal=palOf(g.current);
   const prevBidLine=g.bid!==null
-   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.bidder)+(g.blindHigher?esc(L(' hat „höher“ angesagt.',' called “higher”.',' hett „hööger“ anseggt.')):(esc(L(' hat ',' announced ',' hat '))+esc(label(g.bid))+esc(L(' angesagt.','.',' angesagt.'))))+'</p>'
-   :'<p class="mx-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Wert angesagt.','New round — no bid announced yet.','Neeje Runn – noch keen Wert angesagt.'))+'</p>';
+   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.bidder)+(g.blindHigher?esc(L(' hat „höher“ angesagt.',' called “higher”.',' hett „hööger“ anseggt.')):(esc(L(' hat ',' announced ',' hett '))+esc(label(g.bid))+esc(L(' angesagt.','.',' anseggt.'))))+'</p>'
+   :'<p class="mx-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Wert angesagt.','New round — no bid announced yet.','Neeje Runn – noch keen Wert anseggt.'))+'</p>';
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box mx-private-gate" style="border-color:'+pal.die+'">'
-   +'<p class="mx-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät übergeben'))+'</p>'
+   +'<p class="mx-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät övergeven'))+'</p>'
    +prevBidLine
    +'<h2 style="margin:8px 0 6px">'+esc(L('Nächster Spieler ist ','Next player is ','Nächster Speler is '))+person(g.current)+'</h2>'
    +'<p class="mx-note">'+esc(L('Würfelfarbe: ','Dice color: ','Würfelfarbe: ')+L(pal.de,pal.en))+'</p>'
-   +button(L('Weiter','Continue','Weiter'),'ready',true)
+   +button(L('Weiter','Continue','Wieder'),'ready',true)
    +'</div>';
  }
  else if(g.phase==='claim'){
   const pal=palOf(g.current);
-  const open=!rolling&&!!g.mayPeek&&Array.isArray(g.dice)&&g.dice.length===2;
+  const open=!rolling&&!peekHidden&&!!g.mayPeek&&Array.isArray(g.dice)&&g.dice.length===2;
+  const claimBidText=(g.unbeatenMia&&g.bid===21)?L('„höher“','“higher”','„hööger“'):label(g.bid);
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box" style="border-color:'+pal.die+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
-   +(g.bid!==null?'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','Zu övertrumpen: '))+esc(label(g.bid))+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>':'<p class="mx-note">'+esc(L('Erste Ansage ist frei.','Opening bid can be any value.','Erste Ansage is free.'))+'</p>')
+   +(g.bid!==null?'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(claimBidText)+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>':'<p class="mx-note">'+esc(L('Erste Ansage ist frei.','Opening bid can be any value.','Eerste Ansage is free.'))+'</p>')
    +diceRowHTML(open,open?g.dice:null,rolling,pal)
-   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Würfelt …')+'</p>':'')
-   +(open?'<p class="mx-roll-value" role="status">'+esc(label(MiaGame.value(...g.dice)))+'</p>':'')
-   +bidSelectorHTML()
+   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
+   +(peekHidden
+    ?'<p class="mx-note" style="text-align:center">'+esc(L('Würfel zum Schutz verdeckt.','Dice hidden for privacy.','Wörpel to’n Schuul verdeckt.'))+'</p>'
+     +'<button type="button" data-mx="unpeek" class="mx-primary" style="width:100%">'+esc(L('Würfel wieder aufdecken','Show dice again','Wörpel wedder updecken'))+'</button>'
+    :(open?'<p class="mx-roll-value" role="status">'+esc(label(MiaGame.value(...g.dice)))+'</p>':'')+bidSelectorHTML())
    +'</div>';
  }
  else if(g.phase==='roll'){
@@ -8535,28 +8592,29 @@ function render(focus=false){
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
    +'<p class="mx-note">'+esc(L('Runde eröffnen: verdeckt würfeln und danach ansagen.','Open the round: roll secretly and announce afterward.','Runn eröffnen: verdeckt wörpeln un danach ansagen.'))+'</p>'
    +diceRowHTML(false,null,rolling,pal)
-   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Würfelt …')+'</p>':'')
+   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
    +'<button type="button" data-mx="roll" class="mx-primary" style="width:100%"'+(rolling||hasRolledThisTurn?' disabled':'')+'>'+esc(L('Würfeln','Roll dice','Wörpeln'))+'</button>'
    +'</div>';
  }
  else if(g.phase==='respond'){
   const pal=palOf(g.current);
   const canAct=!rolling&&!hasRolledThisTurn;
-  const canReroll=canAct&&g.bid!==21;
+  const showOpenMia=g.bid===21&&!g.blindHigher;
+  const canReroll=canAct&&!showOpenMia;
   const bidCallText=g.blindHigher?esc(L('„höher“','“higher”','„hööger“')):esc(label(g.bid));
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box" style="border-color:'+pal.die+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
-   +'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','Zu övertrumpen: '))+bidCallText+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>'
+   +'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+bidCallText+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>'
    +diceRowHTML(false,null,rolling,pal)
-   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Würfelt …')+'</p>':'')
-   +(g.bid===21
-    ?'<p class="mx-note">'+(drinking()?L('Mäxchen kann nicht überboten werden. Akzeptieren oder anzweifeln: Wer die Runde verliert, muss einen trinken.','Mia cannot be beaten. Accept or challenge: whoever loses the round takes a drink.','Mäxchen kann nich övertrumpft warrn. Annehmen oder anzwiefeln: Wokeen de Runn verleert, mutt eenen drinken.'):L('Mäxchen kann nicht überboten werden. Akzeptieren kostet ein Leben; beim Aufdecken verliert die unterlegene Person zwei Leben.','Mia cannot be beaten. Accepting costs one life; on a challenge the losing player loses two lives.','Mäxchen kann nich überboten warrt. Akzeptieren kostet een Leven; beim Aufdecken verliert die unterlegene Minsch zwei Leven.'))+'</p>'
+   +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
+   +(showOpenMia
+    ?'<p class="mx-note">'+(drinking()?L('Mäxchen kann nicht überboten werden. Akzeptieren oder anzweifeln: Wer die Runde verliert, muss einen trinken.','Mia cannot be beaten. Accept or challenge: whoever loses the round takes a drink.','Mäxchen kann nich övertrumpft warrn. Annehmen oder anzwiefeln: Wokeen de Runn verleert, mutt eenen drinken.'):L('Mäxchen kann nicht überboten werden. Akzeptieren kostet ein Leben; beim Aufdecken verliert die unterlegene Person zwei Leben.','Mia cannot be beaten. Accepting costs one life; on a challenge the losing player loses two lives.','Mäxchen kann nich übertrumpft warrn. Annehmen kostet een Leven; bi’t Updecken verleert de ünnerlegene Minsch twee Leven.'))+'</p>'
      +'<div class="mx-action-row">'
-     +'<button type="button" data-mx="accept" class="mx-primary"'+(rolling?' disabled':'')+'>'+esc(drinking()?L('Akzeptieren · trinken','Accept · drink','Annehmen · drinken'):L('Akzeptieren · −1 Leben','Accept · −1 life','Akzeptieren · −1 Leven'))+'</button>'
-     +'<button type="button" data-mx="challenge" class="mx-challenge"'+(canAct?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzweifeln & aufdecken'))+'</button>'
+     +'<button type="button" data-mx="accept" class="mx-primary"'+(rolling?' disabled':'')+'>'+esc(drinking()?L('Akzeptieren · trinken','Accept · drink','Annehmen · drinken'):L('Akzeptieren · −1 Leben','Accept · −1 life','Annehmen · −1 Leven'))+'</button>'
+     +'<button type="button" data-mx="challenge" class="mx-challenge"'+(canAct?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzwiefeln & updecken'))+'</button>'
      +'</div>'
-    :'<button type="button" data-mx="roll" class="mx-primary" style="width:100%"'+(canReroll?'':' disabled')+'>'+esc(L('Glauben & neu würfeln','Believe & reroll','Glauben & nee wörpeln'))+'</button>'
-     +'<button type="button" data-mx="blind-higher" class="mx-primary" style="width:100%;margin-top:8px"'+(canReroll?'':' disabled')+'>'+esc(L('Blind höher sagen – würfeln und weitern','Bid blind higher – roll and pass','Blind hööger seggen – wörpeln un wiedergeven'))+'</button>'
+    :'<button type="button" data-mx="roll" class="mx-primary" style="width:100%"'+(canReroll?'':' disabled')+'>'+esc(L('Glauben & neu würfeln','Believe & reroll','Glöven & nee wörpeln'))+'</button>'
+     +'<button type="button" data-mx="blind-higher" class="mx-primary" style="width:100%;margin-top:8px"'+(canReroll?'':' disabled')+'>'+esc(L('Blind höher sagen – würfeln und weitergeben','Bid blind higher – roll and pass','Blind hööger seggen – wörpeln un wiedergeven'))+'</button>'
      +'<button type="button" data-mx="challenge" class="mx-challenge" style="width:100%;margin-top:8px"'+(canAct?'':' disabled')+'>'+esc(L('Anzweifeln & aufdecken','Challenge & reveal','Anzwiefeln & updecken'))+'</button>'
      )
    +'</div>';
@@ -8578,7 +8636,7 @@ function render(focus=false){
     const bluffs=hist.filter(h=>!h.accepted&&!h.truth).length;
     if(isDrinkOver){
      const drinkSummary=g.names.map((nm,idx)=>nm+': '+(g.drinks[idx]||0)+'×').join(', ');
-     const wLabel=drinkWinners.length===g.names.length?L('Trinkrunde (alle gleich)','Drinking round (all tied)','Drinkrunn (all liek)'):(drinkWinners.map(i=>g.names[i]).join(', ')+' (0–'+minDrinks+'×)');
+     const wLabel=drinkWinners.length===g.names.length?L('Trinkrunde (alle gleich)','Drinking round (all tied)','Drinkrunn (all liek)'):(drinkWinners.map(i=>g.names[i]).join(', ')+' ('+minDrinks+'×)');
      window.PartygamesStats.recordMultiGame('meiern',{
       winner:wLabel,
       mias,
@@ -8598,20 +8656,25 @@ function render(focus=false){
     }
    }
   }
-  const histHTML=(g.phase==='over'&&Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')','Runnenverloop ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+': ')+person(h.bidder)+' '+((h.blindChain&&h.blindChain>0&&h.blindBaseBid!==null)?esc(L('Basis ','base ','Basis ')+label(h.blindBaseBid)+' · '+h.blindChain+'× '+L('„höher“ (mind. ','“higher” (min. ','„hööger“ (min. ')+label(h.bid)+')'):esc(L('sagt ','bids ','sagt ')+label(h.bid)))+(h.accepted?esc(L(' → Mäxchen akzeptiert',' → Mia accepted',' → Mäxchen akzeptiert')):esc(' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(h.actual)))+' · '+person(h.loser)+(h.drinks?esc(L(' (1× trinken)',' (1 drink)',' (1× drinken)')):esc(L(' (−'+h.penalty+' Leben)',' (−'+h.penalty+' life)',' (−'+h.penalty+' Leven)')))+'</li>').join('')+'</ol></details>':'';
+  const histHTML=(g.phase==='over'&&Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')','Runnenverloop ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+': ')+person(h.bidder)+' '+((h.blindChain&&h.blindChain>0&&h.blindBaseBid!==null)?esc(L('Basis ','base ','Basis ')+label(h.blindBaseBid)+' · '+h.blindChain+'× '+L('„höher“ (mind. ','“higher” (min. ','„hööger“ (min. ')+label(h.bid)+')'):esc(L('sagt ','bids ','seggt ')+label(h.bid)))+(h.accepted?esc(L(' → Mäxchen akzeptiert',' → Mia accepted',' → Mäxchen annahmen')):esc((h.unbeatenMia?L(' → Vorher schon Mäxchen (21)',' → Previous bid was already Mia (21)',' → Vörher al Mäxchen (21)'):'')+' · '+L('Gewürfelt: ','Rolled: ','Wörpelt: ')+label(h.actual)))+' · '+person(h.loser)+(h.drinks?esc(L(' (1× trinken)',' (1 drink)',' (1× drinken)')):esc(L(' (−'+h.penalty+' Leben)',' (−'+h.penalty+' life)',' (−'+h.penalty+' Leven)')))+'</li>').join('')+'</ol></details>':'';
   const drinkSummaryHTML=isDrinkOver?'<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4)"><strong>'+esc(L('Trinkbilanz dieser Runde:','Drinking tally this session:','Drinkbilanz vun disse Runn:'))+'</strong><ul style="margin:6px 0 0;padding-left:18px">'+g.names.map((_,idx)=>'<li>'+person(idx)+': <strong>'+(g.drinks[idx]||0)+'×</strong> '+esc(L('getrunken','drinks','drunken'))+'</li>').join('')+'</ul></div>':'';
   const overTitle=isDrinkOver?L('Trinkrunde beendet','Drinking session ended','Drinkrunn to Enn'):(L('Gewonnen: ','Winner: ','Gewonnen: ')+person(g.winner));
-  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">'+(isDrinkOver?'🍻':'👑')+'</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?overTitle:r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen akzeptiert'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','Die Ansage war gedeckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff aufgedeckt!'))+'</h2>'+(isDrinkOver?drinkSummaryHTML:(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','Die Wörpel bleiben ungeprüft.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+((r.blindChain&&r.blindChain>0&&r.blindBaseBid!==null)?'<p>'+L('Basis: ','Base: ','Basis: ')+label(r.blindBaseBid)+' · '+r.blindChain+'× '+L('„höher“ (mind. ','“higher” (min. ','„hööger“ (min. ')+label(r.bid)+') · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p>':'<p>'+L('Angesagt: ','Bid: ','Angesagt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Gewürfelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een mindestens gleich hoher Worp deckt die Ansage – Untertreiben is erlaubt.')+'</p>'))+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' mutt eenen drinken.'):L(' verliert ',' loses ',' verliert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.','Leven.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>')+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+button('↻ '+L('Revanche','Rematch','Revanche'),'rematch',true)+'<button type="button" onclick="window.PartygamesStats?.open(\'meiern\')">▤ '+esc(L('Statistik','Stats','Statistik'))+'</button><div style="grid-column:1 / -1">'+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div></div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true)+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):''))+'</div>'+renderPlayersStrip();
+  out.innerHTML='<div class="mx-box" style="border-color:'+(g.phase==='over'?winPal.die:loserPal.die)+'">'+(g.phase==='over'?'<div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">'+(isDrinkOver?'🍻':'👑')+'</div>':'')+'<h2'+(g.phase==='over'?' style="text-align:center"':'')+'>'+ (g.phase==='over'?overTitle:r.accepted?L('Mäxchen akzeptiert','Mia accepted','Mäxchen annahmen'):r.unbeatenMia?L('Mäxchen war bereits erreicht!','Previous bid was already Mia!','Mäxchen weer al reckt!'):r.truth?L('Die Ansage war gedeckt','The dice supported the bid','De Ansage weer deckt'):L('Bluff aufgedeckt!','Bluff caught!','Bluff updeckt!'))+'</h2>'+(isDrinkOver?drinkSummaryHTML:(r.accepted?diceRowHTML(false,null,false,loserPal)+'<p>'+L('Die Würfel bleiben ungeprüft.','The dice remain unchecked.','De Wörpel blievt unpröövt.')+'</p>':diceRowHTML(true,r.dice,false,loserPal)+(r.unbeatenMia?'<p>'+L('Die vorherige blinde Ansage war bereits Mäxchen (21) und konnte nicht überboten werden.','The previous blind call was already Mia (21) and could not be beaten.','De vörherige blinne Ansage weer al Mäxchen (21) un kunn nich övertrumpft warrn.')+'</p><p>'+L('Angesagt: ','Bid: ','Anseggt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Wörpelt: ')+label(r.actual)+'</p>':((r.blindChain&&r.blindChain>0&&r.blindBaseBid!==null)?'<p>'+L('Basis: ','Base: ','Basis: ')+label(r.blindBaseBid)+' · '+r.blindChain+'× '+L('„höher“ (mind. ','“higher” (min. ','„hööger“ (min. ')+label(r.bid)+') · '+L('Gewürfelt: ','Rolled: ','Wörpelt: ')+label(r.actual)+'</p>':'<p>'+L('Angesagt: ','Bid: ','Anseggt: ')+label(r.bid)+' · '+L('Gewürfelt: ','Rolled: ','Wörpelt: ')+label(r.actual)+'</p><p>'+L('Ein mindestens gleich hoher Wurf deckt die Ansage – Untertreiben ist erlaubt.','A roll at least as high supports the bid — understating is allowed.','Een tomindst gliek hogen Worp deckt de Ansage – Ünnerdrieven is verlöövt.')+'</p>')))+'<p role="status">'+person(r.loser)+(drinking()?L(' muss einen trinken.',' takes a drink.',' mutt eenen drinken.'):L(' verliert ',' loses ',' verleert ')+r.lost+' '+L('Leben.',r.lost===1?'life.':'lives.','Leven.')+(g.lives[r.loser]===0?' '+L('Ausgeschieden.','Eliminated.','Utscheeden.'):''))+'</p>')+histHTML+(g.phase==='over'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+button('↻ '+L('Revanche','Rematch','Revanche'),'rematch',true)+'<button type="button" onclick="window.PartygamesStats?.open(\'meiern\')">▤ '+esc(L('Statistik','Stats','Statistik'))+'</button><div style="grid-column:1 / -1">'+button(L('Spieler ändern','Change players','Speler ändern'),'setup')+'</div></div>':button(L('Nächste Runde','Next round','Nächste Runn'),'next',true)+(drinking()?button(L('Spiel beenden','End game','Spöl beenden'),'end'):''))+'</div>'+renderPlayersStrip();
  }
  if(focus){app.scrollTop=0;out.focus({preventScroll:true})}window.CollectionNav?.sync();
 }
-function cover(){if(!app||app.hidden||!g)return;if(rolling){cancelRoll();render();}}
+function cover(){
+ if(!app||app.hidden||!g)return;
+ if(pendingBlindFinish){const fn=pendingBlindFinish;pendingBlindFinish=null;cancelRoll();fn();return;}
+ if(rolling){cancelRoll();if(g.phase==='claim'&&g.mayPeek)peekHidden=true;render();return;}
+ if(g.phase==='claim'&&g.mayPeek&&!peekHidden){peekHidden=true;render();}
+}
 function startGame(){
- cancelRoll();draftBid=null;hasRolledThisTurn=false;
+ cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;
  try{const currentNames=names.slice(0,count).map((_,i)=>name(i));g=new MiaGame(currentNames,startLives,MiaGame.random,mode);if(g)g.blindHigher=false;save();view='handoff';render(true)}catch(e){g=null;const error=document.getElementById('mx-error');if(error)error.textContent=L('Bitte 2–12 unterschiedliche, nicht leere Namen eingeben.','Please enter 2–12 different, non-empty names.','Bitte 2–12 unterschiedliche, nich leere Namen eingeben.')}
 }
-function leave(destination,force=false){if(!force&&g&&g.phase!=='over'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false}if(!force&&g&&g.phase!=='over'&&!collectionConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.')))return false;cancelRoll();draftBid=null;hasRolledThisTurn=false;g=null;view='setup';if(destination==='setup')render(true);else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus()}return true}
-window.openMeiern=()=>{if(!app.hidden)return;cancelRoll();draftBid=null;hasRolledThisTurn=false;previousFocus=document.activeElement;g=null;view='setup';app.hidden=false;menu.inert=true;render(true)};
+function leave(destination,force=false){if(!force&&g&&g.phase!=='over'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false}if(!force&&g&&g.phase!=='over'&&!collectionConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.')))return false;cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;g=null;view='setup';if(destination==='setup')render(true);else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus()}return true}
+window.openMeiern=()=>{if(!app.hidden)return;cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;previousFocus=document.activeElement;g=null;view='setup';app.hidden=false;menu.inert=true;render(true)};
 window.CollectionGameNav??={};window.CollectionGameNav.mx={within(){return false;},leave,open(){window.openMeiern()}};
 window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count));
 document.getElementById('mx-exit').onclick=()=>leave('hide');
@@ -8626,51 +8689,52 @@ out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-mx-name]
 out.addEventListener('click',e=>{
  const target=e.target.closest('button[data-mx]');if(!target||target.disabled)return;const a=target.dataset.mx;
  if(a==='start'&&!g){startGame();return}if(!g)return;
- if(a==='ready'&&view==='handoff'){hasRolledThisTurn=false;view='turn';render(true);return;}
- else if(a==='roll'&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&g.bid!==21))){triggerRoll();}
- else if(a==='blind-higher'&&!hasRolledThisTurn&&g.phase==='respond'&&g.bid!==21){triggerBlindHigherRoll();}
- else if(a&&a.startsWith('pick-')&&!rolling){
+ if(a==='ready'&&view==='handoff'){hasRolledThisTurn=false;peekHidden=false;view='turn';render(true);return;}
+ else if(a==='unpeek'&&g.phase==='claim'&&peekHidden){peekHidden=false;render(true);return;}
+ else if(a==='roll'&&!hasRolledThisTurn&&(g.phase==='roll'||(g.phase==='respond'&&(g.bid!==21||g.blindHigher)))){triggerRoll();}
+ else if(a==='blind-higher'&&!hasRolledThisTurn&&g.phase==='respond'&&(g.bid!==21||g.blindHigher)){triggerBlindHigherRoll();}
+ else if(a&&a.startsWith('pick-')&&!rolling&&!peekHidden){
   const val=Number(a.slice(5));
   if(allowedBids().includes(val)){draftBid=val;render();return;}
  }
- else if(a==='announce'&&!rolling){
+ else if(a==='announce'&&!rolling&&!peekHidden){
   const list=allowedBids();
   const chosen=list.includes(draftBid)?draftBid:list[0];
   if(!chosen)return;
-  if(g.phase==='claim'){g.blindHigher=false;g.announce(chosen);buzz(30);draftBid=null;hasRolledThisTurn=false;view='handoff';render(true);return;}
+  if(g.phase==='claim'){g.blindHigher=false;g.announce(chosen);buzz(30);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true);return;}
  }
- else if(a==='challenge'&&!hasRolledThisTurn&&g.phase==='respond'&&!rolling){g.challenge();buzz([80,50,120]);draftBid=null;hasRolledThisTurn=false;view='result';render(true);return;}
- else if(a==='accept'&&g.phase==='respond'&&g.bid===21&&!rolling){g.acceptMia();buzz(60);draftBid=null;hasRolledThisTurn=false;view='result';render(true);return;}
- else if(a==='next'&&g.phase==='round'){g.nextRound();draftBid=null;hasRolledThisTurn=false;view='handoff';render(true);return;}
- else if(a==='rematch'&&g.phase==='over'){const previous=g;g=null;try{g=new MiaGame(previous.names,startLives,MiaGame.random,previous.mode);if(g)g.blindHigher=false;draftBid=null;hasRolledThisTurn=false;view='handoff';render(true)}catch(e){g=previous}}
+ else if(a==='challenge'&&!hasRolledThisTurn&&g.phase==='respond'&&!rolling){g.challenge();buzz([80,50,120]);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='result';render(true);return;}
+ else if(a==='accept'&&g.phase==='respond'&&g.bid===21&&!g.blindHigher&&!rolling){g.acceptMia();buzz(60);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='result';render(true);return;}
+ else if(a==='next'&&g.phase==='round'){g.nextRound();draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true);return;}
+ else if(a==='rematch'&&g.phase==='over'){window.PartygamesCelebration?.stop();const previous=g;g=null;try{g=new MiaGame(previous.names,startLives,MiaGame.random,previous.mode);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true)}catch(e){g=previous}}
  else if(a==='end'&&drinking()&&g.phase==='round'){g.phase='over';render(true);return;}
- else if(a==='setup'&&g.phase==='over'){g=null;draftBid=null;hasRolledThisTurn=false;view='setup';render(true)}
+ else if(a==='setup'&&g.phase==='over'){window.PartygamesCelebration?.stop();g=null;draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='setup';render(true)}
 });
 function rulesHTML(){return L(
 `<p>Auch Mäxchen, Mäxle oder Lügenmax. Offline für 2–12 Menschen an einem Gerät. Keine KI. Wählt den Lebensmodus oder den optionalen Trinkmodus für Volljährige.</p>
 <h3>1. Vorbereitung</h3><p>Namen in Sitzreihenfolge eingeben. Gespielt wird im Uhrzeigersinn, ausgeschiedene Personen werden übersprungen. Im Lebensmodus wählt ihr 3, 5 oder 6 Leben pro Person (Standard: 3). Im Trinkmodus gibt es keine Leben und kein Ausscheiden. Die Startperson wird zufällig bestimmt.</p>
 <h3>2. Rangfolge – niedrig nach hoch</h3><p class="mx-rank">31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65 · 11, 22, 33, 44, 55, 66 · 21</p><p>Der höhere Würfel ist die Zehnerstelle: 5 und 3 ergeben 53. Pasche schlagen alle normalen Würfe; 21 (Mäxchen) schlägt alles. Keine „kleines Mäxchen“-Sonderregel für 31.</p>
 <h3>3. Übergabe, Würfeln und ansagen</h3><p>Nach der Übergabe und Bestätigung über „Weiter“ würfelst du (per Button „Würfeln“). Nach dem Würfeln ist Anzweifeln nicht mehr möglich; deine Würfel werden direkt aufgedeckt, damit du deinen Wert ansagen und weitergeben kannst.</p>
-<h3>4. Glauben, blind ansagen oder anzweifeln</h3><p>Wer dran ist, kann nach „Weiter“ entweder glauben und neu würfeln, „Blind höher sagen – würfeln und weitern“ wählen (mindestens einen Rang höher als zuvor; beim nächsten Spieler steht nur „hat „höher“ angesagt“) oder anzweifeln und aufdecken (nur vor dem eigenen Würfeln).</p>
+<h3>4. Glauben, blind ansagen oder anzweifeln</h3><p>Wer dran ist, kann nach „Weiter“ entweder glauben und neu würfeln, „Blind höher sagen – würfeln und weitergeben“ wählen (mindestens einen Rang höher als zuvor; beim nächsten Spieler steht nur „hat „höher“ angesagt“ – auch nach 66 bleibt das neutral, sodass unaufmerksames Weiterwürfeln bei Anzweifeln zum Verlust führt) oder anzweifeln und aufdecken (nur vor dem eigenen Würfeln).</p>
 <h3>5. Mäxchen und Rundenende</h3><p>Im Lebensmodus gilt: 21 lässt sich nicht überbieten. Entweder ungeprüft akzeptieren (ein Leben verlieren) oder anzweifeln: Ist es wirklich 21, verliert die zweifelnde Person zwei Leben; andernfalls verliert die ansagende Person zwei Leben. Leben sinken nie unter null.</p>
 <h3>6. Trinkmodus (18+)</h3><p>Wer die Runde verliert, muss einen trinken. Das gilt auch bei Mäxchen: Akzeptieren, ein enttarnter Bluff oder ein gescheiterter Zweifel lösen genau eine Trinkaufforderung aus, keine Verdopplung. Es gibt keine Leben, kein Ausscheiden und keinen automatischen Gesamtsieg. Die betroffene Person beginnt die nächste Runde. Ihr beendet das Spiel selbst über „Spiel beenden“ (inkl. Trinkbilanz und Statistik-Eintrag) oder verlasst es über „Zum Menü“.</p>
-<p>Der Trinkmodus ist für Volljährige. Teilnahme bleibt freiwillig; alkoholfreie Getränke sind genauso möglich. Trinkaufforderungen sind keine Pflicht und können ausgelassen werden.</p><h3>7. Privatsphäre und unsere Variante</h3><p>Nach der Ansage bleiben die Würfel verdeckt und ein Übergabe-Bildschirm verhindert versehentliche Aktionen beim Weitergeben. Namen und Einstellungen werden lokal gespeichert, geheime Würfe und laufende Partien nicht. Neuladen beendet die Partie. Schützt euren Bildschirm beim Nachsehen vor neugierigen Blicken.</p>
+<p>Der Trinkmodus ist für Volljährige. Teilnahme bleibt freiwillig; alkoholfreie Getränke sind genauso möglich. Trinkaufforderungen sind keine Pflicht und können ausgelassen werden.</p><h3>7. Privatsphäre und unsere Variante</h3><p>Nach der Ansage bleiben die Würfel verdeckt und ein Übergabe-Bildschirm verhindert versehentliche Aktionen beim Weitergeben. Bei App-Wechsel oder Öffnen von Dialogen werden offene Würfel zusätzlich verdeckt und lassen sich per Tippen wieder aufdecken. Namen und Einstellungen werden lokal gespeichert, geheime Würfe und laufende Partien nicht. Neuladen beendet die Partie. Schützt euren Bildschirm beim Nachsehen vor neugierigen Blicken.</p>
 <p>Es gibt viele Hausregeln. Diese App verwendet ausdrücklich: strikt steigende Ansagen, erlaubtes Untertreiben und blindes Höherwürfeln mit Weitergabe, im Lebensmodus zwei Strafleben bei angezweifeltem Mäxchen für die unterlegene Person, Ausscheiden bei null Leben und Sieg für die letzte verbleibende Person. Im Trinkmodus verwenden wir stattdessen genau eine Trinkaufforderung pro verlorener Runde ohne Ausscheiden. Der Zweipersonenmodus ist unsere Anpassung.</p>`,
 `<p>Known in German as Meiern, Mäxchen, Mäxle or Lügenmax. Offline for 2–12 human players on one device. No AI. Choose lives mode or the optional adults-only drinking mode.</p>
 <h3>1. Setup</h3><p>Enter names in seating order. Play clockwise, skipping eliminated players. In lives mode, choose 3, 5 or 6 lives each (default: 3). Drinking mode has no lives or elimination. The starting player is chosen at random.</p>
 <h3>2. Ranking – low to high</h3><p class="mx-rank">31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65 · 11, 22, 33, 44, 55, 66 · 21</p><p>The higher die is the tens digit: 5 and 3 make 53. Doubles beat ordinary rolls; 21 (Mia) beats everything. There is no special “little Mia” rule for 31.</p>
 <h3>3. Handoff, roll and bid</h3><p>After passing the device and tapping “Continue”, roll (tap “Roll dice”). Challenging is disabled once you roll; your dice are revealed directly so you can announce your value and pass.</p>
-<h3>4. Believe, bid blind or challenge</h3><p>After tapping “Continue”, you can believe and reroll, choose “Bid blind higher – roll and pass” (at least one rank higher than before; the next player only sees “called “higher””), or challenge and reveal (only before rolling yourself).</p>
+<h3>4. Believe, bid blind or challenge</h3><p>After tapping “Continue”, you can believe and reroll, choose “Bid blind higher – roll and pass” (at least one rank higher than before; the next player only sees “called “higher”” — even after 66 it stays neutral, so rolling on carelessly loses the round if challenged), or challenge and reveal (only before rolling yourself).</p>
 <h3>5. Mia and round end</h3><p>In lives mode: 21 cannot be beaten. Accept without looking and lose one life, or challenge: a real 21 costs the challenger two lives; a false Mia costs the bidder two lives. Lives never fall below zero.</p>
 <h3>6. Drinking mode (18+)</h3><p>Whoever loses the round takes a drink. This also applies to Mia: accepting, a caught bluff or a failed challenge triggers exactly one drinking prompt, never a double penalty. There are no lives, eliminations or automatic overall winner. The losing player starts the next round. End the game yourself using “End game” (recording the drinking tally in statistics) or leave via “Main menu”.</p>
-<p>This mode is for adults. Participation is voluntary and alcohol-free drinks are welcome. Prompts are not an obligation and may be skipped.</p><h3>7. Privacy and our ruleset</h3><p>After announcing a bid, the dice stay covered and a handoff screen prevents accidental taps while passing the device. Names and setup are stored locally; secret rolls and games in progress are not. Reloading ends the game. Keep other people from viewing the screen while peeking.</p>
+<p>This mode is for adults. Participation is voluntary and alcohol-free drinks are welcome. Prompts are not an obligation and may be skipped.</p><h3>7. Privacy and our ruleset</h3><p>After announcing a bid, the dice stay covered and a handoff screen prevents accidental taps while passing the device. Switching apps or opening dialogs also hides open dice behind a tap-to-reveal button. Names and setup are stored locally; secret rolls and games in progress are not. Reloading ends the game. Keep other people from viewing the screen while peeking.</p>
 <p>Many house rules exist. This app explicitly uses strictly increasing bids, permitted understating and blind higher rolling with pass, in lives mode a two-life penalty for the losing side of a Mia challenge, elimination at zero lives and a last-survivor win. Drinking mode instead uses exactly one drinking prompt per round lost, with no elimination. Two-player play is our adaptation.</p>`)+
  '<h3>'+L('Regelquellen','Rule sources','Regelquellen')+'</h3><ul><li><a href="https://mmsi.ch/meiern" target="_blank" rel="noopener noreferrer">Meiern – mmsi</a></li><li><a href="https://en.doc.boardgamearena.com/Gamehelpmia" target="_blank" rel="noopener noreferrer">Mia – Board Game Arena</a></li><li><a href="https://en.wikipedia.org/wiki/Mia_(game)" target="_blank" rel="noopener noreferrer">Mia (game)</a></li></ul><p>'+L('Die vollständige Anleitung oben ist offline verfügbar; nur die Quellenlinks brauchen Internet.','The complete rules above are available offline; only source links require internet.','Die vollständige Anleitung baven is offline verföögbor; nur die Quellenlinks brauchen Internet.')+'</p>'}
 function renderRules(){document.getElementById('mx-rules-title').textContent=L('Meiern – Spielregeln','Mia – Rules','Meiern – Spölregeln');document.getElementById('mx-rules-close').textContent=L('Schließen','Close','Tomaken');document.getElementById('mx-rules-content').innerHTML=rulesHTML()}
 window.openMeiernRules=()=>{rulesFocus=document.activeElement;cover();renderRules();if(!rules.open)rules.showModal()};
 document.getElementById('mx-rules-button').onclick=window.openMeiernRules;document.getElementById('mx-rules-close').onclick=()=>rules.close();rules.addEventListener('close',()=>{if(rulesFocus?.isConnected)rulesFocus.focus();else document.getElementById('mx-rules-button')?.focus()});
 document.getElementById('update-bell').addEventListener('click',cover,true);
-window.addEventListener('collection-languagechange',()=>{if(view==='peek')view='rolled';if(!app.hidden)render();if(rules.open)renderRules()});
+window.addEventListener('collection-languagechange',()=>{if(!app.hidden)render();if(rules.open)renderRules()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
 window.addEventListener('beforeunload',e=>{if(g&&g.phase!=='over'&&!window.partygamesExitApproved&&!window.partygamesUpdateApproved){e.preventDefault();e.returnValue=''}});
 })();</script><script>
@@ -9325,8 +9389,35 @@ function knResetOnline(destroyPeer=true){
   knownRooms:{},
   probeState:{},
   scanning:false,
-  joinExpanded:false,pinModal:null,pinModalError:'',onlineName:knDefaultOnlineName()
+  joinExpanded:false,pinModal:null,pinModalError:'',onlineName:knDefaultOnlineName(),
+  gameNotice:'',gameNoticeTone:'',gameNoticeSeq:0
  };
+}
+function knSetGameNotice(msg='',tone='warn',autoClearMs=0){
+ if(!knOnline)return;
+ const session=knOnline;
+ session.gameNotice=msg?String(msg):'';
+ session.gameNoticeTone=session.gameNotice?tone:'';
+ const seq=(session.gameNoticeSeq=(session.gameNoticeSeq||0)+1);
+ if(session.gameNotice&&autoClearMs>0){
+  knLater(()=>{
+   if(knOnline===session&&session.gameNoticeSeq===seq){
+    session.gameNotice='';session.gameNoticeTone='';
+    if(g&&g.mode==='online')render();
+   }
+  },autoClearMs);
+ }
+}
+function knHandleSendFail(actionLabel){
+ if(!knOnline)return;
+ buzz([35,35]);
+ const msg=knOnline.resumeToken
+  ?L('Keine Verbindung zum Host – '+actionLabel+' nicht gesendet. Wiederverbindung läuft …','No connection to host — '+actionLabel+' not sent. Reconnecting …','Keene Verbinnen to’n Host – '+actionLabel+' nich schickt. Wedderverbinnen löppt …')
+  :L('Keine Verbindung zum Host – '+actionLabel+' nicht gesendet.','No connection to host — '+actionLabel+' not sent.','Keene Verbinnen to’n Host – '+actionLabel+' nich schickt.');
+ knOnline.status=msg;
+ knSetGameNotice(msg,'warn');
+ if(knOnline.resumeToken&&!knOnline.retryTimer){knRetryGuest(knOnline,true);}
+ else render();
 }
 function knNotifyLeave(){
  if(!knOnline)return;
@@ -9659,7 +9750,7 @@ function knTriggerLocalWobble(heldMask=null){
    if(!g.hasRolled)g.held=Array.from({length:g.dice.length},()=>false);
    if(!knOnline.isHost){
     const sent=knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'roll',held:g.held.slice()});
-    if(!sent)return;
+    if(!sent){knHandleSendFail(L('Wurf','roll','Worp'));return;}
     buzz(reduced?30:[40,45,40,45,65]);
     knTriggerLocalWobble(g.held);
     return;
@@ -9818,7 +9909,7 @@ function scoreCategoryDigital(cat){
  if(g.mode==='online'){
   if(!knOnline||g.current!==knOnline.myIdx)return;
   if(!knOnline.isHost){
-   knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'pick',cat});
+   if(!knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'pick',cat})){knHandleSendFail(L('Eintrag','entry','Indrag'));}
    return;
   }
  }
@@ -10156,7 +10247,7 @@ async function knCreateRoom(){
        knBroadcastLobby();
       }else{
        if(seat){seat.offline=true;seat.resumeToken='';}
-       knOnline.leftNotice=note;knOnline.status=note;
+       knOnline.leftNotice=note;knOnline.status=note;knSetGameNotice(note,'warn');
        for(const rem of knOnline.conns){if(rem&&rem!==conn&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}}
       }
       render(true);
@@ -10165,7 +10256,7 @@ async function knCreateRoom(){
     }
     if(d.type==='KN_RESUME'){
      if(knOnline.conns.includes(conn)||typeof d.token!=='string'||!d.token)return;
-     const i=knOnline.players.findIndex((seat,index)=>index>0&&seat.resumeToken===d.token&&seat.offline);
+     const i=knOnline.players.findIndex((seat,index)=>index>0&&seat.resumeToken===d.token);
      if(i<1)return;
      const old=knOnline.conns[i-1];
      try{conn.send({type:'KN_RESUMED',protocol:KN_PROTOCOL,idx:i,state:g?JSON.parse(JSON.stringify({...g,history:[],rollHistory:[]})):null});}
@@ -10174,6 +10265,8 @@ async function knCreateRoom(){
      knOnline.players[i].offline=false;
      if(old&&old!==conn){old.intentionalClose=true;try{old.close();}catch(_){}}
      knOnline.status=L('Spieler wieder verbunden.','Player reconnected.','Speler wieder verbunden.');
+     if(!knOnline.players.some(p=>p.offline))knSetGameNotice(knOnline.status,'ok',4000);
+     else knSetGameNotice(L('Mitspieler wieder verbunden – mindestens ein anderer Spieler ist noch getrennt.','Player reconnected — at least one other player is still disconnected.','Mitspieler wieder verbunden – tominst een anner Speler is noch trennt.'),'warn');
      if(!g)knBroadcastLobby();
      render(true);return;
     }
@@ -10197,7 +10290,7 @@ async function knCreateRoom(){
     if(cIdx>=0&&!knOnline.players[cIdx+1]?.offline&&d.type==='KN_ACT'){knApplyRemoteAction(d,cIdx+1,conn);}
    });
    const drop=()=>{
-     if(!knOnline)return;
+     if(!knOnline||conn.intentionalClose)return;
      const idx=knOnline.conns.indexOf(conn);
      if(idx>=0){
       const leftName=knOnline.players[idx+1]?.name||L('Ein Mitspieler','A player','Een Mitspieler');
@@ -10206,6 +10299,7 @@ async function knCreateRoom(){
       knOnline.players.splice(idx+1,1);
       knOnline.leftNotice=note;
       knOnline.status=note;
+      if(g)knSetGameNotice(note,'warn');
       for(const rem of knOnline.conns){
        if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}
       }
@@ -10214,6 +10308,7 @@ async function knCreateRoom(){
      }
     };
    const reserve=()=>{
+    if(conn.intentionalClose)return;
     const session=knOnline;
     const i=session?.conns.indexOf(conn)??-1;
     if(i<0)return;
@@ -10221,12 +10316,13 @@ async function knCreateRoom(){
     if(!seat||seat.offline)return;
     seat.offline=true;
     session.status=L('Mitspieler getrennt – Sitz bleibt reserviert.','Player disconnected — seat reserved.','Mitspieler getrennt – Sitz bleibt reserviert.');
+    if(g)knSetGameNotice(seat.name+': '+L('Verbindung getrennt – Sitz bleibt reserviert.','Disconnected — seat reserved.','Verbindung trennt – Sitz blifft reserviert.'),'warn');
     knLater(()=>{
      if(knOnline!==session||!seat.offline||!session.conns.includes(conn))return;
      if(!g){drop();}
      else{
       const note=seat.name+' '+L('ist dauerhaft getrennt (Wiederverbindung abgelaufen).','disconnected permanently (reconnect timed out).','is op Duur trennt (Wedderverbindung aflopen).');
-      session.status=note;if(g.over)session.leftNotice=note;render(true);
+      session.status=note;knSetGameNotice(note,'warn');if(g.over)session.leftNotice=note;render(true);
      }
     },KN_RETRY_WINDOW);
     render(true);
@@ -10302,13 +10398,16 @@ async function knScanRooms(){
   }
  });
 }
-function knRetryGuest(session){
+function knRetryGuest(session,keepNotice=false){
  if(knOnline!==session||!session.resumeToken||session.retryTimer)return;
  session.retryDeadline ||= Date.now()+KN_RETRY_WINDOW;
  if(Date.now()>=session.retryDeadline){
-  session.status=L('Wiederverbindung nicht gelungen.','Could not reconnect.','Wiederverbindung nich gelungen.');render(true);return;
+  session.status=L('Wiederverbindung nicht gelungen.','Could not reconnect.','Wiederverbindung nich gelungen.');
+  if(g)knSetGameNotice(session.status,'warn');
+  render(true);return;
  }
  session.status=L('Verbindung unterbrochen – erneuter Versuch …','Connection lost — retrying …','Verbindung unterbrochen – erneuter Versuch …');
+ if(g&&(!keepNotice||!session.gameNotice))knSetGameNotice(session.status,'warn');
  session.retryTimer=knLater(()=>{
   session.retryTimer=null;
   if(knOnline===session)knJoinRoom(session.roomCode,session.pin,session);
@@ -10374,11 +10473,14 @@ async function knJoinRoom(slot,pin,resume=null){
   conn.on('data',d=>{
    if(!d||typeof d!=='object'||d.protocol!==KN_PROTOCOL||knOnline!==session||session.peer!==p)return;
    if(d.type==='KN_RESUMED'&&resume){
+    if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;}
     joined=true;clearTimeout(joinTimer);session.retryDeadline=0;
     if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}
     session.myIdx=d.idx;
     if(d.state){g=d.state;g.mode='online';}
-    session.status=L('Wieder verbunden.','Reconnected.','Wieder verbunden.');render(true);return;
+    session.status=L('Wieder verbunden.','Reconnected.','Wieder verbunden.');
+    knSetGameNotice(session.status,'ok',4000);
+    render(true);return;
    }
    if(d.type==='KN_PONG')return;
    if(d.type==='KN_ERR'){
@@ -10393,6 +10495,7 @@ async function knJoinRoom(slot,pin,resume=null){
      if(d.isHost){session.resumeToken='';session.retryDeadline=0;if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}}
      knOnline.leftNotice=note;
      knOnline.status=note;
+     knSetGameNotice(note,'warn');
      render(true);
      return;
     }
@@ -10424,6 +10527,7 @@ async function knJoinRoom(slot,pin,resume=null){
      g=d.state;
      g.mode='online';
      if(!g.over)knOnline.leftNotice='';
+     if(knOnline.gameNotice&&knOnline.gameNoticeTone==='warn'&&knOnline.gameNotice!==knOnline.leftNotice)knSetGameNotice('','');
      if(wasOver&&!g.over&&window.PartygamesCelebration)window.PartygamesCelebration.stop();
      render(wasOver||prevTurn!==g.turnId);
     }
@@ -10432,6 +10536,7 @@ async function knJoinRoom(slot,pin,resume=null){
    if(knOnline!==session||session.peer!==p||conn.intentionalClose)return;
    if(session.resumeToken){knRetryGuest(session);return;}
    knOnline.status=L('Verbindung zum Host getrennt.','Connection to host lost.','Verbindung zum Host getrennt.');
+   if(g)knSetGameNotice(knOnline.status,'warn');
    render();
   };
   conn.on('close',lost);conn.on('error',lost);
@@ -10443,6 +10548,7 @@ async function knJoinRoom(slot,pin,resume=null){
   knOnline.status=err?.type==='peer-unavailable'
    ?L('Raum ist nicht geöffnet. Host muss zuerst „Lobby erstellen“ wählen.','Room is not open. Host must select “Create lobby” first.','Ruum is nich upmaakt. Host muss zuerst „Lobby erstellen“ wählen.')
    :L('Verbindung zum Raum fehlgeschlagen.','Failed to connect to room.','Verbindung zum Ruum fehlgeschlagen.');
+  if(g)knSetGameNotice(knOnline.status,'warn');
   render();
  });
 }
@@ -10455,6 +10561,7 @@ function knStartOnlineHostGame(){
  }
  const playerNames=knOnline.players.slice(0,8).map((p,i)=>p.name||('Spieler '+(i+1)));
  const aiNone=playerNames.map(()=>false);
+ knOnline.status='';knOnline.leftNotice='';knSetGameNotice('','');
  g=createGame(playerNames,'digital',aiNone);
  g.mode='online';
  knBroadcastState();
@@ -10754,7 +10861,10 @@ function render(focus=false){
     +'<input type="file" id="kn-csv-file-play" data-kn-csv-input accept=".csv,text/csv" hidden>'
     +'<p class="kn-note" id="kn-csv-feedback-play" data-kn-csv-feedback role="status" style="margin:6px 0 0"></p>'
     +'</div>';
-   out.innerHTML=topHTML+hint+renderScoreSheet()+csvBar;
+   const connBanner=(g.mode==='online'&&knOnline?.gameNotice&&!(g.over&&knOnline.gameNotice===knOnline.leftNotice))
+    ?'<p class="kn-conn-banner'+(knOnline.gameNoticeTone==='ok'?' kn-conn-ok':'')+'" role="status" aria-live="polite">'+esc(knOnline.gameNotice)+'</p>'
+    :'';
+   out.innerHTML=connBanner+topHTML+hint+renderScoreSheet()+csvBar;
  }
  if(focus){app.scrollTop=0;out.focus({preventScroll:true});}
  window.CollectionNav?.sync();
@@ -10920,7 +11030,7 @@ out.addEventListener('click',async e=>{
   if(!canUseExtraChip(g)||rolling||isAITurn())return;
   if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
   if(g.mode==='online'&&!knOnline.isHost){
-   knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'extra-chip'});
+   if(!knSendToHost({type:'KN_ACT',protocol:KN_PROTOCOL,turnId:g.turnId,action:'extra-chip'})){knHandleSendFail(L('Extra-Wurf','extra roll','Extra-Wörp'));}
    return;
   }
   pushRollSnapshot();
@@ -10946,7 +11056,7 @@ out.addEventListener('click',async e=>{
    }
    cancelRoll();
    if(window.PartygamesCelebration)window.PartygamesCelebration.stop();
-   knOnline.leftNotice='';
+   knOnline.leftNotice='';knOnline.status='';knSetGameNotice('','');
    const playerNames=knOnline.players.slice(0,8).map((p,i)=>p.name||('Spieler '+(i+1)));
    const aiNone=playerNames.map(()=>false);
    g=createGame(playerNames,'digital',aiNone);
@@ -11064,7 +11174,6 @@ let count=4;
 let rulePalifico=true;
 let ruleCalza=true;
 let ruleWildOnes=true;
-let rollReadyAt=0;
 function savePerudoSetup(){try{localStorage.setItem('collection-perudo-setup',JSON.stringify({names,edited,count,rulePalifico,ruleCalza,ruleWildOnes}))}catch(_){}}
 try{
  const st=JSON.parse(localStorage.getItem('collection-perudo-setup'));
@@ -11084,7 +11193,8 @@ function rand(n){
 }
 function rollDice(n){return Array.from({length:n},()=>rand(6)+1);}
 function pName(i){
- const raw=g?g.players[i].name:names[i];
+ if(g)return g.players[i].name;
+ const raw=names[i];
  return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw;
 }
 const person=i=>'<span data-no-translate>'+esc(pName(i))+'</span>';
@@ -11150,7 +11260,7 @@ function isBidValid(nextQty,nextFace,state){
  if(nextQty>maxDice)return false;
  const cur=state.currentBid;
  if(!cur){
-  if(state.palificoActive)return true;
+  if(state.palificoActive||!state.ruleWildOnes)return true;
   return nextFace>=2&&nextFace<=6;
  }
  if(state.palificoActive){
@@ -11183,7 +11293,7 @@ function isBidValid(nextQty,nextFace,state){
 function defaultNextBid(state){
  const maxDice=Math.max(1,totalActiveDice(state));
  if(!state.currentBid){
-  return {qty:1,face:state.palificoActive?1:2};
+  return {qty:1,face:(state.palificoActive||!state.ruleWildOnes)?1:2};
  }
  const cur=state.currentBid;
  if(state.palificoActive){
@@ -11202,6 +11312,11 @@ function defaultNextBid(state){
  return {qty:Math.min(maxDice,cur.qty+1),face:2};
 }
 
+function minValidQtyForFace(face,state){
+ const maxDice=totalActiveDice(state);
+ for(let q=1;q<=maxDice;q++){if(isBidValid(q,face,state))return q;}
+ return 0;
+}
 function nextAliveIndex(players,fromIdx){
  const n=players.length;
  for(let step=1;step<=n;step++){
@@ -11215,20 +11330,29 @@ function aliveCount(players){
  return players.filter(p=>!p.out&&p.dice.length>0).length;
 }
 
-function startNewMatch(){
+function startNewMatch(reuseNames=null){
  cancelRoll();
- const active=names.slice(0,count).map((raw,i)=>{
-  const t=raw.trim();
-  return t?t.slice(0,24):L('Spieler ','Player ','Speler ')+(i+1);
- });
+ window.PartygamesCelebration?.stop();
+ const active=Array.isArray(reuseNames)&&reuseNames.length>=2
+  ?reuseNames.slice()
+  :names.slice(0,count).map((_,i)=>{
+   const t=pName(i).trim();
+   return t?t.slice(0,24):L('Spieler ','Player ','Speler ')+(i+1);
+  });
+ if(new Set(active.map(n=>n.toLocaleLowerCase())).size!==active.length){
+  const err=document.getElementById('pr-error');
+  if(err)err.textContent=L('Bitte für jeden Spieler einen eindeutigen Namen eingeben.','Please enter a unique name for each player.','Bitte för jeden Speler eenen eendüdigen Naam ingeven.');
+  return;
+ }
+ const firstStarter=rand(active.length);
  g={
   round:1,
-  starter:0,
-  current:0,
+  starter:firstStarter,
+  current:firstStarter,
   lastBidder:null,
   currentBid:null,
   palificoActive:false,
-  palificoUsedBy:Array(count).fill(false),
+  palificoUsedBy:Array(active.length).fill(false),
   phase:'pass',
   roundRolled:false,
   revealed:false,
@@ -11318,6 +11442,9 @@ function resolveBid(){
 function canChallenge(){
  return !!g&&g.phase==='turn'&&g.roundRolled&&!rolling&&!!g.currentBid&&Number.isInteger(g.lastBidder)&&g.current!==g.lastBidder&&!g.players[g.current].out;
 }
+function canCallCalza(){
+ return canChallenge()&&!!g.ruleCalza&&!g.palificoActive&&aliveCount(g.players)>=3;
+}
 function snapshotDice(){return g.players.map(p=>p.dice.slice())}
 
 function resolveDudo(){
@@ -11327,8 +11454,9 @@ function resolveDudo(){
  const bid=g.currentBid;
  const diceBefore=snapshotDice();
  const actual=countMatchingDice(g,bid.face);
- const bidHeld=(!g.palificoActive&&g.ruleWildOnes&&bid.face!==1)?L(' (inkl. 1er als Joker)',' (incl. 1s wild)',' (inkl. 1er als Joker)'):'';
+ const wildNote=(!g.palificoActive&&g.ruleWildOnes&&bid.face!==1)?L(' (inkl. 1er als Joker)',' (incl. 1s wild)',' (inkl. 1er as Joker)'):'';
  const challengerLost=actual>=bid.qty;
+ const challengerWon=!challengerLost;
  const loserIdx=challengerLost?challenger:bidder;
  const loser=g.players[loserIdx];
  const prevCount=loser.dice.length;
@@ -11342,24 +11470,25 @@ function resolveDudo(){
   bidder,
   bid,
   actual,
-  bidHeld,
+  wildNote,
+  challengerWon,
   loser:loserIdx,
   gained:null,
   palificoTriggeredBy:palificoTriggered,
   nextStarter
  };
- g.history.push({round:g.round,type:'Dudo',caller:challenger,bidder,bid:{...bid},actual,loser:loserIdx,diceBefore});g.phase='showdown';
+ g.history.push({round:g.round,type:'Dudo',caller:challenger,bidder,bid:{...bid},actual,wildNote,challengerWon,loser:loserIdx,diceBefore});g.phase='showdown';
  playSoundCue();
  render(true);
 }
 
 function resolveCalza(){
- if(!canChallenge()||!g.ruleCalza)return;
+ if(!canCallCalza())return;
  const caller=g.current;
  const bid=g.currentBid;
  const diceBefore=snapshotDice();
  const actual=countMatchingDice(g,bid.face);
- const bidHeld=(!g.palificoActive&&g.ruleWildOnes&&bid.face!==1)?L(' (inkl. 1er als Joker)',' (incl. 1s wild)',' (inkl. 1er als Joker)'):'';
+ const wildNote=(!g.palificoActive&&g.ruleWildOnes&&bid.face!==1)?L(' (inkl. 1er als Joker)',' (incl. 1s wild)',' (inkl. 1er as Joker)'):'';
  const exact=actual===bid.qty;
  const pCaller=g.players[caller];
  const previousCount=pCaller.dice.length;
@@ -11380,14 +11509,14 @@ function resolveCalza(){
   bidder:g.lastBidder,
   bid,
   actual,
-  bidHeld,
+  wildNote,
   exact,
   gained,
   loser:loserIdx,
   palificoTriggeredBy:(!exact&&!pCaller.out&&pCaller.dice.length===1&&previousCount>1&&g.rulePalifico&&aliveCount(g.players)>=3&&!g.palificoUsedBy[caller])?caller:null,
   nextStarter:pCaller.out?nextAliveIndex(g.players,caller):caller
  };
- g.history.push({round:g.round,type:'Calza',caller,bidder:g.lastBidder,bid:{...bid},actual,exact,gained,loser:loserIdx,diceBefore});
+ g.history.push({round:g.round,type:'Calza',caller,bidder:g.lastBidder,bid:{...bid},actual,wildNote,exact,gained,loser:loserIdx,diceBefore});
  g.phase='showdown';
  playSoundCue();
  render(true);
@@ -11403,24 +11532,24 @@ function renderSetup(){
  out.innerHTML='<p class="pr-note">'+esc(L('2–6 Spieler · Ein Gerät · Farbige Würfel · Dudo, Palifico & Calza','2–6 players · One device · Colored dice · Dudo, Palifico & Calza','2–6 Speler · Een Gerät · Farbige Wörpel · Dudo, Palifico & Calza'))+'</p>'
   +'<div class="pr-box"><div class="pg-setup-head-row"><h2>'+esc(L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen'))+'</h2></div>'
   +'<div class="pr-setup-grid">'
-  +'<div><label for="pr-count">'+esc(L('Spieleranzahl (2–6)','Players (2–6)','Spieleranzahl (2–6)'))+'</label><select id="pr-count">'
+  +'<div><label for="pr-count">'+esc(L('Spieleranzahl (2–6)','Players (2–6)','Spelertahl (2–6)'))+'</label><select id="pr-count">'
   +[2,3,4,5,6].map(n=>'<option value="'+n+'"'+(count===n?' selected':'')+'>'+n+'</option>').join('')
   +'</select></div>'
   +'<div><label for="pr-wild">'+esc(L('Einsen (Paco) als Joker','Ones (Paco) wild','Einsen (Paco) als Joker'))+'</label><select id="pr-wild">'
   +'<option value="1"'+(ruleWildOnes?' selected':'')+'>'+esc(L('Ja (Standard)','Yes (Standard)','Ja (Standard)'))+'</option>'
-  +'<option value="0"'+(!ruleWildOnes?' selected':'')+'>'+esc(L('Nein (keine Joker)','No (no wilds)','Nein (keene Joker)'))+'</option>'
+  +'<option value="0"'+(!ruleWildOnes?' selected':'')+'>'+esc(L('Nein (keine Joker)','No (no wilds)','Nee (keene Joker)'))+'</option>'
   +'</select></div>'
-  +'<div><label for="pr-palifico">'+esc(L('Sonderrunde Palifico','Palifico special round','Sonderrunde Palifico'))+'</label><select id="pr-palifico">'
+  +'<div><label for="pr-palifico">'+esc(L('Sonderrunde Palifico','Palifico special round','Sünnerrunn Palifico'))+'</label><select id="pr-palifico">'
   +'<option value="1"'+(rulePalifico?' selected':'')+'>'+esc(L('Aktiv (bei 1 Würfel)','Enabled (at 1 die)','Aktiv (bi 1 Wörpel)'))+'</option>'
   +'<option value="0"'+(!rulePalifico?' selected':'')+'>'+esc(L('Aus','Disabled','Ut'))+'</option>'
   +'</select></div>'
-  +'<div><label for="pr-calza">'+esc(L('Sonderruf Calza (Punktlandung)','Calza exact call','Sonderruf Calza (Punktlandung)'))+'</label><select id="pr-calza">'
-  +'<option value="1"'+(ruleCalza?' selected':'')+'>'+esc(L('Aktiv (+1 Würfel / -1 Würfel)','Enabled (+1 die / -1 die)','Aktiv (+1 Wörpel / -1 Wörpel)'))+'</option>'
+  +'<div><label for="pr-calza">'+esc(L('Sonderruf Calza (Punktlandung)','Calza exact call','Sünnerroop Calza (Nipp drop)'))+'</label><select id="pr-calza">'
+  +'<option value="1"'+(ruleCalza?' selected':'')+'>'+esc(L('Aktiv (ab 3 Sp., nicht in Palifico)','Enabled (3+ players, not in Palifico)','Aktiv (af 3 Sp., nich bi Palifico)'))+'</option>'
   +'<option value="0"'+(!ruleCalza?' selected':'')+'>'+esc(L('Aus','Disabled','Ut'))+'</option>'
   +'</select></div>'
   +'</div>'
   
-  +'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Speler & Würfelfarben'))+'</h3>'
+  +'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'
   +Array.from({length:count},(_,i)=>{
    const pal=PALETTE[i%PALETTE.length];
    return '<div class="pr-player-setup">'
@@ -11454,23 +11583,23 @@ function renderPlay(){
  const statusBadges=[
   L('Runde ','Round ','Runn ')+g.round,
   L('Würfel im Spiel: ','Dice in play: ','Wörpel im Spöl: ')+totalDice,
-  g.palificoActive?L('⚡ PALIFICO (1er normal, Zahl fix)','⚡ PALIFICO (1s not wild, face locked)','⚡ PALIFICO (1er normal, Tall fix)'):''
+  g.palificoActive?L('⚡ PALIFICO (1er normal, Zahl fix, kein Calza)','⚡ PALIFICO (1s not wild, face locked, no Calza)','⚡ PALIFICO (1er normal, Tall fast, keen Calza)'):(g.ruleWildOnes?L('★ 1er = Joker','★ 1s wild','★ 1er = Joker'):L('1er normal','1s normal','1er normal'))
  ].filter(Boolean).join(' · ');
 
 
  if(g.phase==='pass'){
   const prevBidLine=g.currentBid
-   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.lastBidder)+esc(L(' hat ',' bid ',' hat '))+esc(bidSummaryText(g.currentBid))+esc(L(' angesagt.','.',' angesagt.'))+'</p>'
-   :'<p class="pr-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Gebot angesagt.','New round — no bid yet.','Neeje Runn – noch keen Gebot angesagt.'))+'</p>';
+   ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.lastBidder)+esc(L(' hat ',' bid ',' hett '))+esc(bidSummaryText(g.currentBid))+esc(L(' angesagt.','.',' anseggt.'))+'</p>'
+   :'<p class="pr-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Gebot angesagt.','New round — no bid yet.','Neeje Runn – noch keen Gebot anseggt.'))+'</p>';
   out.innerHTML='<p class="pr-note">'+esc(statusBadges)+'</p>'
    +renderPlayersStrip()
    +'<div class="pr-box" style="text-align:center;border-color:'+curP.pal.die+'">'
-   +'<p class="pr-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät übergeben'))+'</p>'
+   +'<p class="pr-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät övergeven'))+'</p>'
    +prevBidLine
    +'<h2 style="margin:8px 0 6px">'+esc(L('Nächster Spieler ist ','Next player is ','Nächster Speler is '))+person(g.current)+'</h2>'
-   +'<p class="pr-note">'+esc(L('Würfelfarbe: ','Dice color: ','Würfelfarbe: ')+L(curP.pal.de,curP.pal.en)+' · '+curP.dice.length+' '+(curP.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))+'</p>'
+   +'<p class="pr-note">'+esc(L('Würfelfarbe: ','Dice color: ','Wörpelfarv: ')+L(curP.pal.de,curP.pal.en)+' · '+curP.dice.length+' '+(curP.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))+'</p>'
    
-   +'<button type="button" data-pr="ready-to-roll" class="pr-primary" style="width:100%;margin-top:14px">'+esc(L('Ich bin bereit','I’m ready','Ich bin bereit'))+'</button>'
+   +'<button type="button" data-pr="ready-to-roll" class="pr-primary" style="width:100%;margin-top:14px">'+esc(L('Ich bin bereit','I’m ready','Ik bün klaar'))+'</button>'
    +'</div>';
   return;
  }
@@ -11483,12 +11612,12 @@ function renderPlay(){
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
    +'<span class="pr-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(curP.pal.de,curP.pal.en)+' ('+curP.dice.length+')')+'</span>'
    +'</div>'
-   +(g.currentBid?'<p style="font-size:16px;font-weight:800;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','Zu überbieten: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc(L('Rundenstart: Alle verbliebenen Würfel werden einmal verdeckt geworfen.','Round start: roll all remaining dice once, face down.','Rundenstart: All verbliebenen Wörpel warrt einmal verdeckt geworfen.'))+'</p>')
+   +(g.currentBid?'<p style="font-size:16px;font-weight:800;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc(L('Rundenstart: Alle verbliebenen Würfel werden einmal verdeckt geworfen.','Round start: roll all remaining dice once, face down.','Runnenstart: All Wörpels, de över sünd, warrt eenmaal verdeckt smeten.'))+'</p>')
    +'<div class="pr-dice-row" aria-label="'+esc(L('Verdeckte Würfel','Hidden dice','Verdeckte Wörpel'))+'">'
    +curP.dice.map((_,idx)=>'<div class="pr-die-slot pr-die-hidden" style="--pr-die-border:'+curP.pal.die+'" aria-label="'+esc(L('Würfel ','Die ','Wörpel ')+(idx+1))+'">'+(rolling?hiddenDieSVG(curP.pal):'?')+'</div>').join('')
    +'</div>'
-   +(rolling?'<p class="pr-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+esc(L('Würfelt …','Rolling …','Würfelt …'))+'</p>':'')
-   +'<button type="button" data-pr="roll" class="pr-primary" style="width:100%"'+(rolling?' disabled':'')+'>'+esc(L('Alle Würfel der Runde werfen','Roll all dice for this round','All Wörpel der Runn werfen'))+'</button>'
+   +(rolling?'<p class="pr-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+esc(L('Würfelt …','Rolling …','Wörpelt …'))+'</p>':'')
+   +'<button type="button" data-pr="roll" class="pr-primary" style="width:100%"'+(rolling?' disabled':'')+'>'+esc(L('Alle Würfel der Runde werfen','Roll all dice for this round','All Wörpels för disse Runn smieten'))+'</button>'
    
    +'</div>'
    ;
@@ -11500,8 +11629,10 @@ function renderPlay(){
   const canReveal=g.roundRolled&&!g.revealed&&!rolling;
   const canBid=g.roundRolled&&!rolling&&isBidValid(draft.qty,draft.face,g);
   const canDudo=canChallenge();
-  const canCalza=canChallenge()&&g.ruleCalza;
+  const canCalza=canCallCalza();
   const faceLocked=!!g.palificoActive&&!!g.currentBid;
+  const canQtyDown=[1,2,3,4,5,6].some(f=>isBidValid(draft.qty-1,f,g));
+  const canQtyUp=draft.qty<totalDice&&[1,2,3,4,5,6].some(f=>isBidValid(draft.qty+1,f,g));
   out.innerHTML='<p class="pr-note">'+esc(statusBadges)+'</p>'
    +renderPlayersStrip()
    +'<div class="pr-box" style="border-color:'+curP.pal.die+'">'
@@ -11509,30 +11640,32 @@ function renderPlay(){
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
    +'<span class="pr-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(curP.pal.de,curP.pal.en))+'</span>'
    +'</div>'
-   +(g.currentBid?'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','Zu überbieten: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note" style="font-weight:600">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc(L('Erstes Gebot festlegen (2–6; in Palifico auch 1).','Set the opening bid (2–6; or 1 during Palifico).','Erstes Gebot festlegen (2–6; in Palifico auch 1).'))+'</p>')
+   +(g.currentBid?'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note" style="font-weight:600">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc((g.palificoActive||!g.ruleWildOnes?L('Erstes Gebot festlegen (1–6).','Set the opening bid (1–6).','Eerst Gebot fastleggen (1–6).'):L('Erstes Gebot festlegen (2–6; 1er sind Joker).','Set the opening bid (2–6; 1s are wild).','Eerst Gebot fastleggen (2–6; 1er sünd Joker).')))+'</p>')
    +'<div class="pr-dice-row" aria-label="'+esc(g.revealed?L('Deine geheimen Würfel','Your secret dice','Diene geheimen Wörpel'):L('Verdeckte Würfel','Hidden dice','Verdeckte Wörpel'))+'">'
    +(g.revealed
     ?curP.dice.map((d,idx)=>'<div class="pr-die-slot" style="--pr-die-border:'+curP.pal.die+'" title="'+esc(L('Würfel ','Die ','Wörpel ')+(idx+1)+': '+d)+'">'+dieSVG(d,curP.pal)+'</div>').join('')
     :curP.dice.map((_,idx)=>'<div class="pr-die-slot pr-die-hidden" style="--pr-die-border:'+curP.pal.die+'" aria-label="'+esc(L('Würfel ','Die ','Wörpel ')+(idx+1))+'">?</div>').join(''))
    +'</div>'
    +(canReveal
-    ?'<button type="button" data-pr="reveal" class="pr-primary" style="width:100%;margin-bottom:10px">'+esc(L('👁 Würfel aufdecken','👁 Reveal dice','👁 Wörpel aufdecken'))+'</button>'
-    :(g.roundRolled&&g.revealed?'<button type="button" data-pr="hide" style="width:100%;margin-bottom:10px">'+esc(L('🙈 Würfel wieder verdecken','🙈 Hide dice again','🙈 Wörpel wieder verdecken'))+'</button>':''))
+    ?'<button type="button" data-pr="reveal" class="pr-primary" style="width:100%;margin-bottom:10px">'+esc(L('👁 Würfel aufdecken','👁 Reveal dice','👁 Wörpels updecken'))+'</button>'
+    :(g.roundRolled&&g.revealed?'<button type="button" data-pr="hide" style="width:100%;margin-bottom:10px">'+esc(L('🙈 Würfel wieder verdecken','🙈 Hide dice again','🙈 Wörpels wedder todecken'))+'</button>':''))
    +'<div class="pr-bid-panel">'
-   +'<div><label style="margin:0 0 4px">'+esc(L('Anzahl Würfel','Quantity','Anzahl Wörpel'))+'</label><div class="pr-stepper"><button type="button" data-pr="qty--1" aria-label="'+esc(L('Anzahl verringern','Decrease quantity','Anzahl verringern'))+'"'+(rolling||draft.qty<=1?' disabled':'')+'>−</button><output id="pr-qty-out">'+draft.qty+'</output><button type="button" data-pr="qty-1" aria-label="'+esc(L('Anzahl erhöhen','Increase quantity','Anzahl erhöhen'))+'"'+(rolling||draft.qty>=totalDice?' disabled':'')+'>+</button></div></div>'
-   +'<div><label style="margin:0 0 4px">'+esc(L('Augenzahl','Face value','Augenzahl'))+'</label><div class="pr-face-grid" role="group" aria-label="'+esc(L('Augenzahl wählen','Choose face value','Augenzahl wählen'))+'">'
+   +'<div><label style="margin:0 0 4px">'+esc(L('Anzahl Würfel','Quantity','Tall Wörpels'))+'</label><div class="pr-stepper"><button type="button" data-pr="qty--1" aria-label="'+esc(L('Anzahl verringern','Decrease quantity','Anzahl verringern'))+'"'+(rolling||!canQtyDown?' disabled':'')+'>−</button><output id="pr-qty-out">'+draft.qty+'</output><button type="button" data-pr="qty-1" aria-label="'+esc(L('Anzahl erhöhen','Increase quantity','Anzahl erhöhen'))+'"'+(rolling||!canQtyUp?' disabled':'')+'>+</button></div></div>'
+   +'<div><label style="margin:0 0 4px">'+esc(L('Augenzahl','Face value','Ogentall'))+'</label><div class="pr-face-grid" role="group" aria-label="'+esc(L('Augenzahl wählen','Choose face value','Augenzahl wählen'))+'">'
    +[1,2,3,4,5,6].map(f=>{
     const lockedOut=faceLocked&&f!==g.currentBid.face;
-    const oneBlocked=!g.palificoActive&&!g.currentBid&&f===1;
-    const dis=rolling||lockedOut||oneBlocked;
-    return '<button type="button" class="pr-face-btn" data-pr="face-'+f+'" aria-pressed="'+(draft.face===f)+'"'+(dis?' disabled':'')+'>'+(f===1?'★ 1':f)+'</button>';
+    const oneBlocked=!g.palificoActive&&g.ruleWildOnes&&!g.currentBid&&f===1;
+    const impossible=minValidQtyForFace(f,g)===0;
+    const dis=rolling||lockedOut||oneBlocked||impossible;
+    const faceTxt=(f===1&&g.ruleWildOnes&&!g.palificoActive)?'★ 1':String(f);
+    return '<button type="button" class="pr-face-btn" data-pr="face-'+f+'" aria-pressed="'+(draft.face===f)+'"'+(dis?' disabled':'')+'>'+faceTxt+'</button>';
    }).join('')
    +'</div></div>'
    +'</div>'
    +'<div class="pr-action-row'+(canCalza?' pr-has-calza':'')+'">'
-   +'<button type="button" class="pr-primary" data-pr="bid"'+(canBid?'':' disabled')+'>'+esc(L('Gebot ansagen: ','Bid: ','Gebot ansagen: ')+bidSummaryText({qty:draft.qty,face:draft.face}))+'</button>'
-   +'<button type="button" class="pr-challenge" data-pr="dudo"'+(canDudo?'':' disabled')+'>'+esc(L('Dudo! (Anzweifeln)','Dudo! (Doubt)','Dudo! (Anzweifeln)'))+'</button>'
-   +(canCalza?'<button type="button" class="pr-calza" data-pr="calza">'+esc(L('Calza! (Genau)','Calza! (Exact)','Calza! (Genau)'))+'</button>':'')
+   +'<button type="button" class="pr-primary" data-pr="bid"'+(canBid?'':' disabled')+'>'+esc(L('Gebot ansagen: ','Bid: ','Gebot anseggen: ')+bidSummaryText({qty:draft.qty,face:draft.face}))+'</button>'
+   +'<button type="button" class="pr-challenge" data-pr="dudo"'+(canDudo?'':' disabled')+'>'+esc(L('Dudo! (Anzweifeln)','Dudo! (Doubt)','Dudo! (Anzwiefeln)'))+'</button>'
+   +(canCalza?'<button type="button" class="pr-calza" data-pr="calza">'+esc(L('Calza! (Genau)','Calza! (Exact)','Calza! (Nipp)'))+'</button>':'')
    +'</div>'
    +'</div>';
   return;
@@ -11542,18 +11675,19 @@ function renderPlay(){
   const sd=g.showdown;
   const faceLabel=sd.bid.face===1?L('Einsen (Paco)','Ones (Paco)','Einsen (Paco)'):String(sd.bid.face);
   let headline='',detail='';
+  const wildSuffix=sd.wildNote||'';
   if(sd.type==='dudo'){
-   const challengerWon=!sd.bidHeld&&sd.actual<sd.bid.qty;
-   headline=challengerWon?L('Dudo erfolgreich! ','Dudo succeeded! ','Dudo erfolgreich! ')+pName(sd.bidder)+L(' verliert 1 Würfel.',' loses 1 die.',' verliert 1 Wörpel.'):L('Dudo fehlgeschlagen! ','Dudo failed! ','Dudo fehlgeschlagen! ')+pName(sd.caller)+L(' verliert 1 Würfel.',' loses 1 die.',' verliert 1 Wörpel.');
-   detail=L('Gebot war ','Bid was ','Gebot war ')+sd.bid.qty+'× '+faceLabel+sd.bidHeld+L(' · Gezählt: ',' · Counted: ',' · Gezählt: ')+sd.actual+'.';
+   const challengerWon=typeof sd.challengerWon==='boolean'?sd.challengerWon:sd.actual<sd.bid.qty;
+   headline=challengerWon?L('Dudo erfolgreich! ','Dudo succeeded! ','Dudo hett klappt! ')+pName(sd.bidder)+L(' verliert 1 Würfel.',' loses 1 die.',' verleert 1 Wörpel.'):L('Dudo fehlgeschlagen! ','Dudo failed! ','Dudo hett nich klappt! ')+pName(sd.caller)+L(' verliert 1 Würfel.',' loses 1 die.',' verleert 1 Wörpel.');
+   detail=L('Gebot war ','Bid was ','Gebot weer ')+sd.bid.qty+'× '+faceLabel+wildSuffix+L(' · Gezählt: ',' · Counted: ',' · Tellt: ')+sd.actual+'.';
   }else{
-   headline=sd.exact?(sd.gained?L('Calza Volltreffer! ','Calza spot on! ','Calza Volltreffer! ')+pName(sd.caller)+L(' gewinnt +1 Würfel zurück!',' wins back +1 die!',' wünnt +1 Wörpel trügg!'):L('Calza Volltreffer! ','Calza spot on! ','Calza Volltreffer! ')+pName(sd.caller)+L(' hält bereits alle 5 Würfel.',' already holds all 5 dice.',' hält bereits all 5 Wörpel.')):L('Calza daneben! ','Calza missed! ','Calza daneben! ')+pName(sd.caller)+L(' verliert 1 Würfel.',' loses 1 die.',' verliert 1 Wörpel.');
-   detail=L('Exakt gefragt: ','Exact bid: ','Exakt gefragt: ')+sd.bid.qty+'× '+faceLabel+sd.bidHeld+L(' · Gezählt: ',' · Counted: ',' · Gezählt: ')+sd.actual+'.';
+   headline=sd.exact?(sd.gained?L('Calza Volltreffer! ','Calza spot on! ','Calza nipp drop! ')+pName(sd.caller)+L(' gewinnt +1 Würfel zurück!',' wins back +1 die!',' winnt +1 Wörpel trügg!'):L('Calza Volltreffer! ','Calza spot on! ','Calza nipp drop! ')+pName(sd.caller)+L(' hält bereits alle 5 Würfel.',' already holds all 5 dice.',' hett al all 5 Wörpels.')):L('Calza daneben! ','Calza missed! ','Calza vörbi! ')+pName(sd.caller)+L(' verliert 1 Würfel.',' loses 1 die.',' verleert 1 Wörpel.');
+   detail=L('Exakt gefragt: ','Exact bid: ','Nipp fraagt: ')+sd.bid.qty+'× '+faceLabel+wildSuffix+L(' · Gezählt: ',' · Counted: ',' · Tellt: ')+sd.actual+'.';
   }
   const alive=aliveCount(g.players);
   out.innerHTML='<div class="pr-box"><h2>'+esc(headline)+'</h2><p>'+esc(detail)+'</p>'
-   +(typeof sd.palificoTriggeredBy==='number'?L('<p class="pr-note" style="color:#fde68a">⚡ Nächste Runde ist eine PALIFICO-Runde für '+pName(sd.palificoTriggeredBy)+'!</p>','<p class="pr-note" style="color:#fde68a">⚡ Next round is a PALIFICO round for '+pName(sd.palificoTriggeredBy)+'!</p>','<p class="pr-note" style="color:#fde68a">⚡ Nächste Runn is eene PALIFICO-Runn för '+pName(sd.palificoTriggeredBy)+'!</p>'):'')
-   +'<p class="pr-note">'+esc(L('Aufgedeckte Würfel der beendeten Runde – vor Würfelverlust oder Rückgewinn.','Revealed dice of the completed round — before any loss or recovery.','Aufgedeckte Wörpel der beendeten Runn – vor Würfelverlust oder Rückgewinn.'))+'</p>'
+   +(typeof sd.palificoTriggeredBy==='number'?'<p class="pr-note" style="color:#fde68a">⚡ '+esc(L('Nächste Runde ist eine PALIFICO-Runde für '+pName(sd.palificoTriggeredBy)+'!','Next round is a PALIFICO round for '+pName(sd.palificoTriggeredBy)+'!','Nächste Runn is een PALIFICO-Runn för '+pName(sd.palificoTriggeredBy)+'!'))+'</p>':'')
+   +'<p class="pr-note">'+esc(L('Aufgedeckte Würfel der beendeten Runde – vor Würfelverlust oder Rückgewinn.','Revealed dice of the completed round — before any loss or recovery.','Updeckte Wörpels vun de beennte Runn – vör Wörpelverlust oder Trüggwinn.'))+'</p>'
    +'<div class="pr-reveal-grid">'+g.players.map((p,i)=>{
     const shown=sd.diceBefore?.[i]||p.dice;
     if(!shown.length)return '<div class="pr-reveal-card pr-is-out" style="--pr-p-color:'+p.pal.die+'"><strong>'+person(i)+'</strong><div class="pr-note">'+esc(L('Ausgeschieden','Eliminated','Utscheeden'))+'</div></div>';
@@ -11562,7 +11696,7 @@ function renderPlay(){
      +'<div class="pr-reveal-dice">'+shown.map(d=>dieSVG(d,p.pal)).join('')+'</div>'
      +'</div>';
    }).join('')+'</div>'
-   +'<button type="button" class="pr-primary" data-pr="next-round" style="width:100%;margin-top:10px">'+(alive<=1?esc(L('Sieger anzeigen','Show winner','Sieger anzeigen')):esc(L('Nächste Runde starten','Start next round','Nächste Runn starten')))+'</button>'
+   +'<button type="button" class="pr-primary" data-pr="next-round" style="width:100%;margin-top:10px">'+(alive<=1?esc(L('Sieger anzeigen','Show winner','Winner wiesen')):esc(L('Nächste Runde starten','Start next round','Nächste Runn starten')))+'</button>'
    +'</div>';
   return;
  }
@@ -11575,8 +11709,8 @@ function renderPlay(){
     g.statsRecorded=true;
     const wIdx=typeof g.winner==='number'&&g.winner>=0?g.winner:g.players.findIndex(p=>!p.out);
     const hist=Array.isArray(g.history)?g.history:[];
-    const dudosWon=hist.filter(h=>h.type==='dudo'&&!h.bidHeld).length;
-    const calzasWon=hist.filter(h=>h.type==='calza'&&h.exact).length;
+    const dudosWon=hist.filter(h=>String(h.type).toLowerCase()==='dudo'&&h.challengerWon===true).length;
+    const calzasWon=hist.filter(h=>String(h.type).toLowerCase()==='calza'&&h.exact===true).length;
     window.PartygamesStats.recordMultiGame('perudo',{
      winner:g.players[wIdx]?.name||'',
      dudosWon,
@@ -11588,17 +11722,17 @@ function renderPlay(){
   }
   const wIdx=typeof g.winner==='number'&&g.winner>=0?g.winner:g.players.findIndex(p=>!p.out);
   const wPal=g.players[wIdx]?.pal||PALETTE[0];
-  const prHist=(Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')','Runnenverloop ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+' ('+h.type+'): ')+person(h.caller)+' vs. '+person(h.bidder)+' · '+esc(bidSummaryText(h.bid)+' → '+L('tatsächlich ','actual ','tatsächlich ')+h.actual)+(typeof h.loser==='number'?' · '+person(h.loser)+esc(L(' verliert 1 Würfel',' loses 1 die',' verliert 1 Wörpel')):esc(L(' · +1 Würfel',' · +1 die',' · +1 Wörpel')))+'</li>').join('')+'</ol></details>':'';
+  const prHist=(Array.isArray(g.history)&&g.history.length)?'<details style="margin:14px 0;text-align:left"><summary style="cursor:pointer;font-weight:700;color:#fde68a">'+esc(L('Rundenverlauf ('+g.history.length+')','Round history ('+g.history.length+')','Runnenverloop ('+g.history.length+')'))+'</summary><ol style="padding-left:20px;margin-top:8px">'+g.history.map(h=>'<li>'+esc(L('Runde ','Round ','Runn ')+h.round+' ('+h.type+'): ')+person(h.caller)+' vs. '+person(h.bidder)+' · '+esc(bidSummaryText(h.bid)+' → '+L('tatsächlich ','actual ','würklich ')+h.actual)+(typeof h.loser==='number'?' · '+person(h.loser)+esc(L(' verliert 1 Würfel',' loses 1 die',' verleert 1 Wörpel')):(h.gained?esc(L(' · +1 Würfel',' · +1 die',' · +1 Wörpel')):esc(L(' · bleibt bei 5 Würfeln',' · stays at 5 dice',' · blifft bi 5 Wörpels'))))+'</li>').join('')+'</ol></details>':'';
   out.innerHTML='<div class="pr-box" style="text-align:center;border-color:'+wPal.die+'">'
    +'<div style="font-size:42px;margin-bottom:4px" aria-hidden="true">👑</div>'
-   +'<h2>'+esc(L('Perudo-Sieger!','Perudo winner!','Perudo-Sieger!'))+'</h2>'
+   +'<h2>'+esc(L('Perudo-Sieger!','Perudo winner!','Perudo-Winner!'))+'</h2>'
    +'<p style="font-size:20px;font-weight:900;color:#fde68a">'+person(wIdx)+' <span class="pr-note" style="font-size:13px">('+esc(L(wPal.de,wPal.en))+')</span></p>'
-   +'<p class="pr-note">'+esc(L('Alle anderen Spieler haben keine Würfel mehr.','All other players have lost all their dice.','All anderen Speler haben keene Wörpel mehr.'))+'</p>'
+   +'<p class="pr-note">'+esc(L('Alle anderen Spieler haben keine Würfel mehr.','All other players have lost all their dice.','All annern Spelers hebbt keene Wörpels mehr.'))+'</p>'
    +prHist
    +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">'
    +'<button type="button" class="pr-primary" data-pr="rematch">↻ '+esc(L('Revanche','Rematch','Revanche'))+'</button>'
    +'<button type="button" onclick="window.PartygamesStats?.open(\'perudo\')">▤ '+esc(L('Statistik','Stats','Statistik'))+'</button>'
-   +'<button type="button" data-pr="setup">'+esc(L('Einstellungen','Setup','Einstellungen'))+'</button>'
+   +'<button type="button" data-pr="setup">'+esc(L('Einstellungen','Setup','Instelln'))+'</button>'
    +'</div></div>';
  }
 }
@@ -11622,14 +11756,14 @@ function rulesHTML(){
   +'<li>'+esc(L('Am Rundenanfang wirft die App einmal alle verbliebenen Würfel verdeckt. Danach bleiben sämtliche Ergebnisse bis Dudo oder Calza unverändert. Nach „Ich bin bereit“ darfst du deine eigenen Würfel ansehen, erhöhen oder das vorherige Gebot anzweifeln. Bei der Übergabe bleiben die Würfel verdeckt. Es wird nicht bei jedem Spielerzug neu gewürfelt.','At the start of a round, the app rolls all remaining dice once, face down. Results stay unchanged until Dudo or Calza. After “I’m ready”, you may view your own dice, raise or challenge the previous bid. Dice stay hidden during handoff. There is no reroll on each player’s turn.','Am Rundenanfang wirft die App einmal all verbliebenen Wörpel verdeckt. Danach bleiben sämtliche Ergebnisse bis Dudo oder Calza unverändert. Na „Ich bin bereit“ darfst du diene eigenen Wörpel ansehen, erhöhen oder das vorherige Gebot anzweifeln. Bi der Übergabe bleiben die Wörpel verdeckt. Es warrt nich bi jedem Spielerzug nee gewürfelt.'))+'</li>'
   +'<li>'+esc(L('Ein Gebot nennt Anzahl und Augenzahl (z. B. „3× 4“) und behauptet, dass mindestens so viele Würfel dieses Werts insgesamt bei allen Spielern zusammen liegen.','A bid states a quantity and a face value (e.g. “3× 4”), claiming at least that many dice of that face exist across all players combined.','Een Gebot nennt Anzahl un Augenzahl (z. B. „3× 4“) un behauptet, dass mindestens so viele Wörpel dieses Werts insgesamt bi allen Spelers zusammen liegen.'))+'</li>'
   +'<li>'+esc(L('Der nächste Spieler erhöht entweder die Anzahl (mit beliebiger Augenzahl) oder behält die Anzahl bei und nennt eine höhere Augenzahl.','The next player either increases the quantity (with any face) or keeps the quantity and raises the face value.','Der nächste Speler erhöht entweder die Anzahl (mit beliebiger Augenzahl) oder behält die Anzahl bi un nennt eene höhere Augenzahl.'))+'</li>'
-  +'<li>'+esc(L('Einsen (Paco) zählen als Joker für jede andere Zahl (2–6). In einem normalen Eröffnungsgebot darf nicht mit 1 eröffnet werden.','Ones (Paco) act as wilds for any face 2–6. Opening bids cannot start on 1 except in Palifico.','Einsen (Paco) zählen als Joker för jede andere Tall (2–6). In eenen normalen Eröffnungsgebot darf nich mit 1 eröffnet warrt.'))+'</li>'
+  +'<li>'+esc(L('Einsen (Paco) zählen standardmäßig als Joker für jede andere Zahl (2–6). Sind Einsen als Joker aktiv, darf in einer normalen Runde nicht mit 1 eröffnet werden (in Palifico oder ohne Joker schon). Der Startspieler der 1. Runde wird zufällig ausgelost.','By default, ones (Paco) act as wilds for any face 2–6. When ones are wild, opening bids cannot start on 1 outside Palifico (allowed during Palifico or with wilds disabled). Round 1 starts with a random player.','Eenen (Paco) tellt standardmäßig as Joker för jede annere Tall (2–6). Sünd Eenen as Joker aktiv, darf in een normale Runn nich mit 1 anfangen warrn (bi Palifico oder ahn Joker al). De Startspeler för Runn 1 warrt tofällig utloost.'))+'</li>'
   +'<li>'+esc(L('Wechsel auf Einsen: mindestens aufgerundete Hälfte der bisherigen Anzahl (z. B. nach 5× 4 mindestens 3× 1). Zurück auf Zahlen: mindestens Doppeltes + 1 (z. B. nach 3× 1 mindestens 7× beliebig).','Switching to ones: at least half rounded up (e.g. after 5× 4 at least 3× 1). Switching back to regular faces: at least double + 1 (e.g. after 3× 1 at least 7× any).','Wechsel up Einsen: mindestens aufgerundete Hälfte der bisherigen Anzahl (z. B. na 5× 4 mindestens 3× 1). Trügg up Tallen: mindestens Doppeltes + 1 (z. B. na 3× 1 mindestens 7× beliebig).'))+'</li>'
   +'</ul>'
   +'<h3>'+esc(L('Dudo, Palifico & Calza','Dudo, Palifico & Calza','Dudo, Palifico & Calza'))+'</h3>'
   +'<ul>'
   +'<li>'+esc(L('Dudo! (Anzweifeln): Alle Würfel werden aufgedeckt. Gibt es mindestens so viele passende Würfel wie geboten, verliert der Anzweifelnde 1 Würfel; sonst verliert der Bietende 1 Würfel.','Dudo! (Doubt): All dice are revealed. If there are at least as many matching dice as bid, the challenger loses 1 die; otherwise the bidder loses 1 die.','Dudo! (Anzweifeln): All Wörpel warrt aufgedeckt. Gibt es mindestens so viele passende Wörpel wie geboten, verliert der Anzweifelnde 1 Wörpel; sonst verliert der Bietende 1 Wörpel.'))+'</li>'
   +'<li>'+esc(L('Palifico: Verliert ein Spieler seinen vorletzten Würfel und hat nun genau 1 Würfel, wird die nächste Runde zur Palifico-Runde (einmal pro Spieler ab 3 Aktiven). Einsen sind keine Joker, und die Augenzahl darf nicht geändert werden (nur Anzahl erhöhen).','Palifico: When a player drops to 1 die, the next round is Palifico (once per player with 3+ active). Ones are not wild and the face value cannot be changed (only quantity may increase).','Palifico: Verliert een Speler seinen vorletzten Wörpel un hat nun genau 1 Wörpel, warrt die nächste Runn zur Palifico-Runn (einmal pro Speler ab 3 Aktiven). Einsen sünd keene Joker, un die Augenzahl darf nich geändert warrt (nur Anzahl erhöhen).'))+'</li>'
-  +'<li>'+esc(L('Calza! (Punktlandung): Behauptet die genaue Anzahl des aktuellen Gebots. Stimmt sie exakt, erhält der Rufende +1 Würfel zurück (max. 5); stimmt sie nicht, verliert der Rufende 1 Würfel.','Calza! (Exact): Claims the current bid quantity is exact. If exact, the caller gains +1 die back (up to 5); otherwise the caller loses 1 die.','Calza! (Punktlandung): Behauptet die genaue Anzahl des aktuellen Gebots. Stimmt se exakt, erhält der Rufende +1 Wörpel trügg (max. 5); stimmt se nich, verliert der Rufende 1 Wörpel.'))+'</li>'
+  +'<li>'+esc(L('Calza! (Punktlandung): Nach den klassischen Standardregeln nur ab 3 aktiven Spielern und nicht in Palifico-Runden erlaubt (auf einem Gerät rundenbasiert für die Person am Zug). Behauptet die genaue Anzahl des aktuellen Gebots: Stimmt sie exakt, erhält die rufende Person +1 Würfel zurück (max. 5); stimmt sie nicht, verliert sie 1 Würfel.','Calza! (Exact): Under classic standard rules, available only with 3+ active players and not during Palifico (adapted turn-based for single-device play). Claims the current bid quantity is exact: if exact, the caller regains +1 die (max 5); otherwise the caller loses 1 die.','Calza! (Nipp drop): Na de klassischen Standardregeln bloots af 3 aktive Spelers un nich bi Palifico verlöövt (op een Gerät in’e Reeg för den Speler an’n Toog). Wenn de Tall exakt stimmt, kriggt de Speler +1 Wörpel trügg (max. 5); anners verleert he 1 Wörpel.'))+'</li>'
   +'</ul>';
 }
 
@@ -11643,6 +11777,7 @@ function leave(destination,force=false){
  if(!force&&g&&g.phase!=='gameOver'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Perudo-Partie verlassen? Der Spielstand geht verloren.','Leave Perudo? Current progress will be lost.','Perudo-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false;}
  if(!force&&g&&g.phase!=='gameOver'&&!collectionConfirm(L('Perudo-Partie verlassen? Der Spielstand geht verloren.','Leave Perudo? Current progress will be lost.','Perudo-Partie verlaten? Der Spielstand geht verloren.')))return false;
  cancelRoll();
+ window.PartygamesCelebration?.stop();
  if(destination==='setup'){g=null;render(true);return true;}
  g=null;out.replaceChildren();app.hidden=true;menu.inert=false;return true;
 }
@@ -11650,6 +11785,7 @@ function leave(destination,force=false){
 window.openPerudo=()=>{
  if(!app||!app.hidden)return;
  cancelRoll();
+ window.PartygamesCelebration?.stop();
  previousFocus=document.activeElement;
  g=null;
  app.hidden=false;app.removeAttribute('hidden');
@@ -11658,6 +11794,7 @@ window.openPerudo=()=>{
 };
 window.openPerudoRules=()=>{
  rulesFocus=document.activeElement;
+ concealPrivateDice();
  renderRules();
  if(!rules.open)rules.showModal();
 };
@@ -11698,13 +11835,12 @@ out.addEventListener('click',async e=>{
  if(!b||b.disabled||!out.contains(b))return;
  const act=b.dataset.pr;
  if(act==='start'){startNewMatch();return;}
- if(act==='setup'){cancelRoll();g=null;render(true);return;}
- if(act==='rematch'){startNewMatch();return;}
+ if(act==='setup'){cancelRoll();window.PartygamesCelebration?.stop();g=null;render(true);return;}
+ if(act==='rematch'){startNewMatch(g?.players?.map(p=>p.name)||null);return;}
  if(!g)return;
  if(act==='ready-to-roll'&&g.phase==='pass'){
   g.phase=g.roundRolled?'turn':'handoff';
   g.revealed=false;
-  rollReadyAt=Date.now()+500;
   render(true);
   return;
  }
@@ -11728,7 +11864,9 @@ out.addEventListener('click',async e=>{
   const nextQty=Math.max(1,Math.min(maxDice,(g.draftBid?.qty||1)+delta));
   let nextFace=g.draftBid?.face||2;
   if(!isBidValid(nextQty,nextFace,g)){
-   for(let f=1;f<=6;f++){if(isBidValid(nextQty,f,g)){nextFace=f;break;}}
+   const found=[2,3,4,5,6,1].find(f=>isBidValid(nextQty,f,g));
+   if(!found)return;
+   nextFace=found;
   }
   g.draftBid={qty:nextQty,face:nextFace};
   render();
@@ -11741,8 +11879,9 @@ out.addEventListener('click',async e=>{
    const curQty=g.draftBid?.qty||1;
    let nextQty=curQty;
    if(!isBidValid(nextQty,f,g)){
-    const maxDice=totalActiveDice(g);
-    for(let q=1;q<=maxDice;q++){if(isBidValid(q,f,g)){nextQty=q;break;}}
+    const minQ=minValidQtyForFace(f,g);
+    if(!minQ)return;
+    nextQty=minQ;
    }
    g.draftBid={qty:nextQty,face:f};
    render();
@@ -11758,9 +11897,12 @@ out.addEventListener('click',async e=>{
 });
 
 function concealPrivateDice(){
- if(!g||app.hidden||g.phase==='showdown'||g.phase==='gameOver')return;
+ if(!g||app.hidden||g.phase==='showdown'||g.phase==='gameOver'||g.phase==='pass')return;
+ const mustConceal=rolling||(g.phase==='turn'&&g.revealed);
+ if(!mustConceal)return;
  cancelRoll();g.revealed=false;g.phase='pass';render();
 }
+document.getElementById('update-bell')?.addEventListener('click',concealPrivateDice,true);
 window.addEventListener('pagehide',concealPrivateDice);
 window.addEventListener('blur',concealPrivateDice);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)concealPrivateDice()});
@@ -12056,8 +12198,37 @@ function pkResetOnline(destroyPeer=true){
   joinExpanded:false,
   pinModal:null,
   pinModalError:'',
-  onlineName:pkDefaultOnlineName()
+  onlineName:pkDefaultOnlineName(),
+  gameNotice:'',
+  gameNoticeTone:'',
+  gameNoticeSeq:0
  };
+}
+function pkSetGameNotice(msg='',tone='warn',autoClearMs=0){
+ if(!pkOnline)return;
+ const session=pkOnline;
+ session.gameNotice=msg?String(msg):'';
+ session.gameNoticeTone=session.gameNotice?tone:'';
+ const seq=(session.gameNoticeSeq=(session.gameNoticeSeq||0)+1);
+ if(session.gameNotice&&autoClearMs>0){
+  pkLater(()=>{
+   if(pkOnline===session&&session.gameNoticeSeq===seq){
+    session.gameNotice='';session.gameNoticeTone='';
+    if(g&&pkMode==='online')render(true);
+   }
+  },autoClearMs);
+ }
+}
+function pkHandleSendFail(actionLabel){
+ if(!pkOnline)return;
+ buzz([35,35]);
+ const msg=pkOnline.resumeToken
+  ?L('Keine Verbindung zum Host – '+actionLabel+' nicht gesendet. Wiederverbindung läuft …','No connection to host — '+actionLabel+' not sent. Reconnecting …','Keene Verbinnen to’n Host – '+actionLabel+' nich schickt. Wedderverbinnen löppt …')
+  :L('Keine Verbindung zum Host – '+actionLabel+' nicht gesendet.','No connection to host — '+actionLabel+' not sent.','Keene Verbinnen to’n Host – '+actionLabel+' nich schickt.');
+ pkOnline.status=msg;
+ pkSetGameNotice(msg,'warn');
+ if(pkOnline.resumeToken&&!pkOnline.retryTimer)pkRetryGuest(pkOnline,true);
+ else render(true);
 }
 pkResetOnline(false);
 
@@ -12879,16 +13050,18 @@ async function pkCreateRoom(){
     }
     if(d.type==='PK_RESUME'){
      if(pkOnline.conns.includes(conn)||typeof d.token!=='string'||!d.token)return;
-     const i=pkOnline.players.findIndex((seat,index)=>index>0&&seat.resumeToken===d.token&&seat.resumeUntil>Date.now());
+     const i=pkOnline.players.findIndex((seat,index)=>index>0&&seat.resumeToken===d.token);
      if(i<1)return;
      const seat=pkOnline.players[i],old=pkOnline.conns[i-1];
+     if(seat.resumeUntil&&seat.resumeUntil<=Date.now())return;
      seat.resumeUntil=0;
      pkOnline.conns[i-1]=conn;
-     try{old.close();}catch(_){}
+     if(old&&old!==conn){old.intentionalClose=true;try{old.close();}catch(_){}}
      try{conn.send({type:'PK_RESUMED',protocol:PK_PROTOCOL,idx:seat.seatIdx??i});}catch(_){}
      pkOnline.status=L('Spieler wieder verbunden.','Player reconnected.','Speler wieder verbunden.');
+     if(g)pkSetGameNotice(pkOnline.status,'ok',4000);
      if(g)pkBroadcastState();else pkBroadcastLobby();
-     render();return;
+     render(true);return;
     }
     if(d.type==='PK_JOIN'){
      if(pkOnline.conns.includes(conn)){if(!g)pkBroadcastLobby();return;}
@@ -13038,13 +13211,16 @@ async function pkScanRooms(){
  });
 }
 
-function pkRetryGuest(session){
+function pkRetryGuest(session,keepNotice=false){
  if(pkOnline!==session||session.isHost||!session.resumeToken||session.retryTimer)return;
  if(!session.resumeDeadline)session.resumeDeadline=Date.now()+PK_RESUME_GRACE;
  if(Date.now()>=session.resumeDeadline){
-  session.status=L('Wiederverbindung nicht gelungen.','Could not reconnect.','Wiederverbindung nich gelungen.');render();return;
+  session.status=L('Wiederverbindung nicht gelungen.','Could not reconnect.','Wiederverbindung nich gelungen.');
+  if(g)pkSetGameNotice(session.status,'warn');
+  render(true);return;
  }
  session.status=L('Verbindung unterbrochen – erneuter Versuch …','Connection lost — retrying …','Verbindung unterbrochen – erneuter Versuch …');
+ if(g&&(!keepNotice||!session.gameNotice))pkSetGameNotice(session.status,'warn');
  session.retryTimer=pkLater(()=>{
   session.retryTimer=null;
   if(pkOnline===session)pkJoinRoom(session.roomCode,session.pin,session);
@@ -13112,7 +13288,7 @@ async function pkJoinRoom(slot,pin,resume=null){
    if(d.type==='PK_RESUMED'){
     joined=true;clearTimeout(joinTimer);session.resumeDeadline=0;
     if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}
-    session.myIdx=d.idx;session.status=L('Wieder verbunden.','Reconnected.','Wieder verbunden.');render();return;
+    session.myIdx=d.idx;session.status=L('Wieder verbunden.','Reconnected.','Wieder verbunden.');pkSetGameNotice(session.status,'ok',4000);render(true);return;
    }
    if(d.type==='PK_PONG')return;
    if(d.type==='PK_ERR'){
@@ -13124,7 +13300,8 @@ async function pkJoinRoom(slot,pin,resume=null){
    if(d.type==='PK_LEFT'){
     const note=String(d.msg||L('Ein Mitspieler hat den Tisch verlassen.','A player left the table.','Een Mitspieler hat den Tisch verlaten.')).slice(0,160);
     pkOnline.status=note;
-    render();return;
+    if(g)pkSetGameNotice(note,'warn');
+    render(true);return;
    }
    if(d.type==='PK_LOBBY'){
     joined=true;if(joinTimer)clearTimeout(joinTimer);
@@ -13141,6 +13318,7 @@ async function pkJoinRoom(slot,pin,resume=null){
     joined=true;if(joinTimer)clearTimeout(joinTimer);
     g=d.state;
     raiseDraft=0;
+    if(pkOnline.gameNotice&&pkOnline.gameNoticeTone==='warn')pkSetGameNotice('','');
     if(prevStage!=='gameover'&&g.stage==='gameover'&&window.PartygamesCelebration){
      window.PartygamesCelebration.celebrate(app,['♠','♥','♦','♣']);
     }else if(prevStage==='gameover'&&g.stage!=='gameover'&&window.PartygamesCelebration){
@@ -13201,6 +13379,7 @@ function pkStartOnlineHostGame(){
   pkOnline.status=L('Mindestens 2 Spieler werden für Pokern benötigt.','At least 2 players are required for Poker.','Mindestens 2 Speler warrt för Pokern benötigt.');
   render();return;
  }
+ pkOnline.status='';pkSetGameNotice('','');
  pkOnline.players.forEach((p,i)=>{p.seatIdx=i;});
  const playerNames=pkOnline.players.slice(0,8).map((p,i)=>p.name||('Spieler '+(i+1)));
  g=createPokerMatch(playerNames,{startChips:cfgStartChips,smallBlind:cfgSmallBlind,blindIncrease:cfgBlindIncrease});
@@ -13412,6 +13591,7 @@ function renderLobby(){
 
 function renderTable(){
  app.dataset.navPage='game';
+ const pkConnBanner=(pkMode==='online'&&pkOnline?.gameNotice)?'<p class="pk-conn-banner'+(pkOnline.gameNoticeTone==='ok'?' pk-conn-ok':'')+'" role="status" aria-live="polite">'+esc(pkOnline.gameNotice)+'</p>':'';
  pkSyncHandJournal(g);
  const isLocal=pkMode==='local';
  const myIdx=isLocal?0:(pkOnline?pkOnline.myIdx:0);
@@ -13594,7 +13774,7 @@ function renderTable(){
    +'</div>'
   :'';
 
- out.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+ out.innerHTML=pkConnBanner+'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
   +'<span class="pk-stage-badge">'+esc(L('Hand #'+g.handNum,'Hand #'+g.handNum))+' · '+esc(stageNames[g.stage]||g.stage)+' · Blinds '+g.sb+'/'+g.bb+'</span>'
   +'<span class="pk-note" style="margin:0;min-height:1.4em">'+esc(g.logText||'')+'</span>'
   +(pkOnline.status?'<span class="pk-note" role="status">'+esc(pkOnline.status)+'</span>':'')
@@ -13942,7 +14122,7 @@ out.addEventListener('click',e=>{
     render();
    }
   }else{
-   if(!pkSendToHost({type:'PK_ACT',protocol:PK_PROTOCOL,...payload}))pkRetryGuest(pkOnline);
+   if(!pkSendToHost({type:'PK_ACT',protocol:PK_PROTOCOL,...payload}))pkHandleSendFail(L('Aktion','action','Akschoon'));
   }
  };
 
@@ -14941,8 +15121,39 @@ function chResetOnline(destroyPeer = true) {
   onlineName: window.PartygamesNet.getOnlineName(24),
   resumeToken: '',
   retryDeadline: 0,
-  retryTimer: null
+  retryTimer: null,
+  gameNotice: '',
+  gameNoticeTone: '',
+  gameNoticeSeq: 0
  };
+}
+
+function chSetGameNotice(msg = '', tone = 'warn', autoClearMs = 0) {
+ if (!chOnline) return;
+ const session = chOnline;
+ session.gameNotice = msg ? String(msg) : '';
+ session.gameNoticeTone = session.gameNotice ? tone : '';
+ const seq = (session.gameNoticeSeq = (session.gameNoticeSeq || 0) + 1);
+ if (session.gameNotice && autoClearMs > 0) {
+  chLater(() => {
+   if (chOnline === session && session.gameNoticeSeq === seq) {
+    session.gameNotice = ''; session.gameNoticeTone = '';
+    if (g && g.mode === 'online') chRender();
+   }
+  }, autoClearMs);
+ }
+}
+
+function chHandleSendFail(actionLabel) {
+ if (!chOnline) return;
+ buzz([35, 35]);
+ const msg = chOnline.resumeToken
+  ? L('Keine Verbindung zum Host – ' + actionLabel + ' nicht gesendet. Wiederverbindung läuft …', 'No connection to host — ' + actionLabel + ' not sent. Reconnecting …', 'Keene Verbinnen to’n Host – ' + actionLabel + ' nich schickt. Wedderverbinnen löppt …')
+  : L('Keine Verbindung zum Host – ' + actionLabel + ' nicht gesendet.', 'No connection to host — ' + actionLabel + ' not sent.', 'Keene Verbinnen to’n Host – ' + actionLabel + ' nich schickt.');
+ chOnline.status = msg;
+ chSetGameNotice(msg, 'warn');
+ if (chOnline.resumeToken && !chOnline.retryTimer) chRetryGuest(chOnline, true);
+ else chRender();
 }
 
 function chNotifyLeave() {
@@ -15051,6 +15262,7 @@ function chApplyStateFromHost(state, myColor) {
  selectedSq = null; legalTargets = []; pendingPromo = null;
  if (prevStatus === 'playing' && g.status !== 'playing') chCelebrateWin();
  else if (g.status === 'playing') chStopCelebration();
+ if (chOnline?.gameNotice && chOnline.gameNoticeTone === 'warn') chSetGameNotice('', '');
  chRender();
 }
 
@@ -15115,6 +15327,7 @@ function chStartOnlineMatch(swapColors = false) {
   : { w: chOnline.players[1].name, b: chOnline.players[0].name };
  g = makeNewGame({ mode: 'online', names, turnId: (g?.turnId || 0) + 1 });
  csvFeedback = '';
+ chOnline.status = ''; chSetGameNotice('', '');
  chBroadcastState();
  chRender();
 }
@@ -15196,7 +15409,8 @@ async function chCreateRoom() {
       if (g) {
        if (pl) { pl.offline = true; pl.resumeToken = ''; }
        chOnline.conns[idxL] = null;
-       chOnline.status = leftName + L(' hat die Partie verlassen.', ' left the match.', ' hett de Partie verlaten.');
+       const note = leftName + L(' hat die Partie verlassen.', ' left the match.', ' hett de Partie verlaten.');
+       chOnline.status = note; chSetGameNotice(note, 'warn');
       } else {
        chOnline.conns.splice(idxL, 1);
        chOnline.players.splice(idxL + 1, 1);
@@ -15214,6 +15428,7 @@ async function chCreateRoom() {
      chOnline.players[pIdx].peerId = conn.peer;
      chOnline.players[pIdx].offline = false;
      chOnline.status = chOnline.players[pIdx].name + L(' ist wieder verbunden.', ' reconnected.', ' is wedder verbunden.');
+     if (g) chSetGameNotice(chOnline.status, 'ok', 4000);
      if (oldConn && oldConn !== conn) { oldConn.intentionalClose = true; try { oldConn.close(); } catch (_) {} }
      chBroadcastLobby();
      if (g) chBroadcastState();
@@ -15240,18 +15455,19 @@ async function chCreateRoom() {
     }
    });
    const drop = () => {
-    if (chOnline !== session) return;
+    if (chOnline !== session || conn.intentionalClose) return;
     const idxC = chOnline.conns.indexOf(conn);
     if (idxC < 0) return;
     if (g) {
      const pl = chOnline.players[idxC + 1];
      if (pl) pl.offline = true;
      chOnline.status = L('Gegenspieler kurz getrennt – warte auf Wiederverbindung …', 'Opponent disconnected — waiting for reconnect …', 'Gegenspeler kort trennt – warte up Wedderverbindung …');
+     chSetGameNotice(chOnline.status, 'warn');
      if (pl?.resumeToken) {
       chLater(() => {
        if (chOnline === session && pl.offline && pl.resumeToken) {
-        chOnline.status = L('Gegenspieler getrennt (Wiederverbindung abgelaufen).', 'Opponent disconnected (reconnect timed out).', 'Gegenspeler trennt (Wedderverbindung aflopen).');
-        chRender();
+        const note = L('Gegenspieler getrennt (Wiederverbindung abgelaufen).', 'Opponent disconnected (reconnect timed out).', 'Gegenspeler trennt (Wedderverbindung aflopen).');
+        chOnline.status = note; chSetGameNotice(note, 'warn'); chRender();
        }
       }, CH_RETRY_WINDOW);
      }
@@ -15319,17 +15535,19 @@ async function chScanRooms() {
  });
 }
 
-function chRetryGuest(session) {
+function chRetryGuest(session, keepNotice = false) {
  if (chOnline !== session || !session.resumeToken || session.retryTimer) return;
  session.retryDeadline ||= Date.now() + CH_RETRY_WINDOW;
  if (Date.now() >= session.retryDeadline) {
   session.resumeToken = '';
   session.retryDeadline = 0;
   session.status = L('Wiederverbindung nicht gelungen. Bitte neu beitreten.', 'Could not reconnect. Please rejoin.', 'Wedderverbindung nich gelungen. Bitte nieg bitreden.');
+  if (g) chSetGameNotice(session.status, 'warn');
   chRender();
   return;
  }
  session.status = L('Verbindung unterbrochen – verbinde neu …', 'Connection lost — reconnecting …', 'Verbindung ünnerbroken – verbinn nieg …');
+ if (g && (!keepNotice || !session.gameNotice)) chSetGameNotice(session.status, 'warn');
  chRender();
  session.retryTimer = chLater(() => {
   session.retryTimer = null;
@@ -15410,7 +15628,8 @@ async function chJoinRoom(slot, pin, resume = null) {
     conn.intentionalClose = true;
     try { conn.close(); } catch (_) {}
     const leftName = String(d.name || session.hostName || 'Host').slice(0, 24);
-    chOnline.status = leftName + L(' hat den Raum geschlossen.', ' closed the room.', ' hett den Ruum dichtmaakt.');
+    const note = leftName + L(' hat den Raum geschlossen.', ' closed the room.', ' hett den Ruum dichtmaakt.');
+    chOnline.status = note; if (g) chSetGameNotice(note, 'warn');
     chRender(); return;
    }
    if (d.type === 'CH_REJECT') {
@@ -15444,7 +15663,7 @@ async function chJoinRoom(slot, pin, resume = null) {
     joined = true; clearTimeout(joinT);
     session.retryDeadline = 0;
     if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
-    if (wasResuming) session.status = L('Wieder verbunden.', 'Reconnected.', 'Wedder verbunden.');
+    if (wasResuming) { session.status = L('Wieder verbunden.', 'Reconnected.', 'Wedder verbunden.'); chSetGameNotice(session.status, 'ok', 4000); }
     chApplyStateFromHost(d.state, d.color);
    }
   });
@@ -15551,7 +15770,7 @@ function submitMove(mv) {
  }
  if (g.mode === 'online' && !chOnline.isHost) {
   selectedSq = null; legalTargets = []; pendingPromo = null;
-  chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, promo: mv.promo || '' });
+  if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, promo: mv.promo || '' })) { chHandleSendFail(L('Zug', 'move', 'Toog')); return; }
   chRender();
   return;
  }
@@ -15828,7 +16047,8 @@ function renderGameBoard() {
     + `<p class="ch-coach-text">${esc(coachFeedback?.text || L('Ziehe selbst oder hol dir vorab einen Tipp. Nach jedem eigenen Zug bewertet der Coach deinen Zug.', 'Make a move or ask for a hint first. After every move, the coach rates your play.', 'Teeh sülvst oder haal di vöraf eenen Tipp. Na jeden egen Toog bewertet de Coach dienen Toog.'))}</p></div>`
   : '';
 
- return statusBannerHTML()
+ return ((isOnline && chOnline?.gameNotice) ? `<p class="ch-conn-banner${chOnline.gameNoticeTone === 'ok' ? ' ch-conn-ok' : ''}" role="status" aria-live="polite">${esc(chOnline.gameNotice)}</p>` : '')
+  + statusBannerHTML()
   + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
   + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
@@ -16244,20 +16464,20 @@ out.addEventListener('click', e => {
  if (act === 'offer-draw' && g && g.status === 'playing' && !g.aiColor && !g.drawOffer) {
   const myCol = g.mode === 'online' ? chOnline?.myColor : g.turn;
   if (g.drawDeclinedBy === myCol && g.drawDeclinedTurnId === g.turnId) return;
-  if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'offerDraw' }); return; }
+  if (g.mode === 'online' && !chOnline.isHost) { if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'offerDraw' })) chHandleSendFail(L('Remis-Angebot', 'draw offer', 'Remis-Anbott')); return; }
   g.drawOffer = myCol;
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
  if (act === 'accept-draw' && g && g.status === 'playing' && !g.aiColor && g.drawOffer) {
-  if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptDraw' }); return; }
+  if (g.mode === 'online' && !chOnline.isHost) { if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptDraw' })) chHandleSendFail(L('Antwort', 'response', 'Antwoort')); return; }
   g.status = 'draw-agreed'; g.winner = null; g.drawOffer = null;
   chCelebrateWin();
   if (g.mode === 'online') chBroadcastState();
   chRender(); return;
  }
  if (act === 'decline-draw' && g && g.drawOffer) {
-  if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineDraw' }); return; }
+  if (g.mode === 'online' && !chOnline.isHost) { if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineDraw' })) chHandleSendFail(L('Antwort', 'response', 'Antwoort')); return; }
   g.drawDeclinedBy = g.drawOffer;
   g.drawDeclinedTurnId = g.turnId;
   g.drawOffer = null;
@@ -16266,7 +16486,7 @@ out.addEventListener('click', e => {
  }
  if (act === 'resign' && g && g.status === 'playing') {
   if (!window.collectionConfirm(L('Partie wirklich aufgeben?', 'Really resign this game?', 'Partie würklich upgeven?'))) return;
-  if (g.mode === 'online' && !chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'resign' }); return; }
+  if (g.mode === 'online' && !chOnline.isHost) { if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'resign' })) chHandleSendFail(L('Aufgabe', 'resignation', 'Upgaav')); return; }
   const loser = g.mode === 'online' ? chOnline.myColor : g.turn;
   g.status = 'resigned'; g.winner = loser === 'w' ? 'b' : 'w'; g.drawOffer = null;
   chCelebrateWin();
@@ -16275,17 +16495,17 @@ out.addEventListener('click', e => {
  }
  if (act === 'accept-rematch' && g && g.mode === 'online' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== chOnline?.myColor) {
   if (chOnline.isHost) chStartOnlineMatch(true);
-  else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptRematch' });
+  else if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'acceptRematch' })) chHandleSendFail(L('Revanche', 'rematch', 'Revanche'));
   return;
  }
  if (act === 'decline-rematch' && g && g.mode === 'online' && g.status !== 'playing' && g.rematchOffer && g.rematchOffer !== chOnline?.myColor) {
   if (chOnline.isHost) { g.rematchOffer = null; chBroadcastState(); chRender(); }
-  else chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineRematch' });
+  else if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'declineRematch' })) chHandleSendFail(L('Antwort', 'response', 'Antwoort'));
   return;
  }
  if (act === 'rematch' && g) {
   if (g.mode === 'online') {
-   if (!chOnline.isHost) { chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'rematch' }); return; }
+   if (!chOnline.isHost) { if (!chSendToHost({ type: 'CH_ACT', protocol: CH_PROTOCOL, action: 'rematch' })) chHandleSendFail(L('Revanche', 'rematch', 'Revanche')); return; }
    if (g.rematchOffer && g.rematchOffer !== chOnline.myColor) chStartOnlineMatch(true);
    else if (!g.rematchOffer) { g.rematchOffer = chOnline.myColor; chBroadcastState(); chRender(); }
   } else {
@@ -16473,7 +16693,7 @@ rules.addEventListener('close', () => {
  else document.getElementById('ch-rules-button')?.focus();
 });
 
-window.addEventListener('collection-language-change', () => {
+window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) chRender();
  if (rules.open) chRenderRules();
 });
@@ -16499,6 +16719,7 @@ const buzz = window.PartygamesUI.buzz;
 const BG_PROTOCOL = 426;
 const BG_ROOM_PREFIX = 'BGAM78-425-';
 const BG_ROOM_SLOTS = window.PartygamesNet.ROOM_SLOTS;
+const BG_RETRY_WINDOW = 45000;
 const SHARE_SVG = '<svg aria-hidden="true"><use href="#fa-share"></use></svg>';
 
 const BG_AI_META = [
@@ -18322,7 +18543,7 @@ function bgResetOnline(destroyPeer = true) {
   if (bgOnline.scanController) { bgOnline.scanController.cancel('reset'); bgOnline.scanController = null; }
   for (const t of bgOnline.timers) clearTimeout(t);
   bgOnline.timers.clear();
-  for (const c of bgOnline.conns) { c.intentionalClose = true; try { c.close(); } catch (_) {} }
+  for (const c of bgOnline.conns) { if (c) { c.intentionalClose = true; try { c.close(); } catch (_) {} } }
   if (destroyPeer && bgOnline.peer) { try { bgOnline.peer.destroy(); } catch (_) {} }
  }
  bgOnline = {
@@ -18330,8 +18551,45 @@ function bgResetOnline(destroyPeer = true) {
   players: [], peer: null, conns: [], timers: new Set(), status: '',
   knownRooms: {}, probeState: {}, scanning: false, joinExpanded: false,
   pinModalCode: null, pinModalError: '', prefsOpen: false,
-  onlineName: window.PartygamesNet.getOnlineName(24), resumeToken: '', retryTimer: null
+  onlineName: window.PartygamesNet.getOnlineName(24), resumeToken: '', retryDeadline: 0, retryTimer: null,
+  gameNotice: '', gameNoticeTone: '', gameNoticeSeq: 0
  };
+}
+
+function bgSetGameNotice(msg = '', tone = 'warn', autoClearMs = 0) {
+ if (!bgOnline) return;
+ const session = bgOnline;
+ session.gameNotice = msg ? String(msg) : '';
+ session.gameNoticeTone = session.gameNotice ? tone : '';
+ const seq = (session.gameNoticeSeq = (session.gameNoticeSeq || 0) + 1);
+ if (session.gameNotice && autoClearMs > 0) {
+  bgLater(() => {
+   if (bgOnline === session && session.gameNoticeSeq === seq) {
+    session.gameNotice = ''; session.gameNoticeTone = '';
+    if (g && g.mode === 'online') bgRender();
+   }
+  }, autoClearMs);
+ }
+}
+
+function bgHandleSendFail(actionLabel) {
+ if (!bgOnline) return;
+ buzz([35, 35]);
+ const msg = bgOnline.resumeToken
+  ? L('Keine Verbindung zum Host – ' + actionLabel + ' nicht gesendet. Wiederverbindung läuft …', 'No connection to host — ' + actionLabel + ' not sent. Reconnecting …', 'Keene Verbinnen to’n Host – ' + actionLabel + ' nich schickt. Wedderverbinnen löppt …')
+  : L('Keine Verbindung zum Host – ' + actionLabel + ' nicht gesendet.', 'No connection to host — ' + actionLabel + ' not sent.', 'Keene Verbinnen to’n Host – ' + actionLabel + ' nich schickt.');
+ bgOnline.status = msg;
+ bgSetGameNotice(msg, 'warn');
+ if (bgOnline.resumeToken && !bgOnline.retryTimer) bgRetryGuest(bgOnline, true);
+ else bgRender();
+}
+
+function bgNotifyLeave() {
+ if (!bgOnline) return;
+ const msg = { type: 'BG_LEFT', protocol: BG_PROTOCOL, name: bgOnline.onlineName || bgOnline.hostName || '', isHost: !!bgOnline.isHost };
+ for (const c of bgOnline.conns) {
+  if (c && c.open) { try { c.send(msg); } catch (_) {} }
+ }
 }
 
 function bgLater(fn, ms) {
@@ -18444,6 +18702,7 @@ function bgApplyStateFromHost(state, myColor) {
   bgCelebrateWin();
  }
  else if (g.phase === 'roll' || g.phase === 'move') bgStopCelebration();
+ if (bgOnline?.gameNotice && bgOnline.gameNoticeTone === 'warn') bgSetGameNotice('', '');
  bgRender();
  if (g.phase === 'move') bgMaybeAutoBearOff();
  else bgMaybeAutoRoll();
@@ -18509,6 +18768,7 @@ function bgStartOnlineMatch() {
   turn: 'w', turnId: (g?.turnId || 0) + 1
  });
  csvFeedback = '';
+ bgOnline.status = ''; bgSetGameNotice('', '');
  bgBroadcastState();
  bgRender();
  bgMaybeAutoRoll();
@@ -18574,12 +18834,37 @@ async function bgCreateRoom() {
      return;
     }
     if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (_) {} return; }
+    if (d.type === 'BG_PONG') return;
+    if (d.type === 'BG_LEFT') {
+     const idxL = bgOnline.conns.indexOf(conn);
+     if (idxL >= 0) {
+      const pl = bgOnline.players[idxL + 1];
+      const leftName = String(d.name || pl?.name || L('Gegenspieler', 'Opponent', 'Gegenspeler')).slice(0, 24);
+      conn.intentionalClose = true;
+      try { conn.close(); } catch (_) {}
+      if (g) {
+       if (pl) { pl.offline = true; pl.resumeToken = ''; }
+       bgOnline.conns[idxL] = null;
+       const note = leftName + L(' hat die Partie verlassen.', ' left the match.', ' hett de Partie verlaten.');
+       bgOnline.status = note; bgSetGameNotice(note, 'warn');
+      } else {
+       bgOnline.conns.splice(idxL, 1); bgOnline.players.splice(idxL + 1, 1);
+       bgOnline.status = leftName + L(' hat die Lobby verlassen.', ' left the lobby.', ' hett de Lobby verlaten.');
+      }
+      bgRender();
+     }
+     return;
+    }
     if (d.type === 'BG_RESUME' && typeof d.token === 'string') {
      const pIdx = bgOnline.players.findIndex((pl, k) => k > 0 && pl.resumeToken === d.token);
      if (pIdx < 1) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'expired' }); } catch (_) {} return; }
+     const oldConn = bgOnline.conns[pIdx - 1];
      bgOnline.conns[pIdx - 1] = conn;
      bgOnline.players[pIdx].peerId = conn.peer;
      bgOnline.players[pIdx].offline = false;
+     bgOnline.status = bgOnline.players[pIdx].name + L(' ist wieder verbunden.', ' reconnected.', ' is wedder verbunden.');
+     if (g) bgSetGameNotice(bgOnline.status, 'ok', 4000);
+     if (oldConn && oldConn !== conn) { oldConn.intentionalClose = true; try { oldConn.close(); } catch (_) {} }
      bgBroadcastLobby();
      if (g) bgBroadcastState();
      bgRender(); return;
@@ -18599,12 +18884,22 @@ async function bgCreateRoom() {
     }
    });
    const drop = () => {
-    if (bgOnline !== session) return;
+    if (bgOnline !== session || conn.intentionalClose) return;
     const idxC = bgOnline.conns.indexOf(conn);
     if (idxC < 0) return;
     if (g) {
-     if (bgOnline.players[idxC + 1]) bgOnline.players[idxC + 1].offline = true;
+     const pl = bgOnline.players[idxC + 1];
+     if (pl) pl.offline = true;
      bgOnline.status = L('Gegenspieler kurz getrennt – warte auf Wiederverbindung …', 'Opponent disconnected — waiting for reconnect …', 'Gegenspeler kort trennt – warte up Wedderverbindung …');
+     bgSetGameNotice(bgOnline.status, 'warn');
+     if (pl?.resumeToken) {
+      bgLater(() => {
+       if (bgOnline === session && pl.offline && pl.resumeToken) {
+        const note = L('Gegenspieler getrennt (Wiederverbindung abgelaufen).', 'Opponent disconnected (reconnect timed out).', 'Gegenspeler trennt (Wedderverbindung aflopen).');
+        bgOnline.status = note; bgSetGameNotice(note, 'warn'); bgRender();
+       }
+      }, BG_RETRY_WINDOW);
+     }
     } else {
      bgOnline.conns.splice(idxC, 1); bgOnline.players.splice(idxC + 1, 1);
      bgOnline.status = L('Gast hat die Lobby verlassen.', 'Guest left the lobby.', 'Gast hett de Lobby verlaten.');
@@ -18657,9 +18952,17 @@ async function bgScanRooms() {
  });
 }
 
-function bgRetryGuest(session) {
+function bgRetryGuest(session, keepNotice = false) {
  if (bgOnline !== session || !session.resumeToken || session.retryTimer) return;
+ session.retryDeadline ||= Date.now() + BG_RETRY_WINDOW;
+ if (Date.now() >= session.retryDeadline) {
+  session.resumeToken = ''; session.retryDeadline = 0;
+  session.status = L('Wiederverbindung nicht gelungen. Bitte neu beitreten.', 'Could not reconnect. Please rejoin.', 'Wedderverbindung nich gelungen. Bitte nieg bitreden.');
+  if (g) bgSetGameNotice(session.status, 'warn');
+  bgRender(); return;
+ }
  session.status = L('Verbindung unterbrochen – verbinde neu …', 'Connection lost — reconnecting …', 'Verbindung ünnerbroken – verbinn nieg …');
+ if (g && (!keepNotice || !session.gameNotice)) bgSetGameNotice(session.status, 'warn');
  bgRender();
  session.retryTimer = bgLater(() => {
   session.retryTimer = null;
@@ -18731,15 +19034,34 @@ async function bgJoinRoom(slot, pin, resume = null) {
   });
   conn.on('data', d => {
    if (bgOnline !== session || !d || d.protocol !== BG_PROTOCOL) return;
+   if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (_) {} return; }
+   if (d.type === 'BG_PONG') return;
+   if (d.type === 'BG_LEFT') {
+    clearTimeout(joinT);
+    session.resumeToken = ''; session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    conn.intentionalClose = true; try { conn.close(); } catch (_) {}
+    const leftName = String(d.name || session.hostName || 'Host').slice(0, 24);
+    const note = leftName + L(' hat den Raum geschlossen.', ' closed the room.', ' hett den Ruum dichtmaakt.');
+    bgOnline.status = note; if (g) bgSetGameNotice(note, 'warn');
+    bgRender(); return;
+   }
    if (d.type === 'BG_REJECT') {
     clearTimeout(joinT);
+    session.resumeToken = ''; session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    conn.intentionalClose = true; try { conn.close(); } catch (_) {}
     bgOnline.status = d.reason === 'pin'
      ? L('Falscher Zugangscode.', 'Wrong access code.', 'Falscher Togangscode.')
-     : L('Raum ist bereits voll oder Partie läuft schon.', 'Room is full or match started.', 'Ruum is al vull oder Partie löppt al.');
+     : d.reason === 'expired'
+      ? L('Sitzung abgelaufen – bitte neu beitreten.', 'Session expired — please rejoin.', 'Sitzung aflopen – bitte nieg bitreden.')
+      : L('Raum ist bereits voll oder Partie läuft schon.', 'Room is full or match started.', 'Ruum is al vull oder Partie löppt al.');
     bgOnline.view = 'lobby'; bgRender(); return;
    }
    if (d.type === 'BG_LOBBY') {
     joined = true; clearTimeout(joinT);
+    session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
     if (d.color === 'w' || d.color === 'b') bgOnline.myColor = d.color;
     if (typeof d.resumeToken === 'string') session.resumeToken = d.resumeToken;
     bgOnline.hostName = String(d.hostName || 'Host');
@@ -18749,7 +19071,11 @@ async function bgJoinRoom(slot, pin, resume = null) {
     bgRender(); return;
    }
    if (d.type === 'BG_STATE' && d.state) {
+    const wasResuming = !!resume || session.retryDeadline > 0;
     joined = true; clearTimeout(joinT);
+    session.retryDeadline = 0;
+    if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
+    if (wasResuming) { session.status = L('Wieder verbunden.', 'Reconnected.', 'Wedder verbunden.'); bgSetGameNotice(session.status, 'ok', 4000); }
     bgApplyStateFromHost(d.state, d.color);
    }
   });
@@ -18787,8 +19113,10 @@ async function bgShareCode(fromHostRoom = false) {
 }
 
 setInterval(() => {
- if (app.hidden || !bgOnline || bgOnline.isHost || !bgOnline.conns[0]?.open) return;
- try { bgOnline.conns[0].send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (_) {}
+ if (app.hidden || !bgOnline) return;
+ for (const c of bgOnline.conns) {
+  if (c && c.open) { try { c.send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (_) {} }
+ }
 }, 8000);
 
 setInterval(() => {
@@ -19455,6 +19783,7 @@ function renderGameView() {
   + `</div>`
   + `<div class="bg-side-col">`
   + `<div class="bg-side-bars">${renderBar(topCol)}${renderBar(botCol)}</div>`
+  + ((isOnline && bgOnline?.gameNotice) ? `<p class="bg-conn-banner${bgOnline.gameNoticeTone === 'ok' ? ' bg-conn-ok' : ''}" role="status" aria-live="polite">${esc(bgOnline.gameNotice)}</p>` : '')
   + bannerHtml
   + coachHtml
   + `<div class="bg-actions-primary">`
@@ -19660,7 +19989,7 @@ out.addEventListener('click', e => {
   const doResign = () => {
    if (!g || (g.phase !== 'roll' && g.phase !== 'move' && g.phase !== 'double-offer')) return;
    if (g.mode === 'online' && !bgOnline?.isHost) {
-    bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'resign' });
+    if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'resign' })) bgHandleSendFail(L('Aufgabe', 'resignation', 'Upgaav'));
     return;
    }
    const resignCol = g.mode === 'online' ? bgOnline.myColor : (g.aiColor ? bgOppCol(g.aiColor) : g.turn);
@@ -19686,31 +20015,31 @@ out.addEventListener('click', e => {
  if (act === 'bear-off') { bgHandlePointOrBarClick('off'); return; }
 
  if (act === 'roll' && g && g.phase === 'roll' && bgCanActNow()) {
-  if (g.mode === 'online' && !bgOnline.isHost) { bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'roll' }); return; }
+  if (g.mode === 'online' && !bgOnline.isHost) { if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'roll' })) bgHandleSendFail(L('Wurf', 'roll', 'Worp')); return; }
   bgDoRoll(); return;
  }
  if (act === 'undo-turn') { bgUndoPartial(); return; }
  if (act === 'confirm-turn' && g && g.phase === 'move' && bgCanActNow()) {
   if (g.mode === 'online' && !bgOnline.isHost) {
-   bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'commitMoves', steps: pendingSteps });
+   if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'commitMoves', steps: pendingSteps })) bgHandleSendFail(L('Zug', 'move', 'Toog'));
    return;
   }
   bgCommitTurn(); return;
  }
  if (act === 'offer-double' && bgCanActNow() && bgCanOfferDoubleNow()) {
-  if (g.mode === 'online' && !bgOnline.isHost) { bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'offerDouble' }); return; }
+  if (g.mode === 'online' && !bgOnline.isHost) { if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'offerDouble' })) bgHandleSendFail(L('Doppler', 'double', 'Verdubbeln')); return; }
   bgOfferDouble(); return;
  }
  if (act === 'double-accept' && g && g.phase === 'double-offer' && bgCanActNow()) {
-  if (g.mode === 'online' && !bgOnline.isHost) { bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'respondDouble', accept: true }); return; }
+  if (g.mode === 'online' && !bgOnline.isHost) { if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'respondDouble', accept: true })) bgHandleSendFail(L('Antwort', 'response', 'Antwoort')); return; }
   bgRespondDouble(true); return;
  }
  if (act === 'double-drop' && g && g.phase === 'double-offer' && bgCanActNow()) {
-  if (g.mode === 'online' && !bgOnline.isHost) { bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'respondDouble', accept: false }); return; }
+  if (g.mode === 'online' && !bgOnline.isHost) { if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'respondDouble', accept: false })) bgHandleSendFail(L('Antwort', 'response', 'Antwoort')); return; }
   bgRespondDouble(false); return;
  }
  if (act === 'next-game' && g) {
-  if (g.mode === 'online' && !bgOnline.isHost) { bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'nextGame' }); return; }
+  if (g.mode === 'online' && !bgOnline.isHost) { if (!bgSendToHost({ type: 'BG_ACT', protocol: BG_PROTOCOL, action: 'nextGame' })) bgHandleSendFail(L('Start', 'start', 'Start')); return; }
   bgStartNextGameInMatch(); return;
  }
 
@@ -19817,7 +20146,7 @@ out.addEventListener('click', e => {
   const pin = document.getElementById('bg-join-pin')?.value.trim() || '';
   bgJoinRoom(slot, pin); return;
  }
- if (act === 'online-leave') { bgStopCelebration(); g = null; bgResetOnline(true); bgRender(); return; }
+ if (act === 'online-leave') { bgNotifyLeave(); bgStopCelebration(); g = null; bgResetOnline(true); bgRender(); return; }
 });
 
 out.addEventListener('toggle', e => {
@@ -19927,7 +20256,7 @@ function bgLeave(mode = 'hide') {
  bgStopCelebration();
  g = null; selectedFrom = null; turnBackup = null; pendingSteps = []; csvFeedback = '';
  if (bgLandscapeMode) bgSetLandscape(false);
- if (bgOnline) bgResetOnline(true);
+ if (bgOnline) { bgNotifyLeave(); bgResetOnline(true); }
  app.hidden = true;
  menu.inert = false;
  window.CollectionNav?.sync();
@@ -20029,7 +20358,7 @@ rules.addEventListener('close', () => {
  else document.getElementById('bg-rules-button')?.focus();
 });
 
-window.addEventListener('collection-language-change', () => {
+window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) bgRender();
  if (rules.open) bgRenderRules();
 });
@@ -20371,7 +20700,7 @@ window.addEventListener('collection-language-change', () => {
     if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
         screen.orientation.addEventListener('change', () => { if (!pgAllowLandscape) pgLockPortrait(); });
     }
-    window.addEventListener('collection-language-change', pgSyncPortraitGuardText);
+    window.addEventListener('collection-languagechange', pgSyncPortraitGuardText);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => { syncVersionLabels(); syncMenuDarkButtons(); pgSyncPortraitGuardText(); pgLockPortrait(); }, { once: true });

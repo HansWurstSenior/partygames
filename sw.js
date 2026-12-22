@@ -1,6 +1,151 @@
 // Add future releases at the top; keep previous entries for users who skip versions.
 const RELEASE_HISTORY=[
   {
+    "version": "10.0.52",
+    "changes": {
+      "de": [
+        "Pokern (Status-Banner & Sende-Feedback): Kompaktes Status-Banner (.pk-conn-banner) im laufenden Online-Spiel für Trennung, Reconnect, Verlassen und kurzzeitige Wiederverbindung (4 s); schlägt eine Gast-Aktion fehl, gibt es sofort Warnmeldung, Vibration und automatischen Reconnect-Versuch.",
+        "Pokern (PK_RESUME & Diagnose-Log): PK_RESUME wird vom Host jetzt auch akzeptiert, bevor seat.resumeUntil gesetzt ist (alte Verbindung wird sauber per intentionalClose geschlossen); PartygamesNet protokolliert nun auch PK_RESUME, PK_RESUMED, PK_ACT, PK_STATE und PK_LEFT."
+      ],
+      "en": [
+        "Poker (In-game status banner & send feedback): Added a compact .pk-conn-banner during active online matches for disconnects, reconnect retries, leave notices, and brief reconnect confirmation (4 s); failed guest sends now trigger an immediate warning, haptic feedback, and automatic reconnect.",
+        "Poker (PK_RESUME & diagnostics): Host now accepts PK_RESUME even before seat.resumeUntil is set (closing stale connections cleanly with intentionalClose); PartygamesNet now also logs PK_RESUME, PK_RESUMED, PK_ACT, PK_STATE, and PK_LEFT."
+      ],
+      "pd": [
+        "Pokern (Status-Banner & Sende-Henwies): Kompaktes Status-Banner (.pk-conn-banner) bi’t lopen Online-Spöl för Trennen, Reconnect, Verlaten un korte Wedderverbinnen (4 s); klappt een Gast-Akschoon nich, gifft dat foorts Warnmellen, Vibrieren un automatischen Reconnect.",
+        "Pokern (PK_RESUME & Diagnose-Log): De Host nimmt PK_RESUME nu ok an, ehrder seat.resumeUntil sett is (ole Verbinnen warrt sauber mit intentionalClose dichtmaakt); PartygamesNet schrifft nu ok PK_RESUME, PK_RESUMED, PK_ACT, PK_STATE un PK_LEFT mit."
+      ]
+    }
+  },
+  {
+    "version": "10.0.51",
+    "changes": {
+      "de": [
+        "Schach (Status-Banner & Sende-Feedback): Kompaktes Status-Banner (.ch-conn-banner) im laufenden Online-Spiel für Trennung, Wiederverbindung, CH_LEFT und kurzzeitige Rückkehr (4 s); schlägt ein Gast-Versand (Zug, Remis-Angebot/Antwort, Aufgabe, Revanche) fehl, gibt es sofort Warnmeldung, Vibration und automatischen Reconnect-Versuch.",
+        "Schach (Diagnose-Log & Guards): PartygamesNet protokolliert jetzt auch CH_DISCOVER, CH_ROOM_INFO, CH_JOIN, CH_LOBBY, CH_REJECT, CH_RESUME, CH_ACT, CH_STATE und CH_LEFT; drop() ignoriert intentionalClose."
+      ],
+      "en": [
+        "Chess (In-game status banner & send feedback): Added a compact .ch-conn-banner during active online games for disconnects, reconnect retries, CH_LEFT notices, and brief reconnect confirmation (4 s); failed guest sends (move, draw offer/response, resign, rematch) now trigger an immediate warning, haptic feedback, and automatic reconnect.",
+        "Chess (Diagnostics & guards): PartygamesNet now also logs CH_DISCOVER, CH_ROOM_INFO, CH_JOIN, CH_LOBBY, CH_REJECT, CH_RESUME, CH_ACT, CH_STATE, and CH_LEFT; drop() ignores intentionalClose."
+      ],
+      "pd": [
+        "Schach (Status-Banner & Sende-Henwies): Kompaktes Status-Banner (.ch-conn-banner) bi’t lopen Online-Spöl för Trennen, Reconnect, CH_LEFT un korte Wedderverbinnen (4 s); klappt een Gast-Akschoon nich, gifft dat foorts Warnmellen, Vibrieren un automatischen Reconnect.",
+        "Schach (Diagnose-Log & Guards): PartygamesNet schrifft nu ok CH_DISCOVER, CH_ROOM_INFO, CH_JOIN, CH_LOBBY, CH_REJECT, CH_RESUME, CH_ACT, CH_STATE un CH_LEFT mit; drop() ignoreert intentionalClose."
+      ]
+    }
+  },
+  {
+    "version": "10.0.50",
+    "changes": {
+      "de": [
+        "Backgammon (Online-Stabilität): Begrenztes Wiederverbindungsfenster (BG_RETRY_WINDOW, 45 s) für Gast und Host, sauberes Schließen alter Verbindungen bei BG_RESUME, BG_LEFT-Benachrichtigung beim Verlassen, beidseitiger Heartbeat (BG_PING/BG_PONG) und klare Meldung bei abgelaufener Sitzung.",
+        "Backgammon (Status-Banner & Sende-Feedback): Kompaktes Status-Banner (.bg-conn-banner) im laufenden Online-Spiel für Trennung, Reconnect, Verlassen und kurzzeitige Wiederverbindung; schlägt ein Gast-Versand (Wurf, Zug, Doppler, Antwort, Nächstes Spiel, Aufgabe) fehl, gibt es sofort Warnmeldung, Vibration und automatischen Reconnect-Versuch.",
+        "Backgammon (Diagnose-Log): PartygamesNet protokolliert jetzt auch BG_DISCOVER, BG_ROOM_INFO, BG_JOIN, BG_LOBBY, BG_REJECT, BG_RESUME, BG_ACT, BG_STATE und BG_LEFT."
+      ],
+      "en": [
+        "Backgammon (Online stability): Added a 45 s reconnect window (BG_RETRY_WINDOW) for guest and host, closed stale connections cleanly on BG_RESUME, sent BG_LEFT notices on leave, enabled bidirectional heartbeat (BG_PING/BG_PONG), and added a clear expired-session rejection message.",
+        "Backgammon (In-game status banner & send feedback): Added a compact .bg-conn-banner during active online matches for disconnects, retries, leave notices, and brief reconnect confirmation; failed guest sends (roll, move, double, response, next game, resign) now trigger an immediate warning, haptic feedback, and automatic reconnect.",
+        "Backgammon (Diagnostics): PartygamesNet now also logs BG_DISCOVER, BG_ROOM_INFO, BG_JOIN, BG_LOBBY, BG_REJECT, BG_RESUME, BG_ACT, BG_STATE, and BG_LEFT."
+      ],
+      "pd": [
+        "Backgammon (Online-Stabilität): Wedderverbinnen-Finster (BG_RETRY_WINDOW, 45 s) för Gast un Host, ole Verbinnen bi BG_RESUME sauber dichtmaakt, BG_LEFT-Mellen bi’t Verlaten, Heartbeat in beide Richtungen (BG_PING/BG_PONG) un klare Mellen bi aflopen Sitzung.",
+        "Backgammon (Status-Banner & Sende-Henwies): Kompaktes Status-Banner (.bg-conn-banner) bi’t lopen Online-Spöl för Trennen, Reconnect, Verlaten un korte Wedderverbinnen; klappt een Gast-Akschoon nich, gifft dat foorts Warnmellen, Vibrieren un automatischen Reconnect.",
+        "Backgammon (Diagnose-Log): PartygamesNet schrifft nu ok BG_DISCOVER, BG_ROOM_INFO, BG_JOIN, BG_LOBBY, BG_REJECT, BG_RESUME, BG_ACT, BG_STATE un BG_LEFT mit."
+      ]
+    }
+  },
+  {
+    "version": "10.0.49",
+    "changes": {
+      "de": [
+        "Sprachwechsel (Schach, Backgammon & Hochformat-Hinweis): Falschen Event-Namen „collection-language-change“ an den tatsächlich ausgelösten Event „collection-languagechange“ angeglichen, sodass laufende Ansichten und Regeln beim Umschalten zwischen DE/EN/PD sofort neu gerendert werden."
+      ],
+      "en": [
+        "Language switching (Chess, Backgammon & portrait guard): Fixed the listener event name from “collection-language-change” to “collection-languagechange” so active views and rules re-render immediately when switching between DE/EN/PD."
+      ],
+      "pd": [
+        "Spraakwessel (Schach, Backgammon & Hoochformaat-Henwies): Verkehrten Event-Naam „collection-language-change“ an „collection-languagechange“ anpasst, dat lopen Ansichten un Regeln bi’t Ümschalten twüschen DE/EN/PD foorts nieg rendert warrt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.48",
+    "changes": {
+      "de": [
+        "Perudo (Dudo, Statistik & Sicherheit): Falsche Sieger-/Verlierer-Überschrift bei „Dudo!“ mit Joker-Einsen behoben (challengerWon statt String-Prüfung auf bidHeld), Zählung von „Dudo! gewonnen“ und „Calza! exakt“ in der Statistik repariert, fehlendes Escaping im Palifico-Hinweis (XSS) ergänzt sowie falsches „+1 Würfel“ im Rundenverlauf bei Calza mit 5 Würfeln korrigiert.",
+        "Perudo (Standardregeln): Startspieler in Runde 1 wird zufällig ausgelost; Calza! folgt den klassischen Standardregeln (ab 3 aktiven Spielern und nicht in Palifico-Runden); ohne Joker-Einsen ist die Eröffnung mit 1 erlaubt (inkl. klarer Statusanzeige, ob 1er Joker sind).",
+        "Perudo (UI, Privatsphäre & Validierung): Doppelte Spielernamen werden über #pr-error abgewiesen, unmögliche Augenzahlen/Stepper-Werte sauber gesperrt, CSS-Reihenfolge für 2-/3-Spalten-Layouts und 320-px-Würfelzeile korrigiert, Konfetti/Melodie stoppen beim Verlassen/Neustart, concealPrivateDice() greift gezielt nur bei offenen Würfeln oder laufendem Wurf, stabile Namen im Spiel, Plattdeutsch-Texte bereinigt und rollReadyAt entfernt."
+      ],
+      "en": [
+        "Perudo (Dudo, stats & security): Fixed wrong winner/loser headline on Dudo! when wild ones were enabled (challengerWon boolean instead of testing the wild-note string), fixed Dudo/Calza stat counters, escaped player name in Palifico notice (XSS fix), and fixed misleading “+1 die” history entry when calling Calza with 5 dice.",
+        "Perudo (Standard rules): Round 1 now picks a random starting player; Calza! follows classic standard rules (3+ active players only and disabled during Palifico); opening on 1 is allowed when wild ones are disabled, with an active status badge showing whether 1s are wild.",
+        "Perudo (UI, privacy & validation): Rejected duplicate player names via #pr-error, disabled unreachable faces and stepper positions, fixed CSS media-query ordering and 320 px dice row fit, stopped celebration audio/confetti on leave/rematch, refined concealPrivateDice() to trigger only on revealed dice or active rolls, kept player names stable mid-game, cleaned up Low German strings, and removed unused rollReadyAt."
+      ],
+      "pd": [
+        "Perudo (Dudo, Statistik & Sekerheit): Verkehrte Winner-/Verlerer-Överschrift bi „Dudo!“ mit Joker-Eenen behaben (challengerWon statt String-Prööv), Statistik för Dudo/Calza repareert, fehlend Escaping in’n Palifico-Henwies (XSS) ergänzt un „+1 Wörpel“ bi Calza mit 5 Wörpels korrigeert.",
+        "Perudo (Standardregeln): Startspeler för Runn 1 warrt nu tofällig utloost; Calza! na klassischen Standardregeln (bloots af 3 aktive Spelers un nich bi Palifico); ahn Joker-Eenen is ok 1 as eerst Gebot verlöövt (inkl. Joker-Status in de Anzeige).",
+        "Perudo (UI, Privatheit & Validierung): Dubbelte Naams warrt över #pr-error aflehnt, unmögliche Ogentallen/Stepper-Stappen sperrt, CSS-Reeg för breede un 320-px-Displays korrigeert, Konfetti/Melodie stoppt bi’t Verlaten/Neustart, concealPrivateDice() deckt bloots apene Wörpels oder lopen Worp af, faste Naams in’t Spöl, Plattdüütsch-Texten upraamt un rollReadyAt rutmakt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.47",
+    "changes": {
+      "de": [
+        "Kniffeln (Online-Status im Spiel): Verbindungsabbrüche, Wiederverbindungsversuche, Verlassen-Meldungen und kurzzeitiges „Wieder verbunden“-Feedback werden jetzt als kompaktes Status-Banner auch während einer laufenden Partie angezeigt.",
+        "Kniffeln (Sende-Feedback): Schlägt der Versand von Wurf, Kategorie-Eintrag oder Extra-Wurf auf Gast-Seite fehl, zeigt die App sofort eine klare Warnmeldung, vibriert kurz und stößt bei vorhandenem Sitzungs-Token die Wiederverbindung an.",
+        "Kniffeln (KN_RESUME & Diagnose): KN_RESUME wird vom Host jetzt auch akzeptiert, bevor seat.offline gesetzt ist (alte Verbindung wird sauber per intentionalClose geschlossen), laufende Gast-Wackelanimationen werden bei KN_RESUMED beendet und PartygamesNet protokolliert nun auch KN_RESUME, KN_RESUMED, KN_ACT, KN_STATE, KN_ROLLING und KN_LEFT."
+      ],
+      "en": [
+        "Yahtzee (In-game online status): Disconnects, reconnect retries, leave notices, and brief “Reconnected” feedback now appear as a compact status banner during active games.",
+        "Yahtzee (Send feedback): If a guest’s roll, score pick, or extra-roll request fails to send, the app now shows an immediate warning banner, gives brief haptic feedback, and triggers reconnection when a resume token exists.",
+        "Yahtzee (KN_RESUME & diagnostics): Host now accepts KN_RESUME even before seat.offline is flagged (closing the old connection cleanly with intentionalClose), clears stale guest wobble timers on KN_RESUMED, and PartygamesNet now logs KN_RESUME, KN_RESUMED, KN_ACT, KN_STATE, KN_ROLLING, and KN_LEFT."
+      ],
+      "pd": [
+        "Kniffeln (Online-Status in’t Spöl): Verbinnens-Afbrök, Wedderverbinnen-Versök, Verlaten-Mellen un kortet „Wieder verbunden“-Banner warrt nu ok bi’t lopen Spöl anwiest.",
+        "Kniffeln (Sende-Henwies): Klappt dat Schicken vun Worp, Indrag oder Extra-Wörp bi’n Gast nich, gifft dat foorts een düütlich Warnmellen, korte Vibrieren un – wenn een Token dor is – de Wedderverbinnen.",
+        "Kniffeln (KN_RESUME & Diagnose): De Host nimmt KN_RESUME nu ok an, ehrder seat.offline sett is (ole Verbinnen warrt sauber mit intentionalClose dichtmaakt), KN_RESUMED stoppt lopende Wackel-Animatschoon un PartygamesNet schrifft nu ok KN_RESUME, KN_RESUMED, KN_ACT, KN_STATE, KN_ROLLING un KN_LEFT mit."
+      ]
+    }
+  },
+  {
+    "version": "10.0.46",
+    "changes": {
+      "de": [
+        "Meiern („Blind höher“ auf 66): Nach „Blind höher“ auf 66 bleibt die Anzeige neutral („höher“ mit allen drei normalen Buttons) statt Mäxchen vorab zu verraten. Würfelt jemand unaufmerksam weiter, merkt sich das Spiel das ungeschlagene Mäxchen (unbeatenMia) – zweifelt die nächste Person an, verliert die vorherige Person (1 Leben bzw. 1 Drink); wird die neue niedrigere Ansage hingegen ebenfalls angenommen, läuft die Runde normal weiter.",
+        "Meiern (Privatsphäre & Wurf-Abbruch): cover() beendet einen unterbrochenen „Blind höher“-Wurf jetzt sauber in die Übergabe (kein Hängenbleiben mehr) und verdeckt offene oder gerade gewürfelte eigene Würfel beim App-Wechsel/Blur hinter einem „Würfel wieder aufdecken“-Button.",
+        "Meiern (UI, Statistik & Texte): Konfetti/Melodie stoppen beim Verlassen/Neustart, Trinkrunden-Statistik zeigt (X×) statt (0–X×), .mx-action-row wechselt ab 520 px wieder auf 2 Spalten, feste Namen während laufender Partie, Tippfehler „weitergeben“ und Plattdeutsch-Texte bereinigt sowie toten Code entfernt."
+      ],
+      "en": [
+        "Mia (blind higher on 66): Calling “blind higher” on 66 now stays neutral (“higher” with all three normal buttons) instead of revealing Mia early. If the next player rolls on carelessly, unbeatenMia is tracked — if challenged, the previous player loses (1 life / 1 drink); if the lower bid is accepted too, play continues normally.",
+        "Mia (Privacy & interrupted rolls): cover() now cleanly completes an interrupted “blind higher” roll straight into handoff (no stuck state) and hides open or freshly rolled dice behind a “Show dice again” button on blur/app switch.",
+        "Mia (UI, stats & copy): Stopped celebration confetti/audio on leave/rematch, fixed drinking tally label (X× instead of 0–X×), restored 2-column .mx-action-row at ≥520 px, kept player names consistent mid-game, fixed typo and Low German strings, and removed dead code."
+      ],
+      "pd": [
+        "Meiern („Blind hööger“ op 66): Na „Blind hööger“ op 66 blifft de Anzeige nu neutral („hööger“ mit all dree normalen Buttons). Wörpelt een ahn Upachten wieder, markeert dat Spöl dat unslagen Mäxchen (unbeatenMia) – twiefelt de nächste Minsch an, verleert de vörherige Speler (1 Leven bzw. 1 Drink); nimmt de nächste Speler de neeje Ansage ok an, löppt de Runn normal wieder.",
+        "Meiern (Privatheit & Worp-Afbrök): cover() maakt eenen ünnerbrakenen „Blind hööger“-Worp nu sauber to de Övergaav to Enn un deckt apene Wörpel bi App-Wessel/Blur achter eenen „Wörpel wedder updecken“-Button af.",
+        "Meiern (UI, Statistik & Texten): Konfetti/Melodie stoppt bi’t Verlaten/Neustart, Drink-Statistik wiest (X×) statt (0–X×), .mx-action-row geiht af 520 px wedder op 2 Spalten, faste Naams in’t Spöl, Tippfehler un Plattdüütsch-Texten upraamt un doden Code rutmakt."
+      ]
+    }
+  },
+  {
+    "version": "10.0.45",
+    "changes": {
+      "de": [
+        "Schwimmen (Solo gegen KI): Wenn nur noch ein menschlicher Spieler gegen KI-Gegner spielt, entfällt der Bestätigungs-Button („Karten gesehen & weitergeben“ / „Zug beenden & weitergeben“) – die eigenen Karten bleiben dauerhaft sichtbar und die KI übernimmt direkt.",
+        "Schwimmen (KI-Protokoll): Das Feld „Letzte KI-Aktionen“ bleibt ausgeblendet, solange noch keine KI-Aktion erfolgt ist (kein leeres „Details“-Feld mehr vor dem ersten KI-Zug)."
+      ],
+      "en": [
+        "Schwimmen (Solo vs. AI): When only one human player remains against AI opponents, the handover confirmation button (“Cards seen & pass” / “End turn & pass”) is skipped — your cards stay visible and the AI moves immediately.",
+        "Schwimmen (AI log): The “Recent AI actions” panel stays hidden until the AI makes its first move (no empty “Details” box beforehand)."
+      ],
+      "pd": [
+        "Schwimmen (Solo gegen KI): Wenn bloots noch een Minsch gegen KI-Gegners spölt, fallt de Bestätigungs-Button („Korten sehn & wiedergeven“ / „Toog beennen & wiedergeven“) weg – de egen Korten blievt duerhaft sichtbaar un de KI maakt direkt wieder.",
+        "Schwimmen (KI-Protokoll): Dat Feld „Leste KI-Akschoonen“ blifft versteken, bet de KI ehr eersten Toog maakt hett (keen leedig „Details“-Feld mehr vörher)."
+      ]
+    }
+  },
+  {
     "version": "10.0.44",
     "changes": {
       "de": [
