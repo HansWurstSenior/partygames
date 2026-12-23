@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.3.1 (10 modular levels: 1..10, ~450 to ~1,750+ Elo)
+// Partygames Chess AI v3.3.2 (10 modular levels: 1..10, ~450 to ~1,900 Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -959,15 +959,15 @@ const AI_LEVELS = [
  { maxDepth: 2, qDepth: 0, bookProb: 0.40, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 300,  noiseCp: 65,  blunderChance: 0.05 },
  // 5: Solide (~1.050 Elo)
  { maxDepth: 2, qDepth: 0, bookProb: 0.60, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 400,  noiseCp: 25,  blunderChance: 0.00 },
- // 6: Fortgeschritten (~1.200 Elo)
+ // 6: Fortgeschritten (~1.250 Elo)
  { maxDepth: 2, qDepth: 2, bookProb: 0.75, detailedEval: true,  useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 600,  noiseCp: 18,  blunderChance: 0.00 },
- // 7: Verein (~1.350 Elo)
+ // 7: Verein (~1.425 Elo)
  { maxDepth: 3, qDepth: 3, bookProb: 0.85, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 850,  noiseCp: 10,  blunderChance: 0.00 },
- // 8: Stark (~1.500 Elo)
+ // 8: Stark (~1.600 Elo)
  { maxDepth: 4, qDepth: 4, bookProb: 0.92, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: true,  useLMR: false, useSEE: true,  timeLimitMs: 1100, noiseCp: 0,   blunderChance: 0.00 },
- // 9: Experte (~1.650 Elo)
+ // 9: Experte (~1.775 Elo)
  { maxDepth: 6, qDepth: 5, bookProb: 1.00, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1450, noiseCp: 0,   blunderChance: 0.00 },
- // 10: Meister (~1.750+ Elo)
+ // 10: Meister (~1.900 Elo)
  { maxDepth: 8, qDepth: 6, bookProb: 1.00, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1800, noiseCp: 0,   blunderChance: 0.00 }
 ];
 
