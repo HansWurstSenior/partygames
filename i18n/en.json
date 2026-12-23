@@ -805,5 +805,20 @@
   "Die Rolle wird aufgedeckt.": "Their role will be revealed.",
   "Diskussion": "Discussion",
   "Dorfversammlung": "Village Meeting",
-  "Verbannung": "Exile"
+  "Verbannung": "Exile",
+  "🏹 Jäger-Schuss": "🏹 Hunter’s shot",
+  "Jäger-Schuss:": "Hunter’s shot:",
+  "Schuss überspringen (niemand)": "Skip shot (nobody)",
+  "Unentschieden!": "Draw!",
+  "Niemand hat überlebt.": "Nobody survived.",
+  "ist ausgeschieden und darf jetzt noch eine lebende Person mit in den Tod nehmen (ein verliebter Partner stirbt automatisch mit).": "has been eliminated and may now take one living player down with them (a linked lover dies automatically too).",
+  "Stirbt der Jäger, wählt er eine weitere lebende Person, die ebenfalls ausscheidet (im Standardmodus direkt über die Jäger-Schuss-Auswahl, bevor der Sieg geprüft wird).": "When the Hunter dies, they choose one more living player to eliminate with them (in standard mode directly via the Hunter’s shot picker before victory is checked).",
+  "Geschoben: 0/5": "Passed: 0/5",
+  "7–8–9: Tisch & Hand": "7–8–9: Center & Hand",
+  "31: Sofortsieg": "31: Instant win",
+  "3× Ass: Blitz": "3× Ace: Blitz",
+  "Kein Klopfen im 1. Zug": "No knocking on turn 1",
+  "↩ Rückgängig": "↩ Undo",
+  "Letzten Zug rückgängig (nur Host / lokal)": "Undo last move (host / local only)",
+  "↩ Letzter Zug rückgängig gemacht": "↩ Last move undone"
 }
