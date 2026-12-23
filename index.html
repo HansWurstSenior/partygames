@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.1.12" name="application-version"/>
-<meta name="application-build" content="10.1.12-backgammon-ai-move-history-fix"/>
+<meta content="10.1.18" name="application-version"/>
+<meta name="application-build" content="10.1.18-bg-swim-review-fixes"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.1.12 · Zehn Partyspiele</title>
+<title>Partygames 10.1.18 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -659,7 +659,16 @@ html[data-app-screen="screen-game"] #app{height:100dvh !important;min-height:0 !
 #screen-game.starter-layout #starter-choice-title{font-size:11px;margin-bottom:4px}
 #screen-game.starter-layout .starter-buttons{gap:12px}
 #screen-game.starter-layout .starter-buttons button{min-height:44px;padding:8px;font-size:12px;line-height:1.2}
-#screen-game #btn-789-new{width:auto;min-height:30px;padding:4px 7px;margin:0;gap:4px;font-size:10px;line-height:1.2;animation:none !important;flex-shrink:0}
+#screen-game #btn-789-new{order:3;flex:1 0 100%;width:100%;min-height:42px;padding:8px 14px;margin:6px 0 2px;gap:8px;font-size:13.5px;font-weight:900;line-height:1.2;letter-spacing:.01em;background:#fbbf24 !important;color:#0f172a !important;border:2px solid #fef08a !important;border-radius:12px !important;box-shadow:0 0 0 3px rgba(251,191,36,.28),0 6px 18px rgba(0,0,0,.45) !important;animation:none !important;flex-shrink:0}
+#screen-game #btn-789-new svg,#screen-game #btn-789-new span{color:#0f172a !important;fill:currentColor}
+html[data-theme="dark"] #screen-game #btn-789-new{background:#fbbf24 !important;color:#0f172a !important;border-color:#fde047 !important}
+#screen-game #btn-789-new:hover{background:#fcd34d !important}
+#screen-game #btn-789-new:active{transform:scale(.98)}
+.swim-rule-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.swim-rule-chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(110,231,183,.38);color:#d1fae5;white-space:nowrap}
+html[data-theme="dark"] .swim-rule-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e5e7eb}
+#swim-last-action{margin-top:4px;font-size:11px;font-weight:700;color:#fde68a;text-align:center;min-height:15px;opacity:.92}
+#swim-last-action.hidden{display:none !important}
 #screen-game #btn-789-new.hidden{display:none !important}
 #new-center-banner{left:5px;right:5px;top:31px;z-index:25;position:static !important;inset:auto !important;width:100%;margin:0 0 5px !important;padding:4px 8px !important;font-size:11px !important;line-height:1.3;box-shadow:none !important;animation:none !important;pointer-events:none}
 #modal-hand-789{overflow-y:auto;overscroll-behavior:contain;align-items:flex-end;padding:12px 10px max(12px,env(safe-area-inset-bottom))}
@@ -2346,7 +2355,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.1.12 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.1.18 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2358,6 +2367,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <button class="swim-header-btn" onclick="swimmingReturnToMenu()" type="button">Zum Menü</button>
 </div>
 </header>
+<div class="swim-rule-chips" role="note" aria-label="Hausregeln"><span class="swim-rule-chip">7–8–9: Tisch &amp; Hand</span><span class="swim-rule-chip">31: Sofortsieg</span><span class="swim-rule-chip">3× Ass: Blitz</span><span class="swim-rule-chip">Kein Klopfen im 1. Zug</span></div>
 <p class="kn-note">Offline · 2–6 Spieler · an einem Gerät (Pass-and-Play)</p>
 <div class="kn-box space-y-4">
 <div class="pg-setup-head-row"><h2>Auf einem Gerät spielen</h2></div>
@@ -2393,6 +2403,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <button class="swim-header-btn" onclick="swimmingReturnToMenu()" type="button">Zum Menü</button>
 </div>
 </header>
+<div class="swim-rule-chips" role="note" aria-label="Hausregeln"><span class="swim-rule-chip">7–8–9: Tisch &amp; Hand</span><span class="swim-rule-chip">31: Sofortsieg</span><span class="swim-rule-chip">3× Ass: Blitz</span><span class="swim-rule-chip">Kein Klopfen im 1. Zug</span></div>
 <p class="kn-note">Online · 2–6 Spieler · eigene Geräte über Raum-Code</p>
 <div class="space-y-4 kn-box">
 <div class="pg-setup-head-row"><h2>Online mit Freunden</h2></div>
@@ -2492,6 +2503,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <span class="hidden px-2 py-0.5 bg-red-600 text-white font-black rounded animate-pulse" id="knocker-badge">GEKLOPFT</span>
 </div>
 <div class="flex items-center gap-1.5 flex-wrap justify-end">
+<button class="hidden px-2 py-1 bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 rounded font-bold border border-amber-400/60 flex items-center gap-1" id="btn-swim-undo" onclick="actionHostUndo()" type="button" title="Letzten Zug rückgängig (nur Host / lokal)">↩ Rückgängig</button>
 <button class="px-2 py-1 bg-emerald-800 hover:bg-emerald-700 text-emerald-100 rounded font-bold border border-emerald-600 flex items-center gap-1" onclick="toggleLivesModal()" type="button">
 <svg class="fa-ic text-amber-400"><use href="#fa-users"></use></svg> Übersicht
                 </button>
@@ -2511,7 +2523,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-live="polite" class="hidden py-1 px-3 bg-cyan-500/30 border border-cyan-400 text-cyan-200 text-xs font-black rounded-lg mb-1 animate-bounce" id="new-center-banner" role="status">
                     Neue Karten in der Mitte
                 </div>
-<div class="w-full flex justify-between items-center px-2 mb-1">
+<div class="flex-wrap w-full flex justify-between items-center px-2 mb-1">
 <span class="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1">
 <svg class="fa-ic"><use href="#fa-table-cells"></use></svg> MITTE
                     </span>
@@ -2525,6 +2537,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 </div>
 <div class="flex justify-center gap-2 sm:gap-3 w-full my-1" id="center-cards-container"></div>
 <p class="text-[10px] text-emerald-200/90 mt-1 text-center h-4 font-medium" id="instruction-text"></p>
+<p class="hidden" id="swim-last-action" role="status" aria-live="polite"></p>
 </div>
 <!-- PLAYER HAND & SEPARATED BUTTONS -->
 <div aria-labelledby="starter-choice-title" class="hidden" id="starter-choice" role="region">
@@ -4541,6 +4554,9 @@ function escapeHTML(str) {
         let selectedCenterIdx = null;
         let lastSwappedCenterIdx = null;
         let isNewCenterCards = false;
+        let lastActionText = '';
+        let swimUndoSnap = null;
+        let swimSuppressUndoSave = false;
 
         let isHost = false;
         let myPlayerIdx = 0;
@@ -4718,18 +4734,21 @@ function swimAILog(text,take=[],put=[]){
 function swimAITick(){
  if(!swimIsAITurn())return;
  const p=players[currentPlayerIdx];
- if(starterPending){const swap=calculateScore(p.hand)<23;swimAILog(swap?swimL('Tauscht die Starthand blind.','Swaps starting hand blind.','Tuscht de Starthand blinn.'):swimL('Behält die Starthand.','Keeps starting hand.','Behöllt de Starthand.'));chooseStarter(swap);return;}
- if(hand789Decision!==null){swimAILog(swimL('Zieht wegen 7-8-9 neue verdeckte Handkarten.','Draws new hidden cards due to 7-8-9.','Treckt wegen 7-8-9 niege verdeckte Handkorten.'));chooseHand789(true);return;}
- if(hasMovedLocal){finishLocalTurnAndPass();return;}
- const move=swimAISelectMove(p.hand,centerCards);
- if(checkCenterHas789()&&move.value<25){swimAILog(swimL('Ersetzt die offene 7-8-9-Mitte.','Replaces the open 7-8-9 center.','Wesselt de apene 7-8-9-Midd ut.'));actionSwap789();return;}
- if(move.kind==='one'){
-  selectedHandIdx=move.h;selectedCenterIdx=move.c;
-  swimAILog(swimL('Tauscht eine Karte.','Swaps one card.','Tuscht een Kort.'),[centerCards[move.c]],[p.hand[move.h]]);actionSwapOne();return;
- }
- if(move.kind==='all'){swimAILog(swimL('Tauscht alle drei Karten.','Swaps all three cards.','Tuscht all dree Korten.'),centerCards,p.hand);actionSwapAll();return;}
- if(knockerIdx===null&&(playerTurnCounts[currentPlayerIdx]||0)>=1&&(calculateScore(p.hand)>=26||(playerTurnCounts[currentPlayerIdx]||0)>=8)){swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;}
- swimAILog(swimL('Schiebt.','Passes.','Schufft.'));actionPass();
+ swimSuppressUndoSave=true;
+ try{
+  if(starterPending){const swap=calculateScore(p.hand)<23;swimAILog(swap?swimL('Tauscht die Starthand blind.','Swaps starting hand blind.','Tuscht de Starthand blinn.'):swimL('Behält die Starthand.','Keeps starting hand.','Behöllt de Starthand.'));chooseStarter(swap);return;}
+  if(hand789Decision!==null){swimAILog(swimL('Zieht wegen 7-8-9 neue verdeckte Handkarten.','Draws new hidden cards due to 7-8-9.','Treckt wegen 7-8-9 niege verdeckte Handkorten.'));chooseHand789(true);return;}
+  if(hasMovedLocal){finishLocalTurnAndPass();return;}
+  const move=swimAISelectMove(p.hand,centerCards);
+  if(checkCenterHas789()&&move.value<25){swimAILog(swimL('Ersetzt die offene 7-8-9-Mitte.','Replaces the open 7-8-9 center.','Wesselt de apene 7-8-9-Midd ut.'));actionSwap789();return;}
+  if(move.kind==='one'){
+   selectedHandIdx=move.h;selectedCenterIdx=move.c;
+   swimAILog(swimL('Tauscht eine Karte.','Swaps one card.','Tuscht een Kort.'),[centerCards[move.c]],[p.hand[move.h]]);actionSwapOne();return;
+  }
+  if(move.kind==='all'){swimAILog(swimL('Tauscht alle drei Karten.','Swaps all three cards.','Tuscht all dree Korten.'),centerCards,p.hand);actionSwapAll();return;}
+  if(knockerIdx===null&&(playerTurnCounts[currentPlayerIdx]||0)>=1&&(calculateScore(p.hand)>=26||(playerTurnCounts[currentPlayerIdx]||0)>=8)){swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;}
+  swimAILog(swimL('Schiebt.','Passes.','Schufft.'));actionPass();
+ }finally{swimSuppressUndoSave=false;}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)swimQueueAI()});
 
@@ -5133,6 +5152,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 if (data.action === 'SWAP_789' && !checkCenterHas789()) return;
                 if (data.action === 'KNOCK' && knockerIdx === null && (playerTurnCounts[data.playerIdx] || 0) < 1) return;
                 if (data.action === 'KNOCK' && knockerIdx !== null) data = {...data, action:'PASS'};
+                saveSwimUndoSnap();
                 turnId++;
                 if (decisionAction) { resolveHand789Decision(data.action === 'DRAW_HAND_789'); return; }
             }
@@ -5176,6 +5196,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     lastSwappedCenterIdx = data.centerIdx;
                     isNewCenterCards = false;
                     consecutivePasses = 0;
+                    setSwimLastAction(`${p.name}: 1 Karte getauscht`);
                     advanceTurn(true);
                 } else if (data.action === 'SWAP_ALL') {
                     const p = players[data.playerIdx];
@@ -5185,15 +5206,18 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     lastSwappedCenterIdx = null;
                     isNewCenterCards = false;
                     consecutivePasses = 0;
+                    setSwimLastAction(`${p.name}: 3 Karten getauscht`);
                     advanceTurn(true);
                 } else if (data.action === 'SWAP_789') {
                     replaceCenterCards();
                     lastSwappedCenterIdx = null;
                     isNewCenterCards = true;
                     consecutivePasses = 0;
+                    setSwimLastAction(`${actor.name}: 7–8–9 neu gezogen`);
                     if (isHost) broadcastGameState(); // 7-8-9 neu: derselbe Spieler bleibt am Zug
                 } else if (data.action === 'PASS') {
                     lastSwappedCenterIdx = null;
+                    setSwimLastAction(`${actor.name}: geschoben`);
                     consecutivePasses++;
                     if (consecutivePasses >= activePlayersCount()) {
                         consecutivePasses = 0;
@@ -5208,6 +5232,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     isNewCenterCards = false;
                     if (knockerIdx === null) {
                         knockerIdx = data.playerIdx;
+                        setSwimLastAction(`${actor.name}: geklopft!`);
                         playKnock();
                         advanceTurn();
                     }
@@ -5321,7 +5346,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             saveNetSession();
             const state = {players, starterPending, playerTurnCounts, centerCards, currentPlayerIdx, knockerIdx,
                 consecutivePasses, roundNumber,roundStartPlayerIdx, lastSwappedCenterIdx, isNewCenterCards,
-                gamePhase, roundId, turnId, hand789Decision};
+                gamePhase, roundId, turnId, hand789Decision, lastActionText};
             peerConns.forEach(c => {
                 if (!c.open) return;
                 const viewer = players.findIndex(p => p.peerId === c.peer);
@@ -5348,6 +5373,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             roundNumber = state.roundNumber;
             lastSwappedCenterIdx = state.lastSwappedCenterIdx;
             isNewCenterCards = state.isNewCenterCards;
+            lastActionText = typeof state.lastActionText === 'string' ? state.lastActionText.slice(0, 120) : '';
 
             showScreen('screen-game');
             updateNetworkStatus('online');
@@ -5392,6 +5418,8 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             deck = createDeck();
             players.forEach(p => { if (p.isOut) p.hand = []; });
             knockerIdx = null;
+            lastActionText = '';
+            swimUndoSnap = null;
             syncRoundStatusUI();
             consecutivePasses = 0;
             lastSwappedCenterIdx = null;
@@ -5627,10 +5655,12 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
             if (mode === 'local') {
                 turnId++;
+                saveSwimUndoSnap();
                 replaceCenterCards();
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = true;
                 consecutivePasses = 0;
+                setSwimLastAction(`${players[currentPlayerIdx].name}: 7–8–9 neu gezogen`);
                 resetSelections();
                 renderBoard(); // derselbe Spieler bleibt am Zug
                 triggerNewCenterAnimation();
@@ -5677,6 +5707,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (mode === 'online' && currentPlayerIdx !== myPlayerIdx) return;
 
             if (mode === 'local') {
+                saveSwimUndoSnap();
                 const p = players[currentPlayerIdx];
                 const temp = p.hand[selectedHandIdx];
                 p.hand[selectedHandIdx] = centerCards[selectedCenterIdx];
@@ -5684,6 +5715,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 lastSwappedCenterIdx = selectedCenterIdx;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
+                setSwimLastAction(`${p.name}: 1 Karte getauscht`);
                 resetSelections();
                 advanceTurn(true);
             } else {
@@ -5714,6 +5746,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (mode === 'online' && currentPlayerIdx !== myPlayerIdx) return;
 
             if (mode === 'local') {
+                saveSwimUndoSnap();
                 const p = players[currentPlayerIdx];
                 const temp = [...p.hand];
                 p.hand = [...centerCards];
@@ -5721,6 +5754,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
+                setSwimLastAction(`${p.name}: 3 Karten getauscht`);
                 resetSelections();
                 advanceTurn(true);
             } else {
@@ -5739,7 +5773,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (mode === 'online' && currentPlayerIdx !== myPlayerIdx) return;
 
             if (mode === 'local') {
+                saveSwimUndoSnap();
                 lastSwappedCenterIdx = null;
+                setSwimLastAction(`${players[currentPlayerIdx].name}: geschoben`);
                 consecutivePasses++;
                 if (consecutivePasses >= activePlayersCount()) {
                     consecutivePasses = 0;
@@ -5774,7 +5810,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = false;
                 if (knockerIdx === null) {
+                    saveSwimUndoSnap();
                     knockerIdx = currentPlayerIdx;
+                    setSwimLastAction(`${players[currentPlayerIdx].name}: geklopft!`);
                     document.getElementById('knocker-badge').classList.remove('hidden');
                     playKnock();
                     resetSelections();
@@ -6101,11 +6139,13 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             let reasonText = "";
             let isBlitz = (sc === 33);
 
+            const whoLbl = p.isAI ? `${p.name} (KI)` : p.name;
             if (isBlitz) {
-                reasonText = `⚡ BLITZ! ${p.name} hat 3 Asse (33 Punkte)! Alle anderen Spieler verlieren 1 Leben.`;
+                reasonText = `⚡ BLITZ! ${whoLbl} meldet 3 Asse (33 Punkte)! Alle anderen verlieren 1 Leben.`;
             } else {
-                reasonText = `💥 KNACK! ${p.name} hat 31 Punkte! Die Runde endet sofort.`;
+                reasonText = `💥 KNACK! ${whoLbl} meldet 31 Punkte! Die Runde endet sofort.`;
             }
+            setSwimLastAction(isBlitz ? `${whoLbl}: ⚡ Blitz (33)!` : `${whoLbl}: 💥 31!`);
 
             processResults(winnerIdx, isBlitz, reasonText);
         }
@@ -6122,6 +6162,8 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             renderStarterUI();
             hand789Decision = null;
             hideHand789Dialog();
+            swimUndoSnap = null;
+            syncSwimUndoBtn();
             const activeRes = players.map((p, idx) => ({
                 player: p,
                 idx: idx,
@@ -6544,6 +6586,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 Number.isInteger(st.roundNumber) && st.roundNumber >= 1 && Number.isInteger(st.consecutivePasses) && st.consecutivePasses >= 0 &&
                 (st.knockerIdx === null || (Number.isInteger(st.knockerIdx) && st.knockerIdx >= 0 && st.knockerIdx < st.players.length)) &&
                 [null,'before','after'].includes(st.hand789Decision) &&
+                (st.lastActionText === undefined || (typeof st.lastActionText === 'string' && st.lastActionText.length <= 120)) &&
                 st.players[myPlayerIdx].hand.length === (st.players[myPlayerIdx].isOut ? 0 : 3) && st.gamePhase === 'playing';
         }
         function validClientMessage(d) {
@@ -6596,10 +6639,97 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
 
 
         // v3.2.4: status reset, also in local play.
+        function swimRemainingTurnsAfterKnock() {
+            if (knockerIdx === null || !Array.isArray(players) || !players.length) return 0;
+            let rem = 0, idx = currentPlayerIdx, guard = 0;
+            while (idx !== knockerIdx && guard < players.length) {
+                if (players[idx] && !players[idx].isOut) rem++;
+                idx = (idx + 1) % players.length;
+                guard++;
+            }
+            return rem;
+        }
+        function saveSwimUndoSnap() {
+            if (swimSuppressUndoSave) return;
+            if (mode === 'online' && !isHost) return;
+            if (gamePhase !== 'playing' || !Array.isArray(players) || !players.length) return;
+            try {
+                swimUndoSnap = {
+                    players: JSON.parse(JSON.stringify(players)),
+                    centerCards: JSON.parse(JSON.stringify(centerCards)),
+                    deck: JSON.parse(JSON.stringify(deck)),
+                    discardPile: JSON.parse(JSON.stringify(discardPile)),
+                    playerTurnCounts: playerTurnCounts.slice(),
+                    currentPlayerIdx, knockerIdx, consecutivePasses,
+                    roundNumber, roundStartPlayerIdx, lastSwappedCenterIdx,
+                    isNewCenterCards, starterPending, hand789Decision,
+                    turnId, lastActionText, hasMovedLocal, starterPreviewPending: !!starterPreviewPending
+                };
+            } catch (_) { swimUndoSnap = null; }
+            syncSwimUndoBtn();
+        }
+        function syncSwimUndoBtn() {
+            const btn = document.getElementById('btn-swim-undo');
+            if (!btn) return;
+            const canUndo = !!swimUndoSnap && gamePhase === 'playing' && (mode === 'local' || (mode === 'online' && isHost));
+            btn.classList.toggle('hidden', !canUndo);
+        }
+        function actionHostUndo() {
+            if (!swimUndoSnap || gamePhase !== 'playing') return;
+            if (mode === 'online' && !isHost) return;
+            if (netBlocked()) return;
+            const snap = swimUndoSnap;
+            swimUndoSnap = null;
+            if (swimAITimer) { clearTimeout(swimAITimer); swimAITimer = null; }
+            players = snap.players;
+            centerCards = snap.centerCards;
+            deck = snap.deck;
+            discardPile = snap.discardPile;
+            playerTurnCounts = snap.playerTurnCounts;
+            currentPlayerIdx = snap.currentPlayerIdx;
+            knockerIdx = snap.knockerIdx;
+            consecutivePasses = snap.consecutivePasses;
+            roundNumber = snap.roundNumber;
+            roundStartPlayerIdx = snap.roundStartPlayerIdx;
+            lastSwappedCenterIdx = snap.lastSwappedCenterIdx;
+            isNewCenterCards = snap.isNewCenterCards;
+            starterPreviewPending = false;
+            starterPending = snap.starterPending;
+            hand789Decision = snap.hand789Decision;
+            turnId = (snap.turnId || 0) + 1;
+            hasMovedLocal = false;
+            lastActionText = '↩ Letzter Zug rückgängig gemacht';
+            hideHand789Dialog();
+            resetSelections();
+            renderStarterUI();
+            syncSwimUndoBtn();
+            syncRoundStatusUI();
+            if (mode === 'online' && isHost) broadcastGameState();
+            renderBoard();
+        }
+        function setSwimLastAction(msg) {
+            lastActionText = String(msg || '').slice(0, 120);
+            const el = document.getElementById('swim-last-action');
+            if (!el) return;
+            el.textContent = lastActionText;
+            el.classList.toggle('hidden', !lastActionText);
+        }
         function syncRoundStatusUI() {
-            document.getElementById('knocker-badge').classList.toggle('hidden', knockerIdx === null);
+            const kb = document.getElementById('knocker-badge');
+            if (knockerIdx === null) {
+                kb.classList.add('hidden');
+                kb.textContent = 'GEKLOPFT';
+            } else {
+                const rem = swimRemainingTurnsAfterKnock();
+                const kn = players[knockerIdx]?.name || '';
+                kb.textContent = rem > 0 ? `GEKLOPFT (${kn}) · noch ${rem}` : 'GEKLOPFT';
+                kb.classList.remove('hidden');
+            }
             document.getElementById('btn-knock-text').textContent = knockerIdx === null ? 'Klopfen' : 'Schieben (Geklopft)';
             document.getElementById('round-badge').textContent = `Runde ${roundNumber}`;
+            const la = document.getElementById('swim-last-action');
+            if (la) { la.textContent = lastActionText; la.classList.toggle('hidden', !lastActionText); }
+            syncSwimUndoBtn();
         }
         // v4.5.4: an optional, authoritative 7-8-9 hand decision.
         function hasHand789(hand) {
@@ -6618,6 +6748,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             if(netBlocked())return;
             if (gamePhase !== 'playing' || !hand789Decision || (mode === 'online' && currentPlayerIdx !== myPlayerIdx)) return;
             if (mode === 'local') {
+                saveSwimUndoSnap();
                 turnId++;
                 resolveHand789Decision(draw);
             } else {
@@ -7497,7 +7628,16 @@ const dictionary=Object.create(null),plattDictionary=Object.create(null);const l
 const dynamicEnglish=[
 [/^(.+) ist am Zug$/,m=>`${window.collectionDisplayName(m[1])}’s turn`],
 [/^Schwimmen-Netzwerkdiagnose-(.+)$/,m=>`Thirty-One-network-diagnostics-${m[1]}`],
-[/^Karte (\d+) von (\d+)$/,m=>`Card ${m[1]} of ${m[2]}`],[/^Stimme (\d+) von (\d+)$/,m=>`Vote ${m[1]} of ${m[2]}`],[/^(?:Assoziationsrunde|Fragerunde) (\d+) · (?:Person|Frage) (\d+) von (\d+)$/,m=>`Word-association round ${m[1]} · Player ${m[2]} of ${m[3]}`],[/^Nur für (.+)$/,m=>`For ${window.collectionDisplayName(m[1])} only`],[/^Name von Spieler (\d+) (?:komplett )?markieren$/,m=>`Select the name of player ${m[1]}`],
+[/^Karte (\d+) von (\d+)$/,m=>`Card ${m[1]} of ${m[2]}`],
+[/^Geschoben: (\d+)\/(\d+)$/,m=>`Passed: ${m[1]}/${m[2]}`],
+[/^GEKLOPFT \((.+)\) · noch (\d+)$/,m=>`KNOCKED (${window.collectionDisplayName(m[1])}) · ${m[2]} left`],
+[/^(.+): geschoben$/,m=>`${window.collectionDisplayName(m[1])}: passed`],
+[/^(.+): geklopft!$/,m=>`${window.collectionDisplayName(m[1])}: knocked!`],
+[/^(.+): 1 Karte getauscht$/,m=>`${window.collectionDisplayName(m[1])}: swapped 1 card`],
+[/^(.+): 3 Karten getauscht$/,m=>`${window.collectionDisplayName(m[1])}: swapped 3 cards`],
+[/^(.+): 7–8–9 neu gezogen$/,m=>`${window.collectionDisplayName(m[1])}: redrew 7–8–9`],
+[/^(.+): ⚡ Blitz \(33\)!$/,m=>`${window.collectionDisplayName(m[1])}: ⚡ Blitz (33)!`],
+[/^(.+): 💥 31!$/,m=>`${window.collectionDisplayName(m[1])}: 💥 31!`],[/^Stimme (\d+) von (\d+)$/,m=>`Vote ${m[1]} of ${m[2]}`],[/^(?:Assoziationsrunde|Fragerunde) (\d+) · (?:Person|Frage) (\d+) von (\d+)$/,m=>`Word-association round ${m[1]} · Player ${m[2]} of ${m[3]}`],[/^Nur für (.+)$/,m=>`For ${window.collectionDisplayName(m[1])} only`],[/^Name von Spieler (\d+) (?:komplett )?markieren$/,m=>`Select the name of player ${m[1]}`],
 [/^(\d+) Spieler · (\d+) Dorfseite · (\d+) Werwölfe$/,m=>`${m[1]} players · ${m[2]} Village team · ${m[3]} Werewolves`],[/^(\d+) lebend · (\d+) tot · (\d+) Spieler$/,m=>`${m[1]} alive · ${m[2]} dead · ${m[3]} players`],[/^(\d+) Spieler \/ Rollenkarten$/,m=>`${m[1]} players / role cards`],
 [/^Tag (\d+)$/,m=>`Day ${m[1]}`],
 [/^Tag (\d+) · (.+)$/,m=>`Day ${m[1]} · ${dictionary[m[2]]||m[2]}`],
@@ -7687,6 +7827,15 @@ const dynamicPlatt = [
   [/^Kniffeln-Netzwerkdiagnose-(.+)$/, m => `Kniffeln-Nettwarkdiagnose-${m[1]}`],
   [/^Pokern-Netzwerkdiagnose-(.+)$/, m => `Pokern-Nettwarkdiagnose-${m[1]}`],
   [/^Karte (\d+) von (\d+)$/, m => `Kort ${m[1]} van ${m[2]}`],
+  [/^Geschoben: (\d+)\/(\d+)$/, m => `Schuven: ${m[1]}/${m[2]}`],
+  [/^GEKLOPFT \((.+)\) · noch (\d+)$/, m => `KLOPPT (${window.collectionDisplayName(m[1])}) · noch ${m[2]}`],
+  [/^(.+): geschoben$/, m => `${window.collectionDisplayName(m[1])}: schaven`],
+  [/^(.+): geklopft!$/, m => `${window.collectionDisplayName(m[1])}: kloppt!`],
+  [/^(.+): 1 Karte getauscht$/, m => `${window.collectionDisplayName(m[1])}: 1 Kort tuuscht`],
+  [/^(.+): 3 Karten getauscht$/, m => `${window.collectionDisplayName(m[1])}: 3 Korten tuuscht`],
+  [/^(.+): 7–8–9 neu gezogen$/, m => `${window.collectionDisplayName(m[1])}: 7–8–9 nee treckt`],
+  [/^(.+): ⚡ Blitz \(33\)!$/, m => `${window.collectionDisplayName(m[1])}: ⚡ Blitz (33)!`],
+  [/^(.+): 💥 31!$/, m => `${window.collectionDisplayName(m[1])}: 💥 31!`],
   [/^Stimme (\d+) von (\d+)$/, m => `Stimm ${m[1]} van ${m[2]}`],
   [/^(?:Assoziationsrunde|Fragerunde) (\d+) · (?:Person|Frage) (\d+) von (\d+)$/, m => `Woort-Runn ${m[1]} · Speler ${m[2]} van ${m[3]}`],
   [/^Nur für (.+)$/, m => `Bloots för ${window.collectionDisplayName(m[1])}`],
@@ -17316,6 +17465,60 @@ function bgRecordReviewMistake(col, diceArr, playedSteps, bestSteps, evalRes, be
  if (r.mistakes.length > 30) r.mistakes.length = 30;
 }
 
+function bgApplyLateLuckToStats(game) {
+ if (!game || !game.statsRecorded || game.mode === 'tutorial' || game.mode === 'practice' || !game.statsMyCol) return;
+ const col = game.statsMyCol;
+ const newRolls = Math.max(0, Math.round(Number(game.gameLuckCount?.[col]) || 0));
+ const prevRolls = Math.max(0, Math.round(Number(game.statsLuckRollsAdded) || 0));
+ const dRolls = newRolls - prevRolls;
+ if (dRolls <= 0) return;
+ const newTotal = Math.round((Number(game.gameLuckTotals?.[col]) || 0) * 100) / 100;
+ const prevTotal = Math.round((Number(game.statsLuckAdded) || 0) * 100) / 100;
+ const dLuck = Math.round((newTotal - prevTotal) * 100) / 100;
+
+ const st = bgLoadStats();
+ st.luckSum = Math.round(((Number(st.luckSum) || 0) + dLuck) * 100) / 100;
+ st.luckRolls = Math.max(0, (Number(st.luckRolls) || 0) + dRolls);
+ if (prevRolls === 0) st.luckGames = (Number(st.luckGames) || 0) + 1;
+
+ const hIdx = st.history.findIndex(h =>
+  h && h.ts === game.statsHistTs &&
+  h.opponent === game.statsOppLabel &&
+  Number(h.matchTarget) === Number(game.matchTarget) &&
+  Number(h.scoreW) === (Number(game.scores?.[col]) || 0) &&
+  Number(h.scoreL) === (Number(game.scores?.[bgOppCol(col)]) || 0)
+ );
+ if (hIdx >= 0) st.history[hIdx].luck = newTotal;
+
+ if (prevRolls > 0 && st.bestGameLuck !== null && prevTotal === st.bestGameLuck && newTotal < prevTotal) {
+  const vals = st.history.map(h => h?.luck).filter(v => v !== null && v !== undefined && Number.isFinite(Number(v)));
+  st.bestGameLuck = vals.length ? Math.max(newTotal, ...vals) : newTotal;
+ } else if (st.bestGameLuck === null || newTotal > st.bestGameLuck) {
+  st.bestGameLuck = newTotal;
+ }
+ if (prevRolls > 0 && st.worstGameLuck !== null && prevTotal === st.worstGameLuck && newTotal > prevTotal) {
+  const vals = st.history.map(h => h?.luck).filter(v => v !== null && v !== undefined && Number.isFinite(Number(v)));
+  st.worstGameLuck = vals.length ? Math.min(newTotal, ...vals) : newTotal;
+ } else if (st.worstGameLuck === null || newTotal < st.worstGameLuck) {
+  st.worstGameLuck = newTotal;
+ }
+
+ game.statsLuckAdded = newTotal;
+ game.statsLuckRollsAdded = newRolls;
+ bgSaveStats(st);
+
+ const parts = [];
+ if (game.statsPr !== null && game.statsPr !== undefined) parts.push('▤ ' + bgPrBadgeText(game.statsPr));
+ parts.push('🎲 Luck ' + bgFormatLuck(newTotal));
+ if (game.statsEloDelta) parts.push(`Elo: ${game.statsEloAfter} (${game.statsEloDelta > 0 ? '+' : ''}${game.statsEloDelta})`);
+ game.lastStatsSummary = parts.join(' · ');
+
+ if (game === g) {
+  if (game.phase === 'game-over' || game.phase === 'match-over') bgRender();
+  const sd = document.getElementById('bg-stats-modal');
+  if (sd?.open) bgRenderStatsModal();
+ }
+}
 function bgScheduleRollLuck(beforeRollSt, col, d1, d2, isOpening) {
  if (!g || g.mode === 'tutorial' || !window.PartygamesBackgammonAI?.computeRollLuckAsync) return;
  const cur = bgEnsureMatchData(g);
@@ -17331,6 +17534,14 @@ function bgScheduleRollLuck(beforeRollSt, col, d1, d2, isOpening) {
   const r = g.reviewLog;
   r.luckTotals[col] = Math.round(((Number(r.luckTotals[col]) || 0) + res.luck) * 100) / 100;
   r.luckCount[col] = (Number(r.luckCount[col]) || 0) + 1;
+  const curGameNum = g.matchGames?.[g.matchGames.length - 1]?.gameNum || 1;
+  if (curGameNum === gameNumSnap) {
+   if (!g.gameLuckTotals) g.gameLuckTotals = { w: 0, b: 0 };
+   if (!g.gameLuckCount) g.gameLuckCount = { w: 0, b: 0 };
+   g.gameLuckTotals[col] = Math.round(((Number(g.gameLuckTotals[col]) || 0) + res.luck) * 100) / 100;
+   g.gameLuckCount[col] = (Number(g.gameLuckCount[col]) || 0) + 1;
+   if (g.statsRecorded && g.statsGameNum === gameNumSnap) bgApplyLateLuckToStats(g);
+  }
   const item = {
    key: gameNumSnap + ':' + turnIdSnap,
    gameNum: gameNumSnap,
@@ -17480,7 +17691,10 @@ function bgBroadcastReviewSync() {
   protocol: BG_PROTOCOL,
   matchUid: g.matchUid,
   reviewLog: g.reviewLog,
-  matchGames: g.matchGames
+  matchGames: g.matchGames,
+  gameNum: g.matchGames?.[g.matchGames.length - 1]?.gameNum || 1,
+  gameLuckTotals: g.gameLuckTotals || { w: 0, b: 0 },
+  gameLuckCount: g.gameLuckCount || { w: 0, b: 0 }
  };
  bgOnline.conns.forEach((c, i) => {
   if (c && c.open && bgOnline.players[i + 1]) {
@@ -17972,6 +18186,7 @@ function bgSaveCfg() {
 const BG_STATS_KEY = 'partygames_backgammon_stats_v1';
 let bgStatsFeedback = '';
 
+const BG_MAT_ARCHIVE_MAX = 5;
 function bgDefaultStats() {
  const byAi = {};
  for (let lvl = 1; lvl <= 7; lvl++) {
@@ -17995,9 +18210,15 @@ function bgDefaultStats() {
   bestStreak: 0,
   evalTurns: 0,
   evalLossSum: 0,
+  luckSum: 0,
+  luckRolls: 0,
+  luckGames: 0,
+  bestGameLuck: null,
+  worstGameLuck: null,
   byAi,
   byOpponent: {},
-  history: []
+  history: [],
+  matArchive: []
  };
 }
 
@@ -18012,6 +18233,25 @@ function bgLoadStats() {
    base[k] = Math.max(0, Math.round(Number(raw[k]) || 0));
   }
   base.evalLossSum = Math.max(0, Number(raw.evalLossSum) || 0);
+ base.luckSum = Number.isFinite(Number(raw.luckSum)) ? Math.round(Number(raw.luckSum) * 100) / 100 : 0;
+ base.luckRolls = Math.max(0, Math.round(Number(raw.luckRolls) || 0));
+ const histLuckCnt = Array.isArray(raw.history)
+  ? raw.history.filter(h => h && h.luck !== null && h.luck !== undefined && Number.isFinite(Number(h.luck))).length
+  : 0;
+ base.luckGames = Number.isFinite(Number(raw.luckGames))
+  ? Math.max(0, Math.round(Number(raw.luckGames)))
+  : (base.luckRolls > 0 ? Math.max(1, histLuckCnt) : 0);
+ base.bestGameLuck = Number.isFinite(Number(raw.bestGameLuck)) ? Math.round(Number(raw.bestGameLuck) * 100) / 100 : null;
+ base.worstGameLuck = Number.isFinite(Number(raw.worstGameLuck)) ? Math.round(Number(raw.worstGameLuck) * 100) / 100 : null;
+ if (Array.isArray(raw.matArchive)) {
+  base.matArchive = raw.matArchive.filter(x => x && typeof x === 'object' && typeof x.mat === 'string' && x.mat.length > 0).slice(0, BG_MAT_ARCHIVE_MAX).map(x => ({
+   id: String(x.id || '').slice(0, 64),
+   ts: String(x.ts || '').slice(0, 32),
+   label: String(x.label || '').slice(0, 64),
+   filename: String(x.filename || 'Backgammon.mat').slice(0, 80),
+   mat: String(x.mat).slice(0, 24000)
+  }));
+ }
   if (raw.byAi && typeof raw.byAi === 'object') {
    for (let lvl = 1; lvl <= 7; lvl++) {
     const key = String(lvl);
@@ -18051,7 +18291,9 @@ function bgLoadStats() {
     isMatchEnd: h.isMatchEnd !== false,
     winType: [1,2,3].includes(Number(h.winType)) ? Number(h.winType) : 1,
     pr: (h.pr !== null && h.pr !== undefined && Number.isFinite(Number(h.pr))) ? Math.round(Number(h.pr) * 10) / 10 : null,
-    eloDelta: Math.round(Number(h.eloDelta) || 0)
+    luck: (h.luck !== null && h.luck !== undefined && Number.isFinite(Number(h.luck))) ? Math.round(Number(h.luck) * 100) / 100 : null,
+    eloDelta: Math.round(Number(h.eloDelta) || 0),
+    matId: (typeof h.matId === 'string' && h.matId) ? h.matId.slice(0, 64) : ''
    }));
   }
  } catch (_) {}
@@ -18140,6 +18382,17 @@ function bgRecordFinishedGame(game) {
  st.evalTurns += evalTurns;
  st.evalLossSum += evalLossSum;
  const gamePr = bgCalcPr(evalLossSum, evalTurns);
+ const myLuckRolls = Math.max(0, Math.round(Number(game.gameLuckCount?.[myCol]) || 0));
+ const myLuck = myLuckRolls > 0 && Number.isFinite(Number(game.gameLuckTotals?.[myCol]))
+  ? Math.round(Number(game.gameLuckTotals[myCol]) * 100) / 100
+  : null;
+ if (myLuck !== null) {
+  st.luckSum = Math.round(((Number(st.luckSum) || 0) + myLuck) * 100) / 100;
+  st.luckRolls += myLuckRolls;
+  st.luckGames = (Number(st.luckGames) || 0) + 1;
+  if (st.bestGameLuck === null || myLuck > st.bestGameLuck) st.bestGameLuck = myLuck;
+  if (st.worstGameLuck === null || myLuck < st.worstGameLuck) st.worstGameLuck = myLuck;
+ }
 
  let modeTag = 'ai';
  let aiLvl = 0;
@@ -18213,8 +18466,18 @@ function bgRecordFinishedGame(game) {
   }
  }
 
+ const histTs = bgFormatNowLocal();
+ game.statsMyCol = myCol;
+ game.statsGameNum = game.matchGames?.[game.matchGames.length - 1]?.gameNum || 1;
+ game.statsHistTs = histTs;
+ game.statsOppLabel = oppLabel;
+ game.statsPr = gamePr;
+ game.statsEloDelta = eloDelta;
+ game.statsEloAfter = st.elo;
+ game.statsLuckAdded = myLuck !== null ? myLuck : 0;
+ game.statsLuckRollsAdded = myLuckRolls;
  st.history.unshift({
-  ts: bgFormatNowLocal(),
+  ts: histTs,
   mode: modeTag,
   aiLevel: aiLvl,
   opponent: oppLabel,
@@ -18225,14 +18488,34 @@ function bgRecordFinishedGame(game) {
   isMatchEnd,
   winType: mult,
   pr: gamePr,
+ luck: myLuck,
   eloDelta
  });
  if (st.history.length > 40) st.history.length = 40;
+ let matEntryId = '';
+ try {
+  const matTxt = (game === g && typeof bgBuildMatText === 'function') ? bgBuildMatText() : '';
+  if (matTxt && matTxt.includes(' Game ')) {
+   const nowD = new Date();
+   const pd2 = n => String(n).padStart(2, '0');
+   const stamp = `${nowD.getFullYear()}-${pd2(nowD.getMonth()+1)}-${pd2(nowD.getDate())}-${pd2(nowD.getHours())}-${pd2(nowD.getMinutes())}`;
+   matEntryId = String(game.matchUid || (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6))).slice(0, 64);
+   const fn = `Backgammon-${game.mode === 'online' ? 'online' : 'offline'}-${stamp}.mat`;
+   const lbl = `${game.names.w} vs. ${game.names.b} (${Number(game.scores[myCol]) || 0}:${Number(game.scores[oppCol]) || 0})`;
+   if (!Array.isArray(st.matArchive)) st.matArchive = [];
+   st.matArchive = st.matArchive.filter(x => x && x.id !== matEntryId);
+   st.matArchive.unshift({ id: matEntryId, ts: bgFormatNowLocal(), label: lbl.slice(0, 64), filename: fn.slice(0, 80), mat: matTxt.slice(0, 24000) });
+   if (st.matArchive.length > BG_MAT_ARCHIVE_MAX) st.matArchive.length = BG_MAT_ARCHIVE_MAX;
+   for (let hi = 1; hi < st.history.length; hi++) { if (st.history[hi]?.matId === matEntryId) delete st.history[hi].matId; }
+   if (st.history[0]) st.history[0].matId = matEntryId;
+  }
+ } catch (_) {}
 
  bgSaveStats(st);
 
  const parts = [];
  if (gamePr !== null) parts.push('▤ ' + bgPrBadgeText(gamePr));
+ if (myLuck !== null) parts.push('🎲 Luck ' + bgFormatLuck(myLuck));
  if (eloDelta !== 0) parts.push(`Elo: ${st.elo} (${eloDelta > 0 ? '+' : ''}${eloDelta})`);
  game.lastStatsSummary = parts.join(' · ');
 }
@@ -18243,7 +18526,8 @@ function bgBuildStatsCSV() {
   '# Partygames Backgammon Match-Statistik',
   ['META', 'elo', String(st.elo), 'peakElo', String(st.peakElo), 'gamesPlayed', String(st.gamesPlayed), 'gamesWon', String(st.gamesWon), 'gamesLost', String(st.gamesLost)].map(bgCsvCell).join(';'),
   ['META2', 'matchesPlayed', String(st.matchesPlayed), 'matchesWon', String(st.matchesWon), 'matchesLost', String(st.matchesLost), 'pointsWon', String(st.pointsWon), 'pointsLost', String(st.pointsLost)].map(bgCsvCell).join(';'),
-  ['META3', 'gammons', String(st.gammons), 'backgammons', String(st.backgammons), 'streak', String(st.streak), 'bestStreak', String(st.bestStreak), 'evalTurns', String(st.evalTurns), 'evalLossSum', String(st.evalLossSum)].map(bgCsvCell).join(';')
+  ['META3', 'gammons', String(st.gammons), 'backgammons', String(st.backgammons), 'streak', String(st.streak), 'bestStreak', String(st.bestStreak), 'evalTurns', String(st.evalTurns), 'evalLossSum', String(st.evalLossSum)].map(bgCsvCell).join(';'),
+ ['META4', 'luckSum', String(st.luckSum), 'luckRolls', String(st.luckRolls), 'bestGameLuck', st.bestGameLuck !== null ? String(st.bestGameLuck) : '', 'worstGameLuck', st.worstGameLuck !== null ? String(st.worstGameLuck) : '', 'luckGames', String(st.luckGames)].map(bgCsvCell).join(';')
  ];
  for (let lvl = 1; lvl <= 7; lvl++) {
   const r = st.byAi[String(lvl)];
@@ -18253,7 +18537,7 @@ function bgBuildStatsCSV() {
   lines.push(['OPP', op.name, String(op.games), String(op.wins), String(op.losses), String(op.gammons), String(op.backgammons), op.lastPlayed].map(bgCsvCell).join(';'));
  }
  for (const h of st.history) {
-  lines.push(['HIST', h.ts, h.mode, String(h.aiLevel), h.opponent, h.won ? '1' : '0', String(h.scoreW), String(h.scoreL), String(h.matchTarget), h.isMatchEnd ? '1' : '0', String(h.winType), h.pr !== null ? String(h.pr) : '', String(h.eloDelta)].map(bgCsvCell).join(';'));
+  lines.push(['HIST', h.ts, h.mode, String(h.aiLevel), h.opponent, h.won ? '1' : '0', String(h.scoreW), String(h.scoreL), String(h.matchTarget), h.isMatchEnd ? '1' : '0', String(h.winType), h.pr !== null ? String(h.pr) : '', String(h.eloDelta), (h.luck !== null && h.luck !== undefined) ? String(h.luck) : ''].map(bgCsvCell).join(';'));
  }
  return lines.join('\r\n');
 }
@@ -18286,6 +18570,12 @@ function bgImportStatsCSVText(text) {
    st.bestStreak = Math.max(0, Math.round(Number(r[8]) || 0));
    st.evalTurns = Math.max(0, Math.round(Number(r[10]) || 0));
    st.evalLossSum = Math.max(0, Number(r[12]) || 0);
+  } else if (k === 'META4') {
+   st.luckSum = Number.isFinite(Number(r[2])) ? Math.round(Number(r[2]) * 100) / 100 : 0;
+   st.luckRolls = Math.max(0, Math.round(Number(r[4]) || 0));
+   st.bestGameLuck = (r[6] !== undefined && r[6] !== '' && Number.isFinite(Number(r[6]))) ? Math.round(Number(r[6]) * 100) / 100 : null;
+   st.worstGameLuck = (r[8] !== undefined && r[8] !== '' && Number.isFinite(Number(r[8]))) ? Math.round(Number(r[8]) * 100) / 100 : null;
+   if (r[10] !== undefined && r[10] !== '' && Number.isFinite(Number(r[10]))) st.luckGames = Math.max(0, Math.round(Number(r[10])));
   } else if (k === 'AI' && ['1','2','3','4','5','6','7'].includes(r[1])) {
    st.byAi[r[1]] = {
     games: Math.max(0, Math.round(Number(r[2]) || 0)),
@@ -18320,14 +18610,43 @@ function bgImportStatsCSVText(text) {
     isMatchEnd: r[9] !== '0',
     winType: [1,2,3].includes(Number(r[10])) ? Number(r[10]) : 1,
     pr: r[11] !== '' && Number.isFinite(Number(r[11])) ? Math.round(Number(r[11]) * 10) / 10 : null,
-    eloDelta: Math.round(Number(r[12]) || 0)
+    eloDelta: Math.round(Number(r[12]) || 0),
+   luck: (r[13] !== undefined && r[13] !== '' && Number.isFinite(Number(r[13]))) ? Math.round(Number(r[13]) * 100) / 100 : null
    });
   }
+ }
+ if (st.luckRolls > 0 && !st.luckGames) {
+  const hc = st.history.filter(h => h && h.luck !== null && h.luck !== undefined).length;
+  st.luckGames = Math.max(1, hc);
  }
  bgSaveStats(st);
  return { ok: true, msg: L('Match-Statistik erfolgreich geladen.', 'Match statistics loaded.', 'Match-Statistik spiekert.') };
 }
 
+async function bgDownloadMatArchiveItem(matId) {
+ const st = bgLoadStats();
+ const item = (st.matArchive || []).find(x => x && x.id === matId);
+ if (!item || !item.mat) return;
+ const blob = new Blob([item.mat], { type: 'text/plain;charset=utf-8' });
+ const filename = item.filename || 'Backgammon-Match.mat';
+ let shared = false;
+ try {
+  const file = new File([blob], filename, { type: 'text/plain' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+   await navigator.share({ title: filename, files: [file] });
+   shared = true;
+  }
+ } catch (e) { if (e && e.name === 'AbortError') return; }
+ if (!shared) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+ }
+ bgStatsFeedback = L('.mat-Datei heruntergeladen ✓', '.mat file downloaded ✓', '.mat-Datei daalladen ✓');
+ bgRenderStatsModal();
+}
 function bgRenderStatsModal() {
  const dlg = document.getElementById('bg-stats-modal');
  const box = document.getElementById('bg-stats-content');
@@ -18384,8 +18703,11 @@ function bgRenderStatsModal() {
    const metaParts = [h.ts];
    if (h.matchTarget > 1) metaParts.push(`${h.scoreW}:${h.scoreL} (bis ${h.matchTarget})`);
    if (h.pr !== null) metaParts.push(`PR ${h.pr.toFixed(1)}`);
+   if (h.luck !== null && h.luck !== undefined) metaParts.push(`Luck ${bgFormatLuck(h.luck)}`);
    if (h.eloDelta !== 0) metaParts.push(`Elo ${h.eloDelta > 0 ? '+' : ''}${h.eloDelta}`);
-   return `<div class="bg-hist-item"><div><strong>${esc(h.opponent)}</strong><div style="font-size:11px;opacity:.82;margin-top:2px">${esc(metaParts.join(' · '))}</div></div><div>${badge}</div></div>`;
+   const hasMat = !!(h.matId && Array.isArray(st.matArchive) && st.matArchive.some(x => x && x.id === h.matId));
+  const matBtn = hasMat ? `<button type="button" data-bg-mat-dl="${esc(h.matId)}" style="min-height:28px;padding:2px 8px;font-size:11px;white-space:nowrap" title="${esc(L('Match als .mat herunterladen', 'Download match as .mat', 'Match as .mat daalladen'))}">⤓ .mat</button>` : '';
+  return `<div class="bg-hist-item"><div><strong>${esc(h.opponent)}</strong><div style="font-size:11px;opacity:.82;margin-top:2px">${esc(metaParts.join(' · '))}</div></div><div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px">${badge}${matBtn}</div></div>`;
   }).join('') + `</div>`;
  } else {
   histHtml = `<p style="opacity:.82;font-size:13px">${esc(L('Noch keine abgeschlossenen Partien erfasst. Spiele eine Partie, um deine Statistik aufzubauen!', 'No finished games recorded yet. Finish a game to start tracking your stats!', 'Noch keene afslaten Partien spiekert.'))}</p>`;
@@ -18399,6 +18721,7 @@ function bgRenderStatsModal() {
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('Matches', 'Matches', 'Matches'))}</div><div class="bg-stat-val">${st.matchesWon} / ${st.matchesPlayed}</div><div class="bg-stat-sub">${esc(L('Punkte: ', 'Points: ', 'Punkte: ') + '+' + st.pointsWon + ' / -' + st.pointsLost)}</div></div>`
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">Gammons</div><div class="bg-stat-val">${st.gammons} ×2</div><div class="bg-stat-sub">Backgammons: ${st.backgammons} ×3</div></div>`
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('Siegesserie', 'Win Streak', 'Win-Reeg'))}</div><div class="bg-stat-val">${st.streak}</div><div class="bg-stat-sub">${esc(L('Rekord: ', 'Best: ', 'Rekord: ') + st.bestStreak)}</div></div>`
+  + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('Würfelglück (Luck)', 'Dice Luck', 'Wörpelglück'))}</div><div class="bg-stat-val">${st.luckRolls > 0 ? esc(bgFormatLuck(st.luckSum)) : '—'}</div><div class="bg-stat-sub">${st.luckRolls > 0 ? esc(L('Ø/Spiel: ', 'Avg/game: ', 'Ø/Spöl: ') + bgFormatLuck(st.luckSum / Math.max(1, st.luckGames || st.gamesPlayed || 1)) + (st.bestGameLuck !== null ? ' · ' + bgFormatLuck(st.worstGameLuck) + '..' + bgFormatLuck(st.bestGameLuck) : '')) : esc(L('Noch keine Würfe', 'No rolls yet', 'Noch keene Wörp'))}</div></div>`
   + `</div>`
   + `<h3>🤖 ${esc(L('Bilanz nach KI-Stufe (1–7)', 'Record by AI Level (1–7)', 'Bilanz na KI-Stufe (1–7)'))}</h3>`
   + `<div class="bg-stats-table-wrap"><table class="bg-stats-table"><thead><tr>`
@@ -18617,7 +18940,18 @@ function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget =
   aiLevel: (mode === 'local' || mode === 'practice') ? aiLevel : 3,
   evalTurns: 0,
   evalLossSum: 0,
+  gameLuckTotals: { w: 0, b: 0 },
+  gameLuckCount: { w: 0, b: 0 },
   statsRecorded: false,
+  statsMyCol: '',
+  statsGameNum: 0,
+  statsHistTs: '',
+  statsOppLabel: '',
+  statsPr: null,
+  statsEloDelta: 0,
+  statsEloAfter: 1500,
+  statsLuckAdded: 0,
+  statsLuckRollsAdded: 0,
   lastStatsSummary: '',
   matchUid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
   matchGames: mode === 'tutorial' ? [] : [{ gameNum: 1, scoresBefore: { w: Number(scores?.w) || 0, b: Number(scores?.b) || 0 }, events: [], winner: null, winPts: 0, resigned: false, resignedBy: null }],
@@ -19601,6 +19935,7 @@ function bgBroadcastState() {
   resignOfferBy: g.resignOfferBy || null, resignOfferMult: Number(g.resignOfferMult) || 0, resignPrevPhase: g.resignPrevPhase || 'roll',
   lastNotice: g.lastNotice, lastMoveSummary: g.lastMoveSummary || null, moveHistory: Array.isArray(g.moveHistory) ? g.moveHistory.slice(-4) : [], winner: g.winner, winType: g.winType, turnId: g.turnId,
   matchUid: g.matchUid, luckTotals: g.reviewLog?.luckTotals || { w: 0, b: 0 }, luckCount: g.reviewLog?.luckCount || { w: 0, b: 0 },
+  gameLuckTotals: g.gameLuckTotals || { w: 0, b: 0 }, gameLuckCount: g.gameLuckCount || { w: 0, b: 0 },
   reviewBundle: (g.phase === 'game-over' || g.phase === 'match-over') ? { matchGames: g.matchGames || [], reviewLog: g.reviewLog || null } : null
  };
  bgOnline.conns.forEach((c, i) => {
@@ -19658,6 +19993,8 @@ function bgApplyStateFromHost(state, myColor) {
   aiColor: null,
   aiLevel: 3,
   matchUid: state.matchUid || g?.matchUid || '',
+  gameLuckTotals: state.gameLuckTotals || { w: 0, b: 0 },
+  gameLuckCount: state.gameLuckCount || { w: 0, b: 0 },
   matchGames: state.reviewBundle?.matchGames || (state.matchUid && g?.matchUid === state.matchUid ? g.matchGames : []),
   reviewLog: state.reviewBundle?.reviewLog || {
    luckTotals: state.luckTotals || g?.reviewLog?.luckTotals || { w: 0, b: 0 },
@@ -20059,6 +20396,12 @@ async function bgJoinRoom(slot, pin, resume = null) {
    if (d.type === 'BG_REVIEW_SYNC' && d.protocol === BG_PROTOCOL && g && (!d.matchUid || d.matchUid === g.matchUid)) {
     if (d.reviewLog && typeof d.reviewLog === 'object') g.reviewLog = d.reviewLog;
     if (Array.isArray(d.matchGames)) g.matchGames = d.matchGames;
+    const curNum = g.matchGames?.[g.matchGames.length - 1]?.gameNum || 1;
+    if (d.gameLuckTotals && d.gameLuckCount && (!d.gameNum || d.gameNum === curNum)) {
+     g.gameLuckTotals = d.gameLuckTotals;
+     g.gameLuckCount = d.gameLuckCount;
+     if (g.statsRecorded && g.statsGameNum === curNum) bgApplyLateLuckToStats(g);
+    }
     const rdOpen = document.getElementById('bg-review-modal'); if (rdOpen?.open) bgRenderReviewModal();
    }
   });
@@ -20783,7 +21126,7 @@ function renderGameView() {
   const luckCnt = (g.reviewLog?.luckCount?.w || 0) + (g.reviewLog?.luckCount?.b || 0);
   const luckBadge = luckCnt ? `<span>🎲 Luck: ⚪ ${esc(wL)} · ⚫ ${esc(bL)}</span>` : '';
   bannerHtml = `<div class="bg-banner">🏆 ${esc(g.lastNotice)}`
-   + `<div class="bg-banner-stats">${g.lastStatsSummary ? `<span>${esc(g.lastStatsSummary)}</span>` : ''}${luckBadge}<button type="button" data-bg="open-review" style="min-height:30px;padding:3px 10px;font-size:12px">📊 ${esc(L('Rückschau', 'Review', 'Trüggkiek'))}</button><button type="button" data-bg="open-stats" style="min-height:30px;padding:3px 10px;font-size:12px">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
+   + `<div class="bg-banner-stats">${g.lastStatsSummary ? `<span>${esc(g.lastStatsSummary)}</span>` : ''}${luckBadge}<button type="button" data-bg="open-review" style="min-height:30px;padding:3px 10px;font-size:12px">📊 ${esc(L('Rückschau', 'Review', 'Trüggkiek'))}</button><button type="button" data-bg="mat-export" style="min-height:30px;padding:3px 10px;font-size:12px">⤓ .mat</button><button type="button" data-bg="open-stats" style="min-height:30px;padding:3px 10px;font-size:12px">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
    + `</div>`;
  } else if (g.phase === 'resign-offer') {
   const rPts = (g.cubeVal || 1) * ([1,2,3].includes(Number(g.resignOfferMult)) ? Number(g.resignOfferMult) : 1);
@@ -21178,6 +21521,7 @@ out.addEventListener('click', e => {
  if (act === 'tut-hint') { tutShowHint = true; bgRender(); return; }
 
  if (act === 'csv-export') { exportBackgammonCSV(); return; }
+ if (act === 'mat-export') { exportBackgammonMAT(); return; }
  if (act === 'csv-import-btn') { document.getElementById('bg-csv-file')?.click(); return; }
  if (act === 'online-diag') { window.PartygamesNet.openDiagnostics(); return; }
  if (act === 'online-create') { bgCreateRoom(); return; }
@@ -21405,6 +21749,7 @@ document.getElementById('bg-stats-modal')?.addEventListener('click', e => {
  if (e.target === e.currentTarget) { bgCloseStatsModal(); return; }
  const btn = e.target.closest?.('button');
  if (!btn) return;
+ if (btn.dataset?.bgMatDl) { bgDownloadMatArchiveItem(btn.dataset.bgMatDl); return; }
  if (btn.id === 'bg-stats-export-btn') {
   const csv = '\uFEFF' + bgBuildStatsCSV();
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
