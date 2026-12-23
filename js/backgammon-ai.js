@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3.3.2 (7 Levels: 1..7 + Web Worker Support)
+// Partygames Backgammon AI v3.4 (7 Levels: 1..7 + Luck Engine + Web Worker Support)
 // Level 6 (Experte / Expert) & Level 7 (Meister / Master):
 // - Tournament Opening Book (all 15 non-double opening rolls)
 // - Keith Count & EPC-6 effective pip evaluation in pure races & cube decisions
@@ -1148,16 +1148,72 @@ function getHintTurn(state, side, legalTurns) {
 }
 
 // ============================================================================
-// Dual-Mode Bootstrap: Web Worker vs. Window Global (non-blocking Level 6!)
+
+const LUCK_CFG = {
+ ...LEVEL_CFG[6],
+ dblCap: 10
+};
+
+const OPENING_15_ROLLS = ALL_21_ROLLS.filter(r => r.dice.length === 2);
+
+function clampEvalForLuck(sc) {
+ if (!Number.isFinite(sc)) return 0;
+ if (sc >= 4000) return 400;
+ if (sc <= -4000) return -400;
+ return Math.max(-400, Math.min(400, sc));
+}
+
+function computeRollLuck(state, side, dicePair, isOpening = false) {
+ if (!state || !Array.isArray(dicePair) || dicePair.length < 2) {
+  return { rawDelta: 0, luck: 0, actualScore: 0, expectedScore: 0 };
+ }
+ const d1 = Number(dicePair[0]) || 1;
+ const d2 = Number(dicePair[1]) || 1;
+ const actualDice = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
+ const actualRaw = bestReplyScore1Ply(state, side, actualDice, LUCK_CFG);
+ const actualScore = clampEvalForLuck(actualRaw);
+
+ const rolls = isOpening ? OPENING_15_ROLLS : ALL_21_ROLLS;
+ let expectedScore = 0;
+ for (let i = 0; i < rolls.length; i++) {
+  const r = rolls[i];
+  const w = isOpening ? (1 / OPENING_15_ROLLS.length) : r.weight;
+  const rDice = r.dice;
+  const sameNonDbl = actualDice.length === 2 && rDice.length === 2 &&
+   ((rDice[0] === actualDice[0] && rDice[1] === actualDice[1]) ||
+    (rDice[0] === actualDice[1] && rDice[1] === actualDice[0]));
+  const sameDbl = actualDice.length === 4 && rDice.length === 4 && rDice[0] === actualDice[0];
+  const sc = (sameNonDbl || sameDbl)
+   ? actualScore
+   : clampEvalForLuck(bestReplyScore1Ply(state, side, rDice, LUCK_CFG));
+  expectedScore += w * sc;
+ }
+ const rawDelta = actualScore - expectedScore;
+ const luck = Math.round((rawDelta / 100) * 100) / 100;
+ return {
+  rawDelta: Math.round(rawDelta * 10) / 10,
+  luck: luck || 0,
+  actualScore: Math.round(actualScore * 10) / 10,
+  expectedScore: Math.round(expectedScore * 10) / 10
+ };
+}
+
+// Dual-Mode Bootstrap: Web Worker vs. Window Global (non-blocking moves & luck!)
 // ============================================================================
 if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.postMessage === 'function') {
  self.onmessage = e => {
-  const { id, state, side, legalTurns, level } = e.data || {};
+  const { id, cmd, state, side, legalTurns, level, dicePair, isOpening } = e.data || {};
   try {
-   const moves = chooseTurn(state, side, legalTurns, level, true);
-   self.postMessage({ id, moves });
+   if (cmd === 'luck') {
+    const result = computeRollLuck(state, side, dicePair, !!isOpening);
+    self.postMessage({ id, cmd: 'luck', result });
+   } else {
+    const moves = chooseTurn(state, side, legalTurns, level, true);
+    self.postMessage({ id, cmd: 'move', moves });
+   }
   } catch (_) {
-   self.postMessage({ id, moves: (legalTurns && legalTurns[0]?.moves) || [] });
+   if (cmd === 'luck') self.postMessage({ id, cmd: 'luck', result: null });
+   else self.postMessage({ id, cmd: 'move', moves: (legalTurns && legalTurns[0]?.moves) || [] });
   }
  };
  return;
@@ -1166,18 +1222,19 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.
 let worker = null;
 let workerDisabled = false;
 let pendingId = 0;
-let pendingReq = null;
+const pendingMap = new Map();
 
 function runMainThreadFallback(req) {
  setTimeout(() => {
-  if (!pendingReq || pendingReq.id !== req.id) return;
-  const moves = chooseTurn(req.state, req.side, req.legalTurns, req.level);
-  if (pendingReq && pendingReq.id === req.id) {
-   const fn = pendingReq.cb;
-   pendingReq = null;
-   fn(moves);
+  if (!pendingMap.has(req.id)) return;
+  pendingMap.delete(req.id);
+  if (req.cmd === 'luck') {
+   try { req.cb(computeRollLuck(req.state, req.side, req.dicePair, !!req.isOpening)); }
+   catch (_) { req.cb(null); }
+  } else {
+   req.cb(chooseTurn(req.state, req.side, req.legalTurns, req.level));
   }
- }, 35);
+ }, req.cmd === 'luck' ? 60 : 35);
 }
 
 function ensureWorker() {
@@ -1186,18 +1243,17 @@ function ensureWorker() {
  try {
   worker = new Worker('./js/backgammon-ai.js');
   worker.onmessage = e => {
-   const { id, moves } = e.data || {};
-   if (pendingReq && pendingReq.id === id) {
-    const fn = pendingReq.cb;
-    pendingReq = null;
-    fn(moves);
-   }
+   const { id, cmd, moves, result } = e.data || {};
+   const req = pendingMap.get(id);
+   if (!req) return;
+   pendingMap.delete(id);
+   req.cb(cmd === 'luck' ? result : moves);
   };
   worker.onerror = () => {
    workerDisabled = true;
    try { worker?.terminate(); } catch (_) {}
    worker = null;
-   if (pendingReq) runMainThreadFallback(pendingReq);
+   for (const req of Array.from(pendingMap.values())) runMainThreadFallback(req);
   };
   return worker;
  } catch (_) {
@@ -1206,15 +1262,17 @@ function ensureWorker() {
  }
 }
 
-function chooseTurnAsync(state, side, legalTurns, level, cb) {
- const id = ++pendingId;
- const req = { id, state, side, legalTurns, level, cb };
- pendingReq = req;
+function dispatchWorker(req) {
+ pendingMap.set(req.id, req);
  const w = ensureWorker();
  if (w) {
   try {
-   w.postMessage({ id, state, side, legalTurns, level });
-   return id;
+   if (req.cmd === 'luck') {
+    w.postMessage({ id: req.id, cmd: 'luck', state: req.state, side: req.side, dicePair: req.dicePair, isOpening: !!req.isOpening });
+   } else {
+    w.postMessage({ id: req.id, cmd: 'move', state: req.state, side: req.side, legalTurns: req.legalTurns, level: req.level });
+   }
+   return req.id;
   } catch (_) {
    workerDisabled = true;
    try { w.terminate(); } catch (_) {}
@@ -1222,12 +1280,20 @@ function chooseTurnAsync(state, side, legalTurns, level, cb) {
   }
  }
  runMainThreadFallback(req);
- return id;
+ return req.id;
+}
+
+function chooseTurnAsync(state, side, legalTurns, level, cb) {
+ for (const [k, v] of pendingMap.entries()) { if (v.cmd === 'move') pendingMap.delete(k); }
+ return dispatchWorker({ id: ++pendingId, cmd: 'move', state, side, legalTurns, level, cb });
+}
+
+function computeRollLuckAsync(state, side, dicePair, isOpening, cb) {
+ return dispatchWorker({ id: ++pendingId, cmd: 'luck', state, side, dicePair, isOpening: !!isOpening, cb });
 }
 
 function cancelAsync() {
- pendingId++;
- pendingReq = null;
+ for (const [k, v] of pendingMap.entries()) { if (v.cmd === 'move') pendingMap.delete(k); }
 }
 
 window.PartygamesBackgammonAI = Object.freeze({
@@ -1239,6 +1305,8 @@ window.PartygamesBackgammonAI = Object.freeze({
  pipCount,
  keithCount,
  evaluateTurn,
- getHintTurn
+ getHintTurn,
+ computeRollLuck,
+ computeRollLuckAsync
 });
 })();
