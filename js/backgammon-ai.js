@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3 (7 Levels: 1..7 + Web Worker Support)
+// Partygames Backgammon AI v3.2 (7 Levels: 1..7 + Web Worker Support)
 // Level 6 (Großmeister / Grandmaster):
 // - Tournament Opening Book (all 15 non-double opening rolls)
 // - Keith Count effective pip evaluation in pure races & cube decisions
@@ -15,19 +15,19 @@
 const LEVEL_CFG = [
  null,
  // 1: Einsteiger
- { noise: 34, wPip: 0.25, wMade: 4,  wHome: 5,  wPrime: 3,  wBlot: 26,  wBarOpp: 14, wOff: 14, wAnchor: 4,  twoPly: false, topN: 1,  budgetMs: 40,  dblCap: 5,  useBook: false, useKeith: false },
+ { noise: 34, wPip: 0.25, wMade: 4,  wHome: 5,  wPrime: 3,  wBlot: 26,  wBarOpp: 14, wOff: 14, wAnchor: 4,  twoPly: false, topN: 1,  budgetMs: 40,  dblCap: 5,  useBook: false, useKeith: false, useEpc6: false },
  // 2: Locker
- { noise: 17, wPip: 0.36, wMade: 7,  wHome: 9,  wPrime: 7,  wBlot: 44,  wBarOpp: 20, wOff: 18, wAnchor: 7,  twoPly: false, topN: 1,  budgetMs: 40,  dblCap: 5,  useBook: false, useKeith: false },
+ { noise: 17, wPip: 0.36, wMade: 7,  wHome: 9,  wPrime: 7,  wBlot: 44,  wBarOpp: 20, wOff: 18, wAnchor: 7,  twoPly: false, topN: 1,  budgetMs: 40,  dblCap: 5,  useBook: false, useKeith: false, useEpc6: false },
  // 3: Solide
- { noise: 6,  wPip: 0.46, wMade: 10, wHome: 13, wPrime: 13, wBlot: 64,  wBarOpp: 27, wOff: 22, wAnchor: 11, twoPly: false, topN: 1,  budgetMs: 50,  dblCap: 5,  useBook: false, useKeith: false },
+ { noise: 6,  wPip: 0.46, wMade: 10, wHome: 13, wPrime: 13, wBlot: 64,  wBarOpp: 27, wOff: 22, wAnchor: 11, twoPly: false, topN: 1,  budgetMs: 50,  dblCap: 5,  useBook: false, useKeith: false, useEpc6: false },
  // 4: Stark
- { noise: 1.5,wPip: 0.56, wMade: 12, wHome: 16, wPrime: 19, wBlot: 82,  wBarOpp: 34, wOff: 26, wAnchor: 14, twoPly: false, topN: 1,  budgetMs: 60,  dblCap: 5,  useBook: true,  useKeith: true  },
+ { noise: 1.5,wPip: 0.56, wMade: 12, wHome: 16, wPrime: 19, wBlot: 82,  wBarOpp: 34, wOff: 26, wAnchor: 14, twoPly: false, topN: 1,  budgetMs: 60,  dblCap: 5,  useBook: true,  useKeith: true,  useEpc6: false },
  // 5: Meister (expanded 2-Ply candidate search for doubles & containment)
- { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 12, budgetMs: 450, dblCap: 14, useBook: true,  useKeith: true  },
- // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith Count, 900ms Worker)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true  },
- // 7: Expert — level 6 search plus exact small bear-offs in the worker
- { noise: 0, wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true, topN: 18, budgetMs: 900, dblCap: 16, useBook: true, useKeith: true }
+ { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 12, budgetMs: 450, dblCap: 14, useBook: true,  useKeith: true,  useEpc6: true  },
+ // 6: Großmeister (Deep 2-Ply Expectiminimax, Opening Book, Keith/EPC-6, 900ms Worker)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true,  useEpc6: true  },
+ // 7: Expert — level 6 search plus exact bear-offs (<=4 exact 2-sided, <=6 1-sided PDF/EPC)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true,  useEpc6: true  }
 ];
 
 // All 21 distinct Backgammon dice rolls with exact probability weights (out of 36)
@@ -141,30 +141,59 @@ function isPureRace(state) {
 }
 
 // Exact probability (0..1) that opponent hits a blot at `sq` on the very next roll (36 combos)
+// Accounts for bar re-entry + board hits (including doubles up to 24 pips away).
 function exactHitProb(state, sq, side) {
  const pts = state.points;
  const opp = -side;
  const oppBar = opp === 1 ? state.bar.w : state.bar.b;
- const isOpen = idx => idx >= 0 && idx < 24 && (pts[idx] * side < 2);
+ const dir = side;
+ const maxDist = opp === 1 ? (23 - sq) : sq;
+ let oppMask = 0, openMask = 0;
+ for (let d = 1; d <= maxDist; d++) {
+  const from = sq - dir * d;
+  const v = pts[from] * side;
+  if (v < 0) oppMask |= (1 << (d - 1));
+  if (v < 2) openMask |= (1 << (d - 1));
+ }
+ const canHitDist = (d) => d >= 1 && d <= maxDist && ((oppMask >>> (d - 1)) & 1) !== 0;
+ const isOpenDist = (d) => d >= 1 && d <= maxDist && ((openMask >>> (d - 1)) & 1) !== 0;
+ const isOpenIdx = (idx) => idx >= 0 && idx < 24 && (pts[idx] * side < 2);
 
  if (oppBar > 0) {
   const entryDie = opp === 1 ? (24 - sq) : (sq + 1);
   let hits = 0;
   for (let d1 = 1; d1 <= 6; d1++) {
-   for (let d2 = 1; d2 <= 6; d2++) {
-    if (entryDie >= 1 && entryDie <= 6 && (d1 === entryDie || d2 === entryDie)) {
-     hits++; continue;
-    }
-    if (oppBar === 1) {
-     const e1 = opp === 1 ? (24 - d1) : (d1 - 1);
-     const e2 = opp === 1 ? (24 - d2) : (d2 - 1);
-     if (isOpen(e1) && (opp === 1 ? e1 - d2 : e1 + d2) === sq) { hits++; continue; }
-     if (isOpen(e2) && (opp === 1 ? e2 - d1 : e2 + d1) === sq) { hits++; continue; }
-     if (d1 === d2 && isOpen(e1)) {
-      const s2 = opp === 1 ? e1 - d1 : e1 + d1;
-      const s3 = opp === 1 ? s2 - d1 : s2 + d1;
-      const s4 = opp === 1 ? s3 - d1 : s3 + d1;
-      if (s2 === sq || (isOpen(s2) && s3 === sq) || (isOpen(s2) && isOpen(s3) && s4 === sq)) { hits++; continue; }
+   const e1 = opp === 1 ? (24 - d1) : (d1 - 1);
+   const e1Open = isOpenIdx(e1);
+   for (let d2 = d1; d2 <= 6; d2++) {
+    const w = d1 === d2 ? 1 : 2;
+    if (d1 === d2) {
+     if (!e1Open) continue;
+     if (d1 === entryDie) { hits += w; continue; }
+     const rem = 4 - oppBar;
+     if (rem <= 0) continue;
+     let hit = false;
+     let sIdx = e1;
+     for (let k = 1; k <= rem; k++) {
+      sIdx += dir * d1;
+      if (sIdx === sq) { hit = true; break; }
+      if (!isOpenIdx(sIdx)) break;
+     }
+     if (!hit) {
+      for (let k = 1; k <= rem; k++) {
+       const dk = k * d1;
+       if (canHitDist(dk)) { hit = true; break; }
+       if (!isOpenDist(dk)) break;
+      }
+     }
+     if (hit) hits += w;
+    } else {
+     if (d1 === entryDie || d2 === entryDie) { hits += w; continue; }
+     if (oppBar === 1) {
+      const e2 = opp === 1 ? (24 - d2) : (d2 - 1);
+      const e2Open = isOpenIdx(e2);
+      if (e1Open && ((e1 + dir * d2) === sq || canHitDist(d2))) { hits += w; continue; }
+      if (e2Open && ((e2 + dir * d1) === sq || canHitDist(d1))) { hits += w; continue; }
      }
     }
    }
@@ -172,46 +201,39 @@ function exactHitProb(state, sq, side) {
   return hits / 36;
  }
 
- const hasOpp = dist => {
-  const from = opp === 1 ? (sq + dist) : (sq - dist);
-  return from >= 0 && from < 24 && (pts[from] * opp > 0);
- };
-
- let anyNear = false;
- for (let d = 1; d <= 12; d++) { if (hasOpp(d)) { anyNear = true; break; } }
- if (!anyNear) return 0;
-
+ if (!oppMask) return 0;
  let hits = 0;
  for (let d1 = 1; d1 <= 6; d1++) {
-  for (let d2 = 1; d2 <= 6; d2++) {
-   if (hasOpp(d1) || hasOpp(d2)) { hits++; continue; }
-   const sum = d1 + d2;
-   if (hasOpp(sum)) {
-    const from = opp === 1 ? (sq + sum) : (sq - sum);
-    const mid1 = opp === 1 ? (from - d1) : (from + d1);
-    const mid2 = opp === 1 ? (from - d2) : (from + d2);
-    if (isOpen(mid1) || isOpen(mid2)) { hits++; continue; }
-   }
-   if (d1 === d2) {
-    const d3 = d1 * 3;
-    if (d3 <= 12 && hasOpp(d3)) {
-     const from = opp === 1 ? (sq + d3) : (sq - d3);
-     const m1 = opp === 1 ? (from - d1) : (from + d1);
-     const m2 = opp === 1 ? (m1 - d1) : (m1 + d1);
-     if (isOpen(m1) && isOpen(m2)) { hits++; continue; }
-    }
-    const d4 = d1 * 4;
-    if (d4 <= 12 && hasOpp(d4)) {
-     const from = opp === 1 ? (sq + d4) : (sq - d4);
-     const m1 = opp === 1 ? (from - d1) : (from + d1);
-     const m2 = opp === 1 ? (m1 - d1) : (m1 + d1);
-     const m3 = opp === 1 ? (m2 - d1) : (m2 + d1);
-     if (isOpen(m1) && isOpen(m2) && isOpen(m3)) { hits++; continue; }
+  const h1 = canHitDist(d1);
+  const o1 = isOpenDist(d1);
+  for (let d2 = d1; d2 <= 6; d2++) {
+   const w = d1 === d2 ? 1 : 2;
+   if (h1 || canHitDist(d2)) { hits += w; continue; }
+   if (d1 !== d2) {
+    if ((o1 || isOpenDist(d2)) && canHitDist(d1 + d2)) hits += w;
+   } else if (o1) {
+    const d2x = d1 * 2, d3x = d1 * 3, d4x = d1 * 4;
+    if (canHitDist(d2x) || (isOpenDist(d2x) && (canHitDist(d3x) || (isOpenDist(d3x) && canHitDist(d4x))))) {
+     hits += w;
     }
    }
   }
  }
  return hits / 36;
+}
+
+function terminalWinScore(state, winnerSide) {
+ const loser = -winnerSide;
+ const loserOff = loser === 1 ? state.off.w : state.off.b;
+ if (loserOff > 0) return 5000;
+ const loserBar = loser === 1 ? state.bar.w : state.bar.b;
+ if (loserBar > 0) return 7200;
+ const pts = state.points;
+ for (let k = 0; k < 6; k++) {
+  const idx = winnerSide === 1 ? k : (23 - k);
+  if (pts[idx] * loser > 0) return 7200;
+ }
+ return 6200;
 }
 
 function evaluateBoard(state, side, cfg) {
@@ -223,32 +245,16 @@ function evaluateBoard(state, side, cfg) {
  const oppOff = side === 1 ? state.off.b : state.off.w;
 
  // Terminal win/loss with gammon & backgammon equity
- if (myOff >= 15) {
-  if (oppOff > 0) return 5000;
-  let oppInMyHome = oppBar > 0;
-  if (!oppInMyHome) {
-   for (let k = 0; k < 6; k++) {
-    const idx = side === 1 ? k : 23 - k;
-    if (pts[idx] * opp > 0) { oppInMyHome = true; break; }
-   }
-  }
-  return oppInMyHome ? 7200 : 6200;
- }
- if (oppOff >= 15) {
-  if (myOff > 0) return -5000;
-  let myInOppHome = myBar > 0;
-  if (!myInOppHome) {
-   for (let k = 0; k < 6; k++) {
-    const idx = side === 1 ? 23 - k : k;
-    if (pts[idx] * side > 0) { myInOppHome = true; break; }
-   }
-  }
-  return myInOppHome ? -7200 : -6200;
- }
+ if (myOff >= 15) return terminalWinScore(state, side);
+ if (oppOff >= 15) return -terminalWinScore(state, opp);
 
  const race = isPureRace(state);
- const myPip = (race && cfg.useKeith) ? keithCount(state, side) : pipCount(state, side);
- const oppPip = (race && cfg.useKeith) ? keithCount(state, opp) : pipCount(state, opp);
+ const myPip = race
+  ? ((cfg.useEpc6 && myOff >= 9 && canBearOffFast(state, side)) ? getEpc6(state, side) : (cfg.useKeith ? keithCount(state, side) : pipCount(state, side)))
+  : pipCount(state, side);
+ const oppPip = race
+  ? ((cfg.useEpc6 && oppOff >= 9 && canBearOffFast(state, opp)) ? getEpc6(state, opp) : (cfg.useKeith ? keithCount(state, opp) : pipCount(state, opp)))
+  : pipCount(state, opp);
 
  let score = (oppPip - myPip) * (race ? cfg.wPip * 2.35 : cfg.wPip);
  score += (myOff - oppOff) * (race ? cfg.wOff * 1.4 : cfg.wOff);
@@ -273,24 +279,30 @@ function evaluateBoard(state, side, cfg) {
   if (oppHomeMade === 6) score -= 70;
  }
 
- // Count back checkers & opponent's prime for containment/escape logic
- let oppCheckersBehindPrime = 0;
- let myBackCheckers = 0;
- let oppPrimeRun = 0, oppMaxPrime = 0;
- for (let i = 0; i < 24; i++) {
-  const distMy = side === 1 ? (i + 1) : (24 - i);
-  if (distMy <= 10 && pts[i] * opp > 0) oppCheckersBehindPrime += pts[i] * opp;
-  if (distMy >= 19 && pts[i] * side > 0) myBackCheckers += pts[i] * side;
-  if (pts[i] * opp >= 2) {
-   oppPrimeRun++;
-   if (oppPrimeRun > oppMaxPrime) oppMaxPrime = oppPrimeRun;
-  } else {
-   oppPrimeRun = 0;
+ // Build exact prime segments (in side's distance coords 1..24: side moves 24->1, opp moves 1->24)
+ // so containment bonuses/penalties only fire when checkers are actually trapped behind that prime.
+ let myPrimes = null, oppPrimes = null;
+ if (!race) {
+  let myRunStart = 0, myRunLen = 0, oppRunStart = 0, oppRunLen = 0;
+  for (let dist = 1; dist <= 25; dist++) {
+   const idx = dist <= 24 ? (side === 1 ? (dist - 1) : (24 - dist)) : -1;
+   const val = idx >= 0 ? pts[idx] * side : 0;
+   if (val >= 2) {
+    if (myRunLen === 0) myRunStart = dist;
+    myRunLen++;
+   } else if (myRunLen > 0) {
+    if (myRunLen >= 3) (myPrimes || (myPrimes = [])).push(myRunStart, dist - 1, myRunLen);
+    myRunLen = 0;
+   }
+   if (val <= -2) {
+    if (oppRunLen === 0) oppRunStart = dist;
+    oppRunLen++;
+   } else if (oppRunLen > 0) {
+    if (oppRunLen >= 3) (oppPrimes || (oppPrimes = [])).push(oppRunStart, dist - 1, oppRunLen);
+    oppRunLen = 0;
+   }
   }
  }
-
- let primeRun = 0;
- let maxPrime = 0;
  let myCheckersInHome = 0;
  let blotCount = 0;
  let builderBonus = 0;
@@ -308,8 +320,6 @@ function evaluateBoard(state, side, cfg) {
   const v = pts[i] * side;
   const dist = side === 1 ? (i + 1) : (24 - i); // 1..6 own home, 19..24 opp home
   if (v >= 2) {
-   primeRun++;
-   if (primeRun > maxPrime) maxPrime = primeRun;
    score += cfg.wMade;
    if (dist <= 6) {
     score += cfg.wHome;
@@ -328,7 +338,7 @@ function evaluateBoard(state, side, cfg) {
    }
    // Penalize burying checkers on 1/2 points early or over-stacking candlesticks (>4)
    if (!race && v > 4) score -= (v - 4) * 5.5;
-   if (!race && dist === 1 && v >= 3 && oppCheckersBehindPrime === 0) score -= (v - 2) * 7;
+   if (!race && dist === 1 && v >= 3 && oppBar === 0) score -= (v - 2) * 7;
    // Spare checkers (v >= 3) on points 6..13 act as builders for open key points
    if (!race && v >= 3 && dist >= 6 && dist <= 13) {
     for (let k = 0; k < openKeyPts.length; k++) {
@@ -337,7 +347,6 @@ function evaluateBoard(state, side, cfg) {
     }
    }
   } else {
-   primeRun = 0;
    if (v === 1) {
     blotCount++;
     if (dist <= 6) myCheckersInHome += 1;
@@ -367,17 +376,50 @@ function evaluateBoard(state, side, cfg) {
   score -= (blotCount - 2) * 6;
  }
 
- // Containment penalty: trapped back checkers against strong opponent prime
- if (!race && myBackCheckers > 0 && oppMaxPrime >= 4) {
-  score -= myBackCheckers * (oppMaxPrime - 3) * 8;
+ // Exact prime & containment evaluation: only count checkers truly behind each prime
+ if (!race && oppPrimes) {
+  let worstPen = 0;
+  for (let p = 0; p < oppPrimes.length; p += 3) {
+   const backD = oppPrimes[p + 1], len = oppPrimes[p + 2];
+   if (len < 4) continue;
+   let trapped = myBar;
+   for (let d = backD + 1; d <= 24; d++) {
+    const idx = side === 1 ? (d - 1) : (24 - d);
+    const v = pts[idx] * side;
+    if (v > 0) trapped += v;
+   }
+   if (trapped > 0) {
+    const mult = len >= 6 ? 15 : (len === 5 ? 11.5 : 8);
+    const pen = trapped * (len - 3) * mult;
+    if (pen > worstPen) worstPen = pen;
+   }
+  }
+  score -= worstPen;
  }
 
- // Prime bonus scaled by whether opponent actually has checkers trapped behind it
- if (!race && maxPrime >= 3) {
-  const trapFactor = oppCheckersBehindPrime > 0 || oppBar > 0 ? 1.35 : 0.58;
-  score += (maxPrime - 2) * cfg.wPrime * trapFactor;
-  if (maxPrime >= 4 && (oppCheckersBehindPrime > 0 || oppBar > 0)) score += cfg.wPrime * 0.75;
-  if (maxPrime >= 5 && (oppCheckersBehindPrime > 0 || oppBar > 0)) score += cfg.wPrime * 1.65;
+ if (!race && myPrimes) {
+  let bestPrimeBonus = 0;
+  for (let p = 0; p < myPrimes.length; p += 3) {
+   const frontD = myPrimes[p], len = myPrimes[p + 2];
+   let trapped = oppBar;
+   for (let d = 1; d < frontD; d++) {
+    const idx = side === 1 ? (d - 1) : (24 - d);
+    const v = pts[idx] * opp;
+    if (v > 0) trapped += v;
+   }
+   let bonus;
+   if (trapped > 0) {
+    const trapFactor = 1.35 + Math.min(0.45, (trapped - 1) * 0.12);
+    bonus = (len - 2) * cfg.wPrime * trapFactor;
+    if (len >= 4) bonus += cfg.wPrime * 0.75;
+    if (len >= 5) bonus += cfg.wPrime * 1.65;
+    if (len >= 6) bonus += cfg.wPrime * 2.85;
+   } else {
+    bonus = (len - 2) * cfg.wPrime * 0.48;
+   }
+   if (bonus > bestPrimeBonus) bestPrimeBonus = bonus;
+  }
+  score += bestPrimeBonus;
  }
 
  // Blitz / Gammon bonus when attacking with strong home board and opponent on bar
@@ -479,27 +521,75 @@ function applyStepFast(st, side, step) {
  return next;
 }
 
+function fastStateSig(st, rem) {
+ const pts = st.points;
+ let s = '';
+ for (let i = 0; i < 24; i++) s += String.fromCharCode(pts[i] + 64);
+ s += String.fromCharCode(st.bar.w + 64, st.bar.b + 64, st.off.w + 64, st.off.b + 64);
+ for (let i = 0; i < rem.length; i++) s += rem[i];
+ return s;
+}
+
+function stepPriority(cur, side, step) {
+ if (step.from === -2) return 10 + (step.to >= 0 && cur.points[step.to] * side === -1 ? 4 : 0);
+ if (step.to === -1) return 6.5;
+ const pts = cur.points;
+ const fromCnt = pts[step.from] * side;
+ const toVal = pts[step.to] * side;
+ const distFrom = side === 1 ? (step.from + 1) : (24 - step.from);
+ const distTo = side === 1 ? (step.to + 1) : (24 - step.to);
+ let p = 0;
+ if (toVal === -1) p += distTo <= 6 ? 6.0 : 4.2;           // Hit blot (extra in home board)
+ if (toVal === 1) {                                         // Make a new point
+  p += distTo <= 6 ? 5.8 : 4.0;
+  if (distTo === 5 || distTo === 4) p += 1.2;
+  else if (distTo === 7 || distTo === 8) p += 1.0;
+  else if (distTo === 20 || distTo === 21) p += 1.1;
+ } else if (toVal >= 2) {
+  if (fromCnt === 1) p += 2.2;                              // Save loose blot
+  if (distTo <= 2 && toVal >= 2) p -= 0.7;                  // Avoid burying on 1/2-point
+ }
+ if (fromCnt === 2) p -= distFrom >= 19 ? 0.5 : 2.1;        // Discourage breaking made points
+ else if (fromCnt >= 3) p += 0.9;                           // Prefer unstacking spares
+ if (distFrom >= 19 && distTo < 19) p += 1.5;               // Escape back checker
+ return p;
+}
+
 function bestReplyScore1Ply(st, side, diceArr, cfg) {
  let bestScore = -Infinity;
  let maxLen = 0;
+ let bestFirstDie = 0;
  const isDouble = diceArr.length === 4;
  const dblCap = cfg.dblCap || 6;
+ const seen = new Set();
 
- function dfs(cur, rem, depth) {
+ function considerLeaf(cur, depth, firstDie) {
+  if (depth < maxLen) return;
+  if (depth === 1 && maxLen === 1 && firstDie < bestFirstDie) return;
+  const sc = evaluateBoard(cur, side, cfg);
+  if (depth > maxLen || (depth === 1 && maxLen === 1 && firstDie > bestFirstDie)) {
+   maxLen = depth;
+   bestFirstDie = depth === 1 ? firstDie : 0;
+   bestScore = sc;
+  } else if (sc > bestScore) {
+   bestScore = sc;
+  }
+ }
+
+ function dfs(cur, rem, depth, firstDie) {
+  const sig = fastStateSig(cur, rem);
+  if (seen.has(sig)) return;
+  seen.add(sig);
   if (!rem.length) {
-   if (depth > maxLen) { maxLen = depth; bestScore = evaluateBoard(cur, side, cfg); }
-   else if (depth === maxLen) {
-    const sc = evaluateBoard(cur, side, cfg);
-    if (sc > bestScore) bestScore = sc;
-   }
+   considerLeaf(cur, depth, firstDie);
    return;
   }
-  const tried = new Set();
   let any = false;
+  let lastDie = -1;
   for (let i = 0; i < rem.length; i++) {
    const d = rem[i];
-   if (tried.has(d)) continue;
-   tried.add(d);
+   if (d === lastDie) continue;
+   lastDie = d;
    const steps = legalStepsFast(cur, side, d);
    if (!steps.length) continue;
    any = true;
@@ -507,37 +597,26 @@ function bestReplyScore1Ply(st, side, diceArr, cfg) {
    nextRem.splice(i, 1);
    let ordered = steps;
    if (isDouble && steps.length > dblCap) {
-    ordered = steps.slice().sort((a, b) => {
-     const aOff = a.to === -1 ? 2 : 0;
-     const bOff = b.to === -1 ? 2 : 0;
-     const aHit = (a.to >= 0 && cur.points[a.to] * side === -1) ? 1.5 : 0;
-     const bHit = (b.to >= 0 && cur.points[b.to] * side === -1) ? 1.5 : 0;
-     const aProg = side === 1 ? (a.from - (a.to < 0 ? -1 : a.to)) : ((a.to < 0 ? 24 : a.to) - a.from);
-     const bProg = side === 1 ? (b.from - (b.to < 0 ? -1 : b.to)) : ((b.to < 0 ? 24 : b.to) - b.from);
-     return (bOff + bHit + bProg * 0.25) - (aOff + aHit + aProg * 0.25);
-    });
+    ordered = steps.map(step => ({ step, prio: stepPriority(cur, side, step) }))
+     .sort((a, b) => b.prio - a.prio)
+     .slice(0, dblCap)
+     .map(x => x.step);
    }
-   const lim = isDouble && ordered.length > dblCap ? dblCap : ordered.length;
-   for (let k = 0; k < lim; k++) {
-    dfs(applyStepFast(cur, side, ordered[k]), nextRem, depth + 1);
+   const nextFirst = depth === 0 ? d : firstDie;
+   for (let k = 0; k < ordered.length; k++) {
+    dfs(applyStepFast(cur, side, ordered[k]), nextRem, depth + 1, nextFirst);
    }
   }
-  if (!any) {
-   if (depth > maxLen) { maxLen = depth; bestScore = evaluateBoard(cur, side, cfg); }
-   else if (depth === maxLen) {
-    const sc = evaluateBoard(cur, side, cfg);
-    if (sc > bestScore) bestScore = sc;
-   }
-  }
+  if (!any) considerLeaf(cur, depth, firstDie);
  }
 
- dfs(st, diceArr, 0);
+ dfs(st, diceArr, 0, 0);
  return bestScore === -Infinity ? evaluateBoard(st, side, cfg) : bestScore;
 }
 
 function expectiminimax2Ply(afterState, side, cfg) {
  const opp = -side;
- if ((side === 1 ? afterState.off.w : afterState.off.b) >= 15) return 7500;
+ if ((side === 1 ? afterState.off.w : afterState.off.b) >= 15) return terminalWinScore(afterState, side);
  let expectedOpp = 0;
  for (let i = 0; i < ALL_21_ROLLS.length; i++) {
   const r = ALL_21_ROLLS[i];
@@ -720,6 +799,168 @@ function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
  return candidates[0].moves;
 }
 
+
+const BEAROFF6_MAX_CHECKERS = 6;
+const BEAROFF6_MAX_K = 16;
+const BEAROFF6_STRIDE = BEAROFF6_MAX_K + 1;
+let bearoff6Table = null;
+
+function encodeHome7(st, side) {
+ let code = 0, factor = 1;
+ const pts = st.points;
+ for (let i = 0; i < 6; i++) {
+  const n = Math.max(0, pts[side === 1 ? i : (23 - i)] * side);
+  code += n * factor;
+  factor *= 7;
+ }
+ return code;
+}
+
+function ensureBearoff6() {
+ if (bearoff6Table) return bearoff6Table;
+ const states = [];
+ for (let c0 = 0; c0 <= 6; c0++) {
+  for (let c1 = 0; c1 <= 6 - c0; c1++) {
+   for (let c2 = 0; c2 <= 6 - c0 - c1; c2++) {
+    for (let c3 = 0; c3 <= 6 - c0 - c1 - c2; c3++) {
+     for (let c4 = 0; c4 <= 6 - c0 - c1 - c2 - c3; c4++) {
+      for (let c5 = 0; c5 <= 6 - c0 - c1 - c2 - c3 - c4; c5++) {
+       const men = c0 + c1 + c2 + c3 + c4 + c5;
+       const pips = c0 + 2*c1 + 3*c2 + 4*c3 + 5*c4 + 6*c5;
+       states.push({ c0, c1, c2, c3, c4, c5, men, pips });
+      }
+     }
+    }
+   }
+  }
+ }
+ states.sort((a, b) => a.men - b.men || a.pips - b.pips);
+ const nStates = states.length;
+ const idxOf = new Map();
+ for (let i = 0; i < nStates; i++) {
+  const s = states[i];
+  const code = s.c0 + s.c1*7 + s.c2*49 + s.c3*343 + s.c4*2401 + s.c5*16807;
+  idxOf.set(code, i);
+ }
+ const expRolls = new Float64Array(nStates);
+ const pdf = new Float64Array(nStates * BEAROFF6_STRIDE);
+ pdf[0] = 1; // 0 checkers bears off in 0 rolls
+ const powers = [1, 7, 49, 343, 2401, 16807];
+ const counts = new Int8Array(6);
+
+ function walkChildren(code, dice, outSet) {
+  let bestDepth = -1, bestDie = 0;
+  function walk(val, remIdx, usedMask, remLen, depth, firstDie) {
+   let highest = 5;
+   while (highest >= 0 && counts[highest] === 0) highest--;
+   let moved = false;
+   if (highest >= 0) {
+    let lastDie = -1;
+    for (let j = 0; j < remLen; j++) {
+     if ((usedMask & (1 << j)) !== 0) continue;
+     const die = dice[j];
+     if (die === lastDie) continue;
+     lastDie = die;
+     const nextMask = usedMask | (1 << j);
+     for (let from = 0; from <= highest; from++) {
+      if (counts[from] === 0) continue;
+      const to = from - die;
+      if (to < -1 && from !== highest) continue;
+      moved = true;
+      counts[from]--;
+      if (to >= 0) counts[to]++;
+      walk(val - powers[from] + (to >= 0 ? powers[to] : 0), remIdx, nextMask, remLen, depth + 1, firstDie || die);
+      if (to >= 0) counts[to]--;
+      counts[from]++;
+     }
+    }
+   }
+   if (moved) return;
+   const tie = depth === 1 ? firstDie : 0;
+   if (depth > bestDepth || (depth === 1 && bestDepth === 1 && tie > bestDie)) {
+    outSet.length = 0;
+    bestDepth = depth;
+    bestDie = tie;
+   }
+   if (depth === bestDepth && tie === bestDie) {
+    const ci = idxOf.get(val);
+    if (ci !== undefined && outSet.indexOf(ci) < 0) outSet.push(ci);
+   }
+  }
+  walk(code, 0, 0, dice.length, 0, 0);
+ }
+
+ const childBuf = [];
+ for (let si = 1; si < nStates; si++) {
+  const s = states[si];
+  const code = s.c0 + s.c1*7 + s.c2*49 + s.c3*343 + s.c4*2401 + s.c5*16807;
+  counts[0] = s.c0; counts[1] = s.c1; counts[2] = s.c2;
+  counts[3] = s.c3; counts[4] = s.c4; counts[5] = s.c5;
+  let ev = 1;
+  const dstOff = si * BEAROFF6_STRIDE;
+  for (let r = 0; r < ALL_21_ROLLS.length; r++) {
+   const roll = ALL_21_ROLLS[r];
+   childBuf.length = 0;
+   walkChildren(code, roll.dice, childBuf);
+   let bestCi = childBuf[0];
+   let bestEv = expRolls[bestCi];
+   for (let k = 1; k < childBuf.length; k++) {
+    const ci = childBuf[k];
+    if (expRolls[ci] < bestEv) { bestEv = expRolls[ci]; bestCi = ci; }
+   }
+   ev += roll.weight * bestEv;
+   const srcOff = bestCi * BEAROFF6_STRIDE;
+   for (let k = 0; k < BEAROFF6_MAX_K; k++) {
+    pdf[dstOff + k + 1] += roll.weight * pdf[srcOff + k];
+   }
+  }
+  expRolls[si] = ev;
+ }
+ bearoff6Table = { idxOf, expRolls, pdf };
+ return bearoff6Table;
+}
+
+function getEpc6(state, side) {
+ const t = ensureBearoff6();
+ const idx = t.idxOf.get(encodeHome7(state, side));
+ if (idx === undefined) return keithCount(state, side);
+ return t.expRolls[idx] * (49 / 6);
+}
+
+function bearoff6WinProb(t, onIdx, waitIdx) {
+ if (onIdx === 0) return 1;
+ if (waitIdx === 0) return 0;
+ const onOff = onIdx * BEAROFF6_STRIDE;
+ const wOff = waitIdx * BEAROFF6_STRIDE;
+ let cumW = 0, wp = 0;
+ for (let k = 1; k <= BEAROFF6_MAX_K; k++) {
+  cumW += t.pdf[wOff + k - 1];
+  wp += t.pdf[onOff + k] * (1 - cumW);
+ }
+ return wp;
+}
+
+function chooseBearoff6(state, side, legalTurns) {
+ if (state.bar.w || state.bar.b || 15 - state.off.w > BEAROFF6_MAX_CHECKERS ||
+     15 - state.off.b > BEAROFF6_MAX_CHECKERS ||
+     !canBearOffFast(state, side) || !canBearOffFast(state, -side)) return null;
+ const t = ensureBearoff6();
+ const waitIdx = t.idxOf.get(encodeHome7(state, -side));
+ if (waitIdx === undefined) return null;
+ let bestMoves = null, best = -1;
+ for (const turn of legalTurns) {
+  const myIdx = t.idxOf.get(encodeHome7(turn.endState, side));
+  if (myIdx === undefined) return null;
+  const chance = 1 - bearoff6WinProb(t, waitIdx, myIdx);
+  if (chance > best + 1e-12) {
+   best = chance;
+   bestMoves = turn.moves;
+  }
+  if (best >= 1) break;
+ }
+ return bestMoves;
+}
+
 function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  if (!Array.isArray(legalTurns) || !legalTurns.length) return [];
  if (legalTurns.length === 1) return legalTurns[0].moves;
@@ -730,8 +971,13 @@ function chooseTurn(state, side, legalTurns, level, inWorker = false) {
   const deadline = performance.now() + LEVEL_7_ENDGAME_BUDGET_MS;
   const moves = chooseBearoff(state, side, legalTurns, deadline);
   if (moves) return moves;
+  const moves6 = chooseBearoff6(state, side, legalTurns);
+  if (moves6) return moves6;
   const gammonMoves = chooseGammonRace(state, side, legalTurns, cfg, deadline);
   if (gammonMoves) return gammonMoves;
+ } else if (lvl >= 6) {
+  const moves6 = chooseBearoff6(state, side, legalTurns);
+  if (moves6) return moves6;
  }
 
  // 1. Tournament Opening Book for Level 4..6
