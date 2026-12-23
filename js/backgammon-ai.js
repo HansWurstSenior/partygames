@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3.2 (7 Levels: 1..7 + Web Worker Support)
+// Partygames Backgammon AI v3.3 (7 Levels: 1..7 + Web Worker Support)
 // Level 6 (Großmeister / Grandmaster):
 // - Tournament Opening Book (all 15 non-double opening rolls)
 // - Keith Count effective pip evaluation in pure races & cube decisions
@@ -1013,40 +1013,121 @@ function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  return scored[0].moves;
 }
 
-function shouldOfferDouble(state, side, level) {
+function normalizeMatchCtx(state, side, matchCtx) {
+ const ctx = matchCtx || state?.matchCtx || null;
+ if (!ctx || !Number.isFinite(Number(ctx.matchTarget)) || Number(ctx.matchTarget) <= 1) return null;
+ const target = Number(ctx.matchTarget);
+ const myScore = Number(side === 1 ? ctx.scores?.w : ctx.scores?.b) || 0;
+ const oppScore = Number(side === 1 ? ctx.scores?.b : ctx.scores?.w) || 0;
+ const cubeVal = Math.max(1, Number(ctx.cubeVal || state?.cubeVal) || 1);
+ const cubeOwner = ctx.cubeOwner ?? state?.cubeOwner ?? null;
+ const crawford = !!ctx.crawfordGame;
+ return {
+  myAway: Math.max(1, target - myScore),
+  oppAway: Math.max(1, target - oppScore),
+  cubeVal,
+  cubeOwner,
+  crawford
+ };
+}
+
+function shouldOfferDouble(state, side, level, matchCtx = null) {
  const lvl = resolveLevel(level);
  if (lvl <= 1) return false;
  const cfg = LEVEL_CFG[lvl];
+ const m = normalizeMatchCtx(state, side, matchCtx);
+ if (m) {
+  if (m.crawford) return false;
+  if (m.myAway <= m.cubeVal) return false;
+  const oppWouldBeDead = m.oppAway <= m.cubeVal * 2;
+  const oppGammonDead = m.oppAway <= m.cubeVal * 4;
+  if (oppWouldBeDead && !oppGammonDead) {
+   const sc = evaluateBoard(state, side, cfg);
+   return sc > 25;
+  }
+ }
  const race = isPureRace(state);
  if (race) {
-  // Keith Count tournament doubling rule (add 1/7 penalty to leader -> double if ~3+ ahead, not too good)
-  const myK = keithCount(state, side);
-  const oppK = keithCount(state, -side);
+  const myK = (cfg.useEpc6 && (side === 1 ? state.off.w : state.off.b) >= 9 && canBearOffFast(state, side))
+   ? getEpc6(state, side) : keithCount(state, side);
+  const oppK = (cfg.useEpc6 && (side === 1 ? state.off.b : state.off.w) >= 9 && canBearOffFast(state, -side))
+   ? getEpc6(state, -side) : keithCount(state, -side);
   const lead = oppK - myK;
-  const threshold = Math.max(3, Math.round(myK * 0.08));
-  const tooGood = Math.max(10, Math.round(myK * 0.22));
+  let threshold = Math.max(3, Math.round(myK * 0.08));
+  let tooGood = Math.max(10, Math.round(myK * 0.22));
+  if (m) {
+   const diff = m.oppAway - m.myAway;
+   if (diff >= 2) { threshold = Math.max(2, threshold - 2); tooGood += 4; }
+   else if (diff <= -2) { threshold += 3; }
+  }
   return lead >= threshold && lead <= tooGood && myK < 120;
  }
  const score = evaluateBoard(state, side, cfg);
- return score > 90 && score < 245;
+ let low = 90, high = 245;
+ if (m) {
+  const gammonLive = (side === 1 ? state.off.b : state.off.w) === 0;
+  if (m.oppAway <= m.cubeVal * 2 && gammonLive) { low = 45; high = 420; }
+  else if (m.myAway - m.oppAway >= 3) { low = 65; high = 290; }
+ }
+ return score > low && score < high;
 }
 
-function shouldAcceptDouble(state, side, level) {
+function shouldAcceptDouble(state, side, level, matchCtx = null) {
  const lvl = resolveLevel(level);
  const cfg = LEVEL_CFG[lvl];
+ const m = normalizeMatchCtx(state, side, matchCtx);
+ if (m && m.myAway <= m.cubeVal * 2) {
+  const sc = evaluateBoard(state, side, cfg);
+  return sc > -260;
+ }
  const race = isPureRace(state);
  if (race) {
-  const myK = keithCount(state, side);
-  const oppK = keithCount(state, -side);
+  const myK = (cfg.useEpc6 && (side === 1 ? state.off.w : state.off.b) >= 9 && canBearOffFast(state, side))
+   ? getEpc6(state, side) : keithCount(state, side);
+  const oppK = (cfg.useEpc6 && (side === 1 ? state.off.b : state.off.w) >= 9 && canBearOffFast(state, -side))
+   ? getEpc6(state, -side) : keithCount(state, -side);
   const behind = myK - oppK;
-  // Standard Keith take point (~11-12% of opponent's count)
-  return behind <= Math.max(5, Math.round(oppK * 0.13));
+  let takePct = 0.13;
+  if (m && m.oppAway <= m.cubeVal * 2) takePct = 0.18;
+  return behind <= Math.max(5, Math.round(oppK * takePct));
  }
  const score = evaluateBoard(state, side, cfg);
- return score > -135;
+ let cutoff = -135;
+ if (m) {
+  const gammonLive = (side === 1 ? state.off.w : state.off.b) === 0;
+  if (gammonLive && m.myAway <= m.cubeVal * 4) cutoff = -185;
+  else if (m.oppAway <= m.cubeVal * 2) cutoff = -195;
+ }
+ return score > cutoff;
 }
 
-function evaluateTurn(afterState, side, legalTurns) {
+function inferPreTurnState(afterState, side, legalTurns) {
+ const sample = legalTurns[0]?.moves;
+ if (!Array.isArray(sample) || !sample.length) return afterState;
+ const st = {
+  points: afterState.points.slice(),
+  bar: { w: afterState.bar.w, b: afterState.bar.b },
+  off: { w: afterState.off.w, b: afterState.off.b }
+ };
+ for (let i = sample.length - 1; i >= 0; i--) {
+  const mv = sample[i];
+  if (mv.to === -1) {
+   if (side === 1) st.off.w = Math.max(0, st.off.w - 1);
+   else st.off.b = Math.max(0, st.off.b - 1);
+  } else {
+   st.points[mv.to] -= side;
+  }
+  if (mv.from === -2) {
+   if (side === 1) st.bar.w++;
+   else st.bar.b++;
+  } else {
+   st.points[mv.from] += side;
+  }
+ }
+ return st;
+}
+
+function evaluateTurn(afterState, side, legalTurns, beforeState = null) {
  if (!Array.isArray(legalTurns) || !legalTurns.length) return null;
  const cfg = LEVEL_CFG[6]; // Grandmaster evaluation for Coach
  const scored = legalTurns.map(t => ({
@@ -1061,7 +1142,8 @@ function evaluateTurn(afterState, side, legalTurns) {
  const idx = scored.findIndex(x => x.sig === targetSig);
  const playedScore = idx >= 0 ? scored[idx].score : evaluateBoard(afterState, side, cfg);
  const loss = Math.max(0, best.score - playedScore);
- const hintMoves = getHintTurn(legalTurns[0]?.endState ? { points: legalTurns[0].endState.points, bar: legalTurns[0].endState.bar, off: legalTurns[0].endState.off } : afterState, side, legalTurns);
+ const preState = beforeState || inferPreTurnState(afterState, side, legalTurns);
+ const hintMoves = getHintTurn(preState, side, legalTurns);
  const hintSig = stateSig(legalTurns.find(t => t.moves === hintMoves)?.endState || afterState);
  const hintIdx = scored.findIndex(x => x.sig === hintSig);
  const hintScore = hintIdx >= 0 ? scored[hintIdx].score : best.score;
