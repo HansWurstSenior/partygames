@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.3 (10 modular levels: 1..10, ~450 to ~1,750+ Elo)
+// Partygames Chess AI v3.3.1 (10 modular levels: 1..10, ~450 to ~1,750+ Elo)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -105,11 +105,9 @@ const OPENING_BOOK = {
  'rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3': ['d7d5','g8f6','e7e6'],
  'rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq -': ['d7d5','g8f6','c7c5'],
  'rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3': ['e7e5','g8f6','c7c5'],
- // 1.e4 e5
  'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6': ['g1f3','f1c4','b1c3'],
  'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['b8c6','g8f6'],
  'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['f1b5','f1c4','d2d4'],
- // Ruy Lopez & Italian
  'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -': ['a7a6','g8f6'],
  'r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -': ['b5a4','b5c6'],
  'r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq -': ['g8f6','d7d6'],
@@ -117,12 +115,9 @@ const OPENING_BOOK = {
  'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -': ['f8c5','g8f6'],
  'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -': ['c2c3','d2d3','e1g1'],
  'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -': ['d2d3','b1c3','f3g5'],
- // Scotch
  'r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3': ['e5d4'],
  'r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -': ['f3d4'],
- // Petrov
  'rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['f3e5','b1c3'],
- // Sicilian
  'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6': ['g1f3','b1c3','c2c3'],
  'rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['d7d6','b8c6','e7e6'],
  'rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['d2d4','f1b5'],
@@ -131,56 +126,107 @@ const OPENING_BOOK = {
  'rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -': ['g8f6'],
  'rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -': ['b1c3'],
  'r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['d2d4','f1b5'],
- // French
  'rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['d2d4'],
  'rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3': ['d7d5'],
  'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6': ['b1c3','b1d2','e4e5'],
- // Caro-Kann
  'rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['d2d4'],
  'rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3': ['d7d5'],
  'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6': ['b1c3','e4e5','e4d5'],
- // Queen's Gambit & Slav
  'rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6': ['c2c4','g1f3','c1f4'],
  'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3': ['e7e6','c7c6','d5c4'],
  'rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -': ['b1c3','g1f3'],
  'rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -': ['g1f3','b1c3'],
- // Indian Defenses
  'rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -': ['c2c4','g1f3','c1f4'],
  'rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3': ['e7e6','g7g6'],
  'rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -': ['b1c3','g1f3'],
  'rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -': ['b1c3','g1f3'],
  'rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['f8g7','d7d5'],
- // Ruy Lopez deeper (Morphy / Berlin / Chigorin)
- 'r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -': ['f8e7','f6e4'],
- 'r1bqk2r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq -': ['f1e1','d2d4'],
- 'r1bqk2r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq -': ['b7b5','f8e7'],
- 'r1bq1rk1/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - -': ['c2c3','h2h3'],
- // Italian Giuoco Piano / Two Knights
- 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -': ['c2c3','d2d3','e1g1'],
- 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq -': ['g8f6','d7d6'],
- 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq -': ['d2d4','d2d3'],
- // Sicilian Najdorf & Dragon & Classical
- 'r1bqkbnr/pp2pppp/2n5/3p4/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -': ['b1c3','f1c4'],
- 'r1bqkb1r/pp2pppp/2n2n2/3p4/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -': ['a7a6','e7e6','g7g6'],
- 'r1bqkb1r/pp2pppp/2n2n2/8/3pP3/2N5/PPP2PPP/R1BQKB1R w KQkq -': ['f3d4','c3d5'],
- 'r1bqkbnr/1p2pppp/p2p4/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -': ['f1e2','f2f3','c1g5'],
- 'r1bqkbnr/1p2pppp/p2p4/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -': ['e7e5','g8f6'],
- 'r1bqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -': ['f1e2','g7g6'],
- 'rnbqkb1r/pp2pppp/5n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['e4e5','c1g5'],
- // French Winawer / Classical / Advance
- 'rnbqk2r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['e4e5','c1g5','f1d3'],
- 'rnbqkb1r/ppp2ppp/4p3/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['c7c5','b8c6'],
- // Caro-Kann Advance / Classical
- 'rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq -': ['c8f5','g8h6'],
- 'rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['e4e5','g1f3'],
- // Queen's Gambit Declined / Slav
- 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['c1g5','g1f3'],
- 'rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['d5c4','e7e6'],
- 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -': ['e7e6','c7c6'],
- // King's Indian / Nimzo
- 'rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['e2e4','g1f3'],
- 'rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['d7d6','e7e5'],
- 'rnbqk2r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['g1f3','c1g5','a2a3']
+ 'r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -': ['e1g1'],
+ 'r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -': ['f6e4'],
+ 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq -': ['g8f6'],
+ 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq -': ['f8c5'],
+ 'r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq -': ['d7d5'],
+ 'r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -': ['g8f6'],
+ 'rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq -': ['d7d6'],
+ 'rnbqkb1r/ppp2ppp/3p1n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -': ['e5f3'],
+ 'rnbqkb1r/ppp2ppp/3p1n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['f6e4'],
+ 'r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3': ['c5d4'],
+ 'r1bqkbnr/pp1ppppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -': ['f3d4'],
+ 'r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -': ['g8f6'],
+ 'rnbqkbnr/pp1p1ppp/4p3/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['d2d4'],
+ 'rnbqkbnr/pp1p1ppp/4p3/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3': ['c5d4'],
+ 'rnbqkbnr/pp1p1ppp/4p3/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -': ['f3d4'],
+ 'rnbqkbnr/pp1p1ppp/4p3/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -': ['b8c6'],
+ 'rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq -': ['d7d5'],
+ 'rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq d6': ['e4d5'],
+ 'rnbqkbnr/pp2pppp/8/2pP4/8/2P5/PP1P1PPP/RNBQKBNR b KQkq -': ['d8d5'],
+ 'rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq -': ['d2d4'],
+ 'rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq d3': ['g8f6'],
+ 'rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq -': ['c7c5'],
+ 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq c6': ['c2c3'],
+ 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq -': ['b8c6'],
+ 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['g8f6','f8b4'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['e4e5'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['f6d7'],
+ 'rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['e4e5'],
+ 'rnbqk1nr/ppp2ppp/4p3/3pP3/1b1P4/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['c7c5'],
+ 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq -': ['g8f6'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq -': ['e4e5'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3pP3/3P4/8/PPPN1PPP/R1BQKBNR b KQkq -': ['f6d7'],
+ 'rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq -': ['c8f5'],
+ 'rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq -': ['g1f3'],
+ 'rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq -': ['e7e6'],
+ 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['d5e4'],
+ 'rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq -': ['c3e4'],
+ 'rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq -': ['c8f5'],
+ 'rnbqkbnr/pp2pppp/2p5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq -': ['c6d5'],
+ 'rnbqkbnr/pp2pppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq -': ['f1d3'],
+ 'rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq -': ['b8c6'],
+ 'rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['g8f6'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['c1g5'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq -': ['f8e7'],
+ 'rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -': ['g8f6'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq -': ['b1c3','g2g3'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq -': ['f8e7'],
+ 'rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -': ['g8f6'],
+ 'rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq -': ['b1c3'],
+ 'rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq -': ['d5c4'],
+ 'rnbqkbnr/pp2pppp/2p5/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['g8f6'],
+ 'rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['e2e3'],
+ 'rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR b KQkq -': ['e7e6'],
+ 'rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq -': ['g1f3'],
+ 'rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq -': ['g8f6'],
+ 'rnbqkb1r/ppp1pppp/5n2/8/2pP4/5N2/PP2PPPP/RNBQKB1R w KQkq -': ['e2e3'],
+ 'rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq -': ['e7e6'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -': ['g8f6'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq -': ['e2e3'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -': ['e7e6','c7c5'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -': ['g1f3'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -': ['c7c5'],
+ 'rnbqkb1r/pppppppp/5n2/8/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -': ['d7d5'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq d6': ['e2e3'],
+ 'rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq c6': ['c2c3'],
+ 'rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR b KQkq -': ['b8c6'],
+ 'rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['e2e4'],
+ 'rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq e3': ['d7d6'],
+ 'rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq d6': ['c4d5'],
+ 'rnbqkb1r/ppp1pp1p/5np1/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['f6d5'],
+ 'rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -': ['f8b4'],
+ 'rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq -': ['e2e3'],
+ 'rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR b KQkq -': ['e8g8'],
+ 'rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -': ['d7d5'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq d6': ['b1c3'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq e6': ['b1c3'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -': ['g8f6'],
+ 'rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -': ['g1f3'],
+ 'rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -': ['b8c6'],
+ 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N2N2/PP1PPPPP/R1BQKB1R w KQkq -': ['g2g3'],
+ 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N2NP1/PP1PPP1P/R1BQKB1R b KQkq -': ['d7d5'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq d6': ['d2d4'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq d3': ['g8f6'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq -': ['c2c4'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq c3': ['e7e6'],
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq -': ['f8e7']
 };
 
 // ============================================================================
@@ -576,11 +622,8 @@ function isInsufficient(b) {
 }
 
 // ============================================================================
-// Rich Positional Evaluation (Material, PST, Pawn Structure, Rooks, King Safety)
+// Static Exchange Evaluation (SEE) & Non-Pawn Helpers
 // ============================================================================
-const PASSED_BONUS = [0, 110, 75, 48, 30, 18, 12, 0];
-
-
 const SEARCH_INF = 150000;
 
 function hasNonPawnMat(b, side) {
@@ -696,6 +739,25 @@ function seeCapture(pos, mv) {
   pushSave(aSq); b[aSq] = EMPTY;
   pushSave(to); b[to] = aPiece;
   if (aAbs === 6 && findLeastValuableAttacker(b, to, -side) >= 0) {
+   // King capture would leave king attacked (illegal)
+   break;
+  }
+  d++;
+  gain[d] = onSqVal - gain[d - 1];
+  onSqVal = VAL[aAbs];
+  side = -side;
+  if (aAbs === 6) break;
+ }
+
+ for (let i = savedSq.length - 1; i >= 0; i--) b[savedSq[i]] = savedVal[i];
+ while (d > 0) {
+  gain[d - 1] = -Math.max(-gain[d - 1], gain[d]);
+  d--;
+ }
+ return gain[0];
+}
+
+// ============================================================================
 // Tapered Positional Evaluation (MG/EG Interpolation, Mobility, Passed Pawns, King Safety)
 // ============================================================================
 const PASSED_MG = [0, 95, 62, 36, 20, 12, 6, 0];
@@ -861,8 +923,8 @@ function evaluate(pos, detailed) {
   mgScore += shield;
  }
 
- const score = mgScore * mgWeight + egScore * egWeight;
- return pos.turn === 1 ? score : -score;
+ const score = Math.round(mgScore * mgWeight + egScore * egWeight);
+ return pos.turn === 1 ? (score || 0) : (-score || 0);
 }
 // ============================================================================
 // Search Engine (Iterative Deepening + Alpha-Beta + TT + Killers + Quiescence)
@@ -1194,7 +1256,7 @@ function searchBestMove(fen, level, repKeys = null) {
    }
   }
 
-  if (useTT && !timedOut) {
+  if (useTT && !timedOut && (ttFlag[ttIdx] === 0 || ttGen[ttIdx] !== ttGeneration || depthOrig >= ttDepth[ttIdx])) {
    ttKeyHi[ttIdx] = pos.keyHi;
    ttKeyLo[ttIdx] = pos.keyLo;
    ttDepth[ttIdx] = depthOrig;
@@ -1430,7 +1492,7 @@ function analyzePosition(fen, playedUci) {
     break;
    }
   }
-  if (!timedOut) {
+  if (!timedOut && (ttFlag[ttIdx] === 0 || ttGen[ttIdx] !== ttGeneration || depth >= ttDepth[ttIdx])) {
    ttKeyHi[ttIdx] = pos.keyHi; ttKeyLo[ttIdx] = pos.keyLo;
    ttDepth[ttIdx] = depth; ttScore[ttIdx] = toTTScore(best, ply); ttMove[ttIdx] = bestMv;
    ttFlag[ttIdx] = best <= alphaOrig ? 3 : (best >= beta ? 2 : 1);
