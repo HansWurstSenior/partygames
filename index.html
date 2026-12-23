@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.1.6" name="application-version"/>
-<meta name="application-build" content="10.1.6-chess-bg-ai-hotfix"/>
+<meta content="10.1.7" name="application-version"/>
+<meta name="application-build" content="10.1.7-ai-labels-and-elo-calibration"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.1.6 · Zehn Partyspiele</title>
+<title>Partygames 10.1.7 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2301,7 +2301,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.1.6 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.1.7 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2643,6 +2643,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 (() => {
  'use strict';
  const KEY = 'partygames_all_stats_v1';
+ const CH_AI_ELOS = [0, 450, 600, 750, 900, 1050, 1250, 1425, 1600, 1775, 1900];
  const L = window.collectionL || ((d) => d);
  const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -2790,7 +2791,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 
   let eloDelta = 0;
   if (aiLvl >= 1 || data.isOnline) {
-   const oppElo = aiLvl >= 1 ? (300 + aiLvl * 150) : 1550;
+   const oppElo = aiLvl >= 1 ? (CH_AI_ELOS[aiLvl] || 1050) : 1550;
    const expected = 1 / (1 + Math.pow(10, (oppElo - c.elo) / 400));
    const actual = res === 'win' ? 1 : (res === 'draw' ? 0.5 : 0);
    eloDelta = Math.round(28 * (actual - expected));
@@ -3100,7 +3101,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireModalEvents);
  else wireModalEvents();
 
- window.PartygamesStats = { open, close, recordChess, recordMultiGame };
+ window.PartygamesStats = { open, close, recordChess, recordMultiGame, chessAiElos: Object.freeze(CH_AI_ELOS.slice()) };
 })();
 </script>
 <script src="./ice-config.js"></script>
@@ -14885,18 +14886,19 @@ function chEvaluatePracticeMove(fenBefore, uciPlayed, sanPlayed) {
   chRender();
  });
 }
+const CH_AI_ELOS = window.PartygamesStats?.chessAiElos || [0, 450, 600, 750, 900, 1050, 1250, 1425, 1600, 1775, 1900];
 const CH_AI_LEVELS_META = [
  null,
- { de: 'Anfänger',      en: 'Beginner',     pd: 'Anfänger',      eloDe: '~450 Elo',    eloEn: '~450 Elo' },
- { de: 'Einsteiger',    en: 'Novice',       pd: 'Instieger',     eloDe: '~600 Elo',    eloEn: '~600 Elo' },
- { de: 'Locker',        en: 'Casual',       pd: 'Locker',        eloDe: '~750 Elo',    eloEn: '~750 Elo' },
- { de: 'Gelegenheit',   en: 'Occasional',   pd: 'Gelegenheit',   eloDe: '~900 Elo',    eloEn: '~900 Elo' },
- { de: 'Solide',        en: 'Solid',        pd: 'Solide',        eloDe: '~1.050 Elo',  eloEn: '~1,050 Elo' },
- { de: 'Fortgeschritten', en: 'Intermediate', pd: 'Fortschreden', eloDe: '~1.200 Elo', eloEn: '~1,200 Elo' },
- { de: 'Verein',        en: 'Club',         pd: 'Vereen',        eloDe: '~1.350 Elo',  eloEn: '~1,350 Elo' },
- { de: 'Stark',         en: 'Strong',       pd: 'Stark',         eloDe: '~1.500 Elo',  eloEn: '~1,500 Elo' },
- { de: 'Experte',       en: 'Expert',       pd: 'Experte',       eloDe: '~1.650 Elo',  eloEn: '~1,650 Elo' },
- { de: 'Meister',       en: 'Master',       pd: 'Meester',       eloDe: '~1.750+ Elo', eloEn: '~1,750+ Elo' }
+ { de: 'Anfänger',        en: 'Beginner',     pd: 'Anfänger' },
+ { de: 'Einsteiger',      en: 'Novice',       pd: 'Instieger' },
+ { de: 'Locker',          en: 'Casual',       pd: 'Locker' },
+ { de: 'Gelegenheit',     en: 'Occasional',   pd: 'Gelegenheit' },
+ { de: 'Solide',          en: 'Solid',        pd: 'Solide' },
+ { de: 'Fortgeschritten', en: 'Intermediate', pd: 'Fortschreden' },
+ { de: 'Verein',          en: 'Club',         pd: 'Vereen' },
+ { de: 'Stark',           en: 'Strong',       pd: 'Stark' },
+ { de: 'Experte',         en: 'Expert',       pd: 'Experte' },
+ { de: 'Meister',         en: 'Master',       pd: 'Meester' }
 ];
 function chNormalizeAiLevel(val) {
  if (val === 'easy') return 2;
@@ -14910,11 +14912,15 @@ function chAiLevelLabel(lvl) {
  const n = chNormalizeAiLevel(lvl);
  return L('Stufe ', 'Lvl ', 'Stufe ') + n;
 }
+function chFormatElo(val) {
+ const s = String(val);
+ return window.gameLanguage === 'en' ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
 function chAiLevelFullText(lvl) {
  const n = chNormalizeAiLevel(lvl);
  const m = CH_AI_LEVELS_META[n];
  const title = L(m.de, m.en, m.pd);
- const elo = window.gameLanguage === 'en' ? m.eloEn : m.eloDe;
+ const elo = '~' + chFormatElo(CH_AI_ELOS[n] || 1050) + ' Elo';
  return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + title + ' (' + elo + ')';
 }
 function chIsAiTurn() {
@@ -16093,7 +16099,8 @@ function renderLocalSetup() {
      + `<div class="ch-ai-slider-head"><label for="ch-local-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
      + `<span id="ch-ai-level-readout" class="ch-ai-slider-val">${esc(chAiLevelFullText(localAiLevel))}</span></div>`
      + `<input type="range" id="ch-local-ai-level" min="1" max="10" step="1" value="${localAiLevel}" aria-label="${esc(L('KI-Spielstärke (1 bis 10)', 'AI strength (1 to 10)', 'KI-Spölstärk (1 bet 10)'))}"/>`
-     + `<div class="ch-ai-slider-scale"><span>1 · ~450</span><span>5 · ~1.050</span><span>10 · ~1.750+</span></div>`
+     + `<div class="ch-ai-slider-scale"><span>1 · ~${chFormatElo(CH_AI_ELOS[1])}</span><span>5 · ~${chFormatElo(CH_AI_ELOS[5])}</span><span>10 · ~${chFormatElo(CH_AI_ELOS[10])}</span></div>`
+     + `<p class="ch-note" style="margin:6px 0 0;font-size:11px">${esc(L('Richtwerte nach Online-Rapid-Skala (FIDE startet seit 2024 bei 1.400).', 'Approximate Online Rapid scale (FIDE floor is 1,400 since 2024).', 'Richtweerte na Online-Rapid-Skala (FIDE fangt siet 2024 bi 1.400 an).'))}</p>`
      + `</div>`
    : '')
   + `<div class="ch-setup-grid" style="margin-top:8px">`
@@ -16265,7 +16272,8 @@ function renderPracticeSetup() {
   + `<div class="ch-ai-slider-head"><label for="ch-practice-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
   + `<span id="ch-practice-level-readout" class="ch-ai-slider-val">${esc(chAiLevelFullText(practiceAiLevel))}</span></div>`
   + `<input type="range" id="ch-practice-ai-level" min="1" max="10" step="1" value="${practiceAiLevel}"/>`
-  + `<div class="ch-ai-slider-scale"><span>1 · ~450</span><span>5 · ~1.050</span><span>10 · ~1.750+</span></div>`
+  + `<div class="ch-ai-slider-scale"><span>1 · ~${chFormatElo(CH_AI_ELOS[1])}</span><span>5 · ~${chFormatElo(CH_AI_ELOS[5])}</span><span>10 · ~${chFormatElo(CH_AI_ELOS[10])}</span></div>`
+  + `<p class="ch-note" style="margin:6px 0 0;font-size:11px">${esc(L('Richtwerte nach Online-Rapid-Skala (FIDE startet seit 2024 bei 1.400).', 'Approximate Online Rapid scale (FIDE floor is 1,400 since 2024).', 'Richtweerte na Online-Rapid-Skala (FIDE fangt siet 2024 bi 1.400 an).'))}</p>`
   + `</div>`
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="ch-primary" data-ch="practice-start">${esc(L('Übungspartie starten', 'Start practice match', 'Övenspartie starten'))}</button>`
@@ -16880,15 +16888,16 @@ const BG_ROOM_SLOTS = window.PartygamesNet.ROOM_SLOTS;
 const BG_RETRY_WINDOW = 45000;
 const SHARE_SVG = '<svg aria-hidden="true"><use href="#fa-share"></use></svg>';
 
+const BG_AI_ELOS = [0, 1100, 1250, 1400, 1550, 1750, 1850, 1900];
 const BG_AI_META = [
  null,
- { de: 'Einsteiger',  en: 'Beginner',    pd: 'Instieger' },
- { de: 'Locker',      en: 'Casual',      pd: 'Locker' },
- { de: 'Solide',      en: 'Solid',       pd: 'Solide' },
- { de: 'Stark',       en: 'Strong',      pd: 'Stark' },
- { de: 'Meister',     en: 'Master',      pd: 'Meester' },
- { de: 'Experte', en: 'Expert', pd: 'Expert' },
- { de: 'Großmeister', en: 'Grandmaster', pd: 'Grootmeester' }
+ { de: 'Einsteiger', en: 'Beginner',   pd: 'Instieger' },
+ { de: 'Locker',     en: 'Casual',     pd: 'Locker' },
+ { de: 'Solide',     en: 'Solid',      pd: 'Solide' },
+ { de: 'Stark',      en: 'Strong',     pd: 'Stark' },
+ { de: 'Turnier',    en: 'Tournament', pd: 'Turnier' },
+ { de: 'Experte',    en: 'Expert',     pd: 'Expert' },
+ { de: 'Meister',    en: 'Master',     pd: 'Meester' }
 ];
 
 // ============================================================================
@@ -17273,7 +17282,7 @@ function bgRenderDiagnosticsModal() {
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('Würfe & Pasch-Quote', 'Rolls & Doubles %', 'Wörpels & Pasch-Quote'))}</div><div class="bg-stat-val">${doubles.length} / ${rolls.length} (${pct} %)</div><div class="bg-stat-sub">${esc(L('Theoretischer Schnitt: 16,7 %', 'Expected average: 16.7%', 'Dörsnitt: 16,7 %'))}</div></div>`
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">${esc(L('KI-Zug-Check', 'AI Move Check', 'KI-Toog-Check'))}</div><div class="bg-stat-val">${weakAi.length} ${esc(L('auffällig', 'flagged', 'opfallend'))}</div><div class="bg-stat-sub">${aiMoves.length} ${esc(L('KI-Züge analysiert', 'AI turns analyzed', 'KI-Töög analyseert'))}</div></div>`
   + `</div>`
-  + `<p style="font-size:12.5px;opacity:.9;margin:12px 0 6px">${esc(L('Protokolliert jeden Wurf (inkl. Pasch-Quote) sowie KI-Züge mit Abweichung zur Meister-Bewertung (inkl. Brett-Code zum Nachstellen):', 'Logs every dice roll (with doubles rate) and AI moves compared against Grandmaster evaluation (with board snapshot):', 'Schrifft elkeen Worp un KI-Töög mit:'))}</p>`
+  + `<p style="font-size:12.5px;opacity:.9;margin:12px 0 6px">${esc(L('Protokolliert jeden Wurf (inkl. Pasch-Quote) sowie KI-Züge mit Abweichung zur Meister-Bewertung (inkl. Brett-Code zum Nachstellen):', 'Logs every dice roll (with doubles rate) and AI moves compared against Master evaluation (with board snapshot):', 'Schrifft elkeen Worp un KI-Töög mit:'))}</p>`
   + `<textarea id="bg-diag-textarea" readonly spellcheck="false" style="width:100%;min-height:220px;box-sizing:border-box;border-radius:11px;border:1px solid #438261;background:#052416;color:#ecfdf5;padding:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace">${esc(reportText)}</textarea>`
   + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">`
   + `<button type="button" id="bg-diag-copy-btn">📋 ${esc(L('Bericht kopieren', 'Copy report', 'Bericht koperen'))}</button>`
@@ -17628,7 +17637,7 @@ function bgRecordFinishedGame(game) {
   else st.matchesLost += 1;
 
   if (modeTag === 'ai' || modeTag === 'online') {
-   const oppElo = modeTag === 'ai' ? (900 + aiLvl * 200) : 1600;
+   const oppElo = modeTag === 'ai' ? (BG_AI_ELOS[Math.max(1, Math.min(7, Math.round(aiLvl) || 3))] || 1550) : 1600;
    const kFactor = game.matchTarget >= 5 ? 32 : (game.matchTarget >= 3 ? 28 : 24);
    const expected = 1 / (1 + Math.pow(10, (oppElo - st.elo) / 400));
    eloDelta = Math.round(kFactor * ((won ? 1 : 0) - expected));
@@ -17968,10 +17977,14 @@ function bgUpdateOrientBtn() {
   : L('In Querformat wechseln', 'Switch to landscape', 'In’t Dweerformat wesseln');
  ob.classList.toggle('bg-primary', bgLandscapeMode);
 }
+function bgFormatElo(val) {
+ const s = String(val);
+ return window.gameLanguage === 'en' ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
 function bgAiLevelText(lvl) {
  const n = Math.max(1, Math.min(7, Math.round(Number(lvl)) || 3));
  const m = BG_AI_META[n];
- return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + L(m.de, m.en, m.pd);
+ return L('Stufe ', 'Level ', 'Stufe ') + n + ' · ' + L(m.de, m.en, m.pd) + ' (~' + bgFormatElo(BG_AI_ELOS[n]) + ' Elo)';
 }
 function bgAiShortLabel(lvl) {
  const n = Math.max(1, Math.min(7, Math.round(Number(lvl)) || 3));
@@ -19773,7 +19786,7 @@ function renderLocalSetup() {
      + `<div class="bg-ai-slider-head"><label for="bg-local-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
      + `<span id="bg-ai-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(localAiLevel))}</span></div>`
      + `<input type="range" id="bg-local-ai-level" min="1" max="7" step="1" value="${localAiLevel}"/>`
-     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
+     + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Meister','Master','Meester'))}</span></div>`
      + `</div>`
    : '')
   + `<div class="bg-setup-grid" style="margin-top:8px">`
@@ -19837,7 +19850,7 @@ function renderPracticeSetup() {
   + `<div class="bg-ai-slider-head"><label for="bg-practice-ai-level">${esc(L('KI-Spielstärke', 'AI strength', 'KI-Spölstärk'))}</label>`
   + `<span id="bg-practice-level-readout" class="bg-ai-slider-val">${esc(bgAiLevelText(practiceAiLevel))}</span></div>`
   + `<input type="range" id="bg-practice-ai-level" min="1" max="7" step="1" value="${practiceAiLevel}"/>`
-  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Großmeister','Grandmaster','Grootmeester'))}</span></div>`
+  + `<div class="bg-ai-slider-scale"><span>1 · ${esc(L('Einsteiger','Beginner','Instieger'))}</span><span>4 · ${esc(L('Stark','Strong','Stark'))}</span><span>7 · ${esc(L('Meister','Master','Meester'))}</span></div>`
   + `</div>`
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="practice-start">${esc(L('Übungspartie starten', 'Start practice match', 'Övenspartie starten'))}</button>`
