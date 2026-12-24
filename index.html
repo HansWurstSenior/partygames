@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.2.1" name="application-version"/>
-<meta name="application-build" content="10.2.1-pwa-install-guide"/>
+<meta content="10.2.2" name="application-version"/>
+<meta name="application-build" content="10.2.2-localstorage-backup"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.2.1 · Zehn Partyspiele</title>
+<title>Partygames 10.2.2 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -993,6 +993,30 @@ html[data-theme="dark"] #pwa-install-content .pwa-step-ic{background:#333;border
 html[data-theme="dark"] #pwa-install-content .pwa-copy-url,html[data-theme="dark"] #pwa-install-content .pwa-guide-select{background:#2a2a2a;border-color:#666;color:#fff}
 html[data-theme="dark"] #pwa-install-content .pwa-hint-foot{color:#c9c9c9}
 html[data-theme="dark"] #pwa-install-content .pwa-other{border-top-color:rgba(255,255,255,.16)}
+#pg-backup-content .pg-bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#pg-backup-content .pg-bk-card{padding:9px 11px;border-radius:12px;background:#062d1b;border:1px solid rgba(113,172,137,.35)}
+#pg-backup-content .pg-bk-lbl{font-size:11.5px;color:#bee4cc;font-weight:700}
+#pg-backup-content .pg-bk-val{font-size:18px;font-weight:900;color:#fde68a;margin-top:2px;font-variant-numeric:tabular-nums}
+#pg-backup-content .pg-bk-cats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+#pg-backup-content .pg-bk-chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(110,231,183,.38);color:#d1fae5}
+#pg-backup-content .pg-bk-note{font-size:12.5px;color:#bee4cc;line-height:1.45;margin:8px 0}
+#pg-backup-content .pg-bk-warn{margin:8px 0;padding:9px 11px;border-radius:11px;background:rgba(245,158,11,.14);border:1px solid #fbbf24;color:#fef3c7;font-size:12.5px;line-height:1.4}
+#pg-backup-content .pg-bk-err{margin:8px 0;padding:9px 11px;border-radius:11px;background:rgba(220,38,38,.2);border:1px solid #f87171;color:#fecaca;font-size:12.5px;font-weight:700;line-height:1.4}
+#pg-backup-content .pg-bk-ok{margin:8px 0;padding:9px 11px;border-radius:11px;background:rgba(16,185,129,.2);border:1px solid #34d399;color:#d1fae5;font-size:12.5px;font-weight:700;line-height:1.4}
+#pg-backup-content .pg-bk-preview{margin:10px 0;padding:11px 12px;border-radius:12px;background:#052415;border:1.5px solid #fbbf24}
+#pg-backup-content .pg-bk-check{display:flex;align-items:flex-start;gap:8px;margin:10px 0 8px;font-size:12.5px;color:#ecfdf5;line-height:1.35;cursor:pointer}
+#pg-backup-content .pg-bk-check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#fbbf24}
+#pg-backup-content .pg-bk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#pg-backup-content .pg-bk-actions button{flex:1 1 150px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#pg-backup-content .pg-bk-primary{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important}
+#pg-backup-open-btn{background:none !important;border:0 !important;padding:0 !important;margin:0 !important;min-height:0 !important;color:#fde68a !important;text-decoration:underline;font:600 11px/1.4 system-ui !important;cursor:pointer}
+#pg-backup-open-btn:focus-visible{outline:2px solid #fde68a;outline-offset:2px;border-radius:3px}
+#pwa-install-content .pwa-bk-link{background:none !important;border:0 !important;padding:0 !important;margin:0 !important;min-height:0 !important;color:#fde68a !important;text-decoration:underline;font:700 12px/1.4 system-ui !important;cursor:pointer}
+html[data-theme="dark"] #pg-backup-content .pg-bk-card{background:#262626;border-color:#555}
+html[data-theme="dark"] #pg-backup-content .pg-bk-lbl,html[data-theme="dark"] #pg-backup-content .pg-bk-note{color:#c9c9c9}
+html[data-theme="dark"] #pg-backup-content .pg-bk-chip{background:rgba(255,255,255,.08);border-color:#666;color:#f4f4f5}
+html[data-theme="dark"] #pg-backup-content .pg-bk-preview{background:#222;border-color:#fbbf24}
+html[data-theme="dark"] #pg-backup-content .pg-bk-check{color:#f4f4f5}
 #ww-app button.ww-admin{background:#63343a !important;background-image:none !important;border-color:#c9868e !important;color:#fff4f4 !important}
 #ww-app button.ww-admin:hover{background:#79404a !important}
 #ww-app button.ww-admin:focus-visible{outline:3px solid #f4adb5;outline-offset:3px}
@@ -1650,7 +1674,7 @@ html[data-theme="dark"] .collection-invite-btn :is(span,svg){color:#fbbf24 !impo
 .pg-share-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:7px !important}
 .pg-share-btn svg{width:15px !important;height:15px !important;flex:none !important}
 .collection-panels>.collection-panel[hidden]{display:none !important}
-#screen-menu .collection-footer{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:540px;margin:auto auto 0 !important;padding-top:14px !important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px)) !important}
+#screen-menu .collection-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;width:100%;max-width:540px;margin:auto auto 0 !important;padding-top:14px !important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px)) !important}
 @media(max-height:760px){#screen-menu{padding-top:10px !important;padding-bottom:max(10px,env(safe-area-inset-bottom,0px)) !important}#screen-menu>.my-auto{gap:10px !important;padding-top:4px !important;padding-bottom:4px !important}#screen-menu .collection-brand p{margin-top:4px !important}.collection-tabs{gap:5px !important;padding:4px !important}.collection-tabs button{min-height:54px !important;padding:6px 2px !important}.collection-panels>.collection-panel{gap:8px !important}#screen-menu .collection-panel>button.pg-menu-action{min-height:62px !important;padding:10px 14px 10px 16px !important}#screen-menu .collection-footer{padding-top:10px !important}}
 @media(max-width:600px){.collection-tabs{gap:4px !important;padding:4px !important}.collection-tabs button{min-height:60px !important;padding:6px 2px !important;font-size:clamp(9.5px,2.55vw,11px) !important;line-height:1.15 !important;gap:4px !important}.collection-tabs .collection-icon{width:19px !important;height:19px !important}.collection-tabs button[data-online-tab="true"] .online-globe-badge{top:3px !important;right:3px !important;width:11px !important;height:11px !important}}
 #ch-app{box-sizing:border-box;position:fixed;inset:var(--collection-topbar-height,56px) 0 0;z-index:176;overflow:auto;overscroll-behavior:contain;padding:12px 12px max(24px,env(safe-area-inset-bottom));background:#062415;color:#ecfdf5;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -2216,12 +2240,12 @@ html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-it
 .pg-setup-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .pg-setup-head-row h2{margin:0 !important;flex:1 1 auto;min-width:0;font-size:18px !important;line-height:1.25 !important}
 .pg-stats-trigger{min-height:34px !important;padding:5px 10px !important;font-size:12.5px !important;white-space:nowrap;flex:0 0 auto;border-radius:10px !important}
-dialog#pg-stats-modal,dialog#bg-stats-modal,dialog#bg-diag-modal,dialog#bg-settings-modal,dialog#bg-review-modal,dialog#bg-resign-modal,dialog#pg-global-diag-modal,dialog#pwa-install-modal{box-sizing:border-box;width:min(760px,calc(100% - 24px)) !important;max-width:calc(100% - 24px) !important;max-height:calc(100dvh - 32px);overflow:auto;padding:16px !important;margin:auto;border:1.5px solid #71ac89 !important;border-radius:18px !important;background:#073421 !important;color:#f4fff7 !important;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif !important;box-shadow:0 18px 44px rgba(0,0,0,.65) !important;z-index:265 !important}
-dialog#pg-stats-modal::backdrop,dialog#bg-stats-modal::backdrop,dialog#bg-diag-modal::backdrop,dialog#bg-settings-modal::backdrop,dialog#bg-review-modal::backdrop,dialog#bg-resign-modal::backdrop,dialog#pwa-install-modal::backdrop{background:rgba(0,0,0,.74) !important}
-dialog#pg-stats-modal header,dialog#bg-stats-modal header,dialog#bg-diag-modal header,dialog#bg-settings-modal header,dialog#bg-review-modal header,dialog#bg-resign-modal header,dialog#pwa-install-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:inherit;padding:8px 0 10px;z-index:2;border-bottom:1px solid rgba(113,172,137,.28)}
-dialog#pg-stats-modal h2,dialog#bg-stats-modal h2,dialog#bg-diag-modal h2,dialog#bg-settings-modal h2,dialog#bg-review-modal h2,dialog#bg-resign-modal h2,dialog#pwa-install-modal h2{font-size:19px;line-height:1.25;margin:0;color:#fde68a}
-dialog#pg-stats-modal h3,dialog#bg-stats-modal h3,dialog#bg-diag-modal h3,dialog#bg-settings-modal h3,dialog#bg-review-modal h3,dialog#bg-resign-modal h3,dialog#pwa-install-modal h3{font-size:15px;margin:16px 0 8px;color:#fde68a;display:flex;align-items:center;gap:6px}
-dialog#pg-stats-modal button,dialog#bg-stats-modal button,dialog#bg-diag-modal button,dialog#bg-settings-modal button,dialog#bg-review-modal button,dialog#bg-resign-modal button,dialog#pwa-install-modal button{min-height:38px;padding:7px 11px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13px/1.25 system-ui;cursor:pointer}
+dialog#pg-stats-modal,dialog#bg-stats-modal,dialog#bg-diag-modal,dialog#bg-settings-modal,dialog#bg-review-modal,dialog#bg-resign-modal,dialog#pg-global-diag-modal,dialog#pwa-install-modal,dialog#pg-backup-modal{box-sizing:border-box;width:min(760px,calc(100% - 24px)) !important;max-width:calc(100% - 24px) !important;max-height:calc(100dvh - 32px);overflow:auto;padding:16px !important;margin:auto;border:1.5px solid #71ac89 !important;border-radius:18px !important;background:#073421 !important;color:#f4fff7 !important;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif !important;box-shadow:0 18px 44px rgba(0,0,0,.65) !important;z-index:265 !important}
+dialog#pg-stats-modal::backdrop,dialog#bg-stats-modal::backdrop,dialog#bg-diag-modal::backdrop,dialog#bg-settings-modal::backdrop,dialog#bg-review-modal::backdrop,dialog#bg-resign-modal::backdrop,dialog#pwa-install-modal::backdrop,dialog#pg-backup-modal::backdrop{background:rgba(0,0,0,.74) !important}
+dialog#pg-stats-modal header,dialog#bg-stats-modal header,dialog#bg-diag-modal header,dialog#bg-settings-modal header,dialog#bg-review-modal header,dialog#bg-resign-modal header,dialog#pwa-install-modal header,dialog#pg-backup-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:inherit;padding:8px 0 10px;z-index:2;border-bottom:1px solid rgba(113,172,137,.28)}
+dialog#pg-stats-modal h2,dialog#bg-stats-modal h2,dialog#bg-diag-modal h2,dialog#bg-settings-modal h2,dialog#bg-review-modal h2,dialog#bg-resign-modal h2,dialog#pwa-install-modal h2,dialog#pg-backup-modal h2{font-size:19px;line-height:1.25;margin:0;color:#fde68a}
+dialog#pg-stats-modal h3,dialog#bg-stats-modal h3,dialog#bg-diag-modal h3,dialog#bg-settings-modal h3,dialog#bg-review-modal h3,dialog#bg-resign-modal h3,dialog#pwa-install-modal h3,dialog#pg-backup-modal h3{font-size:15px;margin:16px 0 8px;color:#fde68a;display:flex;align-items:center;gap:6px}
+dialog#pg-stats-modal button,dialog#bg-stats-modal button,dialog#bg-diag-modal button,dialog#bg-settings-modal button,dialog#bg-review-modal button,dialog#bg-resign-modal button,dialog#pwa-install-modal button,dialog#pg-backup-modal button{min-height:38px;padding:7px 11px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13px/1.25 system-ui;cursor:pointer}
 dialog#pg-stats-modal button.bg-danger,dialog#bg-stats-modal button.bg-danger{background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important}
 .bg-stats-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 @media (min-width:560px){.bg-stats-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2245,8 +2269,8 @@ dialog#pg-stats-modal .bg-stats-table td.pg-stat-name-cell.is-expanded{max-width
 .bg-hist-badge.loss{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(248,113,113,.4)}
 .bg-stats-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(113,172,137,.28)}
 @media (max-width:520px){.bg-stats-footer{grid-template-columns:1fr}}
-html[data-theme="dark"] dialog#pg-stats-modal,html[data-theme="dark"] dialog#bg-stats-modal,html[data-theme="dark"] dialog#bg-diag-modal,html[data-theme="dark"] dialog#bg-settings-modal,html[data-theme="dark"] dialog#bg-review-modal,html[data-theme="dark"] dialog#bg-resign-modal,html[data-theme="dark"] dialog#pg-global-diag-modal,html[data-theme="dark"] dialog#pwa-install-modal{background:#1d1d1d !important;border-color:#777 !important;color:#fff !important}
-html[data-theme="dark"] dialog#pg-stats-modal button,html[data-theme="dark"] dialog#bg-stats-modal button,html[data-theme="dark"] dialog#bg-diag-modal button,html[data-theme="dark"] dialog#bg-settings-modal button,html[data-theme="dark"] dialog#bg-review-modal button,html[data-theme="dark"] dialog#bg-resign-modal button,html[data-theme="dark"] dialog#pg-global-diag-modal button,html[data-theme="dark"] dialog#pwa-install-modal button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
+html[data-theme="dark"] dialog#pg-stats-modal,html[data-theme="dark"] dialog#bg-stats-modal,html[data-theme="dark"] dialog#bg-diag-modal,html[data-theme="dark"] dialog#bg-settings-modal,html[data-theme="dark"] dialog#bg-review-modal,html[data-theme="dark"] dialog#bg-resign-modal,html[data-theme="dark"] dialog#pg-global-diag-modal,html[data-theme="dark"] dialog#pwa-install-modal,html[data-theme="dark"] dialog#pg-backup-modal{background:#1d1d1d !important;border-color:#777 !important;color:#fff !important}
+html[data-theme="dark"] dialog#pg-stats-modal button,html[data-theme="dark"] dialog#bg-stats-modal button,html[data-theme="dark"] dialog#bg-diag-modal button,html[data-theme="dark"] dialog#bg-settings-modal button,html[data-theme="dark"] dialog#bg-review-modal button,html[data-theme="dark"] dialog#bg-resign-modal button,html[data-theme="dark"] dialog#pg-global-diag-modal button,html[data-theme="dark"] dialog#pwa-install-modal button,html[data-theme="dark"] dialog#pg-backup-modal button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] dialog#pg-stats-modal button.bg-danger,html[data-theme="dark"] dialog#bg-stats-modal button.bg-danger{background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important}
 html[data-theme="dark"] .bg-stat-card{background:#252525 !important;border-color:#555 !important}
 html[data-theme="dark"] .bg-stat-lbl,html[data-theme="dark"] .bg-stat-sub{color:#d4d4d8 !important}
@@ -2418,7 +2442,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.1 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.2 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2760,7 +2784,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 </div>
 </div>
 <div aria-labelledby="match-stats-title" aria-modal="true" class="hidden fixed inset-0 bg-black/80 p-4" id="modal-match-stats" onkeydown="if(event.key==='Escape'){event.preventDefault();closeMatchStats();}if(event.key==='Tab'){const a=[...this.querySelectorAll('button,summary,[tabindex]')];if(event.shiftKey&amp;&amp;document.activeElement===a[0]){event.preventDefault();a[a.length-1].focus();}else if(!event.shiftKey&amp;&amp;document.activeElement===a[a.length-1]){event.preventDefault();a[0].focus();}}" role="dialog" style="z-index:85"><div style="max-width:680px;max-height:92dvh;margin:auto;display:flex;flex-direction:column;background:#063426;border:2px solid #e5bd62;border-radius:20px;padding:18px;color:white"><h2 id="match-stats-title">Match-Statistik</h2><div id="match-stats-content" style="overflow:auto;min-height:0;flex:1" tabindex="0"></div><button class="py-3 bg-amber-400 text-slate-950 rounded-xl" id="match-stats-close" onclick="closeMatchStats()">Zurück zum Gewinner</button></div></div>
-<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="pwa-install-modal" data-no-translate aria-labelledby="pwa-install-title"><header><h2 id="pwa-install-title">App installieren</h2><button id="pwa-install-close" type="button">Schließen</button></header><div id="pwa-install-content"></div></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
+<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="pwa-install-modal" data-no-translate aria-labelledby="pwa-install-title"><header><h2 id="pwa-install-title">App installieren</h2><button id="pwa-install-close" type="button">Schließen</button></header><div id="pwa-install-content"></div></dialog><dialog id="pg-backup-modal" data-no-translate aria-labelledby="pg-backup-title"><header><h2 id="pg-backup-title">Daten &amp; Backup</h2><button id="pg-backup-close" type="button">Schließen</button></header><div id="pg-backup-content"></div><input type="file" id="pg-backup-file" accept=".json,application/json" hidden/></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
 (() => {
  'use strict';
  const KEY = 'partygames_all_stats_v1';
@@ -9157,7 +9181,7 @@ class CollectionHistory {
 function activeGame(){return Object.keys(apps).find(k=>shown(apps[k]))||null}function selectedTab(){return document.querySelector('[data-game-tab][aria-selected="true"]')?.dataset.gameTab||'hochstapler'}
 function read(){if(shown('modal-net-diagnostics'))return {kind:'modal',name:'net-diagnostics'};if(shown('modal-match-stats'))return {kind:'modal',name:'match-stats'};if(shown('modal-hs-rules'))return {kind:'modal',name:'hs-rules'};if(shown('modal-game-rules'))return {kind:'modal',name:'swim-rules'};if(shown('modal-changelog')){const title=get('changelog-title').textContent;const game=get('modal-changelog').dataset.game||'schwimmen';return {kind:'modal',name:'changelog',game}}const game=activeGame();if(game)return {kind:'game',game,view:get(apps[game]).dataset.navPage||'setup'};const screen=document.documentElement.getAttribute('data-app-screen')||'screen-menu';return screen==='screen-menu'?{kind:'menu',tab:selectedTab()}:{kind:'screen',screen}}
 function closePageModals(){if(shown('modal-net-diagnostics'))closeNetDiagnostics();if(shown('modal-match-stats'))closeMatchStats();if(shown('modal-hs-rules'))get('hs-rule-close').click();if(shown('modal-game-rules'))closeGameRules();if(shown('modal-changelog'))closeChangelog()}
-function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
+function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['pg-backup-modal','pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
 function selectTab(tab){document.querySelector('[data-game-tab="'+tab+'"]')?.click()}
 function render(route){closePageModals();const active=activeGame();if(active){if(route.kind==='game'&&route.game===active&&route.view===get(apps[active]).dataset.navPage)return true;const destination=route.kind==='game'&&route.game===active&&route.view==='setup'?'setup':'hide';if(!window.CollectionGameNav[active].leave(destination))return false;if(destination==='setup')return true}const screen=document.documentElement.getAttribute('data-app-screen');if(screen==='screen-game'&&!(route.kind==='screen'&&route.screen==='screen-game')){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen-Partie verlassen? Der laufende Spielstand geht verloren.'))return false;leaveLobby();['screen-pass','modal-confirm-swap','modal-round-end','modal-game-over'].forEach(id=>get(id)?.classList.add('hidden'))}if(route.kind==='menu'){showScreen('screen-menu');selectTab(route.tab);return true}if(route.kind==='screen'){let target=route.screen;if(target==='screen-game'&&document.documentElement.getAttribute('data-app-screen')!=='screen-game')target='screen-setup-local';showScreen(target);return true}if(route.kind==='game'){if(!shown('screen-menu'))showScreen('screen-menu');selectTab(route.game==='hs'?'hochstapler':route.game==='ww'?'werwolf':route.game==='mx'?'meiern':route.game==='kn'?'kniffeln':route.game==='pr'?'perudo':route.game==='pk'?'pokern':'secret-hitler');window.CollectionGameNav[route.game].open(route.view==='rules'?'rules':'setup');return true}if(route.kind==='modal'){if(route.name==='net-diagnostics')openNetDiagnostics();else if(route.name==='match-stats')openMatchStats();else if(route.name==='hs-rules')window.openHochstaplerRules();else if(route.name==='swim-rules')openGameRules();else openChangelog(route.game)}return true}
 function reconcileMenuLocks(){
@@ -22324,7 +22348,8 @@ window.addEventListener('collection-languagechange', () => {
                 + '<details class="pwa-other"><summary>' + esc(pwaT('Anderes Gerät / anderer Browser', 'Different device / browser', 'Anner Gerät / anner Browser')) + '</summary>'
                 + '<select id="pwa-guide-select" class="pwa-guide-select" aria-label="' + esc(pwaT('Installationsanleitung wählen', 'Choose installation guide', 'Anleiden utsöken')) + '">' + optionsHtml + '</select>'
                 + '</details>'
-                + '<p class="pwa-hint-foot">' + esc(pwaT('Menübezeichnungen und Symbolpositionen können je nach Browser- und Systemversion leicht abweichen.', 'Menu labels and icon positions may vary slightly depending on browser and OS version.', 'Menünaams un Symbole köönt je na Browser- un Systemverschoon en beten anners wesen.')) + '</p>';
+                + '<p class="pwa-hint-foot">' + esc(pwaT('Menübezeichnungen und Symbolpositionen können je nach Browser- und Systemversion leicht abweichen.', 'Menu labels and icon positions may vary slightly depending on browser and OS version.', 'Menünaams un Symbole köönt je na Browser- un Systemverschoon en beten anners wesen.')) + '</p>'
++ '<p class="pwa-hint-foot">' + esc(pwaT('Tipp vor Neuinstallation oder Gerätewechsel: ', 'Tip before reinstalling or switching devices: ', 'Tipp vör Nee-Installatschoon oder Gerät-Wessel: ')) + '<button type="button" id="pwa-open-backup-link" class="pwa-bk-link">' + esc(pwaT('Alle Daten als Backup sichern', 'Back up all data', 'All Daten sekern')) + '</button></p>';
 
             if (copyState === 'manual') {
                 const inp = document.getElementById('pwa-copy-url');
@@ -22357,6 +22382,11 @@ window.addEventListener('collection-languagechange', () => {
                 if (e.target === e.currentTarget) { closePwaModal(); return; }
                 const btn = e.target.closest?.('button');
                 if (!btn) return;
+                if (btn.id === 'pwa-open-backup-link') {
+                    closePwaModal();
+                    window.openPartygamesBackup?.();
+                    return;
+                }
                 if (btn.id === 'pwa-modal-native-install') {
                     await triggerNativePrompt();
                     closePwaModal();
@@ -22420,6 +22450,326 @@ window.addEventListener('collection-languagechange', () => {
             openPwaModal();
         });
     }
+
+
+    // 7b. Full localStorage Backup Export / Import (v10.2.2)
+    (() => {
+        const BK_PREFIX_RE = /^(partygames_|collection-|schwimmen_)/;
+        const BK_BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+        const BK_MAX_BYTES = 4500000;
+        const dlg = document.getElementById('pg-backup-modal');
+        const box = document.getElementById('pg-backup-content');
+        const titleEl = document.getElementById('pg-backup-title');
+        const closeBtn = document.getElementById('pg-backup-close');
+        const fileInp = document.getElementById('pg-backup-file');
+        const openBtn = document.getElementById('pg-backup-open-btn');
+        if (!dlg || !box) return;
+
+        let bkFocus = null;
+        let bkFeedback = null; // { kind: 'ok' | 'err', text: string }
+        let bkPending = null;  // { filename, exportedAt, appVersion, entries, sizeBytes }
+        let bkReplaceExisting = false;
+
+        const esc = window.escapeHTML || (s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])));
+        const bkLang = () => (window.gameLanguage === 'en' ? 'en' : (window.gameLanguage === 'pd' ? 'pd' : 'de'));
+        const bkT = (de, en, pd) => { const l = bkLang(); return l === 'en' ? en : (l === 'pd' ? pd : de); };
+
+        function isValidBackupKey(k) {
+            return typeof k === 'string' && k.length > 0 && k.length <= 160 && !BK_BAD_KEYS.has(k) && BK_PREFIX_RE.test(k);
+        }
+
+        function collectAppStorage() {
+            const keys = {};
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!isValidBackupKey(k)) continue;
+                    const v = localStorage.getItem(k);
+                    if (typeof v === 'string') keys[k] = v;
+                }
+            } catch (_) {}
+            return keys;
+        }
+
+        function buildBackupPayload() {
+            const keys = collectAppStorage();
+            const appVersion = document.querySelector('meta[name="application-version"]')?.content || '';
+            const sortedKeys = {};
+            Object.keys(keys).sort().forEach(k => { sortedKeys[k] = keys[k]; });
+            const keyCount = Object.keys(sortedKeys).length;
+            return {
+                format: 'partygames-backup',
+                schemaVersion: 1,
+                appVersion,
+                exportedAt: new Date().toISOString(),
+                origin: location.protocol === 'file:' ? 'file://' : location.origin,
+                keyCount,
+                keys: sortedKeys
+            };
+        }
+
+        function categorizeKeys(keysObj) {
+            const names = Object.keys(keysObj || {});
+            const hasStats = names.includes('partygames_all_stats_v1');
+            const hasBgStats = names.includes('partygames_backgammon_stats_v1');
+            const hasTut = names.some(k => /_tutorial_/.test(k));
+            const hasExtra = names.includes('collection-hochstapler-extra');
+            const hasPrefs = names.some(k => k === 'collection-language' || k === 'collection-theme' || k === 'schwimmen_sound');
+            const hasSetups = names.some(k => /-setup$|_cfg$|_local_setup$|_manual_name_/.test(k));
+            const chips = [];
+            if (hasStats) chips.push(bkT('Statistiken (9 Spiele)', 'Stats (9 games)', 'Statistiken (9 Spölen)'));
+            if (hasBgStats) chips.push(bkT('Backgammon-Statistik & .mat', 'Backgammon stats & .mat', 'Backgammon-Statistik & .mat'));
+            if (hasSetups) chips.push(bkT('Spiel-Setups & Namen', 'Game setups & names', 'Spöl-Setups & Naams'));
+            if (hasTut) chips.push(bkT('Tutorial-Fortschritt', 'Tutorial progress', 'Tutorial-Stand'));
+            if (hasExtra) chips.push(bkT('Eigene Begriffe', 'Custom words', 'Egene Begrippe'));
+            if (hasPrefs) chips.push(bkT('Sprache, Design & Ton', 'Language, theme & sound', 'Spraak, Design & Ton'));
+            return chips;
+        }
+
+        function byteSize(str) {
+            try { return new Blob([str]).size; } catch (_) { return str.length; }
+        }
+
+        function fmtSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            return (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB';
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return '—';
+            try {
+                const d = new Date(iso);
+                if (!Number.isFinite(d.getTime())) return String(iso).slice(0, 19);
+                const p = n => String(n).padStart(2, '0');
+                return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+            } catch (_) { return String(iso).slice(0, 19); }
+        }
+
+        function syncOpenBtnLabel() {
+            if (!openBtn) return;
+            openBtn.textContent = bkT('Backup', 'Backup', 'Backup');
+            openBtn.title = bkT('Alle Daten sichern oder übertragen', 'Back up or transfer all app data', 'All Daten sekern oder överdrägen');
+        }
+
+        function renderBackupModal() {
+            if (titleEl) titleEl.textContent = '💾 ' + bkT('Daten & Backup', 'Data & Backup', 'Daten & Backup');
+            if (closeBtn) closeBtn.textContent = bkT('Schließen', 'Close', 'Tomaken');
+
+            const currentKeys = collectAppStorage();
+            const curCount = Object.keys(currentKeys).length;
+            const curBytes = curCount ? byteSize(JSON.stringify(currentKeys)) : 0;
+            const curChips = categorizeKeys(currentKeys);
+
+            const fbHtml = bkFeedback
+                ? `<div class="${bkFeedback.kind === 'err' ? 'pg-bk-err' : 'pg-bk-ok'}" role="status">${esc(bkFeedback.text)}</div>`
+                : '';
+
+            let pendingHtml = '';
+            if (bkPending) {
+                const pCount = Object.keys(bkPending.entries).length;
+                const pChips = categorizeKeys(bkPending.entries).map(c => `<span class="pg-bk-chip">${esc(c)}</span>`).join('');
+                pendingHtml = `<div class="pg-bk-preview">`
+                    + `<div style="font-weight:900;color:#fde68a;font-size:13.5px">${esc(bkT('Backup-Datei bereit zum Import', 'Backup file ready to import', 'Backup-Datei klaar to’n Import'))}</div>`
+                    + `<div class="pg-bk-note" style="margin:4px 0 6px">`
+                    + `${esc(bkPending.filename || 'backup.json')} · <b>${pCount}</b> ${esc(bkT('Einträge', 'entries', 'Indrääg'))} · ${esc(fmtSize(bkPending.sizeBytes))}`
+                    + (bkPending.appVersion ? ` · v${esc(bkPending.appVersion)}` : '')
+                    + (bkPending.exportedAt ? `<br>${esc(bkT('Erstellt am: ', 'Exported: ', 'Maakt an’n: ') + fmtDate(bkPending.exportedAt))}` : '')
+                    + `</div>`
+                    + (pChips ? `<div class="pg-bk-cats">${pChips}</div>` : '')
+                    + `<label class="pg-bk-check"><input type="checkbox" id="pg-bk-replace-chk"${bkReplaceExisting ? ' checked' : ''}/><span>${esc(bkT('Bestehende App-Daten vorher löschen (exakte 1:1-Wiederherstellung)', 'Clear existing app data first (exact 1:1 restore)', 'Vörhandene App-Daten vörher löschen (exakte 1:1-Wedderherstellen)'))}</span></label>`
+                    + `<div class="pg-bk-actions">`
+                    + `<button type="button" id="pg-bk-apply-btn" class="pg-bk-primary">✓ ${esc(bkT('Importieren & neu laden', 'Import & reload', 'Importeren & nee laden'))}</button>`
+                    + `<button type="button" id="pg-bk-cancel-btn">${esc(bkT('Abbrechen', 'Cancel', 'Afbreken'))}</button>`
+                    + `</div></div>`;
+            }
+
+            const chipsHtml = curChips.length
+                ? `<div class="pg-bk-cats">${curChips.map(c => `<span class="pg-bk-chip">${esc(c)}</span>`).join('')}</div>`
+                : `<p class="pg-bk-note">${esc(bkT('Aktuell sind noch keine lokalen App-Daten gespeichert.', 'No local app data is stored yet.', 'Aktuell sünd noch keene lokalen App-Daten spiekert.'))}</p>`;
+
+            box.innerHTML = fbHtml
+                + `<p class="pg-bk-note">${esc(bkT('Sichert deine lokalen Statistiken (inkl. Backgammon-Elo, Luck & .mat-Archiv), Spiel-Setups, Namen, Tutorial-Fortschritte, Sprache, Design, Ton und eigene Hochstapler-Begriffe als eine JSON-Datei – praktisch vor einer Neuinstallation oder beim Gerätewechsel.', 'Saves your local stats (incl. Backgammon Elo, Luck & .mat archive), game setups, names, tutorial progress, language, theme, sound, and custom Impostor words as a single JSON file — handy before reinstalling or switching devices.', 'Sekert diene lokalen Statistiken (inkl. Backgammon-Elo, Luck & .mat-Archiv), Spöl-Setups, Naams, Tutorial-Stand, Spraak, Design, Ton un egene Begrippe as JSON-Datei – praktisch vör Nee-Installatschoon oder Gerät-Wessel.'))}</p>`
+                + `<div class="pg-bk-grid">`
+                + `<div class="pg-bk-card"><div class="pg-bk-lbl">${esc(bkT('Gespeicherte Einträge', 'Stored entries', 'Spiekert Indrääg'))}</div><div class="pg-bk-val">${curCount}</div></div>`
+                + `<div class="pg-bk-card"><div class="pg-bk-lbl">${esc(bkT('Speichergröße', 'Storage size', 'Spiekergrött'))}</div><div class="pg-bk-val">${esc(fmtSize(curBytes))}</div></div>`
+                + `</div>`
+                + chipsHtml
+                + `<div class="pg-bk-actions">`
+                + `<button type="button" id="pg-bk-export-btn" class="pg-bk-primary"${curCount ? '' : ' disabled'}>⤓ ${esc(bkT('Backup speichern (.json)', 'Save backup (.json)', 'Backup spiekern (.json)'))}</button>`
+                + `<button type="button" id="pg-bk-import-btn">📂 ${esc(bkT('Backup laden (.json)', 'Load backup (.json)', 'Backup laden (.json)'))}</button>`
+                + `</div>`
+                + pendingHtml
+                + `<div class="pg-bk-warn">${bkT('<b>Hinweis zur Deinstallation:</b> Auf <b>iPhone/iPad</b> löscht das Entfernen der Home-Bildschirm-App die lokalen Daten meist komplett. Auf <b>Android</b> bleiben sie teils in Chrome erhalten, sind aber nach einem Browser-Reset oder Gerätewechsel weg. Liegende Online-Sitzungen (Reconnect) werden nicht mitgesichert.', '<b>Uninstall note:</b> On <b>iPhone/iPad</b>, deleting the Home Screen app usually erases local data completely. On <b>Android</b>, Chrome may keep it until site data is cleared, but switching devices wipes it. Temporary online reconnect sessions are not included.', '<b>Henwies to’t Deinstalleren:</b> Op <b>iPhone/iPad</b> löscht dat Wegmaken vun de Home-Bildschirm-App de Daten meestens kumplett. Op <b>Android</b> blievt se faken in Chrome, sünd aver na Reset oder Gerät-Wessel weg. Lopen Online-Sitzungen warrt nich mitsekert.')}</div>`;
+        }
+
+        async function exportAllBackup() {
+            const payload = buildBackupPayload();
+            if (!payload.keyCount) {
+                bkFeedback = { kind: 'err', text: bkT('Keine lokalen App-Daten zum Exportieren gefunden.', 'No local app data found to export.', 'Keene lokalen App-Daten to’n Exporteren funnen.') };
+                renderBackupModal();
+                return;
+            }
+            const jsonText = JSON.stringify(payload, null, 2);
+            const now = new Date();
+            const p = n => String(n).padStart(2, '0');
+            const filename = `partygames-backup-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}.json`;
+            const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+            let shared = false;
+            try {
+                const file = new File([blob], filename, { type: 'application/json' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ title: filename, files: [file] });
+                    shared = true;
+                }
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+            }
+            if (!shared) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            }
+            bkFeedback = {
+                kind: 'ok',
+                text: bkT(
+                    `Backup erstellt (${payload.keyCount} Einträge, ${fmtSize(byteSize(jsonText))}). Bewahre die Datei z. B. in Drive, Mail oder Dateien auf.`,
+                    `Backup saved (${payload.keyCount} entries, ${fmtSize(byteSize(jsonText))}). Keep the file safe in Drive, mail, or Files.`,
+                    `Backup maakt (${payload.keyCount} Indrääg, ${fmtSize(byteSize(jsonText))}).`
+                )
+            };
+            renderBackupModal();
+        }
+
+        function parseBackupFileText(rawText, filename) {
+            const sizeBytes = byteSize(rawText);
+            if (sizeBytes > BK_MAX_BYTES) {
+                throw new Error(bkT('Die Datei ist zu groß (max. 4,5 MB).', 'The file is too large (max 4.5 MB).', 'De Datei is to groot (max. 4,5 MB).'));
+            }
+            let parsed = null;
+            try { parsed = JSON.parse(String(rawText || '').replace(/^\uFEFF/, '')); }
+            catch (_) {
+                throw new Error(bkT('Ungültige JSON-Datei. Bitte wähle eine Partygames-Backup-Datei (.json).', 'Invalid JSON file. Please pick a Partygames backup file (.json).', 'Ungüllige JSON-Datei. Bitte eene Partygames-Backup-Datei (.json) wählen.'));
+            }
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                throw new Error(bkT('Unerwartetes Dateiformat.', 'Unexpected file format.', 'Unverwacht Dateiformat.'));
+            }
+            if (parsed.format && parsed.format !== 'partygames-backup') {
+                throw new Error(bkT('Unbekanntes Backup-Format: ', 'Unknown backup format: ', 'Unbekannt Backup-Format: ') + String(parsed.format));
+            }
+            if (!parsed.keys || typeof parsed.keys !== 'object' || Array.isArray(parsed.keys)) {
+                if (parsed.chess && parsed.kniffeln) {
+                    throw new Error(bkT('Das ist eine reine Statistik-JSON (über „Statistik laden“ im Statistik-Dialog importieren), kein Gesamt-Backup.', 'That is a stats-only JSON (import it via “Import Stats” inside the Statistics dialog), not a full backup.', 'Dat is eene reine Statistik-JSON, keen Gesamt-Backup.'));
+                }
+                throw new Error(bkT('In der Datei fehlen die Backup-Einträge (Feld „keys“).', 'Backup entries (“keys” field) are missing in this file.', 'In de Datei fehlt dat Feld „keys“.'));
+            }
+            const cleanEntries = {};
+            let count = 0;
+            for (const [k, v] of Object.entries(parsed.keys)) {
+                if (isValidBackupKey(k) && typeof v === 'string') {
+                    cleanEntries[k] = v;
+                    count++;
+                }
+            }
+            if (!count) {
+                throw new Error(bkT('Es wurden keine gültigen Partygames-Einträge in der Datei gefunden.', 'No valid Partygames entries were found in this file.', 'Keene gülligen Partygames-Indrääg in de Datei funnen.'));
+            }
+            return {
+                filename: String(filename || 'backup.json').slice(0, 80),
+                exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
+                appVersion: typeof parsed.appVersion === 'string' ? parsed.appVersion.slice(0, 24) : '',
+                entries: cleanEntries,
+                sizeBytes
+            };
+        }
+
+        function applyPendingImport() {
+            if (!bkPending) return;
+            const prev = collectAppStorage();
+            try {
+                if (bkReplaceExisting) {
+                    for (const k of Object.keys(prev)) {
+                        try { localStorage.removeItem(k); } catch (_) {}
+                    }
+                }
+                for (const [k, v] of Object.entries(bkPending.entries)) {
+                    localStorage.setItem(k, v);
+                }
+            } catch (err) {
+                // Roll back cleanly on QuotaExceededError or storage errors
+                try {
+                    const nowKeys = collectAppStorage();
+                    for (const k of Object.keys(nowKeys)) localStorage.removeItem(k);
+                    for (const [k, v] of Object.entries(prev)) localStorage.setItem(k, v);
+                } catch (_) {}
+                bkFeedback = {
+                    kind: 'err',
+                    text: bkT('Import fehlgeschlagen (Speicher voll oder gesperrt). Die bisherigen Daten wurden beibehalten.', 'Import failed (storage full or blocked). Previous data was kept.', 'Import fehlslaan (Spieker vull oder sperrt). Ole Daten sünd behollen.')
+                };
+                renderBackupModal();
+                return;
+            }
+            bkPending = null;
+            window.partygamesUpdateApproved = true;
+            location.reload();
+        }
+
+        function openBackupModal() {
+            bkFocus = document.activeElement;
+            bkFeedback = null;
+            bkPending = null;
+            bkReplaceExisting = false;
+            renderBackupModal();
+            if (!dlg.open) dlg.showModal();
+        }
+
+        function closeBackupModal() {
+            if (dlg.open) dlg.close();
+        }
+
+        window.openPartygamesBackup = openBackupModal;
+        syncOpenBtnLabel();
+        closeBtn?.addEventListener('click', closeBackupModal);
+        dlg.addEventListener('click', async e => {
+            if (e.target === e.currentTarget) { closeBackupModal(); return; }
+            const btn = e.target.closest?.('button');
+            if (!btn) return;
+            if (btn.id === 'pg-bk-export-btn') { await exportAllBackup(); return; }
+            if (btn.id === 'pg-bk-import-btn') { fileInp?.click(); return; }
+            if (btn.id === 'pg-bk-apply-btn') { applyPendingImport(); return; }
+            if (btn.id === 'pg-bk-cancel-btn') { bkPending = null; bkFeedback = null; renderBackupModal(); return; }
+        });
+        dlg.addEventListener('change', e => {
+            if (e.target?.id === 'pg-bk-replace-chk') bkReplaceExisting = !!e.target.checked;
+        });
+        fileInp?.addEventListener('change', async e => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file) return;
+            try {
+                const txt = await file.text();
+                bkPending = parseBackupFileText(txt, file.name);
+                bkReplaceExisting = false;
+                bkFeedback = null;
+            } catch (err) {
+                bkPending = null;
+                bkFeedback = { kind: 'err', text: String(err?.message || err) };
+            }
+            renderBackupModal();
+        });
+        dlg.addEventListener('close', () => {
+            if (bkFocus?.isConnected) bkFocus.focus();
+            bkFocus = null;
+        });
+        window.addEventListener('collection-languagechange', () => {
+            syncOpenBtnLabel();
+            if (dlg.open) renderBackupModal();
+        });
+    })();
 
     // 8. Schwimmen rules scoring example cards
     if (typeof window.cardSvg400 === 'function') {
