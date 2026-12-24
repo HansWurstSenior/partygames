@@ -827,5 +827,16 @@
   "Impressum": "Legal notice",
   "Alle (Eingebaut + Zusatzliste + Eigene)": "All (Built-in + extra list + custom)",
   "Nur eigene Begriffe": "Custom terms only",
-  "Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.": "No custom terms for this selection. Please add custom terms or choose a different term source."
+  "Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.": "No custom terms for this selection. Please add custom terms or choose a different term source.",
+  "Pause": "Paused",
+  "Nach oben": "Move up",
+  "Nach unten": "Move down",
+  "Bitte mindestens 1 aktiven Spieler auswählen.": "Please select at least 1 active player.",
+  "Bitte mindestens 3 aktive Spieler auswählen.": "Please select at least 3 active players.",
+  "Bitte mindestens 5 aktive Spieler auswählen.": "Please select at least 5 active players.",
+  "Bitte ausreichend aktive Spieler aktivieren oder Rollenanzahl verringern.": "Please activate enough players or reduce the role count.",
+  "Bitte mindestens 2 aktive Spieler auswählen.": "Please select at least 2 active players.",
+  "Zu wenig Spieler": "Not enough players",
+  "Hinweis für Hochstapler (Kategorie anzeigen)": "Hint for Impostor (show category)",
+  "Hinweis:": "Hint:"
 }
