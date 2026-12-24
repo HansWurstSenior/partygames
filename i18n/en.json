@@ -820,5 +820,7 @@
   "Kein Klopfen im 1. Zug": "No knocking on turn 1",
   "↩ Rückgängig": "↩ Undo",
   "Letzten Zug rückgängig (nur Host / lokal)": "Undo last move (host / local only)",
-  "↩ Letzter Zug rückgängig gemacht": "↩ Last move undone"
+  "↩ Letzter Zug rückgängig gemacht": "↩ Last move undone",
+  "Jetzt als App installieren": "Install app now",
+  "Als App installieren · Anleitung": "Install app · Guide"
 }
