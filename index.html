@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.3.1" name="application-version"/>
-<meta name="application-build" content="10.3.1-changelog-user-friendly"/>
+<meta content="10.3.2" name="application-version"/>
+<meta name="application-build" content="10.3.2-bg-review-layout-loss-scale"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.3.1 · Zehn Partyspiele</title>
+<title>Partygames 10.3.2 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2254,13 +2254,13 @@ html[data-theme="dark"] #bg-app .bg-board-shell.bg-theme-tournament .bg-chk.b{ba
 #bg-review-modal .bg-review-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:6px 0}
 #bg-review-modal .bg-review-bar button{min-height:32px;padding:4px 9px;font-size:12px}
 #bg-review-modal .bg-review-bar button.is-active{background:#38bdf8 !important;color:#082f49 !important;border-color:#7dd3fc !important;font-weight:900}
-#bg-review-modal .bg-review-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:220px;overflow:auto}
-#bg-review-modal .bg-review-item{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 10px !important;min-height:0 !important;border-radius:11px;border:1px solid #438261;background:#0a3b24;color:#f4fff7;font-size:12px !important}
+#bg-review-modal .bg-review-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:220px;overflow-y:auto;padding-right:2px}
+#bg-review-modal .bg-review-item{width:100%;text-align:left;display:flex;flex-direction:column;align-items:stretch;flex:0 0 auto;gap:2px;padding:8px 10px !important;min-height:auto !important;line-height:1.35;overflow-wrap:anywhere;border-radius:11px;border:1px solid #438261;background:#0a3b24;color:#f4fff7;font-size:12px !important}
 #bg-review-modal .bg-review-item.is-selected{border-color:#fbbf24 !important;box-shadow:0 0 0 1.5px rgba(251,191,36,.45) !important;background:#104d30 !important}
-#bg-review-modal .bg-review-item-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:800}
-#bg-review-modal .bg-review-loss{color:#fca5a5;font-variant-numeric:tabular-nums}
-#bg-review-modal .bg-review-luck-pos{color:#86efac;font-variant-numeric:tabular-nums}
-#bg-review-modal .bg-review-luck-neg{color:#fca5a5;font-variant-numeric:tabular-nums}
+#bg-review-modal .bg-review-item-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:800;min-width:0}
+#bg-review-modal .bg-review-loss{color:#fca5a5;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
+#bg-review-modal .bg-review-luck-pos{color:#86efac;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
+#bg-review-modal .bg-review-luck-neg{color:#fca5a5;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 #bg-review-modal .bg-review-export{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(113,172,137,.28)}
 #bg-review-modal .bg-review-note{font-size:11.5px;color:#bee4cc;margin:6px 0 0}
 html[data-theme="dark"] #bg-review-modal .bg-review-item{background:#252525 !important;border-color:#555 !important;color:#f4f4f5 !important}
@@ -2505,7 +2505,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.3.1 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.3.2 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -17870,6 +17870,10 @@ function bgFormatLuck(val) {
  return (n > 0 ? '+' : '\u2212') + Math.abs(n).toFixed(2);
 }
 
+function bgFormatReviewLoss(val) {
+ return (Math.max(0, Number(val) || 0) / 100).toFixed(2);
+}
+
 function bgRecordMatEvent(ev) {
  const cur = bgEnsureMatchData(g);
  if (!cur || !ev) return;
@@ -18247,7 +18251,7 @@ function bgRenderReviewModal() {
     + `<div style="display:flex;gap:5px"><button type="button" data-bg-rev="prev"${reviewIdx <= 0 ? ' disabled' : ''}>←</button><span style="font-size:12px;font-weight:700">${reviewIdx + 1}/${activeList.length}</span><button type="button" data-bg-rev="next"${reviewIdx >= activeList.length - 1 ? ' disabled' : ''}>→</button></div>`
     + `</div>`
     + bgRenderReviewBoardMarkup(sel.snap, sel.col, [sel.d1, sel.d2], hlSteps, reviewViewMode, flipForBlack)
-    + `<p class="bg-review-note"><strong>${esc(sel.who)}</strong> (${sel.d1}–${sel.d2}, ${esc(L('Spiel', 'Game', 'Spöl'))} ${sel.gameNum}) · <span class="bg-review-loss">Loss −${sel.loss.toFixed(1)}</span> (${esc(L('Rang', 'Rank', 'Rang'))} ${sel.rank}/${sel.total})<br>${esc(stepLabel)}</p>`;
+    + `<p class="bg-review-note"><strong>${esc(sel.who)}</strong> (${sel.d1}–${sel.d2}, ${esc(L('Spiel', 'Game', 'Spöl'))} ${sel.gameNum}) · <span class="bg-review-loss">Loss −${esc(bgFormatReviewLoss(sel.loss))}</span> (${esc(L('Rang', 'Rank', 'Rang'))} ${sel.rank}/${sel.total})<br>${esc(stepLabel)}</p>`;
   } else {
    const lCls = sel.luck > 0 ? 'bg-review-luck-pos' : 'bg-review-luck-neg';
    detailHtml = `<div class="bg-review-bar">`
@@ -18260,7 +18264,7 @@ function bgRenderReviewModal() {
  } else {
   detailHtml = `<p class="bg-review-note" style="padding:10px 0">${esc(reviewTab === 'luck'
    ? L('Noch keine auffälligen Glücks- oder Pechwürfe (|Luck| > 0,04) berechnet.', 'No notable lucky or unlucky rolls (|Luck| > 0.04) computed yet.', 'Noch keene upfälligen Glücks- oder Pechwörp rekent.')
-   : L('Noch keine größeren Fehler (Loss ≥ 4,0) aufgezeichnet.', 'No notable mistakes (loss ≥ 4.0) recorded yet.', 'Noch keene gröteren Fehler (Loss ≥ 4,0) dor.'))}</p>`;
+   : L('Noch keine größeren Fehler (Loss ≥ 0,04) aufgezeichnet.', 'No notable mistakes (loss ≥ 0.04) recorded yet.', 'Noch keene gröteren Fehler (Loss ≥ 0,04) dor.'))}</p>`;
  }
 
  const listHtml = activeList.length
@@ -18268,13 +18272,13 @@ function bgRenderReviewModal() {
      const selCls = idx === reviewIdx ? ' is-selected' : '';
      if (reviewTab === 'mistakes') {
       return `<button type="button" class="bg-review-item${selCls}" data-bg-rev="pick" data-idx="${idx}">`
-       + `<span class="bg-review-item-head"><span>${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${it.d1}–${it.d2}</span><span class="bg-review-loss">−${it.loss.toFixed(1)}</span></span>`
-       + `<span style="opacity:.88">${esc(L('Gesp.: ', 'Played: ', 'Spölt: ') + it.playedText)} → ${esc(L('Best: ', 'Best: ', 'Best: ') + it.bestText)}</span>`
+       + `<span class="bg-review-item-head"><span style="min-width:0;overflow-wrap:anywhere">${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${it.d1}–${it.d2}</span><span class="bg-review-loss">−${esc(bgFormatReviewLoss(it.loss))}</span></span>`
+       + `<span style="opacity:.88;overflow-wrap:anywhere">${esc(L('Gesp.: ', 'Played: ', 'Spölt: ') + it.playedText)} → ${esc(L('Best: ', 'Best: ', 'Best: ') + it.bestText)}</span>`
        + `</button>`;
      }
      const lCls = it.luck > 0 ? 'bg-review-luck-pos' : 'bg-review-luck-neg';
      return `<button type="button" class="bg-review-item${selCls}" data-bg-rev="pick" data-idx="${idx}">`
-      + `<span class="bg-review-item-head"><span>${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${it.d1}–${it.d2} (${esc(it.kindLabel)})</span><span class="${lCls}">${esc(bgFormatLuck(it.luck))}</span></span>`
+      + `<span class="bg-review-item-head"><span style="min-width:0;overflow-wrap:anywhere">${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${it.d1}–${it.d2} (${esc(it.kindLabel)})</span><span class="${lCls}">${esc(bgFormatLuck(it.luck))}</span></span>`
       + `<span style="opacity:.85">${esc(L('Spiel', 'Game', 'Spöl'))} ${it.gameNum}${it.isOpening ? ' · ' + esc(L('Eröffnung', 'Opening', 'Anfang')) : ''}</span>`
       + `</button>`;
     }).join('') + `</div>`
@@ -18286,7 +18290,7 @@ function bgRenderReviewModal() {
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">⚪ ${esc(g.names.w)} · Luck</div><div class="bg-stat-val ${wCls}">${esc(bgFormatLuck(wLuck))}</div><div class="bg-stat-sub">${wCnt} ${esc(L('Würfe bewertet', 'rolls rated', 'Wörp bewertet'))}</div></div>`
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">⚫ ${esc(g.names.b)} · Luck</div><div class="bg-stat-val ${bCls}">${esc(bgFormatLuck(bLuck))}</div><div class="bg-stat-sub">${bCnt} ${esc(L('Würfe bewertet', 'rolls rated', 'Wörp bewertet'))}</div></div>`
   + `</div>`
-  + `<p class="bg-review-note">${esc(L('1-Ply-Näherung: positiv = Glück über Schnitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 4,0.', '1-ply estimate: positive = luck above average, negative = unlucky. Mistake threshold: loss ≥ 4.0.', '1-Ply-Näherung: positiv = Glück över’n Snitt, negativ = Pech.'))}</p>`
+  + `<p class="bg-review-note">${esc(L('1-Ply-Näherung (Loss auf gleicher Skala wie Glück, ÷100): positiv = Glück über Schnitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.', '1-ply estimate (loss uses the same ÷100 scale as luck): positive = luck above average, negative = unlucky. Mistake threshold: loss ≥ 0.04.', '1-Ply-Näherung (Loss op desülve Skala as Glück, ÷100): positiv = Glück över’n Snitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.'))}</p>`
   + `<div class="bg-review-tabs">`
   + `<button type="button" data-bg-rev="tab-mistakes" class="${reviewTab === 'mistakes' ? 'is-active' : ''}">⚠️ ${esc(L('Top-Fehler', 'Top Mistakes', 'Top-Fehler'))} (${mistakes.length})</button>`
   + `<button type="button" data-bg-rev="tab-luck" class="${reviewTab === 'luck' ? 'is-active' : ''}">🎲 ${esc(L('Glück / Pech', 'Luck / Unluck', 'Glück / Pech'))} (${luckItems.length})</button>`
