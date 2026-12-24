@@ -824,5 +824,8 @@
   "Jetzt als App installieren": "Install app now",
   "Als App installieren · Anleitung": "Install app · Guide",
   "Update-Hilfe": "Update help",
-  "Impressum": "Legal notice"
+  "Impressum": "Legal notice",
+  "Alle (Eingebaut + Zusatzliste + Eigene)": "All (Built-in + extra list + custom)",
+  "Nur eigene Begriffe": "Custom terms only",
+  "Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.": "No custom terms for this selection. Please add custom terms or choose a different term source."
 }
