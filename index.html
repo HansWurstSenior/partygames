@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.2.2" name="application-version"/>
-<meta name="application-build" content="10.2.2-localstorage-backup"/>
+<meta content="10.2.3" name="application-version"/>
+<meta name="application-build" content="10.2.3-web-install-firefox-win"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.2.2 · Zehn Partyspiele</title>
+<title>Partygames 10.2.3 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2442,7 +2442,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.2 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.3 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -22054,10 +22054,11 @@ window.addEventListener('collection-languagechange', () => {
     window.collectionRefreshUrl = collectionRefreshUrl;
     window.refreshCollectionPage = refreshCollectionPage;
 
-    // 7. PWA install button & OS-/browser-specific installation modal (v10.2.1)
+    // 7. PWA install button, Web Install API fallback & OS-/browser-specific modal (v10.2.1 / v10.2.3)
     const pwaBtn = document.getElementById('pwa-install');
     if (pwaBtn) {
         let promptEvent = null;
+        let webInstallFailed = false;
         let selectedGuide = '';
         let copyState = ''; // '' | 'ok' | 'manual'
         let pwaFocus = null;
@@ -22095,6 +22096,7 @@ window.addEventListener('collection-languagechange', () => {
             const isIOS = /iPad|iPhone|iPod/i.test(ua) || (platform === 'MacIntel' && touch > 1);
             const isAndroid = /Android/i.test(ua);
             const isMac = /Macintosh|Mac OS X/i.test(ua) && !isIOS;
+            const isWindows = /Windows/i.test(ua);
             if (location.protocol === 'file:') return { id: 'file', isIOS, isAndroid, inApp: false, appName: '' };
             const appMatch = ua.match(/\b(WhatsApp|Instagram|Signal|Telegram|FBAN|FBAV|FB_IAB|FBIOS|Twitter|Line|LinkedInApp|MicroMessenger|Snapchat|Pinterest|TikTok|BytedanceWebview|musical_ly|Reddit|Discord|Slack|Teams|GSA)\b/i);
             const isAndroidWv = isAndroid && /\bwv\b/i.test(ua);
@@ -22116,7 +22118,12 @@ window.addEventListener('collection-languagechange', () => {
                 if (/Chrome|Chromium/i.test(ua)) return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
                 return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
             }
-            if (/Firefox/i.test(ua)) return { id: 'desktop-firefox', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            if (/Firefox/i.test(ua)) {
+                const ffMatch = ua.match(/Firefox\/(\d+)/i);
+                const ffMajor = ffMatch ? Number(ffMatch[1]) : 0;
+                if (isWindows && ffMajor >= 143) return { id: 'desktop-firefox-win', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+                return { id: 'desktop-firefox', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            }
             if (isMac && /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR/i.test(ua)) return { id: 'desktop-safari', isIOS: false, isAndroid: false, inApp: false, appName: '' };
             if (/Edg\//i.test(ua)) return { id: 'desktop-edge', isIOS: false, isAndroid: false, inApp: false, appName: '' };
             if (/Chrome|Chromium|OPR\//i.test(ua)) return { id: 'desktop-chrome', isIOS: false, isAndroid: false, inApp: false, appName: '' };
@@ -22238,12 +22245,24 @@ window.addEventListener('collection-languagechange', () => {
                     ]
                 },
                 {
+                    id: 'desktop-firefox-win',
+                    warn: false,
+                    label: pwaT('Windows · Firefox (ab v143)', 'Windows · Firefox (143+)', 'Windows · Firefox (af v143)'),
+                    lead: pwaT('Unter Windows kann Firefox ab Version 143 (Microsoft-Store-Version ab Firefox 150) Web-Apps direkt an die Taskleiste anheften.', 'On Windows, Firefox 143+ (Microsoft Store build from Firefox 150) can pin web apps directly to the taskbar.', 'Ünner Windows kann Firefox af Verschoon 143 (Microsoft-Store-Verschoon af Firefox 150) Web-Apps direkt an de Taskliest anheften.'),
+                    steps: [
+                        ['install', pwaT('Klicke rechts in der <b>Adressleiste</b> auf das Symbol zum <b>Anheften an die Taskleiste</b> (falls es fehlt, Firefox ggf. aktualisieren).', 'Click the <b>pin-to-taskbar icon</b> on the right side of the address bar (update Firefox if it is missing).', 'Klick rechts in de <b>Adressliest</b> op dat Symbol to’n <b>Anheften an de Taskliest</b> (wenn’t fehlt, Firefox aktualiseren).')],
+                        ['plus', pwaT('Bestätige das Anheften – danach startet Partygames direkt über die Windows-Taskleiste als eigene Web-App.', 'Confirm pinning — Partygames can then be launched directly from the Windows taskbar as a web app.', 'Bestätige dat Anheften – dorna start Partygames direkt över de Windows-Taskliest as egene Web-App.')],
+                        ['bookmark', pwaT('Alternativ: als <b>Lesezeichen</b> speichern (<b>Strg+D</b>) oder für ein Chrome-/Edge-App-Fenster unten den Link kopieren.', 'Alternatively: save as a <b>bookmark</b> (<b>Ctrl+D</b>) or copy the link below for Chrome/Edge.', 'Alternativ: as <b>Lesezeichen</b> spiekern (<b>Strg+D</b>) oder ünnen den Link för Chrome/Edge koperen.')]
+                    ]
+                },
+                {
                     id: 'desktop-firefox',
                     warn: true,
-                    label: 'Desktop · Firefox',
-                    lead: pwaT('Firefox auf dem Desktop unterstützt eine vollwertige App-Installation in der Regel nicht.', 'Desktop Firefox generally does not support standalone PWA installation.', 'Firefox up’n Desktop ünnerstütt normalerwies keen echte App-Installatschoon.'),
+                    label: pwaT('Desktop · Firefox (macOS / Linux / älter)', 'Desktop · Firefox (macOS / Linux / older)', 'Desktop · Firefox (macOS / Linux / öller)'),
+                    lead: pwaT('Firefox auf macOS und Linux (sowie Windows vor Version 143) unterstützt eine vollwertige App-Installation in der Regel nicht.', 'Firefox on macOS and Linux (and Windows before version 143) generally does not support standalone PWA installation.', 'Firefox up macOS un Linux (un Windows vör Verschoon 143) ünnerstütt normalerwies keen echte App-Installatschoon.'),
                     steps: [
                         ['bookmark', pwaT('Speichere Partygames als <b>Lesezeichen</b> (<b>Strg+D</b> / <b>⌘+D</b>) – Offline-Cache funktioniert meist auch im Browser-Tab.', 'Save Partygames as a <b>bookmark</b> (<b>Ctrl+D</b> / <b>⌘+D</b>) — offline caching typically works in a tab too.', 'Spieker Partygames as <b>Lesezeichen</b> (<b>Strg+D</b> / <b>⌘+D</b>).')],
+                        ['install', pwaT('Auf <b>Windows</b> kannst du Firefox aktualisieren: Ab <b>Version 143</b> (Microsoft Store ab <b>150</b>) lässt sich die App über die Adressleiste an die Taskleiste anheften.', 'On <b>Windows</b>, update Firefox: from <b>version 143</b> (Microsoft Store from <b>150</b>) you can pin the app to the taskbar from the address bar.', 'Up <b>Windows</b> kannst du Firefox aktualiseren: Af <b>Verschoon 143</b> (Microsoft Store af <b>150</b>) lett sik de App över de Adressliest an de Taskliest anheften.')],
                         ['globe', pwaT('Oder kopiere unten den Link und öffne die Seite in <b>Chrome</b> oder <b>Edge</b> für ein eigenes App-Fenster.', 'Or copy the link below and open it in <b>Chrome</b> or <b>Edge</b> for a dedicated app window.', 'Oder kopeer ünnen den Link un maak de Siet in <b>Chrome</b> oder <b>Edge</b> up.')]
                     ]
                 },
@@ -22270,12 +22289,25 @@ window.addEventListener('collection-languagechange', () => {
             ];
         }
 
+        function hasWebInstall() {
+            return !webInstallFailed
+                && typeof navigator.install === 'function'
+                && window.isSecureContext
+                && location.protocol !== 'file:'
+                && !detectPwaEnv().inApp;
+        }
+
+        function canDirectInstall() {
+            return !!promptEvent || hasWebInstall();
+        }
+
         function syncPwa() {
             const isApp = standalone();
             pwaBtn.hidden = isApp;
             if (isApp) return;
-            pwaBtn.classList.toggle('pwa-ready', !!promptEvent);
-            pwaBtn.textContent = promptEvent
+            const ready = canDirectInstall();
+            pwaBtn.classList.toggle('pwa-ready', ready);
+            pwaBtn.textContent = ready
                 ? pwaT('Jetzt als App installieren', 'Install app now', 'Nu as App installeren')
                 : pwaT('Als App installieren · Anleitung', 'Install app · Guide', 'As App installeren · Anleiden');
         }
@@ -22287,6 +22319,21 @@ window.addEventListener('collection-languagechange', () => {
             try { await event.prompt(); await event.userChoice; } catch (e) { console.warn('Install prompt unavailable', e); }
             syncPwa();
             return true;
+        }
+
+        async function triggerWebInstall() {
+            if (!hasWebInstall()) return 'fallback';
+            try {
+                await navigator.install();
+                syncPwa();
+                return 'ok';
+            } catch (e) {
+                if (e && e.name === 'AbortError') return 'abort';
+                console.warn('Web Install API unavailable', e);
+                webInstallFailed = true;
+                syncPwa();
+                return 'fallback';
+            }
         }
 
         function renderPwaModal() {
@@ -22317,12 +22364,13 @@ window.addEventListener('collection-languagechange', () => {
             ).join('');
 
             const copyPrimary = guide.id === 'inapp' || guide.id === 'ios-other' || guide.id === 'desktop-firefox';
+            const directReady = canDirectInstall();
             const copyBtnHtml = url
-                ? '<button type="button" id="pwa-copy-link-btn" class="' + (copyPrimary && !promptEvent ? 'pwa-primary-btn' : '') + '">'
+                ? '<button type="button" id="pwa-copy-link-btn" class="' + (copyPrimary && !directReady ? 'pwa-primary-btn' : '') + '">'
                     + PWA_ICONS.copy.replace('<svg ', '<svg style="width:16px;height:16px;flex:none" ')
                     + '<span>' + esc(pwaT('Link kopieren', 'Copy link', 'Link koperen')) + '</span></button>'
                 : '';
-            const nativeBtnHtml = promptEvent
+            const nativeBtnHtml = directReady
                 ? '<button type="button" id="pwa-modal-native-install" class="pwa-primary-btn">'
                     + PWA_ICONS.install.replace('<svg ', '<svg style="width:16px;height:16px;flex:none" ')
                     + '<span>' + esc(pwaT('Jetzt installieren', 'Install now', 'Nu installeren')) + '</span></button>'
@@ -22388,8 +22436,14 @@ window.addEventListener('collection-languagechange', () => {
                     return;
                 }
                 if (btn.id === 'pwa-modal-native-install') {
-                    await triggerNativePrompt();
-                    closePwaModal();
+                    if (promptEvent) {
+                        await triggerNativePrompt();
+                        closePwaModal();
+                        return;
+                    }
+                    const res = await triggerWebInstall();
+                    if (res === 'ok' || res === 'abort') { closePwaModal(); return; }
+                    renderPwaModal();
                     return;
                 }
                 if (btn.id === 'pwa-copy-link-btn') {
@@ -22445,6 +22499,11 @@ window.addEventListener('collection-languagechange', () => {
         pwaBtn.addEventListener('click', async () => {
             if (promptEvent) {
                 await triggerNativePrompt();
+                return;
+            }
+            if (hasWebInstall()) {
+                const res = await triggerWebInstall();
+                if (res === 'fallback') openPwaModal();
                 return;
             }
             openPwaModal();
