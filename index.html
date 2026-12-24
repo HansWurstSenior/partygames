@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.2.5" name="application-version"/>
-<meta name="application-build" content="10.2.5-contrast-global-reset"/>
+<meta content="10.3.0" name="application-version"/>
+<meta name="application-build" content="10.3.0-xmas-edition"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.2.5 · Zehn Partyspiele</title>
+<title>Partygames 10.3.0 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -1417,6 +1417,84 @@ html[data-theme="dark"] #ww-app .ww-roster-wolf{border-color:#f87171 !important}
 #hs-app .hs-terms-status .hs-note{margin:3px 0;overflow-wrap:anywhere}
 #hs-app #hs-terms-update{margin-top:8px}
 #hs-app #hs-terms-update:disabled{opacity:.6;cursor:progress}
+
+/* === XMAS-SEASON-2026-START === (nach Weihnachten: Block entfernen oder PG_XMAS_ENABLED=false) */
+html.pg-xmas-active .collection-brand{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:6px}
+html.pg-xmas-active .collection-brand-row{grid-column:1 / -1;overflow:visible}
+html.pg-xmas-active #screen-menu .collection-brand h1{position:relative;display:inline-block;overflow:visible;z-index:2;padding-right:0}
+html.pg-xmas-active .xmas-brand-hat{position:absolute;top:-0.16em;right:-0.36em;width:0.90em;height:0.73em;transform:rotate(18deg);transform-origin:37% 74%;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+html.pg-xmas-active #screen-menu .collection-brand p{margin-top:0 !important;text-align:left;min-width:0}
+html.pg-xmas-active #btn-xmas-dice{grid-column:2;grid-row:2;justify-self:end;position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:36px;min-width:44px;min-height:36px;padding:0;margin:0;border-radius:10px;border:1px solid #d97706;background:#10482e;color:#fde68a;cursor:pointer;overflow:visible;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.32)}
+html.pg-xmas-active #btn-xmas-dice:active{transform:scale(.95)}
+html.pg-xmas-active #btn-xmas-dice:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+html[data-theme="dark"].pg-xmas-active #btn-xmas-dice{background:#252525 !important;border-color:#d97706 !important;color:#fbbf24 !important;box-shadow:none !important}
+html.pg-xmas-active #btn-xmas-dice .xmas-btn-die{width:22px;height:22px;display:block}
+html.pg-xmas-active #btn-xmas-dice .xmas-btn-hat{position:absolute;top:-11px;right:-6px;width:24px;height:19px;transform:rotate(18deg);transform-origin:37% 74%;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+dialog#xmas-dice-modal{box-sizing:border-box;width:min(380px,calc(100% - 28px));max-width:calc(100% - 28px);max-height:calc(100dvh - 32px);overflow:auto;padding:18px;margin:auto;border:1.5px solid #dc2626;border-radius:20px;background:#073421;color:#f4fff7;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.68);z-index:268}
+dialog#xmas-dice-modal::backdrop{background:rgba(0,0,0,.74)}
+dialog#xmas-dice-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 10px;border-bottom:1px solid rgba(251,191,36,.3)}
+dialog#xmas-dice-modal h2{display:flex;align-items:center;gap:7px;font-size:19px;line-height:1.2;margin:0;color:#fde68a}
+dialog#xmas-dice-modal .xmas-title-hat{width:24px;height:20px;flex:none;transform:rotate(-8deg)}
+dialog#xmas-dice-modal button{min-height:38px;padding:7px 12px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13px/1.25 system-ui;cursor:pointer}
+dialog#xmas-dice-modal button:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+dialog#xmas-dice-modal .xmas-sub{margin:10px 0 0;text-align:center;font-size:13.5px;color:#d1fae5}
+dialog#xmas-dice-modal .xmas-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 0 12px}
+dialog#xmas-dice-modal .xmas-die-btn{position:relative;display:flex;align-items:center;justify-content:center;width:168px !important;height:168px !important;min-height:168px !important;padding:14px !important;border-radius:28px !important;border:2.5px solid #dc2626 !important;background:#052415 !important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 3px rgba(251,191,36,.22);cursor:pointer;transition:transform .12s ease,box-shadow .2s ease}
+dialog#xmas-dice-modal .xmas-die-btn:active{transform:scale(.96)}
+dialog#xmas-dice-modal .xmas-die-btn.is-six{border-color:#fbbf24 !important;box-shadow:0 10px 28px rgba(0,0,0,.48),0 0 0 4px rgba(251,191,36,.42)}
+dialog#xmas-dice-modal .xmas-die-btn svg.xmas-big-die{width:136px;height:136px;display:block}
+dialog#xmas-dice-modal .xmas-die-btn.is-rolling{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) infinite !important;will-change:transform;transform-origin:center center}
+dialog#xmas-dice-modal .xmas-big-val{margin:12px 0 0;font-size:36px;font-weight:900;line-height:1;color:#fde68a;font-variant-numeric:tabular-nums;min-height:38px}
+dialog#xmas-dice-modal .xmas-big-val.is-six{color:#fbbf24}
+dialog#xmas-dice-modal .xmas-roll-btn{width:100%;min-height:50px !important;margin-top:8px;padding:12px 16px !important;border-radius:14px !important;border:1.5px solid #fde68a !important;background:#fbbf24 !important;color:#10251b !important;font:900 17px/1.2 system-ui !important}
+dialog#xmas-dice-modal .xmas-roll-btn:disabled{opacity:.65;cursor:default}
+dialog#xmas-dice-modal .xmas-hist-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(113,172,137,.28);font-size:12px;color:#bee4cc}
+dialog#xmas-dice-modal .xmas-hist-vals{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+dialog#xmas-dice-modal .xmas-hist-pill{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#0a3b24;border:1px solid rgba(113,172,137,.45);font-weight:800;font-size:12px;color:#ecfdf5;font-variant-numeric:tabular-nums}
+dialog#xmas-dice-modal .xmas-hist-pill.is-six{background:rgba(251,191,36,.2);border-color:#fbbf24;color:#fde68a}
+dialog#xmas-dice-modal .xmas-hist-reset{min-height:30px !important;padding:3px 9px !important;font-size:12px !important;flex:none}
+html[data-theme="dark"] dialog#xmas-dice-modal{background:#1d1d1d !important;border-color:#dc2626 !important;color:#fff !important}
+html[data-theme="dark"] dialog#xmas-dice-modal button:not(.xmas-roll-btn):not(.xmas-die-btn){background:#303030 !important;color:#fff !important;border-color:#888 !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-sub,html[data-theme="dark"] dialog#xmas-dice-modal .xmas-hist-row{color:#d4d4d8 !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-die-btn{background:#141414 !important;border-color:#dc2626 !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-die-btn.is-six{border-color:#fbbf24 !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-hist-pill{background:#2a2a2a !important;border-color:#666 !important;color:#f5f5f5 !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-hist-pill.is-six{background:rgba(251,191,36,.2) !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] dialog#xmas-dice-modal .xmas-hist-row{border-top-color:rgba(255,255,255,.16)}
+@media(prefers-reduced-motion:reduce){dialog#xmas-dice-modal .xmas-die-btn.is-rolling{animation:none !important}}
+@media(max-width:350px){html.pg-xmas-active #screen-menu .collection-brand p{font-size:12px !important}}
+/* === XMAS-SEASON-2026-END === */
+/* Hochstapler v10.2.6: custom terms manager */
+#hs-app .hs-custom-panel{margin:12px 0 6px;border:1px solid #438261;border-radius:14px;background:#062d1b;padding:8px 11px}
+#hs-app .hs-custom-panel summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#fde68a;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+#hs-app .hs-custom-panel summary::-webkit-details-marker{display:none}
+#hs-app .hs-custom-panel summary::after{content:'▾';font-size:13px;color:#fde68a;transition:transform .15s ease}
+#hs-app .hs-custom-panel[open] summary::after{transform:rotate(180deg)}
+#hs-app .hs-custom-body{margin-top:8px;padding-top:8px;border-top:1px solid rgba(113,172,137,.28)}
+#hs-app textarea{width:100%;min-height:92px;padding:9px 10px;border:1px solid #71ac89;background:#062415;color:#fff;border-radius:10px;font:14.5px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;resize:vertical;user-select:text;-webkit-user-select:text}
+#hs-app textarea:focus-visible{outline:3px solid #fcd34d;outline-offset:3px}
+#hs-app .hs-custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#hs-app .hs-custom-grid button{margin:0 !important;min-height:40px !important;padding:7px 9px !important;font-size:12.5px !important;line-height:1.25}
+#hs-app .hs-custom-primary{background:#fbbf24 !important;color:#13251a !important;border-color:#fde68a !important;font-weight:900 !important}
+#hs-app .hs-custom-danger{background:#7f1d1d !important;color:#ffffff !important;border-color:#f87171 !important;font-weight:800 !important}
+#hs-app .hs-custom-grid button:disabled{opacity:.45;cursor:not-allowed}
+#hs-app .hs-custom-fb{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.38;overflow-wrap:anywhere}
+#hs-app .hs-custom-fb.is-ok{background:rgba(16,185,129,.2);border:1px solid #34d399;color:#d1fae5}
+#hs-app .hs-custom-fb.is-err{background:rgba(220,38,38,.22);border:1px solid #f87171;color:#fecaca}
+#hs-app .hs-custom-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#hs-app .hs-custom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:10px;background:#0a3820;border:1px solid rgba(113,172,137,.35);font-size:12.5px}
+#hs-app .hs-custom-row-info{min-width:0;overflow-wrap:anywhere}
+#hs-app .hs-custom-row-info small{display:block;font-size:11px;color:#b8d8c5}
+#hs-app .hs-custom-del-btn{width:auto !important;flex:none;margin:0 !important;min-height:34px !important;padding:4px 9px !important;font-size:12px !important;background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important}
+#hs-app .hs-custom-empty{font-size:12px;color:#b8d8c5;margin:6px 0 0}
+html[data-theme="dark"] #hs-app .hs-custom-panel{background:#171717 !important;border-color:#555 !important}
+html[data-theme="dark"] #hs-app .hs-custom-body{border-top-color:rgba(255,255,255,.16)}
+html[data-theme="dark"] #hs-app textarea{background:#252525 !important;color:#f5f5f5 !important;border-color:#666 !important}
+html[data-theme="dark"] #hs-app .hs-custom-row{background:#242424 !important;border-color:#555 !important}
+html[data-theme="dark"] #hs-app .hs-custom-row-info small,html[data-theme="dark"] #hs-app .hs-custom-empty{color:#c9c9c9 !important}
+html[data-theme="dark"] #hs-app .hs-custom-primary{background:#fbbf24 !important;color:#13251a !important;border-color:#fde68a !important}
+html[data-theme="dark"] #hs-app .hs-custom-danger,html[data-theme="dark"] #hs-app .hs-custom-del-btn{background:#7f1d1d !important;color:#fff !important;border-color:#f87171 !important}
+@media(max-width:350px){#hs-app .hs-custom-grid{grid-template-columns:1fr}}
 #ww-app .ww-pick-status{min-height:4.4em}
 #ww-app .ww-selection-button:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.7)}
 #ww-app .ww-witch-inactive .ww-note.ww-witch-dead{padding:8px 10px;border-left:3px solid #9ca3af;background:#6b72801f}
@@ -2427,7 +2505,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.2.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.3.0 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -8129,7 +8207,9 @@ const banksEN={"Alltag": "Toothbrush|Umbrella|Vacuum cleaner|Key|Pillow|Washing 
 
 /* Zusatzbegriffe: optionale Datei hochstapler-begriffe.json neben index.html. Eingebaute Begriffe bleiben immer verfügbar. */
 const EXTRA_URL=new URL('hochstapler-begriffe.json',location.href).href,EXTRA_KEY='collection-hochstapler-extra',EXTRA_MAX_CHARS=200000,EXTRA_MAX_CATS=30,EXTRA_MAX_TERMS=2000,EXTRA_TERM_MAX=40;
+const CUSTOM_KEY='collection-hochstapler-custom';
 let sourceMode='all',extra={cats:new Map(),count:0,stand:'',skipped:0},extraStatus={kind:'none',error:'',when:0},extraBusy=false,extraLastCheck=0;
+let custom={cats:new Map(),count:0,stand:'',skipped:0},customOpen=false,customFeedback=null,customDraftCat='',customDraftText='';
 const BAD_KEYS=new Set(['__proto__','constructor','prototype','Alle Kategorien']);
 const termLang=()=>window.gameLanguage==='en'?'en':'de';
 const uiLang=()=>(window.gameLanguage==='en'||window.gameLanguage==='pd')?window.gameLanguage:'de';
@@ -8162,13 +8242,33 @@ function parseExtra(text){
  return {cats,count,stand:typeof data.stand==='string'&&/^[0-9A-Za-z .:\-]{1,30}$/.test(data.stand)?data.stand:'',skipped};
 }
 try{const saved=JSON.parse(localStorage.getItem(EXTRA_KEY));if(saved&&typeof saved.text==='string'){extra=parseExtra(saved.text);extraStatus={kind:'saved',error:'',when:Number(saved.when)||0}}}catch(_){try{localStorage.removeItem(EXTRA_KEY)}catch(__){}}
+try{const savedC=JSON.parse(localStorage.getItem(CUSTOM_KEY));if(savedC&&typeof savedC.text==='string')custom=parseExtra(savedC.text)}catch(_){try{localStorage.removeItem(CUSTOM_KEY)}catch(__){}}
 function builtinTerms(cat,lang){const base=lang==='en'?banksEN:banks;return base[cat]?base[cat].split('|'):[]}
 function extraTerms(cat,lang){return extra.cats.get(cat)?.[lang]||[]}
-function categoryNames(){const names=Object.keys(banks);if(sourceMode!=='builtin')for(const c of extra.cats.keys())if(!names.includes(c))names.push(c);return names}
+function customTerms(cat,lang){return custom.cats.get(cat)?.[lang]||[]}
+function categoryNames(){
+ if(sourceMode==='builtin')return Object.keys(banks);
+ if(sourceMode==='extra')return Array.from(extra.cats.keys());
+ if(sourceMode==='custom')return Array.from(custom.cats.keys());
+ const names=Object.keys(banks);
+ for(const c of extra.cats.keys())if(!names.includes(c))names.push(c);
+ for(const c of custom.cats.keys())if(!names.includes(c))names.push(c);
+ return names;
+}
+function allKnownCategoryNames(){
+ const names=Object.keys(banks);
+ for(const c of extra.cats.keys())if(!names.includes(c))names.push(c);
+ for(const c of custom.cats.keys())if(!names.includes(c))names.push(c);
+ return names;
+}
 function termPool(cat,lang){
  const cats=cat==='Alle Kategorien'?categoryNames():[cat],out=[],seen=new Set();
  for(const c of cats){
-  const list=[...(sourceMode!=='extra'?builtinTerms(c,lang):[]),...(sourceMode!=='builtin'?extraTerms(c,lang):[])];
+  const list=[
+   ...(sourceMode==='all'||sourceMode==='builtin'?builtinTerms(c,lang):[]),
+   ...(sourceMode==='all'||sourceMode==='extra'?extraTerms(c,lang):[]),
+   ...(sourceMode==='all'||sourceMode==='custom'?customTerms(c,lang):[])
+  ];
   for(const w of list){const k=w.toLocaleLowerCase(lang);if(!seen.has(k)){seen.add(k);out.push(w)}}
  }
  return out;
@@ -8176,8 +8276,286 @@ function termPool(cat,lang){
 function builtinTotal(lang){return Object.keys(banks).reduce((n,c)=>n+builtinTerms(c,lang).length,0)}
 function categoryOptions(){const names=['Alle Kategorien',...categoryNames()];if(!names.includes(category))category='Alle Kategorien';return names.map(c=>`<option value="${esc(c)}" ${c===category?'selected':''}>${esc(c)}</option>`).join('')}
 const EXTRA_TEXT={de:{built:'Eingebaut',extra:'Zusatzliste',stand:'Stand',none:'Keine Zusatzliste gefunden. Es werden die eingebauten Begriffe verwendet.',saved:'Gespeicherte Zusatzliste wird verwendet.',network:'Zusatzliste aktualisiert.',offline:'Keine Verbindung. Gespeicherte Zusatzliste wird verwendet.',busy:'Prüfe auf neue Begriffe …',skipped:'übersprungene Einträge',invalid:{size:'Datei zu groß.',json:'Kein gültiges JSON.',format:'Format nicht erkannt.',empty:'Keine gültigen Begriffe enthalten.'},invalidPrefix:'Zusatzliste ungültig: ',keep:' Die zuletzt gültige Liste bleibt aktiv.'},en:{built:'Built-in',extra:'Extra list',stand:'As of',none:'No extra list found. Built-in terms are used.',saved:'Using the saved extra list.',network:'Extra list updated.',offline:'No connection. Using the saved extra list.',busy:'Checking for new terms …',skipped:'skipped entries',invalid:{size:'File too large.',json:'Not valid JSON.',format:'Unrecognized format.',empty:'No valid terms found.'},invalidPrefix:'Extra list invalid: ',keep:' The last valid list stays active.'},pd:{built:'Inbuut',extra:'Tosatzlist',stand:'Stand',none:'Keene Tosatzlist funnen. De inbuuten Begrepen warrt bruukt.',saved:'Spiekerte Tosatzlist warrt bruukt.',network:'Tosatzlist aktualiseert.',offline:'Keene Verbinnen. Spiekerte Tosatzlist warrt bruukt.',busy:'Prööv op neeje Begrepen …',skipped:'översprungen Indrääg',invalid:{size:'Datei to groot.',json:'Keen gültig JSON.',format:'Formaat nich kennt.',empty:'Keene gültigen Begrepen dorin.'},invalidPrefix:'Tosatzlist ungültig: ',keep:' De letzt gültige List blifft aktiv.'}};
+const CUSTOM_TEXT={
+ de:{
+  short:'Eigene',
+  summary:'Eigene Begriffe verwalten',
+  catLabel:'Kategorie (bestehend oder neu)',
+  catPlaceholder:'z. B. Kegelabend oder Alltag',
+  textLabel:'Begriffe eingeben (zeilenweise oder kommagetrennt)',
+  textPlaceholder:'Kegelbahn\nFango, Scherebahn\n(max. 40 Zeichen pro Begriff)',
+  addBtn:'+ Hinzufügen',
+  importBtn:'📂 .json / .txt laden',
+  exportBtn:'⤓ Als .json sichern',
+  clearBtn:'🗑️ Alle eigenen löschen',
+  hint:'Tipp: Bei Direkteingabe & .txt wird der Begriff für DE und EN genutzt. Für zweisprachige Paare einfach .json im Format der Zusatzliste importieren. Eigene Begriffe werden nicht von „Begriffe aktualisieren“ überschrieben und landen automatisch im Backup.',
+  empty:'Noch keine eigenen Begriffe gespeichert.',
+  wordOne:'1 Begriff',
+  wordMany:'Begriffe',
+  delCatTitle:'Kategorie entfernen',
+  errNoCat:'Bitte zuerst einen Kategorienamen eingeben (oder eine Kategorie aus der Liste wählen).',
+  errBadCat:'Ungültiger Kategoriename (max. 40 Zeichen, keine < > | oder „Alle Kategorien“).',
+  errNoTerms:'Bitte mindestens einen Begriff eingeben.',
+  errTooManyCats:'Maximal 30 eigene Kategorien möglich.',
+  errTooManyTerms:'Maximal 2.000 Begriffe pro Kategorie möglich.',
+  errSize:'Die eigene Liste ist zu groß (max. 200 KB).',
+  errJson:'Ungültige JSON-Datei (erwartet format: 1 mit „kategorien“).',
+  errFormat:'Dateiformat nicht erkannt.',
+  errEmpty:'Keine gültigen Begriffe in der Eingabe/Datei gefunden.',
+  errSave:'Speichern fehlgeschlagen (Speicher voll oder gesperrt).',
+  added:(n,c,dups,inv)=>`${n} Begriff${n===1?'':'e'} in „${c}“ hinzugefügt`+(dups?` · ${dups} Duplikat${dups===1?'':'e'} übersprungen`:'')+(inv?` · ${inv} ungültig`:'')+'.',
+  noNew:(dups,inv)=>dups?`Alle eingegebenen Begriffe sind bereits vorhanden (${dups} Duplikat${dups===1?'':'e'}).`:`Keine gültigen Begriffe gefunden${inv?` (${inv} ungültig)`:''}.`,
+  importedJson:(n,cats,dups)=>`${n} Begriff${n===1?'':'e'} aus ${cats} Kategorie${cats===1?'':'n'} importiert`+(dups?` · ${dups} Duplikat${dups===1?'':'e'} übersprungen`:'')+'.',
+  exported:'Eigene Begriffe als JSON gesichert.',
+  deletedCat:c=>`Kategorie „${c}“ gelöscht.`,
+  cleared:'Alle eigenen Begriffe wurden gelöscht.',
+  confirmDelCat:c=>`Eigene Kategorie „${c}“ wirklich löschen?`,
+  confirmClear:'Alle eigenen Hochstapler-Begriffe wirklich löschen?',
+  defaultCat:'Eigene'
+ },
+ en:{
+  short:'Custom',
+  summary:'Manage custom words',
+  catLabel:'Category (existing or new)',
+  catPlaceholder:'e.g. Game night or Everyday',
+  textLabel:'Enter terms (one per line or comma-separated)',
+  textPlaceholder:'Bowling alley\nInside joke, Secret word\n(max 40 chars each)',
+  addBtn:'+ Add terms',
+  importBtn:'📂 Load .json / .txt',
+  exportBtn:'⤓ Save as .json',
+  clearBtn:'🗑️ Delete all custom',
+  hint:'Tip: Typed entries & .txt files are used for both DE and EN. For bilingual pairs, import a .json file matching the extra-list format. Custom words are never overwritten by “Update terms” and are included in Backup automatically.',
+  empty:'No custom words saved yet.',
+  wordOne:'1 term',
+  wordMany:'terms',
+  delCatTitle:'Delete category',
+  errNoCat:'Please enter a category name first (or pick one from the list).',
+  errBadCat:'Invalid category name (max 40 chars, no < > | or “Alle Kategorien”).',
+  errNoTerms:'Please enter at least one term.',
+  errTooManyCats:'Maximum 30 custom categories allowed.',
+  errTooManyTerms:'Maximum 2,000 terms per category allowed.',
+  errSize:'Custom list is too large (max 200 KB).',
+  errJson:'Invalid JSON file (expected format: 1 with “kategorien”).',
+  errFormat:'Unrecognized file format.',
+  errEmpty:'No valid terms found in input/file.',
+  errSave:'Could not save (storage full or blocked).',
+  added:(n,c,dups,inv)=>`Added ${n} term${n===1?'':'s'} to “${c}”`+(dups?` · ${dups} duplicate${dups===1?'':'s'} skipped`:'')+(inv?` · ${inv} invalid`:'')+'.',
+  noNew:(dups,inv)=>dups?`All entered terms already exist (${dups} duplicate${dups===1?'':'s'}).`:`No valid terms found${inv?` (${inv} invalid)`:''}.`,
+  importedJson:(n,cats,dups)=>`Imported ${n} term${n===1?'':'s'} across ${cats} categor${cats===1?'y':'ies'}`+(dups?` · ${dups} duplicate${dups===1?'':'s'} skipped`:'')+'.',
+  exported:'Custom terms saved as JSON.',
+  deletedCat:c=>`Deleted category “${c}”.`,
+  cleared:'All custom terms deleted.',
+  confirmDelCat:c=>`Delete custom category “${c}”?`,
+  confirmClear:'Delete all custom Impostor terms?',
+  defaultCat:'Custom'
+ },
+ pd:{
+  short:'Egene',
+  summary:'Egene Begrippe verwalten',
+  catLabel:'Kategorie (vörhannen oder nee)',
+  catPlaceholder:'t. B. Kegelabend oder Alltaag',
+  textLabel:'Begrippe ingeven (Reeg för Reeg oder mit Komma)',
+  textPlaceholder:'Kegelbahn\nFango, Scherebahn\n(max. 40 Teken pro Begripp)',
+  addBtn:'+ Hinnerdoon',
+  importBtn:'📂 .json / .txt laden',
+  exportBtn:'⤓ As .json sekern',
+  clearBtn:'🗑️ All egene löschen',
+  hint:'Tipp: Bi Direktingaav & .txt warrt de Begripp för DE un EN bruukt. För tweespraakige Poren .json in’t Formaat vun de Tosatzlist importeren. Egene Begrippe warrt nich vun „Begrepen aktualiseren“ överschreven un sünd automatisch in’t Backup.',
+  empty:'Noch keene egenen Begrippe spiekert.',
+  wordOne:'1 Begripp',
+  wordMany:'Begrippe',
+  delCatTitle:'Kategorie wegdoon',
+  errNoCat:'Bitte eerst een Kategorienaam ingeven (oder ut de List wählen).',
+  errBadCat:'Ungüllige Kategorienaam (max. 40 Teken, keene < > | oder „Alle Kategorien“).',
+  errNoTerms:'Bitte tominnst eenen Begripp ingeven.',
+  errTooManyCats:'Maximal 30 egene Kategorien mööglich.',
+  errTooManyTerms:'Maximal 2.000 Begrippe pro Kategorie mööglich.',
+  errSize:'De egene List is to groot (max. 200 KB).',
+  errJson:'Ungüllig JSON-Formaat.',
+  errFormat:'Dateiformaat nich kennt.',
+  errEmpty:'Keene gülligen Begrippe funnen.',
+  errSave:'Spiekern fehlslahn (Spieker vull oder sperrt).',
+  added:(n,c,dups,inv)=>`${n} Begripp${n===1?'':'e'} in „${c}“ hinnerdaan`+(dups?` · ${dups} Dubbelte översprungen`:'')+(inv?` · ${inv} ungüllig`:'')+'.',
+  noNew:(dups,inv)=>dups?`All ingeven Begrippe gifft dat al (${dups} Dubbelte).`:`Keene gülligen Begrippe funnen${inv?` (${inv} ungüllig)`:''}.`,
+  importedJson:(n,cats,dups)=>`${n} Begripp${n===1?'':'e'} ut ${cats} Kategorie${cats===1?'':'n'} importeert`+(dups?` · ${dups} Dubbelte översprungen`:'')+'.',
+  exported:'Egene Begrippe as JSON sekert.',
+  deletedCat:c=>`Kategorie „${c}“ löscht.`,
+  cleared:'All egene Begrippe sünd löscht.',
+  confirmDelCat:c=>`Egene Kategorie „${c}“ würklich löschen?`,
+  confirmClear:'All egenen Hochstapler-Begrippe würklich löschen?',
+  defaultCat:'Egene'
+ }
+};
+function hsTodayISO(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
+function cloneCustomMap(){
+ const next=new Map();
+ for(const [k,v] of custom.cats.entries())next.set(k,{de:v.de.slice(),en:v.en.slice()});
+ return next;
+}
+function cleanCustomCat(raw){
+ if(typeof raw!=='string')return '';
+ const c=raw.trim().replace(/\s+/g,' ');
+ if(!c||c.length>40||BAD_KEYS.has(c)||/[\u0000-\u001f\u007f<>|]/.test(c))return '';
+ return c;
+}
+function serializeCustomCats(catsMap){
+ const kategorien={};
+ for(const [k,v] of catsMap.entries()){
+  if(!v||!v.de.length)continue;
+  kategorien[k]=v.de.map((de,idx)=>({de,en:v.en[idx]||de}));
+ }
+ return {format:1,stand:hsTodayISO(),kategorien};
+}
+function saveCustomMap(catsMap){
+ let total=0;
+ for(const v of catsMap.values())total+=v.de.length;
+ if(!total){
+  try{localStorage.removeItem(CUSTOM_KEY)}catch(_){return {ok:false,error:'save'}}
+  custom={cats:new Map(),count:0,stand:'',skipped:0};
+  if(sourceMode==='custom'){sourceMode='all';saveHSSetup();}
+  return {ok:true,count:0};
+ }
+ const text=JSON.stringify(serializeCustomCats(catsMap));
+ let parsed;
+ try{parsed=parseExtra(text)}catch(err){return {ok:false,error:err?.message||'format'}}
+ try{localStorage.setItem(CUSTOM_KEY,JSON.stringify({text,when:Date.now()}))}catch(_){return {ok:false,error:'save'}}
+ custom=parsed;
+ return {ok:true,count:parsed.count};
+}
+function customErrorMsg(code){
+ const ct=CUSTOM_TEXT[uiLang()];
+ if(code==='size')return ct.errSize;
+ if(code==='json')return ct.errJson;
+ if(code==='empty')return ct.errEmpty;
+ if(code==='save')return ct.errSave;
+ return ct.errFormat;
+}
+function addCustomTextTerms(catRaw,rawText,allowFallbackCat){
+ const ct=CUSTOM_TEXT[uiLang()];
+ let catName=cleanCustomCat(catRaw);
+ if(!catName&&allowFallbackCat)catName=ct.defaultCat;
+ if(!catName)return {ok:false,msg:String(catRaw||'').trim()?ct.errBadCat:ct.errNoCat};
+ const parts=String(rawText||'').split(/[\r\n,;]+/).map(s=>s.trim()).filter(Boolean);
+ if(!parts.length)return {ok:false,msg:ct.errNoTerms};
+ const next=cloneCustomMap();
+ if(!next.has(catName)&&next.size>=EXTRA_MAX_CATS)return {ok:false,msg:ct.errTooManyCats};
+ const entry=next.get(catName)||{de:[],en:[]};
+ const seenDe=new Set(entry.de.map(w=>w.toLocaleLowerCase('de'))),seenEn=new Set(entry.en.map(w=>w.toLocaleLowerCase('en')));
+ let added=0,dups=0,inv=0;
+ for(const raw of parts){
+  const w=cleanTerm(raw);
+  if(!w){inv++;continue}
+  const kd=w.toLocaleLowerCase('de'),ke=w.toLocaleLowerCase('en');
+  if(seenDe.has(kd)||seenEn.has(ke)){dups++;continue}
+  if(entry.de.length>=EXTRA_MAX_TERMS)return {ok:false,msg:ct.errTooManyTerms};
+  seenDe.add(kd);seenEn.add(ke);entry.de.push(w);entry.en.push(w);added++;
+ }
+ if(!added)return {ok:false,msg:ct.noNew(dups,inv)};
+ next.set(catName,entry);
+ const res=saveCustomMap(next);
+ if(!res.ok)return {ok:false,msg:customErrorMsg(res.error)};
+ return {ok:true,msg:ct.added(added,catName,dups,inv),cat:catName};
+}
+function mergeCustomParsed(parsed){
+ const ct=CUSTOM_TEXT[uiLang()];
+ const next=cloneCustomMap();
+ let added=0,dups=0,touchedCats=0;
+ for(const [catName,src] of parsed.cats.entries()){
+  if(!next.has(catName)&&next.size>=EXTRA_MAX_CATS)return {ok:false,msg:ct.errTooManyCats};
+  const entry=next.get(catName)||{de:[],en:[]};
+  const seenDe=new Set(entry.de.map(w=>w.toLocaleLowerCase('de'))),seenEn=new Set(entry.en.map(w=>w.toLocaleLowerCase('en')));
+  let catAdded=0;
+  for(let i=0;i<src.de.length;i++){
+   const de=src.de[i],en=src.en[i]||de;
+   const kd=de.toLocaleLowerCase('de'),ke=en.toLocaleLowerCase('en');
+   if(seenDe.has(kd)||seenEn.has(ke)){dups++;continue}
+   if(entry.de.length>=EXTRA_MAX_TERMS)return {ok:false,msg:ct.errTooManyTerms};
+   seenDe.add(kd);seenEn.add(ke);entry.de.push(de);entry.en.push(en);added++;catAdded++;
+  }
+  if(catAdded){next.set(catName,entry);touchedCats++;}
+ }
+ if(!added)return {ok:false,msg:ct.noNew(dups,0)};
+ const res=saveCustomMap(next);
+ if(!res.ok)return {ok:false,msg:customErrorMsg(res.error)};
+ return {ok:true,msg:ct.importedJson(added,touchedCats,dups)};
+}
+async function exportCustomJson(){
+ if(!custom.count)return;
+ const ct=CUSTOM_TEXT[uiLang()];
+ const payload=serializeCustomCats(custom.cats);
+ const text=JSON.stringify(payload,null,2)+'\n';
+ const filename=`hochstapler-eigene-${hsTodayISO()}.json`;
+ const blob=new Blob([text],{type:'application/json;charset=utf-8'});
+ let shared=false;
+ try{
+  const file=new File([blob],filename,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:filename,files:[file]});shared=true;}
+ }catch(e){if(e&&e.name==='AbortError')return;}
+ if(!shared){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
+ customFeedback={kind:'ok',text:ct.exported};
+ renderCustomPanelParts();
+}
+function customPanelInnerHTML(){
+ const ct=CUSTOM_TEXT[uiLang()];
+ const dlOpts=allKnownCategoryNames().map(c=>`<option value="${esc(c)}"></option>`).join('');
+ const fbHtml=customFeedback?`<p class="hs-custom-fb ${customFeedback.kind==='err'?'is-err':'is-ok'}" role="status">${esc(customFeedback.text)}</p>`:'';
+ const listHtml=custom.cats.size
+  ?Array.from(custom.cats.entries()).map(([k,v])=>`<div class="hs-custom-row"><div class="hs-custom-row-info"><strong>${esc(k)}</strong><small>${v.de.length===1?esc(ct.wordOne):esc(v.de.length+' '+ct.wordMany)}</small></div><button type="button" class="hs-custom-del-btn" data-hs-del-cat="${esc(k)}" title="${esc(ct.delCatTitle)}" aria-label="${esc(ct.delCatTitle+': '+k)}">🗑️</button></div>`).join('')
+  :`<p class="hs-custom-empty">${esc(ct.empty)}</p>`;
+ return `<summary id="hs-custom-summary">${esc(ct.summary)} (${custom.count})</summary>`
+  +`<div class="hs-custom-body">`
+  +`<label for="hs-custom-cat" id="hs-custom-cat-lbl" style="margin:0 0 3px;font-size:12.5px">${esc(ct.catLabel)}</label>`
+  +`<input type="text" id="hs-custom-cat" list="hs-custom-cat-list" maxlength="40" autocomplete="off" spellcheck="false" placeholder="${esc(ct.catPlaceholder)}" value="${esc(customDraftCat)}">`
+  +`<datalist id="hs-custom-cat-list">${dlOpts}</datalist>`
+  +`<label for="hs-custom-text" id="hs-custom-text-lbl" style="margin:8px 0 3px;font-size:12.5px">${esc(ct.textLabel)}</label>`
+  +`<textarea id="hs-custom-text" rows="3" placeholder="${esc(ct.textPlaceholder)}">${esc(customDraftText)}</textarea>`
+  +`<div class="hs-custom-grid">`
+  +`<button type="button" id="hs-custom-add-btn" class="hs-custom-primary" data-hs="customAdd">${esc(ct.addBtn)}</button>`
+  +`<button type="button" id="hs-custom-import-btn" data-hs="customImport">${esc(ct.importBtn)}</button>`
+  +`<button type="button" id="hs-custom-export-btn" data-hs="customExport"${custom.count?'':' disabled'}>${esc(ct.exportBtn)}</button>`
+  +`<button type="button" id="hs-custom-clear-btn" class="hs-custom-danger" data-hs="customClear"${custom.count?'':' disabled'}>${esc(ct.clearBtn)}</button>`
+  +`</div>`
+  +`<input type="file" id="hs-custom-file" accept=".json,.txt,application/json,text/plain" hidden/>`
+  +`<div id="hs-custom-fb-wrap">${fbHtml}</div>`
+  +`<div id="hs-custom-list" class="hs-custom-list">${listHtml}</div>`
+  +`<p id="hs-custom-hint" class="hs-note" style="margin:8px 0 0;font-size:11.5px">${esc(ct.hint)}</p>`
+  +`</div>`;
+}
+function renderCustomPanelParts(fullLangRefresh=false){
+ if(phase!=='setup'||app.hidden)return;
+ const det=document.getElementById('hs-custom-panel');if(!det)return;
+ det.open=customOpen;
+ if(fullLangRefresh){
+  const ct=CUSTOM_TEXT[uiLang()];
+  const setTxt=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t;};
+  setTxt('hs-custom-cat-lbl',ct.catLabel);
+  setTxt('hs-custom-text-lbl',ct.textLabel);
+  setTxt('hs-custom-add-btn',ct.addBtn);
+  setTxt('hs-custom-import-btn',ct.importBtn);
+  setTxt('hs-custom-export-btn',ct.exportBtn);
+  setTxt('hs-custom-clear-btn',ct.clearBtn);
+  setTxt('hs-custom-hint',ct.hint);
+  const cInp=document.getElementById('hs-custom-cat');if(cInp)cInp.placeholder=ct.catPlaceholder;
+  const tInp=document.getElementById('hs-custom-text');if(tInp)tInp.placeholder=ct.textPlaceholder;
+ }
+ const ct=CUSTOM_TEXT[uiLang()];
+ const sum=document.getElementById('hs-custom-summary');if(sum)sum.textContent=`${ct.summary} (${custom.count})`;
+ const dl=document.getElementById('hs-custom-cat-list');if(dl)dl.innerHTML=allKnownCategoryNames().map(c=>`<option value="${esc(c)}"></option>`).join('');
+ const fbW=document.getElementById('hs-custom-fb-wrap');
+ if(fbW)fbW.innerHTML=customFeedback?`<p class="hs-custom-fb ${customFeedback.kind==='err'?'is-err':'is-ok'}" role="status">${esc(customFeedback.text)}</p>`:'';
+ const listEl=document.getElementById('hs-custom-list');
+ if(listEl)listEl.innerHTML=custom.cats.size
+  ?Array.from(custom.cats.entries()).map(([k,v])=>`<div class="hs-custom-row"><div class="hs-custom-row-info"><strong>${esc(k)}</strong><small>${v.de.length===1?esc(ct.wordOne):esc(v.de.length+' '+ct.wordMany)}</small></div><button type="button" class="hs-custom-del-btn" data-hs-del-cat="${esc(k)}" title="${esc(ct.delCatTitle)}" aria-label="${esc(ct.delCatTitle+': '+k)}">🗑️</button></div>`).join('')
+  :`<p class="hs-custom-empty">${esc(ct.empty)}</p>`;
+ const expB=document.getElementById('hs-custom-export-btn');if(expB)expB.disabled=!custom.count;
+ const clrB=document.getElementById('hs-custom-clear-btn');if(clrB)clrB.disabled=!custom.count;
+}
 function termsStatusText(){
- const wL=termLang(),t=EXTRA_TEXT[uiLang()],lines=[`${t.built}: ${builtinTotal(wL)} · ${t.extra}: ${extra.count}${extra.stand?` (${t.stand} ${extra.stand})`:''}${extra.skipped?` · ${extra.skipped} ${t.skipped}`:''}`];
+ const wL=termLang(),t=EXTRA_TEXT[uiLang()],ct=CUSTOM_TEXT[uiLang()],lines=[`${t.built}: ${builtinTotal(wL)} · ${t.extra}: ${extra.count}${extra.stand?` (${t.stand} ${extra.stand})`:''}${extra.skipped?` · ${extra.skipped} ${t.skipped}`:''} · ${ct.short}: ${custom.count}`];
  if(extraBusy)lines.push(t.busy);
  else if(extraStatus.kind==='invalid')lines.push(t.invalidPrefix+(t.invalid[extraStatus.error]||t.invalid.format)+(extra.count?t.keep:''));
  else if(extraStatus.kind==='none')lines.push(extra.count?t.saved:t.none);
@@ -8190,6 +8568,7 @@ function renderTermsStatus(){
  const select=document.getElementById('hs-category');if(select){select.innerHTML=categoryOptions()}
  const source=document.getElementById('hs-source');if(source)source.value=sourceMode;
  const button=document.getElementById('hs-terms-update');if(button){button.disabled=extraBusy;button.setAttribute('aria-busy',String(extraBusy))}
+ renderCustomPanelParts(true);
 }
 async function refreshExtra(manual){
  if(extraBusy||(!manual&&Date.now()-extraLastCheck<60000))return;
@@ -8209,7 +8588,7 @@ async function refreshExtra(manual){
 window.addEventListener('collection-languagechange',renderTermsStatus);
 let names=Array.from({length:9},(_,i)=>'Spieler '+(i+1)),edited=Array(9).fill(false),count=5,category='Alle Kategorien';
 function saveHSSetup(){try{localStorage.setItem('collection-hochstapler-setup',JSON.stringify({names,edited,count,category,sourceMode}))}catch(_){}}
-try{const st=JSON.parse(localStorage.getItem('collection-hochstapler-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(st.count)&&st.count>=3&&st.count<=9)count=st.count;if(typeof st.category==='string'&&st.category.length<=60)category=st.category;if(['all','builtin','extra'].includes(st.sourceMode))sourceMode=st.sourceMode;}}catch(_){}
+try{const st=JSON.parse(localStorage.getItem('collection-hochstapler-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(st.count)&&st.count>=3&&st.count<=9)count=st.count;if(typeof st.category==='string'&&st.category.length<=60)category=st.category;if(['all','builtin','extra','custom'].includes(st.sourceMode))sourceMode=st.sourceMode;}}catch(_){}
 let phase='setup',word='',spy=0,index=0,visible=false,starter=0,turn=0,round=1,votes=[],revealOrder=[],used=new Set(),returnFocus=null,statsRecorded=false;
 const esc=window.escapeHTML;
 const hsPal=i=>window.collectionPlayerPalette(i);
@@ -8217,8 +8596,8 @@ const hsName=(n,i)=>window.collectionNameMarkup(n,i);
 function rand(n){const a=new Uint32Array(1),limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}
 function btn(t,a,p=false){const m=/^pick-(\d+)$/.exec(a);return `<button type="button" data-hs="${a}" class="${p?'hs-primary':''}"${m?` style="border-color:${hsPal(Number(m[1])).color}"`:''}>${m?hsName(t,Number(m[1])):esc(t)}</button>`}
 function paint(c){out.innerHTML=c;out.focus();app.scrollTop=0;app.dataset.navPage=phase==='setup'?'setup':phase==='rules'?'rules':'play';window.CollectionNav?.sync();}
-function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Eingebaute Begriffe + Zusatzliste</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option></select><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;return `<div class="hs-player-setup" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><label for="hs-name-${i}" style="margin:0 0 3px;font-size:12px">Spieler ${i+1} · ${esc(colLabel)}</label><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(n)}"></div></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
-function start(){const active=names.slice(0,count).map(n=>n.trim());if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==count){document.getElementById('hs-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}active.forEach((n,i)=>names[i]=n);saveHSSetup();const pool=termPool(category,termLang());if(!pool.length){document.getElementById('hs-error').textContent=sourceMode==='extra'?'Keine Begriffe in der Zusatzliste für diese Auswahl. Bitte andere Begriffsquelle oder Kategorie wählen.':'Keine Begriffe für diese Auswahl verfügbar.';return}const lk=termLang();let available=pool.filter(w=>!used.has(lk+':'+w));if(!available.length){pool.forEach(w=>used.delete(lk+':'+w));available=pool}word=available[rand(available.length)];used.add(lk+':'+word);window.PartygamesCelebration?.stop();statsRecorded=false;spy=rand(count);revealOrder=Array.from({length:count},(_,i)=>i);for(let i=count-1;i>0;i--){const j=rand(i+1);[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]]}starter=revealOrder[count-1];index=0;votes=[];turn=0;round=1;phase='reveal';handoff()}
+function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Alle (Eingebaut + Zusatzliste + Eigene)</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option><option value="custom" ${sourceMode==='custom'?'selected':''}>Nur eigene Begriffe</option></select><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><details id="hs-custom-panel" class="hs-custom-panel" data-no-translate${customOpen?' open':''}>${customPanelInnerHTML()}</details><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;return `<div class="hs-player-setup" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><label for="hs-name-${i}" style="margin:0 0 3px;font-size:12px">Spieler ${i+1} · ${esc(colLabel)}</label><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(n)}"></div></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
+function start(){const active=names.slice(0,count).map(n=>n.trim());if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==count){document.getElementById('hs-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}active.forEach((n,i)=>names[i]=n);saveHSSetup();const pool=termPool(category,termLang());if(!pool.length){document.getElementById('hs-error').textContent=sourceMode==='extra'?'Keine Begriffe in der Zusatzliste für diese Auswahl. Bitte andere Begriffsquelle oder Kategorie wählen.':(sourceMode==='custom'?'Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.':'Keine Begriffe für diese Auswahl verfügbar.');return}const lk=termLang();let available=pool.filter(w=>!used.has(lk+':'+w));if(!available.length){pool.forEach(w=>used.delete(lk+':'+w));available=pool}word=available[rand(available.length)];used.add(lk+':'+word);window.PartygamesCelebration?.stop();statsRecorded=false;spy=rand(count);revealOrder=Array.from({length:count},(_,i)=>i);for(let i=count-1;i>0;i--){const j=rand(i+1);[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]]}starter=revealOrder[count-1];index=0;votes=[];turn=0;round=1;phase='reveal';handoff()}
 function handoff(){const pIdx=revealOrder[index],pal=hsPal(pIdx);visible=false;paint(`<p class="hs-note">Karte ${index+1} von ${count}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(names[pIdx],pIdx)}</h2><p>Erst öffnen, wenn niemand sonst auf den Bildschirm schaut.</p>${btn('Meine Karte ansehen','show',true)}</div>`)}
 function reveal(){const pIdx=revealOrder[index],pal=hsPal(pIdx);visible=true;paint(`<p class="hs-note">Nur für ${hsName(names[pIdx],pIdx)}</p><div class="hs-card" style="border-color:${pal.color}"><div class="hs-secret">${pIdx===spy?'hochstapler':'<span data-no-translate>'+esc(word)+'</span>'}</div><p>${pIdx===spy?'Du kennst den Begriff nicht. Höre gut zu und bleib unauffällig.':'Merke dir den Begriff. Verrate ihn nicht direkt.'}</p>${btn(index===count-1?'Verdecken & Assoziationsrunde starten':'Verdecken & weitergeben','next',true)}</div>`)}
 function discuss(){const pal=hsPal(starter);phase='discuss';visible=false;paint(`<div class="hs-card" style="border-color:${pal.color}"><p>Diese Person beginnt</p><h2>${hsName(names[starter],starter)}</h2><p>Nennt reihum im Uhrzeigersinn jeweils einen Begriff zum geheimen Wort. Eure Sitzreihenfolge entspricht der Reihenfolge der Namenseingabe. Verratet das Wort nicht direkt.</p><p class="hs-note">Diskutiert und stimmt gemeinsam ohne App ab – oder nutzt die geheime Abstimmung direkt in der App. Wird der Hochstapler enttarnt, darf er das geheime Wort noch einmal raten.</p>${btn('In der App abstimmen & auswerten','challenge',true)}${btn('Neue Runde - gleiche Einstellungen','start')}${btn('Neue Runde - Einstellungen anpassen','setup')}</div>`)}
@@ -8235,10 +8614,16 @@ window.CollectionNameSources.push(()=>names.slice(0,count));
 window.CollectionGameNav??={};window.CollectionGameNav.hs={within(){if(phase==='reveal'&&visible){handoff();return true}if(phase==='vote'&&visible){voteHandoff();return true}if(phase==='challenge'){discuss();return true}return false},leave(destination){if(!['setup','result'].includes(phase)&&!collectionConfirm('Hochstapler-Runde verlassen? Rollen und Fortschritt gehen verloren.'))return false;window.PartygamesCelebration?.stop();word='';votes=[];visible=false;index=0;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;document.getElementById('screen-menu').inert=false}return true},open(view){if(view==='rules')window.openHochstaplerRules();else window.openHochstapler()}};
 window.openHochstapler=()=>{returnFocus=document.activeElement;app.hidden=false;document.getElementById('screen-menu').setAttribute('inert','');setup();refreshExtra(false)};
 document.getElementById('hs-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();out.replaceChildren();word='';votes=[];phase='setup';visible=false;app.hidden=true;document.getElementById('screen-menu').removeAttribute('inert');returnFocus?.focus()};if(!['setup','result'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Laufende Hochstapler-Runde beenden?',doExit);return}if(!['setup','result'].includes(phase)&&!collectionConfirm('Laufende Hochstapler-Runde beenden?'))return;doExit()};
-app.addEventListener('input',e=>{if(e.target.matches('[data-name]')){const i=Number(e.target.dataset.name);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveHSSetup();}});
+app.addEventListener('toggle',e=>{if(e.target?.id==='hs-custom-panel')customOpen=!!e.target.open;},true);
+app.addEventListener('input',e=>{if(e.target.matches('[data-name]')){const i=Number(e.target.dataset.name);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveHSSetup();}else if(e.target.id==='hs-custom-cat'){customDraftCat=e.target.value;}else if(e.target.id==='hs-custom-text'){customDraftText=e.target.value;}});
 app.addEventListener('focusin',e=>{if(e.target.matches('[data-name]'))selectName(e.target)});
-app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();setup();document.getElementById('hs-count')?.focus()}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}});
-out.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('hs-name-'+a.slice(5));if(input)selectName(input)}else if(a==='start'&&['setup','result','discuss'].includes(phase))start();else if(a==='setup'&&['result','discuss'].includes(phase))setup();else if(a==='show'&&phase==='reveal'&&!visible)reveal();else if(a==='next'&&phase==='reveal'&&visible){visible=false;if(++index<count)handoff();else discuss()}else if(a==='question'&&phase==='discuss'){if(++turn===count){turn=0;round++}discuss()}else if(a==='challenge'&&phase==='discuss')challenge();else if(a==='resume'&&phase==='challenge')discuss();else if(a==='vote'&&phase==='challenge'){index=0;votes=[];voteHandoff()}else if(a==='ballot'&&phase==='vote'&&!visible)ballot();else if(a.startsWith('pick-')&&phase==='vote'&&visible){if(votes.length!==index)return;const c=Number(a.slice(5));if(!Number.isInteger(c)||c<0||c>=count||c===index)return;votes.push(c);visible=false;if(++index<count)voteHandoff();else tally()}else if(a==='solution'&&phase==='guess')solution();else if(a==='right'&&phase==='judge')result(true,'Der Hochstapler hat den Begriff im letzten Versuch erraten.');else if(a==='wrong'&&phase==='judge')result(false,'Ihr habt den Hochstapler enttarnt. Sein letzter Rateversuch war falsch.')});
+app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();setup();document.getElementById('hs-count')?.focus()}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra','custom'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}
+if(e.target.id==='hs-custom-file'){const file=e.target.files?.[0];e.target.value='';if(!file)return;const ct=CUSTOM_TEXT[uiLang()];if(file.size>EXTRA_MAX_CHARS*2){customFeedback={kind:'err',text:ct.errSize};renderCustomPanelParts();return;}file.text().then(raw=>{const cleanTxt=String(raw||'').replace(/^\uFEFF/,'');const isJson=/\.json$/i.test(file.name)||cleanTxt.trimStart().startsWith('{');let res;if(isJson){let parsed;try{parsed=parseExtra(cleanTxt)}catch(err){customFeedback={kind:'err',text:customErrorMsg(err?.message||'json')};renderCustomPanelParts();return;}res=mergeCustomParsed(parsed);}else{const baseName=file.name.replace(/\.[^.]+$/,'').replace(/[\u0000-\u001f\u007f<>|]+/g,' ').trim().slice(0,40);const targetCat=cleanCustomCat(customDraftCat)||cleanCustomCat(baseName)||ct.defaultCat;res=addCustomTextTerms(targetCat,cleanTxt,true);}customFeedback={kind:res.ok?'ok':'err',text:res.msg};renderTermsStatus();}).catch(()=>{customFeedback={kind:'err',text:ct.errFormat};renderCustomPanelParts();});}});
+out.addEventListener('click',e=>{const delCatBtn=e.target.closest('[data-hs-del-cat]');if(delCatBtn&&phase==='setup'){const cName=delCatBtn.dataset.hsDelCat,ct=CUSTOM_TEXT[uiLang()];const doDel=()=>{const next=cloneCustomMap();next.delete(cName);const r=saveCustomMap(next);if(r.ok&&category===cName&&sourceMode!=='all')category='Alle Kategorien';customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.deletedCat(cName):customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmDelCat(cName),doDel);else if(collectionConfirm(ct.confirmDelCat(cName)))doDel();return}const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}
+if(a==='customAdd'&&phase==='setup'){const res=addCustomTextTerms(customDraftCat,customDraftText,false);customFeedback={kind:res.ok?'ok':'err',text:res.msg};if(res.ok){customDraftText='';const tEl=document.getElementById('hs-custom-text');if(tEl)tEl.value='';const cEl=document.getElementById('hs-custom-cat');if(cEl&&res.cat){customDraftCat=res.cat;cEl.value=res.cat;}}renderTermsStatus();return}
+if(a==='customImport'&&phase==='setup'){document.getElementById('hs-custom-file')?.click();return}
+if(a==='customExport'&&phase==='setup'){exportCustomJson();return}
+if(a==='customClear'&&phase==='setup'&&custom.count){const ct=CUSTOM_TEXT[uiLang()];const doClear=()=>{const r=saveCustomMap(new Map());customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.cleared:customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmClear,doClear);else if(collectionConfirm(ct.confirmClear))doClear();return}if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('hs-name-'+a.slice(5));if(input)selectName(input)}else if(a==='start'&&['setup','result','discuss'].includes(phase))start();else if(a==='setup'&&['result','discuss'].includes(phase))setup();else if(a==='show'&&phase==='reveal'&&!visible)reveal();else if(a==='next'&&phase==='reveal'&&visible){visible=false;if(++index<count)handoff();else discuss()}else if(a==='question'&&phase==='discuss'){if(++turn===count){turn=0;round++}discuss()}else if(a==='challenge'&&phase==='discuss')challenge();else if(a==='resume'&&phase==='challenge')discuss();else if(a==='vote'&&phase==='challenge'){index=0;votes=[];voteHandoff()}else if(a==='ballot'&&phase==='vote'&&!visible)ballot();else if(a.startsWith('pick-')&&phase==='vote'&&visible){if(votes.length!==index)return;const c=Number(a.slice(5));if(!Number.isInteger(c)||c<0||c>=count||c===index)return;votes.push(c);visible=false;if(++index<count)voteHandoff();else tally()}else if(a==='solution'&&phase==='guess')solution();else if(a==='right'&&phase==='judge')result(true,'Der Hochstapler hat den Begriff im letzten Versuch erraten.');else if(a==='wrong'&&phase==='judge')result(false,'Ihr habt den Hochstapler enttarnt. Sein letzter Rateversuch war falsch.')});
 function cover(){if(!app.hidden){if(phase==='reveal'&&visible)handoff();if(phase==='vote'&&visible)voteHandoff()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
 })();
@@ -9153,7 +9538,7 @@ class CollectionHistory {
 function activeGame(){return Object.keys(apps).find(k=>shown(apps[k]))||null}function selectedTab(){return document.querySelector('[data-game-tab][aria-selected="true"]')?.dataset.gameTab||'hochstapler'}
 function read(){if(shown('modal-net-diagnostics'))return {kind:'modal',name:'net-diagnostics'};if(shown('modal-match-stats'))return {kind:'modal',name:'match-stats'};if(shown('modal-hs-rules'))return {kind:'modal',name:'hs-rules'};if(shown('modal-game-rules'))return {kind:'modal',name:'swim-rules'};if(shown('modal-changelog')){const title=get('changelog-title').textContent;const game=get('modal-changelog').dataset.game||'schwimmen';return {kind:'modal',name:'changelog',game}}const game=activeGame();if(game)return {kind:'game',game,view:get(apps[game]).dataset.navPage||'setup'};const screen=document.documentElement.getAttribute('data-app-screen')||'screen-menu';return screen==='screen-menu'?{kind:'menu',tab:selectedTab()}:{kind:'screen',screen}}
 function closePageModals(){if(shown('modal-net-diagnostics'))closeNetDiagnostics();if(shown('modal-match-stats'))closeMatchStats();if(shown('modal-hs-rules'))get('hs-rule-close').click();if(shown('modal-game-rules'))closeGameRules();if(shown('modal-changelog'))closeChangelog()}
-function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['pg-backup-modal','pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
+function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['xmas-dice-modal','pg-backup-modal','pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
 function selectTab(tab){document.querySelector('[data-game-tab="'+tab+'"]')?.click()}
 function render(route){closePageModals();const active=activeGame();if(active){if(route.kind==='game'&&route.game===active&&route.view===get(apps[active]).dataset.navPage)return true;const destination=route.kind==='game'&&route.game===active&&route.view==='setup'?'setup':'hide';if(!window.CollectionGameNav[active].leave(destination))return false;if(destination==='setup')return true}const screen=document.documentElement.getAttribute('data-app-screen');if(screen==='screen-game'&&!(route.kind==='screen'&&route.screen==='screen-game')){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen-Partie verlassen? Der laufende Spielstand geht verloren.'))return false;leaveLobby();['screen-pass','modal-confirm-swap','modal-round-end','modal-game-over'].forEach(id=>get(id)?.classList.add('hidden'))}if(route.kind==='menu'){showScreen('screen-menu');selectTab(route.tab);return true}if(route.kind==='screen'){let target=route.screen;if(target==='screen-game'&&document.documentElement.getAttribute('data-app-screen')!=='screen-game')target='screen-setup-local';showScreen(target);return true}if(route.kind==='game'){if(!shown('screen-menu'))showScreen('screen-menu');selectTab(route.game==='hs'?'hochstapler':route.game==='ww'?'werwolf':route.game==='mx'?'meiern':route.game==='kn'?'kniffeln':route.game==='pr'?'perudo':route.game==='pk'?'pokern':'secret-hitler');window.CollectionGameNav[route.game].open(route.view==='rules'?'rules':'setup');return true}if(route.kind==='modal'){if(route.name==='net-diagnostics')openNetDiagnostics();else if(route.name==='match-stats')openMatchStats();else if(route.name==='hs-rules')window.openHochstaplerRules();else if(route.name==='swim-rules')openGameRules();else openChangelog(route.game)}return true}
 function reconcileMenuLocks(){
@@ -22564,6 +22949,7 @@ window.addEventListener('collection-languagechange', () => {
             const hasBgStats = names.includes('partygames_backgammon_stats_v1');
             const hasTut = names.some(k => /_tutorial_/.test(k));
             const hasExtra = names.includes('collection-hochstapler-extra');
+            const hasCustom = names.includes('collection-hochstapler-custom');
             const hasPrefs = names.some(k => k === 'collection-language' || k === 'collection-theme' || k === 'schwimmen_sound');
             const hasSetups = names.some(k => /-setup$|_cfg$|_local_setup$|_manual_name_/.test(k));
             const chips = [];
@@ -22571,7 +22957,8 @@ window.addEventListener('collection-languagechange', () => {
             if (hasBgStats) chips.push(bkT('Backgammon-Statistik & .mat', 'Backgammon stats & .mat', 'Backgammon-Statistik & .mat'));
             if (hasSetups) chips.push(bkT('Spiel-Setups & Namen', 'Game setups & names', 'Spöl-Setups & Naams'));
             if (hasTut) chips.push(bkT('Tutorial-Fortschritt', 'Tutorial progress', 'Tutorial-Stand'));
-            if (hasExtra) chips.push(bkT('Eigene Begriffe', 'Custom words', 'Egene Begrippe'));
+            if (hasExtra) chips.push(bkT('Hochstapler-Zusatzliste (Cache)', 'Impostor extra list (cache)', 'Hochstapler-Tosatzlist (Cache)'));
+            if (hasCustom) chips.push(bkT('Eigene Hochstapler-Begriffe', 'Custom Impostor words', 'Egene Hochstapler-Begrippe'));
             if (hasPrefs) chips.push(bkT('Sprache, Design & Ton', 'Language, theme & sound', 'Spraak, Design & Ton'));
             return chips;
         }
@@ -23138,5 +23525,230 @@ window.addEventListener('collection-languagechange', () => {
  window.PartygamesGlobalDiag = Object.freeze({ getLogs: () => logs.slice(), formatText, openModal });
 })();
 </script>
+<!-- === XMAS-SEASON-2026-START === (nach Weihnachten: Block entfernen oder PG_XMAS_ENABLED = false setzen) -->
+<dialog id="xmas-dice-modal" data-no-translate aria-labelledby="xmas-dice-title"><h2 id="xmas-dice-title">Weihnachtswürfel</h2></dialog>
+<script id="xmas-season-2026">
+(() => {
+    'use strict';
+    // Einziger Schalter zum Abschalten nach Weihnachten:
+    const PG_XMAS_ENABLED = true;
+    window.PG_XMAS_ENABLED = PG_XMAS_ENABLED;
+    if (!PG_XMAS_ENABLED) return;
+
+    const SANTA_HAT_SVG = '<svg viewBox="0 0 64 52" aria-hidden="true" focusable="false">'
+        + '<path d="M9 36 C11 14 26 4 40 10 C49 14 53 21 53 27 C47 23 42 23 39 36 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<path d="M16 29 C18 16 27 10 37 12 C31 15 24 21 22 31 Z" fill="#ef4444" opacity=".7"/>'
+        + '<path d="M40 24 C45 22 49 23 52 26 C47 26 43 28 40 31 Z" fill="#991b1b" opacity=".55"/>'
+        + '<rect x="5" y="33" width="38" height="11" rx="5.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>'
+        + '<circle cx="53" cy="30" r="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>'
+        + '</svg>';
+
+    const xmasLang = () => (window.gameLanguage === 'en' ? 'en' : (window.gameLanguage === 'pd' ? 'pd' : 'de'));
+    const xmasT = (de, en, pd) => { const l = xmasLang(); return l === 'en' ? en : (l === 'pd' ? pd : de); };
+    const esc = window.escapeHTML || (s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])));
+
+    function rollFairDie() {
+        const buf = new Uint32Array(1);
+        const limit = Math.floor(4294967296 / 6) * 6;
+        do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+        return (buf[0] % 6) + 1;
+    }
+
+    let xmasAudioCtx = null;
+    function playXmasDiceSfx(isSix) {
+        try {
+            if (window.soundOn === false) return;
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!xmasAudioCtx) xmasAudioCtx = new Ctx();
+            if (xmasAudioCtx.state === 'suspended') xmasAudioCtx.resume().catch(() => {});
+            const now = xmasAudioCtx.currentTime;
+            // Short woody dice clack
+            [0, 0.09, 0.17].forEach((off, i) => {
+                const osc = xmasAudioCtx.createOscillator();
+                const gain = xmasAudioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220 + i * 75, now + off);
+                osc.frequency.exponentialRampToValueAtTime(95, now + off + 0.045);
+                gain.gain.setValueAtTime(0.08, now + off);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + off + 0.05);
+                osc.connect(gain);
+                gain.connect(xmasAudioCtx.destination);
+                osc.start(now + off);
+                osc.stop(now + off + 0.055);
+            });
+            if (isSix) {
+                // Soft festive chime on a 6
+                const osc = xmasAudioCtx.createOscillator();
+                const gain = xmasAudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(784, now + 0.24);
+                osc.frequency.setValueAtTime(1046.5, now + 0.34);
+                gain.gain.setValueAtTime(0.06, now + 0.24);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+                osc.connect(gain);
+                gain.connect(xmasAudioCtx.destination);
+                osc.start(now + 0.24);
+                osc.stop(now + 0.64);
+            }
+        } catch (_) {}
+    }
+
+    function dieMarkup(val, cls, ariaLabel) {
+        const pal = { die: '#fffbeb', cupDark: '#b45309', pip: '#1c1917' };
+        if (window.PartygamesUI && typeof window.PartygamesUI.dieSVG === 'function') {
+            return window.PartygamesUI.dieSVG(val, { pal, className: cls, inset: 4, strokeWidth: 4.5, pipRadius: 9, ariaLabel });
+        }
+        return '<svg class="' + cls + '" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fffbeb" stroke="#b45309" stroke-width="4.5"/></svg>';
+    }
+
+    function mountXmasDecorations() {
+        const brand = document.querySelector('#screen-menu .collection-brand');
+        const h1 = brand?.querySelector('h1');
+        if (!brand || !h1) return null;
+        document.documentElement.classList.add('pg-xmas-active');
+
+        if (!h1.querySelector('.xmas-brand-hat')) {
+            const hatSpan = document.createElement('span');
+            hatSpan.className = 'xmas-brand-hat';
+            hatSpan.setAttribute('aria-hidden', 'true');
+            hatSpan.setAttribute('data-no-translate', '');
+            hatSpan.innerHTML = SANTA_HAT_SVG;
+            h1.appendChild(hatSpan);
+        }
+
+        let btn = document.getElementById('btn-xmas-dice');
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.id = 'btn-xmas-dice';
+            btn.type = 'button';
+            btn.setAttribute('data-no-translate', '');
+            btn.innerHTML = dieMarkup(6, 'xmas-btn-die', '')
+                + '<span class="xmas-btn-hat" aria-hidden="true">' + SANTA_HAT_SVG + '</span>';
+            brand.appendChild(btn);
+        }
+        return btn;
+    }
+
+    const dlg = document.getElementById('xmas-dice-modal');
+    const triggerBtn = mountXmasDecorations();
+    if (!triggerBtn || !dlg) return;
+
+    let currentVal = 6;
+    let rolling = false;
+    let rollTimer = null;
+    let rollEndTimer = null;
+    let history = [];
+    let returnFocus = null;
+
+    function syncTriggerLabel() {
+        const lbl = xmasT('Weihnachtswürfel', 'Christmas die', 'Wiehnachtswörpel');
+        triggerBtn.title = lbl;
+        triggerBtn.setAttribute('aria-label', lbl);
+    }
+
+    function renderModal() {
+        const isSix = !rolling && currentVal === 6;
+        const valText = rolling ? '…' : (currentVal === 6 ? '6 ★' : String(currentVal));
+        const histHtml = history.length
+            ? history.map(v => '<span class="xmas-hist-pill' + (v === 6 ? ' is-six' : '') + '">' + v + '</span>').join('')
+            : '<span style="opacity:.75">—</span>';
+
+        dlg.innerHTML = ''
+            + '<header>'
+            + '<h2 id="xmas-dice-title"><span class="xmas-title-hat" aria-hidden="true">' + SANTA_HAT_SVG + '</span>' + esc(xmasT('Weihnachtswürfel', 'Christmas die', 'Wiehnachtswörpel')) + '</h2>'
+            + '<button type="button" id="xmas-dice-close">' + esc(xmasT('Schließen', 'Close', 'Tomaken')) + '</button>'
+            + '</header>'
+            + '<p class="xmas-sub">' + esc(xmasT('Wer darf zuerst Geschenke auspacken?', 'Who gets to unwrap gifts first?', 'Wokeen darf toeerst Geschenke utpacken?')) + '</p>'
+            + '<div class="xmas-stage">'
+            + '<button type="button" id="xmas-die-tap" class="xmas-die-btn' + (rolling ? ' is-rolling' : '') + (isSix ? ' is-six' : '') + '" aria-label="' + esc(xmasT('Würfeln', 'Roll die', 'Wörpeln')) + '"' + (rolling ? ' disabled' : '') + '>'
+            + dieMarkup(currentVal, 'xmas-big-die', xmasT('Würfel zeigt ', 'Die shows ', 'Wörpel wiest ') + currentVal)
+            + '</button>'
+            + '<div class="xmas-big-val' + (isSix ? ' is-six' : '') + '" role="status" aria-live="polite">' + esc(valText) + '</div>'
+            + '</div>'
+            + '<button type="button" id="xmas-roll-btn" class="xmas-roll-btn"' + (rolling ? ' disabled' : '') + '>' + esc(rolling ? xmasT('Würfelt …', 'Rolling …', 'Wörpelt …') : xmasT('Würfeln', 'Roll', 'Wörpeln')) + '</button>'
+            + '<div class="xmas-hist-row">'
+            + '<div class="xmas-hist-vals"><span>' + esc(xmasT('Letzte:', 'Recent:', 'Leste:')) + '</span>' + histHtml + '</div>'
+            + (history.length ? '<button type="button" id="xmas-hist-clear" class="xmas-hist-reset" title="' + esc(xmasT('Verlauf leeren', 'Clear history', 'Verloop leeren')) + '">↺</button>' : '')
+            + '</div>';
+    }
+
+    function doRoll() {
+        if (rolling) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        rolling = true;
+        const finalVal = rollFairDie();
+        window.PartygamesUI?.buzz?.(22);
+        renderModal();
+        const animMs = reduced ? 90 : 580;
+        let ticks = 0;
+        const step = () => {
+            if (!rolling) return;
+            ticks++;
+            currentVal = ((ticks + finalVal) % 6) + 1;
+            const tap = document.getElementById('xmas-die-tap');
+            if (tap) tap.innerHTML = dieMarkup(currentVal, 'xmas-big-die', '');
+            if (ticks * 85 < animMs - 80) {
+                rollTimer = setTimeout(step, 85);
+            }
+        };
+        if (!reduced) rollTimer = setTimeout(step, 85);
+        if (rollEndTimer) { clearTimeout(rollEndTimer); rollEndTimer = null; }
+        rollEndTimer = setTimeout(() => {
+            rollEndTimer = null;
+            if (rollTimer) { clearTimeout(rollTimer); rollTimer = null; }
+            if (!rolling) return;
+            currentVal = finalVal;
+            rolling = false;
+            history.unshift(finalVal);
+            if (history.length > 6) history.length = 6;
+            playXmasDiceSfx(finalVal === 6);
+            if (finalVal === 6) window.PartygamesUI?.buzz?.([25, 40, 35]);
+            if (dlg.open) {
+                renderModal();
+                document.getElementById('xmas-roll-btn')?.focus();
+            }
+        }, animMs);
+    }
+
+    function openModal() {
+        returnFocus = document.activeElement;
+        renderModal();
+        if (!dlg.open) dlg.showModal();
+        document.getElementById('xmas-roll-btn')?.focus();
+    }
+
+    function closeModal() {
+        if (rollTimer) { clearTimeout(rollTimer); rollTimer = null; }
+        if (rollEndTimer) { clearTimeout(rollEndTimer); rollEndTimer = null; }
+        rolling = false;
+        if (dlg.open) dlg.close();
+    }
+
+    syncTriggerLabel();
+    triggerBtn.addEventListener('click', openModal);
+    dlg.addEventListener('click', e => {
+        if (e.target === e.currentTarget) { closeModal(); return; }
+        const b = e.target.closest?.('button');
+        if (!b) return;
+        if (b.id === 'xmas-dice-close') { closeModal(); return; }
+        if (b.id === 'xmas-roll-btn' || b.id === 'xmas-die-tap') { doRoll(); return; }
+        if (b.id === 'xmas-hist-clear') { history = []; renderModal(); return; }
+    });
+    dlg.addEventListener('close', () => {
+        if (rollTimer) { clearTimeout(rollTimer); rollTimer = null; }
+        if (rollEndTimer) { clearTimeout(rollEndTimer); rollEndTimer = null; }
+        rolling = false;
+        if (returnFocus?.isConnected) returnFocus.focus();
+        returnFocus = null;
+    });
+    window.addEventListener('collection-languagechange', () => {
+        syncTriggerLabel();
+        if (dlg.open) renderModal();
+    });
+    window.openXmasDice = openModal;
+})();
+</script>
+<!-- === XMAS-SEASON-2026-END === -->
 </body>
 </html>
