@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.2.0" name="application-version"/>
-<meta name="application-build" content="10.2.0-meiern-compact-ui"/>
+<meta content="10.2.1" name="application-version"/>
+<meta name="application-build" content="10.2.1-pwa-install-guide"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.2.0 · Zehn Partyspiele</title>
+<title>Partygames 10.2.1 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -958,10 +958,41 @@ html[data-app-screen] body{justify-content:flex-start !important}
 .swim-menu-exit{flex:none;width:auto;min-height:46px;padding:12px 16px;border:1px solid #71ac89;border-radius:12px;background:#134e35;color:white;font:700 13px/1.4 system-ui;cursor:pointer;margin:4px 0}
 .swim-menu-exit:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 html[data-theme="dark"] .swim-menu-exit{background:#252525 !important;border-color:#777 !important;color:#fff !important}
-#pwa-install{width:100%;min-height:44px;margin-top:14px;padding:12px;border:1px solid #71ac89;border-radius:12px;background:#134e35;color:white;font:700 14px system-ui;cursor:pointer}
+#pwa-install{width:100%;min-height:44px;margin-top:14px;padding:12px;border:1px solid #71ac89;border-radius:12px;background:#134e35;color:white;font:700 14px system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#pwa-install.pwa-ready{background:#fbbf24;color:#10251b;border-color:#fde68a;font-weight:900}
 #pwa-install[hidden]{display:none !important}
 #pwa-install:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 html[data-theme="dark"] #pwa-install{background:#252525;color:white;border-color:#777}
+html[data-theme="dark"] #pwa-install.pwa-ready{background:#fbbf24;color:#10251b;border-color:#fde68a}
+#pwa-install-content .pwa-env-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 8px}
+#pwa-install-content .pwa-env-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(110,231,183,.42);color:#d1fae5;font-size:12px;font-weight:800}
+#pwa-install-content .pwa-env-badge.is-warn{background:rgba(245,158,11,.18);border-color:#fbbf24;color:#fde68a}
+#pwa-install-content .pwa-warn-box{margin:8px 0 10px;padding:9px 11px;border-radius:11px;background:rgba(245,158,11,.14);border:1px solid #fbbf24;color:#fef3c7;font-size:13px;line-height:1.4}
+#pwa-install-content .pwa-lead{margin:6px 0 10px;font-size:13.5px;color:#d1fae5;line-height:1.45}
+#pwa-install-content .pwa-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#pwa-install-content .pwa-step{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:10px;padding:9px 11px;border-radius:12px;background:#062d1b;border:1px solid rgba(113,172,137,.35);font-size:13.5px;line-height:1.42}
+#pwa-install-content .pwa-step-num{width:24px;height:24px;border-radius:50%;background:#fbbf24;color:#10251b;font:900 12px/24px system-ui;text-align:center}
+#pwa-install-content .pwa-step-body{display:flex;align-items:flex-start;gap:8px;min-width:0}
+#pwa-install-content .pwa-step-ic{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#10482e;border:1px solid #5c9c79;color:#fde68a;margin-top:1px}
+#pwa-install-content .pwa-step-ic svg{width:16px;height:16px;display:block}
+#pwa-install-content .pwa-step-text{min-width:0;overflow-wrap:anywhere}
+#pwa-install-content .pwa-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#pwa-install-content .pwa-actions button{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
+#pwa-install-content .pwa-primary-btn{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important}
+#pwa-install-content .pwa-copy-feedback{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#fde68a}
+#pwa-install-content .pwa-copy-url{box-sizing:border-box;width:100%;margin-top:6px;min-height:38px;padding:7px 10px;border-radius:10px;border:1px solid #5c9c79;background:#052415;color:#ecfdf5;font:12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}
+#pwa-install-content .pwa-other{margin-top:14px;padding-top:10px;border-top:1px solid rgba(113,172,137,.28)}
+#pwa-install-content .pwa-other summary{cursor:pointer;font-size:13px;font-weight:800;color:#fde68a;padding:4px 0}
+#pwa-install-content .pwa-guide-select{box-sizing:border-box;width:100%;margin-top:8px;min-height:40px;padding:7px 10px;border-radius:10px;border:1px solid #5c9c79;background:#0a3b24;color:#f4fff7;font:600 13.5px/1.25 system-ui}
+#pwa-install-content .pwa-hint-foot{margin:10px 0 0;font-size:12px;color:#bee4cc;line-height:1.4}
+html[data-theme="dark"] #pwa-install-content .pwa-env-badge{background:rgba(255,255,255,.08);border-color:#666;color:#f4f4f5}
+html[data-theme="dark"] #pwa-install-content .pwa-env-badge.is-warn{background:rgba(251,191,36,.16);border-color:#fbbf24;color:#fde68a}
+html[data-theme="dark"] #pwa-install-content .pwa-lead{color:#e5e7eb}
+html[data-theme="dark"] #pwa-install-content .pwa-step{background:#262626;border-color:#555;color:#f4f4f5}
+html[data-theme="dark"] #pwa-install-content .pwa-step-ic{background:#333;border-color:#777;color:#fde68a}
+html[data-theme="dark"] #pwa-install-content .pwa-copy-url,html[data-theme="dark"] #pwa-install-content .pwa-guide-select{background:#2a2a2a;border-color:#666;color:#fff}
+html[data-theme="dark"] #pwa-install-content .pwa-hint-foot{color:#c9c9c9}
+html[data-theme="dark"] #pwa-install-content .pwa-other{border-top-color:rgba(255,255,255,.16)}
 #ww-app button.ww-admin{background:#63343a !important;background-image:none !important;border-color:#c9868e !important;color:#fff4f4 !important}
 #ww-app button.ww-admin:hover{background:#79404a !important}
 #ww-app button.ww-admin:focus-visible{outline:3px solid #f4adb5;outline-offset:3px}
@@ -2185,12 +2216,12 @@ html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-it
 .pg-setup-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .pg-setup-head-row h2{margin:0 !important;flex:1 1 auto;min-width:0;font-size:18px !important;line-height:1.25 !important}
 .pg-stats-trigger{min-height:34px !important;padding:5px 10px !important;font-size:12.5px !important;white-space:nowrap;flex:0 0 auto;border-radius:10px !important}
-dialog#pg-stats-modal,dialog#bg-stats-modal,dialog#bg-diag-modal,dialog#bg-settings-modal,dialog#bg-review-modal,dialog#bg-resign-modal,dialog#pg-global-diag-modal{box-sizing:border-box;width:min(760px,calc(100% - 24px)) !important;max-width:calc(100% - 24px) !important;max-height:calc(100dvh - 32px);overflow:auto;padding:16px !important;margin:auto;border:1.5px solid #71ac89 !important;border-radius:18px !important;background:#073421 !important;color:#f4fff7 !important;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif !important;box-shadow:0 18px 44px rgba(0,0,0,.65) !important;z-index:265 !important}
-dialog#pg-stats-modal::backdrop,dialog#bg-stats-modal::backdrop,dialog#bg-diag-modal::backdrop,dialog#bg-settings-modal::backdrop,dialog#bg-review-modal::backdrop,dialog#bg-resign-modal::backdrop{background:rgba(0,0,0,.74) !important}
-dialog#pg-stats-modal header,dialog#bg-stats-modal header,dialog#bg-diag-modal header,dialog#bg-settings-modal header,dialog#bg-review-modal header,dialog#bg-resign-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:inherit;padding:8px 0 10px;z-index:2;border-bottom:1px solid rgba(113,172,137,.28)}
-dialog#pg-stats-modal h2,dialog#bg-stats-modal h2,dialog#bg-diag-modal h2,dialog#bg-settings-modal h2,dialog#bg-review-modal h2,dialog#bg-resign-modal h2{font-size:19px;line-height:1.25;margin:0;color:#fde68a}
-dialog#pg-stats-modal h3,dialog#bg-stats-modal h3,dialog#bg-diag-modal h3,dialog#bg-settings-modal h3,dialog#bg-review-modal h3,dialog#bg-resign-modal h3{font-size:15px;margin:16px 0 8px;color:#fde68a;display:flex;align-items:center;gap:6px}
-dialog#pg-stats-modal button,dialog#bg-stats-modal button,dialog#bg-diag-modal button,dialog#bg-settings-modal button,dialog#bg-review-modal button,dialog#bg-resign-modal button{min-height:38px;padding:7px 11px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13px/1.25 system-ui;cursor:pointer}
+dialog#pg-stats-modal,dialog#bg-stats-modal,dialog#bg-diag-modal,dialog#bg-settings-modal,dialog#bg-review-modal,dialog#bg-resign-modal,dialog#pg-global-diag-modal,dialog#pwa-install-modal{box-sizing:border-box;width:min(760px,calc(100% - 24px)) !important;max-width:calc(100% - 24px) !important;max-height:calc(100dvh - 32px);overflow:auto;padding:16px !important;margin:auto;border:1.5px solid #71ac89 !important;border-radius:18px !important;background:#073421 !important;color:#f4fff7 !important;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif !important;box-shadow:0 18px 44px rgba(0,0,0,.65) !important;z-index:265 !important}
+dialog#pg-stats-modal::backdrop,dialog#bg-stats-modal::backdrop,dialog#bg-diag-modal::backdrop,dialog#bg-settings-modal::backdrop,dialog#bg-review-modal::backdrop,dialog#bg-resign-modal::backdrop,dialog#pwa-install-modal::backdrop{background:rgba(0,0,0,.74) !important}
+dialog#pg-stats-modal header,dialog#bg-stats-modal header,dialog#bg-diag-modal header,dialog#bg-settings-modal header,dialog#bg-review-modal header,dialog#bg-resign-modal header,dialog#pwa-install-modal header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:inherit;padding:8px 0 10px;z-index:2;border-bottom:1px solid rgba(113,172,137,.28)}
+dialog#pg-stats-modal h2,dialog#bg-stats-modal h2,dialog#bg-diag-modal h2,dialog#bg-settings-modal h2,dialog#bg-review-modal h2,dialog#bg-resign-modal h2,dialog#pwa-install-modal h2{font-size:19px;line-height:1.25;margin:0;color:#fde68a}
+dialog#pg-stats-modal h3,dialog#bg-stats-modal h3,dialog#bg-diag-modal h3,dialog#bg-settings-modal h3,dialog#bg-review-modal h3,dialog#bg-resign-modal h3,dialog#pwa-install-modal h3{font-size:15px;margin:16px 0 8px;color:#fde68a;display:flex;align-items:center;gap:6px}
+dialog#pg-stats-modal button,dialog#bg-stats-modal button,dialog#bg-diag-modal button,dialog#bg-settings-modal button,dialog#bg-review-modal button,dialog#bg-resign-modal button,dialog#pwa-install-modal button{min-height:38px;padding:7px 11px;border:1px solid #5c9c79;border-radius:11px;color:#ecfdf5;background:#10482e;font:700 13px/1.25 system-ui;cursor:pointer}
 dialog#pg-stats-modal button.bg-danger,dialog#bg-stats-modal button.bg-danger{background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important}
 .bg-stats-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 @media (min-width:560px){.bg-stats-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2214,8 +2245,8 @@ dialog#pg-stats-modal .bg-stats-table td.pg-stat-name-cell.is-expanded{max-width
 .bg-hist-badge.loss{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(248,113,113,.4)}
 .bg-stats-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(113,172,137,.28)}
 @media (max-width:520px){.bg-stats-footer{grid-template-columns:1fr}}
-html[data-theme="dark"] dialog#pg-stats-modal,html[data-theme="dark"] dialog#bg-stats-modal,html[data-theme="dark"] dialog#bg-diag-modal,html[data-theme="dark"] dialog#bg-settings-modal,html[data-theme="dark"] dialog#bg-review-modal,html[data-theme="dark"] dialog#bg-resign-modal,html[data-theme="dark"] dialog#pg-global-diag-modal{background:#1d1d1d !important;border-color:#777 !important;color:#fff !important}
-html[data-theme="dark"] dialog#pg-stats-modal button,html[data-theme="dark"] dialog#bg-stats-modal button,html[data-theme="dark"] dialog#bg-diag-modal button,html[data-theme="dark"] dialog#bg-settings-modal button,html[data-theme="dark"] dialog#bg-review-modal button,html[data-theme="dark"] dialog#bg-resign-modal button,html[data-theme="dark"] dialog#pg-global-diag-modal button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
+html[data-theme="dark"] dialog#pg-stats-modal,html[data-theme="dark"] dialog#bg-stats-modal,html[data-theme="dark"] dialog#bg-diag-modal,html[data-theme="dark"] dialog#bg-settings-modal,html[data-theme="dark"] dialog#bg-review-modal,html[data-theme="dark"] dialog#bg-resign-modal,html[data-theme="dark"] dialog#pg-global-diag-modal,html[data-theme="dark"] dialog#pwa-install-modal{background:#1d1d1d !important;border-color:#777 !important;color:#fff !important}
+html[data-theme="dark"] dialog#pg-stats-modal button,html[data-theme="dark"] dialog#bg-stats-modal button,html[data-theme="dark"] dialog#bg-diag-modal button,html[data-theme="dark"] dialog#bg-settings-modal button,html[data-theme="dark"] dialog#bg-review-modal button,html[data-theme="dark"] dialog#bg-resign-modal button,html[data-theme="dark"] dialog#pg-global-diag-modal button,html[data-theme="dark"] dialog#pwa-install-modal button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] dialog#pg-stats-modal button.bg-danger,html[data-theme="dark"] dialog#bg-stats-modal button.bg-danger{background:#7f1d1d !important;border-color:#f87171 !important;color:#fff !important}
 html[data-theme="dark"] .bg-stat-card{background:#252525 !important;border-color:#555 !important}
 html[data-theme="dark"] .bg-stat-lbl,html[data-theme="dark"] .bg-stat-sub{color:#d4d4d8 !important}
@@ -2387,7 +2418,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button">Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.0 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.1 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -2729,7 +2760,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 </div>
 </div>
 <div aria-labelledby="match-stats-title" aria-modal="true" class="hidden fixed inset-0 bg-black/80 p-4" id="modal-match-stats" onkeydown="if(event.key==='Escape'){event.preventDefault();closeMatchStats();}if(event.key==='Tab'){const a=[...this.querySelectorAll('button,summary,[tabindex]')];if(event.shiftKey&amp;&amp;document.activeElement===a[0]){event.preventDefault();a[a.length-1].focus();}else if(!event.shiftKey&amp;&amp;document.activeElement===a[a.length-1]){event.preventDefault();a[0].focus();}}" role="dialog" style="z-index:85"><div style="max-width:680px;max-height:92dvh;margin:auto;display:flex;flex-direction:column;background:#063426;border:2px solid #e5bd62;border-radius:20px;padding:18px;color:white"><h2 id="match-stats-title">Match-Statistik</h2><div id="match-stats-content" style="overflow:auto;min-height:0;flex:1" tabindex="0"></div><button class="py-3 bg-amber-400 text-slate-950 rounded-xl" id="match-stats-close" onclick="closeMatchStats()">Zurück zum Gewinner</button></div></div>
-<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
+<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="pwa-install-modal" data-no-translate aria-labelledby="pwa-install-title"><header><h2 id="pwa-install-title">App installieren</h2><button id="pwa-install-close" type="button">Schließen</button></header><div id="pwa-install-content"></div></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
 (() => {
  'use strict';
  const KEY = 'partygames_all_stats_v1';
@@ -9126,7 +9157,7 @@ class CollectionHistory {
 function activeGame(){return Object.keys(apps).find(k=>shown(apps[k]))||null}function selectedTab(){return document.querySelector('[data-game-tab][aria-selected="true"]')?.dataset.gameTab||'hochstapler'}
 function read(){if(shown('modal-net-diagnostics'))return {kind:'modal',name:'net-diagnostics'};if(shown('modal-match-stats'))return {kind:'modal',name:'match-stats'};if(shown('modal-hs-rules'))return {kind:'modal',name:'hs-rules'};if(shown('modal-game-rules'))return {kind:'modal',name:'swim-rules'};if(shown('modal-changelog')){const title=get('changelog-title').textContent;const game=get('modal-changelog').dataset.game||'schwimmen';return {kind:'modal',name:'changelog',game}}const game=activeGame();if(game)return {kind:'game',game,view:get(apps[game]).dataset.navPage||'setup'};const screen=document.documentElement.getAttribute('data-app-screen')||'screen-menu';return screen==='screen-menu'?{kind:'menu',tab:selectedTab()}:{kind:'screen',screen}}
 function closePageModals(){if(shown('modal-net-diagnostics'))closeNetDiagnostics();if(shown('modal-match-stats'))closeMatchStats();if(shown('modal-hs-rules'))get('hs-rule-close').click();if(shown('modal-game-rules'))closeGameRules();if(shown('modal-changelog'))closeChangelog()}
-function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
+function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
 function selectTab(tab){document.querySelector('[data-game-tab="'+tab+'"]')?.click()}
 function render(route){closePageModals();const active=activeGame();if(active){if(route.kind==='game'&&route.game===active&&route.view===get(apps[active]).dataset.navPage)return true;const destination=route.kind==='game'&&route.game===active&&route.view==='setup'?'setup':'hide';if(!window.CollectionGameNav[active].leave(destination))return false;if(destination==='setup')return true}const screen=document.documentElement.getAttribute('data-app-screen');if(screen==='screen-game'&&!(route.kind==='screen'&&route.screen==='screen-game')){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen-Partie verlassen? Der laufende Spielstand geht verloren.'))return false;leaveLobby();['screen-pass','modal-confirm-swap','modal-round-end','modal-game-over'].forEach(id=>get(id)?.classList.add('hidden'))}if(route.kind==='menu'){showScreen('screen-menu');selectTab(route.tab);return true}if(route.kind==='screen'){let target=route.screen;if(target==='screen-game'&&document.documentElement.getAttribute('data-app-screen')!=='screen-game')target='screen-setup-local';showScreen(target);return true}if(route.kind==='game'){if(!shown('screen-menu'))showScreen('screen-menu');selectTab(route.game==='hs'?'hochstapler':route.game==='ww'?'werwolf':route.game==='mx'?'meiern':route.game==='kn'?'kniffeln':route.game==='pr'?'perudo':route.game==='pk'?'pokern':'secret-hitler');window.CollectionGameNav[route.game].open(route.view==='rules'?'rules':'setup');return true}if(route.kind==='modal'){if(route.name==='net-diagnostics')openNetDiagnostics();else if(route.name==='match-stats')openMatchStats();else if(route.name==='hs-rules')window.openHochstaplerRules();else if(route.name==='swim-rules')openGameRules();else openChangelog(route.game)}return true}
 function reconcileMenuLocks(){
@@ -21999,28 +22030,394 @@ window.addEventListener('collection-languagechange', () => {
     window.collectionRefreshUrl = collectionRefreshUrl;
     window.refreshCollectionPage = refreshCollectionPage;
 
-    // 7. PWA install button
+    // 7. PWA install button & OS-/browser-specific installation modal (v10.2.1)
     const pwaBtn = document.getElementById('pwa-install');
     if (pwaBtn) {
         let promptEvent = null;
+        let selectedGuide = '';
+        let copyState = ''; // '' | 'ok' | 'manual'
+        let pwaFocus = null;
+        const pwaDlg = document.getElementById('pwa-install-modal');
+        const pwaBox = document.getElementById('pwa-install-content');
+        const pwaTitleEl = document.getElementById('pwa-install-title');
+        const pwaCloseBtn = document.getElementById('pwa-install-close');
+        const esc = window.escapeHTML || (s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])));
         const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-        const syncPwa = () => { pwaBtn.hidden = standalone(); };
+        const pwaLang = () => (window.gameLanguage === 'en' ? 'en' : (window.gameLanguage === 'pd' ? 'pd' : 'de'));
+        const pwaT = (de, en, pd) => { const l = pwaLang(); return l === 'en' ? en : (l === 'pd' ? pd : de); };
+        const isLocalHttp = () => location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+        const shareUrl = () => {
+            if (location.protocol === 'file:') return '';
+            try { return new URL('./index.html', location.href).href; } catch (_) { return location.href.split('#')[0]; }
+        };
+
+        const PWA_ICONS = {
+            share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+            dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg>',
+            bars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+            plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+            install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>',
+            globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+            copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+            bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-7-4-7 4Z"/></svg>',
+            file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>',
+            warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17.5h.01"/></svg>'
+        };
+
+        function detectPwaEnv() {
+            const ua = navigator.userAgent || '';
+            const platform = navigator.platform || '';
+            const touch = Number(navigator.maxTouchPoints) || 0;
+            const isIOS = /iPad|iPhone|iPod/i.test(ua) || (platform === 'MacIntel' && touch > 1);
+            const isAndroid = /Android/i.test(ua);
+            const isMac = /Macintosh|Mac OS X/i.test(ua) && !isIOS;
+            if (location.protocol === 'file:') return { id: 'file', isIOS, isAndroid, inApp: false, appName: '' };
+            const appMatch = ua.match(/\b(WhatsApp|Instagram|Signal|Telegram|FBAN|FBAV|FB_IAB|FBIOS|Twitter|Line|LinkedInApp|MicroMessenger|Snapchat|Pinterest|TikTok|BytedanceWebview|musical_ly|Reddit|Discord|Slack|Teams|GSA)\b/i);
+            const isAndroidWv = isAndroid && /\bwv\b/i.test(ua);
+            const isIosWv = isIOS && /AppleWebKit/i.test(ua) && !/Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Brave/i.test(ua);
+            if (appMatch || isAndroidWv || isIosWv) {
+                const rawName = appMatch ? appMatch[1] : '';
+                const nice = /^FB/i.test(rawName) ? 'Facebook' : (/Bytedance|musical_ly|TikTok/i.test(rawName) ? 'TikTok' : (rawName === 'GSA' ? 'Google App' : rawName));
+                return { id: 'inapp', isIOS, isAndroid, inApp: true, appName: nice };
+            }
+            if (isIOS) {
+                if (/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Brave/i.test(ua)) return { id: 'ios-other', isIOS: true, isAndroid: false, inApp: false, appName: '' };
+                return { id: 'ios-safari', isIOS: true, isAndroid: false, inApp: false, appName: '' };
+            }
+            if (isAndroid) {
+                if (/SamsungBrowser/i.test(ua)) return { id: 'android-samsung', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                if (/Firefox|Fennec/i.test(ua)) return { id: 'android-firefox', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                if (/EdgA\//i.test(ua)) return { id: 'android-edge', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                if (/OPR\/|Opera/i.test(ua)) return { id: 'android-edge', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                if (/Chrome|Chromium/i.test(ua)) return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+            }
+            if (/Firefox/i.test(ua)) return { id: 'desktop-firefox', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            if (isMac && /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR/i.test(ua)) return { id: 'desktop-safari', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            if (/Edg\//i.test(ua)) return { id: 'desktop-edge', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            if (/Chrome|Chromium|OPR\//i.test(ua)) return { id: 'desktop-chrome', isIOS: false, isAndroid: false, inApp: false, appName: '' };
+            return { id: 'other', isIOS, isAndroid, inApp: false, appName: '' };
+        }
+
+        function getPwaGuides(detected) {
+            const targetBrowser = detected.isIOS ? 'Safari' : pwaT('Chrome oder Samsung Internet', 'Chrome or Samsung Internet', 'Chrome oder Samsung Internet');
+            const appSuffix = detected.appName ? ' (' + detected.appName + ')' : '';
+            return [
+                {
+                    id: 'inapp',
+                    warn: true,
+                    label: pwaT('In-App-Browser' + appSuffix, 'In-app browser' + appSuffix, 'In-App-Browser' + appSuffix),
+                    lead: pwaT('Links aus Messenger- oder Mail-Apps öffnen oft in einer eingebetteten Ansicht, in der keine Installation möglich ist.', 'Links from chat or mail apps often open inside an embedded view that does not support installation.', 'Links ut Messenger- oder Mail-Apps gaht faken in een lütt Ansicht up, wo du nich installeren kannst.'),
+                    steps: [
+                        ['dots', pwaT('Tippe oben oder unten auf das Menü (<b>⋮</b> / <b>⋯</b>) oder das Kompass-/Browser-Symbol.', 'Tap the menu icon (<b>⋮</b> / <b>⋯</b>) or the compass/browser icon.', 'Tipp op dat Menü (<b>⋮</b> / <b>⋯</b>) oder dat Kompass-/Browser-Symbol.')],
+                        ['globe', pwaT('Wähle <b>„Im Browser öffnen“</b> bzw. <b>„In ' + targetBrowser + ' öffnen“</b>.', 'Choose <b>“Open in browser”</b> or <b>“Open in ' + targetBrowser + '”</b>.', 'Wähl <b>„In’n Browser upmaken“</b> oder <b>„In ' + targetBrowser + ' upmaken“</b>.')],
+                        ['copy', pwaT('Falls kein Eintrag erscheint, kopiere unten den Link und füge ihn direkt in <b>' + targetBrowser + '</b> ein.', 'If that option is missing, copy the link below and paste it directly into <b>' + targetBrowser + '</b>.', 'Wenn dat fehlt, kopeer ünnen den Link un sett em in <b>' + targetBrowser + '</b> in.')]
+                    ]
+                },
+                {
+                    id: 'ios-safari',
+                    warn: false,
+                    label: 'iPhone / iPad · Safari',
+                    lead: pwaT('Auf iPhone/iPad erlaubt Apple keine direkte 1-Klick-Installation – über das Teilen-Menü dauert es nur zwei Tipps:', 'Apple does not allow a direct 1-click install prompt on iPhone/iPad — adding via Share takes just two taps:', 'Up iPhone/iPad gifft dat keen 1-Klick-Dialog – över dat Delen-Menü geiht dat in twee Tipps:'),
+                    steps: [
+                        ['share', pwaT('Tippe auf das <b>Teilen-Symbol</b> (Quadrat mit Pfeil nach oben – je nach iOS-Version unten in der Leiste oder über <b>⋯</b>).', 'Tap the <b>Share icon</b> (square with upward arrow — in the bottom bar or under <b>⋯</b> depending on iOS version).', 'Tipp op dat <b>Delen-Symbol</b> (Veerkant mit Piel na baben – ünnen in de Liest oder över <b>⋯</b>).')],
+                        ['plus', pwaT('Scrolle nach unten (ggf. <b>Mehr</b>) und tippe auf <b>„Zum Home-Bildschirm“</b>.', 'Scroll down (or tap <b>More</b>) and choose <b>“Add to Home Screen”</b>.', 'Scroll na ünnen (oder <b>Mehr</b>) un tipp op <b>„To’n Home-Bildschirm“</b>.')],
+                        ['install', pwaT('Tippe oben rechts auf <b>„Hinzufügen“</b>. Danach startet Partygames wie eine eigene App.', 'Tap <b>“Add”</b> in the top-right corner. Partygames will now launch like an app.', 'Tipp baben rechts op <b>„Hinnerdoon“</b>. Dorna start Partygames as egene App.')]
+                    ]
+                },
+                {
+                    id: 'ios-other',
+                    warn: true,
+                    label: pwaT('iPhone / iPad · Chrome / Firefox / Edge', 'iPhone / iPad · Chrome / Firefox / Edge', 'iPhone / iPad · Chrome / Firefox / Edge'),
+                    lead: pwaT('Fremdbrowser auf iPhone/iPad zeigen den Menüpunkt je nach Version mal an und mal nicht.', 'Other browsers on iPhone/iPad may hide or move “Add to Home Screen” depending on the version.', 'Anner Browser up iPhone/iPad wiest den Indrag nich jümmers an.'),
+                    steps: [
+                        ['share', pwaT('Tippe auf das <b>Teilen-Symbol</b> in der Adressleiste und suche <b>„Zum Home-Bildschirm“</b>.', 'Tap the <b>Share icon</b> in the address bar and look for <b>“Add to Home Screen”</b>.', 'Tipp op dat <b>Delen-Symbol</b> in de Adressliest un söök <b>„To’n Home-Bildschirm“</b>.')],
+                        ['copy', pwaT('Fehlt der Eintrag, tippe unten auf <b>„Link kopieren“</b>.', 'If that option is missing, tap <b>“Copy link”</b> below.', 'Fehlt de Indrag, tipp ünnen op <b>„Link koperen“</b>.')],
+                        ['globe', pwaT('Öffne den Link in <b>Safari</b> und nutze dort Teilen → <b>„Zum Home-Bildschirm“</b>.', 'Open the link in <b>Safari</b> and use Share → <b>“Add to Home Screen”</b>.', 'Maak den Link in <b>Safari</b> up un nimm dor Delen → <b>„To’n Home-Bildschirm“</b>.')]
+                    ]
+                },
+                {
+                    id: 'android-chrome',
+                    warn: false,
+                    label: pwaT('Android · Chrome / Brave', 'Android · Chrome / Brave', 'Android · Chrome / Brave'),
+                    lead: pwaT('Falls der Browser das Popup zuletzt ausgeblendet hat, kannst du die App jederzeit über das Menü installieren:', 'If the browser dismissed or hid the install popup earlier, you can always install from the menu:', 'Wenn de Browser dat Popup utblendt hett, kannst du över dat Menü installeren:'),
+                    steps: [
+                        ['dots', pwaT('Tippe oben rechts auf das <b>⋮-Menü</b>.', 'Tap the <b>⋮ menu</b> in the top-right corner.', 'Tipp baben rechts op dat <b>⋮-Menü</b>.')],
+                        ['install', pwaT('Wähle <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>.', 'Select <b>“Install app”</b> or <b>“Add to Home screen”</b>.', 'Wähl <b>„App installeren“</b> oder <b>„To’n Startbildschirm hinnerdoon“</b>.')],
+                        ['plus', pwaT('Bestätige mit <b>„Installieren“</b> bzw. <b>„Hinzufügen“</b>.', 'Confirm with <b>“Install”</b> or <b>“Add”</b>.', 'Bestätige mit <b>„Installeren“</b> oder <b>„Hinnerdoon“</b>.')]
+                    ]
+                },
+                {
+                    id: 'android-samsung',
+                    warn: false,
+                    label: 'Android · Samsung Internet',
+                    lead: pwaT('In Samsung Internet liegt die Funktion unten rechts im Menü:', 'In Samsung Internet, the option is inside the bottom-right menu:', 'In Samsung Internet sitt de Punkt ünnen rechts in’t Menü:'),
+                    steps: [
+                        ['bars', pwaT('Tippe unten rechts auf das <b>≡-Menü</b>.', 'Tap the <b>≡ menu</b> in the bottom-right corner.', 'Tipp ünnen rechts op dat <b>≡-Menü</b>.')],
+                        ['plus', pwaT('Tippe auf <b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>.', 'Tap <b>“Add page to”</b> → <b>“Home screen”</b>.', 'Tipp op <b>„Siet hinnerdoon to“</b> → <b>„Startbildschirm“</b>.')],
+                        ['install', pwaT('Bestätige mit <b>„Hinzufügen“</b> (ggf. erscheint auch direkt ein Installieren-Symbol in der Adressleiste).', 'Confirm with <b>“Add”</b> (an install icon may also appear in the address bar).', 'Bestätige mit <b>„Hinnerdoon“</b> (villicht steiht ok direkt een Symbol in de Adressliest).')]
+                    ]
+                },
+                {
+                    id: 'android-firefox',
+                    warn: false,
+                    label: 'Android · Firefox',
+                    lead: pwaT('Firefox auf Android bietet die Installation direkt über das Browsermenü:', 'Firefox for Android installs directly from the browser menu:', 'Firefox up Android installeert direkt över dat Browsermenü:'),
+                    steps: [
+                        ['dots', pwaT('Tippe auf das <b>⋮-Menü</b> (oben oder unten rechts).', 'Tap the <b>⋮ menu</b> (top- or bottom-right).', 'Tipp op dat <b>⋮-Menü</b> (baben oder ünnen rechts).')],
+                        ['install', pwaT('Wähle <b>„Installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.', 'Choose <b>“Install”</b> or <b>“Add to Home screen”</b>.', 'Wähl <b>„Installeren“</b> oder <b>„To’n Startbildschirm hinnerdoon“</b>.')],
+                        ['plus', pwaT('Bestätige die Verknüpfung auf dem Startbildschirm.', 'Confirm adding the shortcut to your home screen.', 'Bestätige dat Anleggen op’n Startbildschirm.')]
+                    ]
+                },
+                {
+                    id: 'android-edge',
+                    warn: false,
+                    label: 'Android · Edge / Opera',
+                    lead: pwaT('Über das Browsermenü lässt sich Partygames als App ablegen:', 'You can save Partygames as an app from the browser menu:', 'Över dat Browsermenü kannst du Partygames as App afleggen:'),
+                    steps: [
+                        ['bars', pwaT('Öffne das Browsermenü (<b>≡</b> oder <b>⋮</b>).', 'Open the browser menu (<b>≡</b> or <b>⋮</b>).', 'Maak dat Browsermenü up (<b>≡</b> oder <b>⋮</b>).')],
+                        ['install', pwaT('Tippe auf <b>„Zum Telefon hinzufügen“</b>, <b>„App installieren“</b> oder <b>„Startbildschirm“</b>.', 'Tap <b>“Add to phone”</b>, <b>“Install app”</b>, or <b>“Home screen”</b>.', 'Tipp op <b>„To’t Telefon hinnerdoon“</b>, <b>„App installeren“</b> oder <b>„Startbildschirm“</b>.')],
+                        ['plus', pwaT('Bestätige das Hinzufügen.', 'Confirm adding the app.', 'Bestätige dat Hinnerdoon.')]
+                    ]
+                },
+                {
+                    id: 'desktop-chrome',
+                    warn: false,
+                    label: pwaT('Desktop · Chrome / Brave / Opera', 'Desktop · Chrome / Brave / Opera', 'Desktop · Chrome / Brave / Opera'),
+                    lead: pwaT('Auf PC oder Mac kannst du Partygames in einem eigenen Fenster installieren:', 'On PC or Mac you can install Partygames in its own window:', 'Up PC oder Mac kannst du Partygames in een egen Finster installeren:'),
+                    steps: [
+                        ['install', pwaT('Klicke rechts in der Adressleiste auf das <b>Installations-Symbol</b> (Monitor/Pfeil).', 'Click the <b>install icon</b> on the right side of the address bar.', 'Klick rechts in de Adressliest op dat <b>Installatschoon-Symbol</b>.')],
+                        ['dots', pwaT('Alternativ: <b>⋮-Menü</b> → <b>„Streamen, speichern und teilen“</b> → <b>„Partygames installieren“</b>.', 'Alternatively: <b>⋮ menu</b> → <b>“Cast, save, and share”</b> → <b>“Install Partygames”</b>.', 'Alternativ: <b>⋮-Menü</b> → <b>„Partygames installeren“</b>.')],
+                        ['plus', pwaT('Mit <b>„Installieren“</b> bestätigen.', 'Confirm with <b>“Install”</b>.', 'Mit <b>„Installeren“</b> bestätigen.')]
+                    ]
+                },
+                {
+                    id: 'desktop-edge',
+                    warn: false,
+                    label: 'Desktop · Microsoft Edge',
+                    lead: pwaT('In Edge steht die App-Installation rechts in der Adressleiste:', 'In Edge, app installation sits on the right side of the address bar:', 'In Edge steiht de App-Installatschoon rechts in de Adressliest:'),
+                    steps: [
+                        ['install', pwaT('Klicke rechts in der Adressleiste auf <b>„App verfügbar“</b> (Symbol mit Plus/Monitor).', 'Click <b>“App available”</b> on the right side of the address bar.', 'Klick rechts in de Adressliest op <b>„App verföögbor“</b>.')],
+                        ['dots', pwaT('Alternativ: <b>⋯-Menü</b> → <b>„Apps“</b> → <b>„Diese Website als App installieren“</b>.', 'Alternatively: <b>⋯ menu</b> → <b>“Apps”</b> → <b>“Install this site as an app”</b>.', 'Alternativ: <b>⋯-Menü</b> → <b>„Apps“</b> → <b>„Disse Siet as App installeren“</b>.')],
+                        ['plus', pwaT('Mit <b>„Installieren“</b> bestätigen.', 'Confirm with <b>“Install”</b>.', 'Mit <b>„Installeren“</b> bestätigen.')]
+                    ]
+                },
+                {
+                    id: 'desktop-safari',
+                    warn: false,
+                    label: 'macOS · Safari',
+                    lead: pwaT('In Safari auf dem Mac wird Partygames direkt im Dock abgelegt:', 'In Safari on Mac, Partygames can be added directly to the Dock:', 'In Safari up’n Mac warrt Partygames direkt in’t Dock afleggt:'),
+                    steps: [
+                        ['share', pwaT('Klicke oben in der Menüleiste auf <b>Ablage</b> (oder auf das Teilen-Symbol).', 'Click <b>File</b> in the top menu bar (or the Share button).', 'Klick baben in de Menüliest op <b>Ablage</b> (oder op dat Delen-Symbol).')],
+                        ['plus', pwaT('Wähle <b>„Zum Dock hinzufügen …“</b>.', 'Choose <b>“Add to Dock …”</b>.', 'Wähl <b>„To’t Dock hinnerdoon …“</b>.')],
+                        ['install', pwaT('Mit <b>„Hinzufügen“</b> bestätigen.', 'Confirm with <b>“Add”</b>.', 'Mit <b>„Hinnerdoon“</b> bestätigen.')]
+                    ]
+                },
+                {
+                    id: 'desktop-firefox',
+                    warn: true,
+                    label: 'Desktop · Firefox',
+                    lead: pwaT('Firefox auf dem Desktop unterstützt eine vollwertige App-Installation in der Regel nicht.', 'Desktop Firefox generally does not support standalone PWA installation.', 'Firefox up’n Desktop ünnerstütt normalerwies keen echte App-Installatschoon.'),
+                    steps: [
+                        ['bookmark', pwaT('Speichere Partygames als <b>Lesezeichen</b> (<b>Strg+D</b> / <b>⌘+D</b>) – Offline-Cache funktioniert meist auch im Browser-Tab.', 'Save Partygames as a <b>bookmark</b> (<b>Ctrl+D</b> / <b>⌘+D</b>) — offline caching typically works in a tab too.', 'Spieker Partygames as <b>Lesezeichen</b> (<b>Strg+D</b> / <b>⌘+D</b>).')],
+                        ['globe', pwaT('Oder kopiere unten den Link und öffne die Seite in <b>Chrome</b> oder <b>Edge</b> für ein eigenes App-Fenster.', 'Or copy the link below and open it in <b>Chrome</b> or <b>Edge</b> for a dedicated app window.', 'Oder kopeer ünnen den Link un maak de Siet in <b>Chrome</b> oder <b>Edge</b> up.')]
+                    ]
+                },
+                {
+                    id: 'file',
+                    warn: true,
+                    label: pwaT('Lokale HTML-Datei (file://)', 'Local HTML file (file://)', 'Lokale HTML-Datei (file://)'),
+                    lead: pwaT('Eine lokal geöffnete HTML-Datei kann nicht als App installiert werden.', 'A locally opened HTML file cannot be installed as an app.', 'Een lokal upmaakte HTML-Datei kann nich as App installeert warrn.'),
+                    steps: [
+                        ['file', pwaT('Öffne stattdessen die veröffentlichte <b>HTTPS-Webseite</b> im Browser (z. B. Chrome oder Safari).', 'Open the published <b>HTTPS website</b> in your browser (e.g., Chrome or Safari) instead.', 'Maak stattdessen de verööffentlichte <b>HTTPS-Websiet</b> in’n Browser up.')],
+                        ['install', pwaT('Dort stehen sowohl Offline-Updates als auch die App-Installation bereit.', 'There, both offline updates and app installation are available.', 'Dor sünd Offline-Updates un App-Installatschoon verföögbor.')]
+                    ]
+                },
+                {
+                    id: 'other',
+                    warn: false,
+                    label: pwaT('Anderer Browser', 'Other browser', 'Anner Browser'),
+                    lead: pwaT('Die Menüpunkte heißen je nach Browser leicht unterschiedlich:', 'Menu labels vary slightly depending on your browser:', 'De Menüpunkten heet je na Browser en beten anners:'),
+                    steps: [
+                        ['dots', pwaT('Öffne das <b>Browsermenü</b> (<b>⋮</b>, <b>⋯</b> oder <b>≡</b>).', 'Open the <b>browser menu</b> (<b>⋮</b>, <b>⋯</b>, or <b>≡</b>).', 'Maak dat <b>Browsermenü</b> up (<b>⋮</b>, <b>⋯</b> oder <b>≡</b>).')],
+                        ['install', pwaT('Suche nach <b>„App installieren“</b>, <b>„Zum Startbildschirm hinzufügen“</b> oder <b>„Zum Home-Bildschirm“</b>.', 'Look for <b>“Install app”</b>, <b>“Add to Home screen”</b>, or <b>“Add to Home Screen”</b>.', 'Söök na <b>„App installeren“</b>, <b>„To’n Startbildschirm hinnerdoon“</b> oder <b>„To’n Home-Bildschirm“</b>.')]
+                    ]
+                }
+            ];
+        }
+
+        function syncPwa() {
+            const isApp = standalone();
+            pwaBtn.hidden = isApp;
+            if (isApp) return;
+            pwaBtn.classList.toggle('pwa-ready', !!promptEvent);
+            pwaBtn.textContent = promptEvent
+                ? pwaT('Jetzt als App installieren', 'Install app now', 'Nu as App installeren')
+                : pwaT('Als App installieren · Anleitung', 'Install app · Guide', 'As App installeren · Anleiden');
+        }
+
+        async function triggerNativePrompt() {
+            if (!promptEvent) return false;
+            const event = promptEvent;
+            promptEvent = null;
+            try { await event.prompt(); await event.userChoice; } catch (e) { console.warn('Install prompt unavailable', e); }
+            syncPwa();
+            return true;
+        }
+
+        function renderPwaModal() {
+            if (!pwaDlg || !pwaBox) return;
+            const detected = detectPwaEnv();
+            const guides = getPwaGuides(detected);
+            const activeId = selectedGuide || detected.id;
+            const guide = guides.find(x => x.id === activeId) || guides.find(x => x.id === 'other') || guides[0];
+            const isDetected = guide.id === detected.id;
+            const url = shareUrl();
+
+            if (pwaTitleEl) pwaTitleEl.textContent = pwaT('Als App installieren', 'Install app', 'As App installeren');
+            if (pwaCloseBtn) pwaCloseBtn.textContent = pwaT('Schließen', 'Close', 'Tomaken');
+
+            const badgeText = isDetected
+                ? pwaT('Erkannt: ', 'Detected: ', 'Finnen: ') + guide.label
+                : guide.label;
+            const warnHtml = isLocalHttp()
+                ? '<div class="pwa-warn-box">' + pwaT('Hinweis: Diese Seite läuft über unverschlüsseltes <b>HTTP</b>. Für App-Installation und Offline-Modus wird in der Regel <b>HTTPS</b> benötigt.', 'Note: This page is loaded over plain <b>HTTP</b>. App installation and offline mode generally require <b>HTTPS</b>.', 'Henwies: Disse Siet löppt över <b>HTTP</b>. För App-Installatschoon bruukt dat normalerwies <b>HTTPS</b>.') + '</div>'
+                : '';
+            const stepsHtml = guide.steps.map((st, idx) =>
+                '<li class="pwa-step">'
+                + '<span class="pwa-step-num" aria-hidden="true">' + (idx + 1) + '</span>'
+                + '<div class="pwa-step-body">'
+                + '<span class="pwa-step-ic" aria-hidden="true">' + (PWA_ICONS[st[0]] || PWA_ICONS.dots) + '</span>'
+                + '<span class="pwa-step-text">' + st[1] + '</span>'
+                + '</div></li>'
+            ).join('');
+
+            const copyPrimary = guide.id === 'inapp' || guide.id === 'ios-other' || guide.id === 'desktop-firefox';
+            const copyBtnHtml = url
+                ? '<button type="button" id="pwa-copy-link-btn" class="' + (copyPrimary && !promptEvent ? 'pwa-primary-btn' : '') + '">'
+                    + PWA_ICONS.copy.replace('<svg ', '<svg style="width:16px;height:16px;flex:none" ')
+                    + '<span>' + esc(pwaT('Link kopieren', 'Copy link', 'Link koperen')) + '</span></button>'
+                : '';
+            const nativeBtnHtml = promptEvent
+                ? '<button type="button" id="pwa-modal-native-install" class="pwa-primary-btn">'
+                    + PWA_ICONS.install.replace('<svg ', '<svg style="width:16px;height:16px;flex:none" ')
+                    + '<span>' + esc(pwaT('Jetzt installieren', 'Install now', 'Nu installeren')) + '</span></button>'
+                : '';
+            const copyFeedbackHtml = copyState === 'ok'
+                ? '<p class="pwa-copy-feedback" role="status">' + esc(pwaT('Link kopiert! Jetzt im Ziel-Browser einfügen.', 'Link copied! Paste it into your target browser.', 'Link kopeert! Nu in’n Browser infögen.')) + '</p>'
+                : (copyState === 'manual' && url
+                    ? '<p class="pwa-copy-feedback" role="status">' + esc(pwaT('Bitte den Link unten markieren und kopieren:', 'Please select and copy the link below:', 'Bitte den Link ünnen markeren un koperen:')) + '</p>'
+                        + '<input id="pwa-copy-url" class="pwa-copy-url" type="text" readonly value="' + esc(url) + '" aria-label="' + esc(pwaT('App-Link', 'App link', 'App-Link')) + '"/>'
+                    : '');
+
+            const optionsHtml = guides.map(item =>
+                '<option value="' + esc(item.id) + '"' + (item.id === guide.id ? ' selected' : '') + '>' + esc(item.label) + '</option>'
+            ).join('');
+
+            pwaBox.innerHTML = ''
+                + '<div class="pwa-env-row"><span class="pwa-env-badge' + (guide.warn ? ' is-warn' : '') + '">' + esc(badgeText) + '</span></div>'
+                + warnHtml
+                + '<p class="pwa-lead">' + esc(guide.lead) + '</p>'
+                + '<ol class="pwa-steps">' + stepsHtml + '</ol>'
+                + ((nativeBtnHtml || copyBtnHtml) ? '<div class="pwa-actions">' + nativeBtnHtml + copyBtnHtml + '</div>' : '')
+                + copyFeedbackHtml
+                + '<details class="pwa-other"><summary>' + esc(pwaT('Anderes Gerät / anderer Browser', 'Different device / browser', 'Anner Gerät / anner Browser')) + '</summary>'
+                + '<select id="pwa-guide-select" class="pwa-guide-select" aria-label="' + esc(pwaT('Installationsanleitung wählen', 'Choose installation guide', 'Anleiden utsöken')) + '">' + optionsHtml + '</select>'
+                + '</details>'
+                + '<p class="pwa-hint-foot">' + esc(pwaT('Menübezeichnungen und Symbolpositionen können je nach Browser- und Systemversion leicht abweichen.', 'Menu labels and icon positions may vary slightly depending on browser and OS version.', 'Menünaams un Symbole köönt je na Browser- un Systemverschoon en beten anners wesen.')) + '</p>';
+
+            if (copyState === 'manual') {
+                const inp = document.getElementById('pwa-copy-url');
+                if (inp) { try { inp.focus(); inp.select(); } catch (_) {} }
+            }
+        }
+
+        function openPwaModal() {
+            if (!pwaDlg || !pwaBox) {
+                const text = location.protocol === 'file:'
+                    ? pwaT('Für die App-Installation öffne die veröffentlichte HTTPS-Webseite, nicht die heruntergeladene HTML-Datei.', 'To install the app, open the published HTTPS website, not the downloaded HTML file.', 'För de App-Installatschoon maak de verööffentlichte HTTPS-Websiet up, nich de daalladene HTML-Datei.')
+                    : pwaT('Öffne die Seite im Browsermenü über „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf iPhone/iPad nutze das Teilen-Menü und „Zum Home-Bildschirm“.', 'Open the browser menu and choose “Install app” or “Add to Home screen”. On iPhone/iPad use the Share menu and “Add to Home Screen”.', 'Maak de Siet in’t Browsermenü över „App installeren“ oder „To’n Startbildschirm hinnerdoon“ up. Up iPhone/iPad bruuk dat Delen-Menü un „To’n Home-Bildschirm“.');
+                (window.collectionAlert || window.alert)(text);
+                return;
+            }
+            pwaFocus = document.activeElement;
+            selectedGuide = '';
+            copyState = '';
+            renderPwaModal();
+            if (!pwaDlg.open) pwaDlg.showModal();
+        }
+
+        function closePwaModal() {
+            if (pwaDlg && pwaDlg.open) pwaDlg.close();
+        }
+
+        if (pwaCloseBtn) pwaCloseBtn.addEventListener('click', closePwaModal);
+        if (pwaDlg) {
+            pwaDlg.addEventListener('click', async e => {
+                if (e.target === e.currentTarget) { closePwaModal(); return; }
+                const btn = e.target.closest?.('button');
+                if (!btn) return;
+                if (btn.id === 'pwa-modal-native-install') {
+                    await triggerNativePrompt();
+                    closePwaModal();
+                    return;
+                }
+                if (btn.id === 'pwa-copy-link-btn') {
+                    const url = shareUrl();
+                    if (!url) return;
+                    let ok = false;
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(url);
+                            ok = true;
+                        }
+                    } catch (_) {}
+                    if (!ok) {
+                        try {
+                            const ta = document.createElement('textarea');
+                            ta.value = url;
+                            ta.setAttribute('readonly', '');
+                            ta.style.position = 'fixed';
+                            ta.style.opacity = '0';
+                            document.body.appendChild(ta);
+                            ta.select();
+                            ok = document.execCommand('copy');
+                            ta.remove();
+                        } catch (_) {}
+                    }
+                    copyState = ok ? 'ok' : 'manual';
+                    renderPwaModal();
+                }
+            });
+            pwaDlg.addEventListener('change', e => {
+                if (e.target?.id === 'pwa-guide-select') {
+                    selectedGuide = e.target.value;
+                    copyState = '';
+                    renderPwaModal();
+                    const det = pwaBox?.querySelector?.('.pwa-other');
+                    if (det) det.open = true;
+                }
+            });
+            pwaDlg.addEventListener('close', () => {
+                if (pwaFocus?.isConnected) pwaFocus.focus();
+                pwaFocus = null;
+            });
+        }
+
         syncPwa();
         matchMedia('(display-mode: standalone)').addEventListener('change', syncPwa);
         window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent = e; syncPwa(); });
-        window.addEventListener('appinstalled', () => { promptEvent = null; pwaBtn.hidden = true; });
+        window.addEventListener('appinstalled', () => { promptEvent = null; pwaBtn.hidden = true; closePwaModal(); });
+        window.addEventListener('collection-languagechange', () => {
+            syncPwa();
+            if (pwaDlg?.open) renderPwaModal();
+        });
         pwaBtn.addEventListener('click', async () => {
             if (promptEvent) {
-                const event = promptEvent;
-                promptEvent = null;
-                try { await event.prompt(); await event.userChoice; } catch (e) { console.warn('Install prompt unavailable', e); }
-                syncPwa();
+                await triggerNativePrompt();
                 return;
             }
-            const text = location.protocol === 'file:'
-                ? 'Für die App-Installation öffne die veröffentlichte HTTPS-Webseite, nicht die heruntergeladene HTML-Datei.'
-                : 'Öffne die Seite im Browsermenü über „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf iPhone/iPad nutze das Teilen-Menü und „Zum Home-Bildschirm“.';
-            (window.collectionAlert || window.alert)(text);
+            openPwaModal();
         });
     }
 
