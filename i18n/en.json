@@ -822,5 +822,7 @@
   "Letzten Zug rückgängig (nur Host / lokal)": "Undo last move (host / local only)",
   "↩ Letzter Zug rückgängig gemacht": "↩ Last move undone",
   "Jetzt als App installieren": "Install app now",
-  "Als App installieren · Anleitung": "Install app · Guide"
+  "Als App installieren · Anleitung": "Install app · Guide",
+  "Update-Hilfe": "Update help",
+  "Impressum": "Legal notice"
 }
