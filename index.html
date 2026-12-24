@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.3.2" name="application-version"/>
-<meta name="application-build" content="10.3.2-bg-review-layout-loss-scale"/>
+<meta content="10.3.5" name="application-version"/>
+<meta name="application-build" content="10.3.5-dark-roster-hs-hint-i18n"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.3.2 · Zehn Partyspiele</title>
+<title>Partygames 10.3.5 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -710,6 +710,11 @@ html[data-app-screen="screen-game"] body, html[data-app-screen="screen-game"] #a
 #hs-app .hs-editor input{flex:1;min-width:0}
 #hs-app .hs-editor button{width:auto;flex:none;color:#fcd34d;font-size:12px;padding:8px}
 #hs-app .hs-note{font-size:13px;color:#b8d8c5}
+
+#hs-app .hs-spy-hint{margin:8px auto 0;display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.14);color:#fde68a;font-size:14px;font-weight:700}
+html[data-theme="dark"] #hs-app .hs-spy-hint{background:rgba(251,191,36,.16) !important;border-color:rgba(251,191,36,.55) !important;color:#fde68a !important}
+#hs-app input#hs-spy-hint{width:20px !important;height:20px !important;min-width:20px !important;min-height:20px !important;padding:0 !important;margin:0 !important;flex:none;accent-color:#fbbf24;cursor:pointer}
+html[data-theme="dark"] #hs-app input#hs-spy-hint{background:transparent !important;border-color:#9ca3af !important;accent-color:#fbbf24;color-scheme:dark}
 #hs-app .hs-secret{font-size:clamp(28px,8vw,44px);font-weight:900;text-align:center;overflow-wrap:anywhere;padding:30px 0;color:#fde68a}
 #hs-app li{margin:8px 0}
 #hs-app details{margin:16px 0}
@@ -2340,6 +2345,23 @@ html[data-theme="dark"] .bg-stat-lbl,html[data-theme="dark"] .bg-stat-sub{color:
 html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-item{background:#161616 !important;border-color:#444 !important}
 
 .pg-stats-trigger{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important;color:inherit !important;font-weight:700 !important}
+/* v10.3.3: sortable & toggleable player setup rows (keeps color slot) */
+.pg-roster-head{display:flex;align-items:center;gap:6px;margin:0 0 4px;min-width:0}
+.pg-roster-head>label{margin:0 !important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-roster-controls{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+.pg-roster-btn{display:inline-flex;align-items:center;justify-content:center;width:28px !important;height:28px !important;min-width:28px !important;min-height:28px !important;padding:0 !important;margin:0 !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background:#10482e !important;color:#fde68a !important;font:800 12px/1 system-ui !important;cursor:pointer;line-height:1}
+.pg-roster-btn:disabled{opacity:.35;cursor:default}
+.pg-roster-btn:focus-visible,.pg-roster-toggle:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
+.pg-roster-toggle{width:auto !important;min-width:54px !important;min-height:28px !important;height:28px !important;padding:0 8px !important;margin:0 !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background:#10482e !important;color:#d1fae5 !important;font:700 11px/1 system-ui !important;cursor:pointer;white-space:nowrap}
+.pg-roster-toggle.is-inactive{background:#522020 !important;border-color:#f87171 !important;color:#fecaca !important}
+.pg-player-inactive{opacity:.58;border-style:dashed !important}
+.pg-player-inactive input,.pg-player-inactive select{opacity:.75}
+.swim-player-setup-row .pg-swim-meta{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.swim-player-setup-row .pg-swim-fields{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+html[data-theme="dark"] .pg-roster-btn,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-btn{background:#2d2d2d !important;background-image:none !important;border-color:#777 !important;color:#fde68a !important}
+html[data-theme="dark"] .pg-roster-toggle,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-toggle{background:#2d2d2d !important;background-image:none !important;border-color:#777 !important;color:#e5e7eb !important}
+html[data-theme="dark"] .pg-roster-toggle.is-inactive,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-toggle.is-inactive{background:#522020 !important;background-image:none !important;border-color:#f87171 !important;color:#fecaca !important}
+
 html[data-theme="dark"] .pg-stats-trigger{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.24) !important;color:#f4f4f5 !important}
 
 .pg-turn-badge{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(167,243,208,.28);background:rgba(6,78,59,.45);color:#d1fae5;font:600 11px/1.3 system-ui;letter-spacing:.01em}
@@ -2505,7 +2527,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.3.2 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.3.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -4627,12 +4649,13 @@ function mountLobbyBadges() {
 <script id="schwimmen-game">(() => {
 'use strict';
 
-        var localAITypes=new Map(),swimAITimer=null,swimAIObserver=0,swimAIPublic=[];
+        var localAITypes=new Map(),localActiveFlags=Array(6).fill(true),swimAITimer=null,swimAIObserver=0,swimAIPublic=[];
 function loadSwimLocalSetup(){
  try{
   const raw=JSON.parse(localStorage.getItem('schwimmen_local_setup')||'null');
   if(raw&&typeof raw==='object'){
    if(Number.isInteger(raw.playerCount)&&raw.playerCount>=2&&raw.playerCount<=6)playerCount=raw.playerCount;
+   if(Array.isArray(raw.activeFlags))localActiveFlags=localActiveFlags.map((_,i)=>raw.activeFlags[i]!==false);
    if(raw.aiTypes&&typeof raw.aiTypes==='object'){
     for(const [k,v] of Object.entries(raw.aiTypes)){
      const idx=Number(k);
@@ -4648,7 +4671,7 @@ function saveSwimLocalSetup(){
   for(const [idx,val] of localAITypes.entries()){
    if(Number.isInteger(idx)&&idx>=2&&idx<=6&&(val==='human'||val==='ai'))aiObj[idx]=val;
   }
-  localStorage.setItem('schwimmen_local_setup',JSON.stringify({playerCount,aiTypes:aiObj}));
+  localStorage.setItem('schwimmen_local_setup',JSON.stringify({playerCount,aiTypes:aiObj,activeFlags:localActiveFlags}));
  }catch(_){}
 }
 function escapeHTML(str) {
@@ -4775,11 +4798,14 @@ function escapeHTML(str) {
             return true;
         }
 
+        function swimPaletteIdx(idx) {
+            return (mode === 'local' && players && players[idx] && Number.isInteger(players[idx].slotIdx)) ? players[idx].slotIdx : idx;
+        }
         function swimPlayerColor(idx) {
-            return window.collectionPlayerPalette(idx).color;
+            return window.collectionPlayerPalette(swimPaletteIdx(idx)).color;
         }
         function swimColoredName(name, idx) {
-            return window.collectionNameMarkup(name, idx);
+            return window.collectionNameMarkup(name, swimPaletteIdx(idx));
         }
         function handleLocalPlayerTypeChange(event) {
             const select = event.currentTarget;
@@ -4790,28 +4816,96 @@ function escapeHTML(str) {
             saveSwimLocalSetup();
         }
 
-        function renderPlayerInputs() {
+        function flushSwimDrafts() {
             const list = document.getElementById('player-inputs-list');
             if (!list) return;
             for (const input of list.querySelectorAll('input[id^="input-p-"]')) {
                 localNameDrafts.set(input.id, input.value);
             }
+        }
+        function moveSwimPlayer(index, delta) {
+            const target = index + delta;
+            if (target < 1 || target > playerCount) return;
+            flushSwimDrafts();
+            const defName = k => (window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ') + k;
+            const idA = 'input-p-' + index, idB = 'input-p-' + target;
+            const valA = localNameDrafts.has(idA) ? localNameDrafts.get(idA) : (loadManualName(idA) || defName(index));
+            const valB = localNameDrafts.has(idB) ? localNameDrafts.get(idB) : (loadManualName(idB) || defName(target));
+            localNameDrafts.set(idA, valB);
+            localNameDrafts.set(idB, valA);
+            saveManualName({ id: idA, value: valB });
+            saveManualName({ id: idB, value: valA });
+            const tmpAct = localActiveFlags[index - 1];
+            localActiveFlags[index - 1] = localActiveFlags[target - 1];
+            localActiveFlags[target - 1] = tmpAct;
+            if (index > 1 && target > 1) {
+                const tA = localAITypes.get(index) || 'human';
+                const tB = localAITypes.get(target) || 'human';
+                localAITypes.set(index, tB);
+                localAITypes.set(target, tA);
+            }
+            saveSwimLocalSetup();
+            renderPlayerInputs();
+        }
+        function toggleSwimPlayer(index) {
+            if (index < 1 || index > 6) return;
+            flushSwimDrafts();
+            localActiveFlags[index - 1] = localActiveFlags[index - 1] === false;
+            saveSwimLocalSetup();
+            renderPlayerInputs();
+        }
+        function renderPlayerInputs() {
+            const list = document.getElementById('player-inputs-list');
+            if (!list) return;
+            flushSwimDrafts();
 
             const rows = document.createDocumentFragment();
+            const upLbl = window.collectionL ? window.collectionL('Nach oben', 'Move up', 'Na baven') : 'Nach oben';
+            const dnLbl = window.collectionL ? window.collectionL('Nach unten', 'Move down', 'Na ünnen') : 'Nach unten';
+            const actLbl = window.collectionL ? window.collectionL('Aktiv', 'Active', 'Aktiv') : 'Aktiv';
+            const pauseLbl = window.collectionL ? window.collectionL('Pause', 'Paused', 'Pause') : 'Pause';
             for (let index = 1; index <= playerCount; index++) {
                 const palette = window.collectionPlayerPalette(index - 1);
+                const isAct = localActiveFlags[index - 1] !== false;
                 const row = document.createElement('div');
-                row.className = 'flex items-center gap-2 swim-player-setup-row';
+                row.className = 'flex items-center gap-2 swim-player-setup-row' + (isAct ? '' : ' pg-player-inactive');
                 row.style.setProperty('--swim-p-color', palette.color);
+
+                const meta = document.createElement('div');
+                meta.className = 'pg-swim-meta';
 
                 const swatch = document.createElement('span');
                 swatch.className = 'swim-swatch';
                 swatch.style.background = palette.color;
 
                 const number = document.createElement('span');
-                number.className = 'w-4 text-xs font-black text-right';
+                number.className = 'text-xs font-black';
                 number.style.color = palette.color;
-                number.textContent = index + '.';
+                number.textContent = index + '. · ' + (window.gameLanguage === 'en' ? palette.en : palette.de);
+
+                const ctrls = document.createElement('div');
+                ctrls.className = 'pg-roster-controls';
+                const upBtn = document.createElement('button');
+                upBtn.type = 'button'; upBtn.className = 'pg-roster-btn'; upBtn.textContent = '↑';
+                upBtn.disabled = index === 1; upBtn.title = upLbl; upBtn.setAttribute('aria-label', upLbl);
+                upBtn.setAttribute('data-no-translate', '');
+                upBtn.addEventListener('click', () => moveSwimPlayer(index, -1));
+                const dnBtn = document.createElement('button');
+                dnBtn.type = 'button'; dnBtn.className = 'pg-roster-btn'; dnBtn.textContent = '↓';
+                dnBtn.disabled = index === playerCount; dnBtn.title = dnLbl; dnBtn.setAttribute('aria-label', dnLbl);
+                dnBtn.setAttribute('data-no-translate', '');
+                dnBtn.addEventListener('click', () => moveSwimPlayer(index, 1));
+                const tgBtn = document.createElement('button');
+                tgBtn.type = 'button'; tgBtn.className = 'pg-roster-toggle' + (isAct ? '' : ' is-inactive');
+                tgBtn.textContent = isAct ? actLbl : pauseLbl;
+                tgBtn.setAttribute('aria-pressed', String(isAct));
+                tgBtn.setAttribute('data-no-translate', '');
+                tgBtn.addEventListener('click', () => toggleSwimPlayer(index));
+                ctrls.append(upBtn, dnBtn, tgBtn);
+                meta.append(swatch, number, ctrls);
+
+                const fields = document.createElement('div');
+                fields.className = 'pg-swim-fields';
 
                 const input = document.createElement('input');
                 input.type = 'text';
@@ -4833,7 +4927,8 @@ function escapeHTML(str) {
                 type.disabled = index === 1;
                 type.addEventListener('change', handleLocalPlayerTypeChange);
 
-                row.append(swatch, number, input, type);
+                fields.append(input, type);
+                row.append(meta, fields);
                 rows.appendChild(row);
             }
             list.replaceChildren(rows);
@@ -4906,6 +5001,7 @@ function startLocalGame() {
             const nextPlayers = [];
             const seenNames = new Set();
             for (let i = 1; i <= playerCount; i++) {
+                if (localActiveFlags[i - 1] === false) continue;
                 const input = document.getElementById(`input-p-${i}`);
                 const rawName = input && input.value.trim() ? input.value.trim() : `Spieler ${i}`;
                 const isAI = i > 1 && localAITypes.get(i) === 'ai';
@@ -4916,7 +5012,11 @@ function startLocalGame() {
                     return;
                 }
                 seenNames.add(normName);
-                nextPlayers.push({id:i,name:fullName,isAI,lives:3,hand:[],isSwimming:false,isOut:false});
+                nextPlayers.push({id:i,slotIdx:i-1,name:fullName,isAI,lives:3,hand:[],isSwimming:false,isOut:false});
+            }
+            if (nextPlayers.length < 2) {
+                showNotice('Zu wenig Spieler', 'Bitte mindestens 2 aktive Spieler auswählen.');
+                return;
             }
             resetMatchHistory();
             teardownNetwork();
@@ -7658,7 +7758,26 @@ function saveManualName(input){
             const crown = document.querySelector('#modal-game-over .winner-crown');
             if (crown) crown.textContent = humansOut ? '🤖' : '👑';
         }
+        function syncSwimRosterLang() {
+            const list = document.getElementById('player-inputs-list');
+            if (!list) return;
+            const upLbl = window.collectionL ? window.collectionL('Nach oben', 'Move up', 'Na baven') : 'Nach oben';
+            const dnLbl = window.collectionL ? window.collectionL('Nach unten', 'Move down', 'Na ünnen') : 'Nach unten';
+            const actLbl = window.collectionL ? window.collectionL('Aktiv', 'Active', 'Aktiv') : 'Aktiv';
+            const pauseLbl = window.collectionL ? window.collectionL('Pause', 'Paused', 'Pause') : 'Pause';
+            list.querySelectorAll('.swim-player-setup-row').forEach((row, i) => {
+                const palette = window.collectionPlayerPalette(i);
+                const labelEl = row.querySelector('.pg-swim-meta > span:nth-child(2)');
+                if (labelEl) labelEl.textContent = (i + 1) + '. · ' + (window.gameLanguage === 'en' ? palette.en : palette.de);
+                const moveBtns = row.querySelectorAll('.pg-roster-btn');
+                if (moveBtns[0]) { moveBtns[0].title = upLbl; moveBtns[0].setAttribute('aria-label', upLbl); }
+                if (moveBtns[1]) { moveBtns[1].title = dnLbl; moveBtns[1].setAttribute('aria-label', dnLbl); }
+                const tgBtn = row.querySelector('.pg-roster-toggle');
+                if (tgBtn) tgBtn.textContent = localActiveFlags[i] !== false ? actLbl : pauseLbl;
+            });
+        }
         window.addEventListener('collection-languagechange', swimRenderOutcome);
+        window.addEventListener('collection-languagechange', syncSwimRosterLang);
 
         window.CollectionNameSources = window.CollectionNameSources || [];
         window.CollectionNameSources.push(() => Array.isArray(players) ? players.map(p => p?.name).filter(Boolean) : []);
@@ -8261,6 +8380,18 @@ function allKnownCategoryNames(){
  for(const c of custom.cats.keys())if(!names.includes(c))names.push(c);
  return names;
 }
+function termPoolWithCats(cat,lang){
+ const cats=cat==='Alle Kategorien'?categoryNames():[cat],out=[],seen=new Set();
+ for(const c of cats){
+  const list=[
+   ...(sourceMode==='all'||sourceMode==='builtin'?builtinTerms(c,lang):[]),
+   ...(sourceMode==='all'||sourceMode==='extra'?extraTerms(c,lang):[]),
+   ...(sourceMode==='all'||sourceMode==='custom'?customTerms(c,lang):[])
+  ];
+  for(const w of list){const k=w.toLocaleLowerCase(lang);if(!seen.has(k)){seen.add(k);out.push({word:w,cat:c})}}
+ }
+ return out;
+}
 function termPool(cat,lang){
  const cats=cat==='Alle Kategorien'?categoryNames():[cat],out=[],seen=new Set();
  for(const c of cats){
@@ -8586,44 +8717,46 @@ async function refreshExtra(manual){
  finally{extraBusy=false;renderTermsStatus()}
 }
 window.addEventListener('collection-languagechange',renderTermsStatus);
-let names=Array.from({length:9},(_,i)=>'Spieler '+(i+1)),edited=Array(9).fill(false),count=5,category='Alle Kategorien';
-function saveHSSetup(){try{localStorage.setItem('collection-hochstapler-setup',JSON.stringify({names,edited,count,category,sourceMode}))}catch(_){}}
-try{const st=JSON.parse(localStorage.getItem('collection-hochstapler-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(st.count)&&st.count>=3&&st.count<=9)count=st.count;if(typeof st.category==='string'&&st.category.length<=60)category=st.category;if(['all','builtin','extra','custom'].includes(st.sourceMode))sourceMode=st.sourceMode;}}catch(_){}
-let phase='setup',word='',spy=0,index=0,visible=false,starter=0,turn=0,round=1,votes=[],revealOrder=[],used=new Set(),returnFocus=null,statsRecorded=false;
+let names=Array.from({length:9},(_,i)=>'Spieler '+(i+1)),edited=Array(9).fill(false),activeFlags=Array(9).fill(true),count=5,category='Alle Kategorien',spyHint=false;
+function saveHSSetup(){try{localStorage.setItem('collection-hochstapler-setup',JSON.stringify({names,edited,activeFlags,count,category,sourceMode,spyHint}))}catch(_){}}
+try{const st=JSON.parse(localStorage.getItem('collection-hochstapler-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);if(Number.isInteger(st.count)&&st.count>=3&&st.count<=9)count=st.count;if(typeof st.category==='string'&&st.category.length<=60)category=st.category;if(['all','builtin','extra','custom'].includes(st.sourceMode))sourceMode=st.sourceMode;if(typeof st.spyHint==='boolean')spyHint=st.spyHint;}}catch(_){}
+let phase='setup',word='',wordCat='',spy=0,index=0,visible=false,starter=0,turn=0,round=1,votes=[],revealOrder=[],roundSlots=[],used=new Set(),returnFocus=null,statsRecorded=false;
 const esc=window.escapeHTML;
 const hsPal=i=>window.collectionPlayerPalette(i);
-const hsName=(n,i)=>window.collectionNameMarkup(n,i);
+const hsSlotPalIdx=i=>roundSlots[i]?roundSlots[i].palIdx:i;
+const hsSlotPal=i=>hsPal(hsSlotPalIdx(i));
+const hsName=(n,i)=>window.collectionNameMarkup(n,hsSlotPalIdx(i));
 function rand(n){const a=new Uint32Array(1),limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}
-function btn(t,a,p=false){const m=/^pick-(\d+)$/.exec(a);return `<button type="button" data-hs="${a}" class="${p?'hs-primary':''}"${m?` style="border-color:${hsPal(Number(m[1])).color}"`:''}>${m?hsName(t,Number(m[1])):esc(t)}</button>`}
+function btn(t,a,p=false){const m=/^pick-(\d+)$/.exec(a);return `<button type="button" data-hs="${a}" class="${p?'hs-primary':''}"${m?` style="border-color:${hsSlotPal(Number(m[1])).color}"`:''}>${m?hsName(t,Number(m[1])):esc(t)}</button>`}
 function paint(c){out.innerHTML=c;out.focus();app.scrollTop=0;app.dataset.navPage=phase==='setup'?'setup':phase==='rules'?'rules':'play';window.CollectionNav?.sync();}
-function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Alle (Eingebaut + Zusatzliste + Eigene)</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option><option value="custom" ${sourceMode==='custom'?'selected':''}>Nur eigene Begriffe</option></select><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><details id="hs-custom-panel" class="hs-custom-panel" data-no-translate${customOpen?' open':''}>${customPanelInnerHTML()}</details><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;return `<div class="hs-player-setup" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><label for="hs-name-${i}" style="margin:0 0 3px;font-size:12px">Spieler ${i+1} · ${esc(colLabel)}</label><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(n)}"></div></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
-function start(){const active=names.slice(0,count).map(n=>n.trim());if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==count){document.getElementById('hs-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}active.forEach((n,i)=>names[i]=n);saveHSSetup();const pool=termPool(category,termLang());if(!pool.length){document.getElementById('hs-error').textContent=sourceMode==='extra'?'Keine Begriffe in der Zusatzliste für diese Auswahl. Bitte andere Begriffsquelle oder Kategorie wählen.':(sourceMode==='custom'?'Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.':'Keine Begriffe für diese Auswahl verfügbar.');return}const lk=termLang();let available=pool.filter(w=>!used.has(lk+':'+w));if(!available.length){pool.forEach(w=>used.delete(lk+':'+w));available=pool}word=available[rand(available.length)];used.add(lk+':'+word);window.PartygamesCelebration?.stop();statsRecorded=false;spy=rand(count);revealOrder=Array.from({length:count},(_,i)=>i);for(let i=count-1;i>0;i--){const j=rand(i+1);[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]]}starter=revealOrder[count-1];index=0;votes=[];turn=0;round=1;phase='reveal';handoff()}
-function handoff(){const pIdx=revealOrder[index],pal=hsPal(pIdx);visible=false;paint(`<p class="hs-note">Karte ${index+1} von ${count}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(names[pIdx],pIdx)}</h2><p>Erst öffnen, wenn niemand sonst auf den Bildschirm schaut.</p>${btn('Meine Karte ansehen','show',true)}</div>`)}
-function reveal(){const pIdx=revealOrder[index],pal=hsPal(pIdx);visible=true;paint(`<p class="hs-note">Nur für ${hsName(names[pIdx],pIdx)}</p><div class="hs-card" style="border-color:${pal.color}"><div class="hs-secret">${pIdx===spy?'hochstapler':'<span data-no-translate>'+esc(word)+'</span>'}</div><p>${pIdx===spy?'Du kennst den Begriff nicht. Höre gut zu und bleib unauffällig.':'Merke dir den Begriff. Verrate ihn nicht direkt.'}</p>${btn(index===count-1?'Verdecken & Assoziationsrunde starten':'Verdecken & weitergeben','next',true)}</div>`)}
-function discuss(){const pal=hsPal(starter);phase='discuss';visible=false;paint(`<div class="hs-card" style="border-color:${pal.color}"><p>Diese Person beginnt</p><h2>${hsName(names[starter],starter)}</h2><p>Nennt reihum im Uhrzeigersinn jeweils einen Begriff zum geheimen Wort. Eure Sitzreihenfolge entspricht der Reihenfolge der Namenseingabe. Verratet das Wort nicht direkt.</p><p class="hs-note">Diskutiert und stimmt gemeinsam ohne App ab – oder nutzt die geheime Abstimmung direkt in der App. Wird der Hochstapler enttarnt, darf er das geheime Wort noch einmal raten.</p>${btn('In der App abstimmen & auswerten','challenge',true)}${btn('Neue Runde - gleiche Einstellungen','start')}${btn('Neue Runde - Einstellungen anpassen','setup')}</div>`)}
+function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Alle (Eingebaut + Zusatzliste + Eigene)</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option><option value="custom" ${sourceMode==='custom'?'selected':''}>Nur eigene Begriffe</option></select><label for="hs-spy-hint" style="display:flex;align-items:center;gap:8px;margin:10px 0 4px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="hs-spy-hint"${spyHint?' checked':''}><span>Hinweis für Hochstapler (Kategorie anzeigen)</span></label><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><details id="hs-custom-panel" class="hs-custom-panel" data-no-translate${customOpen?' open':''}>${customPanelInnerHTML()}</details><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;const isAct=activeFlags[i]!==false;return `<div class="hs-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="hs-name-${i}">Spieler ${i+1} · ${esc(colLabel)}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-hs-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-hs-move="${i}:1" ${i===count-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-hs-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(n)}"></div></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
+function start(){const slots=Array.from({length:count},(_,i)=>({palIdx:i,name:(names[i]||'').trim(),act:activeFlags[i]!==false})).filter(s=>s.act);if(slots.length<3){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent='Bitte mindestens 3 aktive Spieler auswählen.';return}const active=slots.map(s=>s.name);if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==active.length){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}slots.forEach(s=>names[s.palIdx]=s.name);saveHSSetup();const pool=termPoolWithCats(category,termLang());if(!pool.length){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent=sourceMode==='extra'?'Keine Begriffe in der Zusatzliste für diese Auswahl. Bitte andere Begriffsquelle oder Kategorie wählen.':(sourceMode==='custom'?'Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.':'Keine Begriffe für diese Auswahl verfügbar.');return}const lk=termLang();let available=pool.filter(it=>!used.has(lk+':'+it.word));if(!available.length){pool.forEach(it=>used.delete(lk+':'+it.word));available=pool}const picked=available[rand(available.length)];word=picked.word;wordCat=picked.cat;used.add(lk+':'+word);window.PartygamesCelebration?.stop();statsRecorded=false;roundSlots=slots.map(s=>({name:s.name,palIdx:s.palIdx}));const nAct=roundSlots.length;spy=rand(nAct);revealOrder=Array.from({length:nAct},(_,i)=>i);for(let i=nAct-1;i>0;i--){const j=rand(i+1);[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]]}starter=revealOrder[nAct-1];index=0;votes=[];turn=0;round=1;phase='reveal';handoff()}
+function handoff(){const pIdx=revealOrder[index],pal=hsSlotPal(pIdx);visible=false;paint(`<p class="hs-note">Karte ${index+1} von ${roundSlots.length}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(roundSlots[pIdx].name,pIdx)}</h2><p>Erst öffnen, wenn niemand sonst auf den Bildschirm schaut.</p>${btn('Meine Karte ansehen','show',true)}</div>`)}
+function reveal(){const pIdx=revealOrder[index],pal=hsSlotPal(pIdx);visible=true;paint(`<p class="hs-note">Nur für ${hsName(roundSlots[pIdx].name,pIdx)}</p><div class="hs-card" style="border-color:${pal.color}"><div class="hs-secret">${pIdx===spy?'hochstapler':'<span data-no-translate>'+esc(word)+'</span>'}</div>${pIdx===spy&&spyHint&&wordCat?`<p class="hs-spy-hint"><span>Hinweis:</span> <span${(Object.prototype.hasOwnProperty.call(banks,wordCat)||extra.cats.has(wordCat))?'':' data-no-translate'}>${esc(wordCat)}</span></p>`:''}<p>${pIdx===spy?'Du kennst den Begriff nicht. Höre gut zu und bleib unauffällig.':'Merke dir den Begriff. Verrate ihn nicht direkt.'}</p>${btn(index===roundSlots.length-1?'Verdecken & Assoziationsrunde starten':'Verdecken & weitergeben','next',true)}</div>`)}
+function discuss(){const pal=hsSlotPal(starter);phase='discuss';visible=false;paint(`<div class="hs-card" style="border-color:${pal.color}"><p>Diese Person beginnt</p><h2>${hsName(roundSlots[starter].name,starter)}</h2><p>Nennt reihum im Uhrzeigersinn jeweils einen Begriff zum geheimen Wort. Eure Sitzreihenfolge entspricht der Reihenfolge der Namenseingabe. Verratet das Wort nicht direkt.</p><p class="hs-note">Diskutiert und stimmt gemeinsam ohne App ab – oder nutzt die geheime Abstimmung direkt in der App. Wird der Hochstapler enttarnt, darf er das geheime Wort noch einmal raten.</p>${btn('In der App abstimmen & auswerten','challenge',true)}${btn('Neue Runde - gleiche Einstellungen','start')}${btn('Neue Runde - Einstellungen anpassen','setup')}</div>`)}
 function challenge(){phase='challenge';paint(`<div class="hs-card"><h2>Challenge!</h2><p>Jemand hat einen Verdacht. Besprecht kurz, wer der Hochstapler sein könnte. Danach gibt jeder seine Stimme geheim ab.</p><p class="hs-note">Die allein höchste Stimmenzahl entscheidet. Bei Gleichstand oder falscher Beschuldigung gewinnt der Hochstapler.</p>${btn('Jetzt geheim abstimmen','vote',true)}${btn('Challenge zurücknehmen – weiterspielen','resume')}</div>`)}
-function voteHandoff(){const pal=hsPal(index);phase='vote';visible=false;paint(`<p class="hs-note">Stimme ${index+1} von ${count}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(names[index],index)}</h2><p>Deine Stimme bleibt bis zur Auswertung verdeckt.</p>${btn('Abstimmung öffnen','ballot',true)}</div>`)}
-function ballot(){const pal=hsPal(index);visible=true;paint(`<div class="hs-card" style="border-color:${pal.color}"><p>Nur für ${hsName(names[index],index)}</p><h2>Wer ist der Hochstapler?</h2>${names.slice(0,count).map((n,i)=>i===index?'':btn(n,'pick-'+i)).join('')}<p class="hs-note">Die Auswahl gibt deine Stimme sofort verdeckt ab.</p></div>`)}
-function totals(){const t=Array(count).fill(0);votes.forEach(v=>t[v]++);return t}
-function tally(){const t=totals(),top=Math.max(...t),leaders=t.map((v,i)=>v===top?i:-1).filter(i=>i>=0);if(leaders.length===1&&leaders[0]===spy){const pal=hsPal(spy);phase='guess';paint(`<div class="hs-card" style="border-color:${pal.color}"><h2>Hochstapler enttarnt!</h2><p>${hsName(names[spy],spy)} wurde mit ${top} von ${count} Stimmen erwischt.</p><p>Letzte Chance: Nenne jetzt genau einen Begriff laut. Erst danach die Lösung aufdecken.</p>${btn('Rateversuch genannt – Lösung zeigen','solution',true)}</div>`)}else result(true,leaders.length!==1?'Die Abstimmung endete unentschieden.':names[leaders[0]]+' wurde fälschlich verdächtigt.')}
+function voteHandoff(){const pal=hsSlotPal(index);phase='vote';visible=false;paint(`<p class="hs-note">Stimme ${index+1} von ${roundSlots.length}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(roundSlots[index].name,index)}</h2><p>Deine Stimme bleibt bis zur Auswertung verdeckt.</p>${btn('Abstimmung öffnen','ballot',true)}</div>`)}
+function ballot(){const pal=hsSlotPal(index);visible=true;paint(`<div class="hs-card" style="border-color:${pal.color}"><p>Nur für ${hsName(roundSlots[index].name,index)}</p><h2>Wer ist der Hochstapler?</h2>${roundSlots.map((s,i)=>i===index?'':btn(s.name,'pick-'+i)).join('')}<p class="hs-note">Die Auswahl gibt deine Stimme sofort verdeckt ab.</p></div>`)}
+function totals(){const t=Array(roundSlots.length).fill(0);votes.forEach(v=>t[v]++);return t}
+function tally(){const t=totals(),top=Math.max(...t),leaders=t.map((v,i)=>v===top?i:-1).filter(i=>i>=0);if(leaders.length===1&&leaders[0]===spy){const pal=hsSlotPal(spy);phase='guess';paint(`<div class="hs-card" style="border-color:${pal.color}"><h2>Hochstapler enttarnt!</h2><p>${hsName(roundSlots[spy].name,spy)} wurde mit ${top} von ${roundSlots.length} Stimmen erwischt.</p><p>Letzte Chance: Nenne jetzt genau einen Begriff laut. Erst danach die Lösung aufdecken.</p>${btn('Rateversuch genannt – Lösung zeigen','solution',true)}</div>`)}else result(true,leaders.length!==1?'Die Abstimmung endete unentschieden.':roundSlots[leaders[0]].name+' wurde fälschlich verdächtigt.')}
 function solution(){phase='judge';paint(`<div class="hs-card"><h2>War der Rateversuch richtig?</h2><p>Der gesuchte Begriff war:</p><div class="hs-secret"><span data-no-translate>${esc(word)}</span></div><p>Entscheidet gemeinsam, ob der zuvor laut genannte Begriff stimmt.</p>${btn('Ja – richtig geraten','right',true)}${btn('Nein – falsch geraten','wrong')}</div>`)}
-function result(wins,reason){const pal=hsPal(spy);phase='result';visible=false;window.PartygamesCelebration?.celebrate(app,['🎭','★']);if(!statsRecorded&&window.PartygamesStats){statsRecorded=true;const activeNames=names.slice(0,count);window.PartygamesStats.recordMultiGame('hochstapler',{winner:wins?activeNames[spy]:'Gruppe',spyWins:wins?1:0,groupWins:wins?0:1,detail:(wins?'Hochstapler':'Gruppe')+' · '+count+' Sp.',players:activeNames.map((nm,i)=>({name:nm,won:wins?i===spy:i!==spy}))});}const t=totals();paint(`<div class="hs-card" style="border-color:${pal.color}"><div style="font-size:40px;margin-bottom:4px;text-align:center" aria-hidden="true">👑</div><h2 style="text-align:center">${wins?'Der Hochstapler gewinnt':'Die Gruppe gewinnt'}</h2><p>${esc(reason)}</p><p>Hochstapler: <strong>${hsName(names[spy],spy)}</strong></p><p>Gesuchter Begriff:</p><div class="hs-secret"><span data-no-translate>${esc(word)}</span></div><h3>Abstimmung</h3><ul>${names.slice(0,count).map((n,i)=>`<li>${hsName(n,i)}: ${t[i]} ${t[i]===1?'Stimme':'Stimmen'}</li>`).join('')}</ul>${btn('Nächste Runde – gleiche Spieler','start',true)}<button type="button" onclick="window.PartygamesStats?.open('hochstapler')">▤ Statistik</button>${btn('Spieler oder Kategorie ändern','setup')}</div>`)}
+function result(wins,reason){const pal=hsSlotPal(spy);phase='result';visible=false;window.PartygamesCelebration?.celebrate(app,['🎭','★']);if(!statsRecorded&&window.PartygamesStats){statsRecorded=true;const activeNames=roundSlots.map(s=>s.name);window.PartygamesStats.recordMultiGame('hochstapler',{winner:wins?activeNames[spy]:'Gruppe',spyWins:wins?1:0,groupWins:wins?0:1,detail:(wins?'Hochstapler':'Gruppe')+' · '+roundSlots.length+' Sp.',players:activeNames.map((nm,i)=>({name:nm,won:wins?i===spy:i!==spy}))});}const t=totals();paint(`<div class="hs-card" style="border-color:${pal.color}"><div style="font-size:40px;margin-bottom:4px;text-align:center" aria-hidden="true">👑</div><h2 style="text-align:center">${wins?'Der Hochstapler gewinnt':'Die Gruppe gewinnt'}</h2><p>${esc(reason)}</p><p>Hochstapler: <strong>${hsName(roundSlots[spy].name,spy)}</strong></p><p>Gesuchter Begriff:</p><div class="hs-secret"><span data-no-translate>${esc(word)}</span></div><h3>Abstimmung</h3><ul>${roundSlots.map((s,i)=>`<li>${hsName(s.name,i)}: ${t[i]} ${t[i]===1?'Stimme':'Stimmen'}</li>`).join('')}</ul>${btn('Nächste Runde – gleiche Spieler','start',true)}<button type="button" onclick="window.PartygamesStats?.open('hochstapler')">▤ Statistik</button>${btn('Spieler oder Kategorie ändern','setup')}</div>`)}
 function selectName(input){input.focus();input.select();input.setSelectionRange(0,input.value.length);requestAnimationFrame(()=>{if(document.activeElement===input)input.setSelectionRange(0,input.value.length)})}
 
-window.CollectionNameSources.push(()=>names.slice(0,count));
+window.CollectionNameSources.push(()=>names.slice(0,count).filter((_,i)=>activeFlags[i]!==false));
 window.CollectionGameNav??={};window.CollectionGameNav.hs={within(){if(phase==='reveal'&&visible){handoff();return true}if(phase==='vote'&&visible){voteHandoff();return true}if(phase==='challenge'){discuss();return true}return false},leave(destination){if(!['setup','result'].includes(phase)&&!collectionConfirm('Hochstapler-Runde verlassen? Rollen und Fortschritt gehen verloren.'))return false;window.PartygamesCelebration?.stop();word='';votes=[];visible=false;index=0;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;document.getElementById('screen-menu').inert=false}return true},open(view){if(view==='rules')window.openHochstaplerRules();else window.openHochstapler()}};
 window.openHochstapler=()=>{returnFocus=document.activeElement;app.hidden=false;document.getElementById('screen-menu').setAttribute('inert','');setup();refreshExtra(false)};
 document.getElementById('hs-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();out.replaceChildren();word='';votes=[];phase='setup';visible=false;app.hidden=true;document.getElementById('screen-menu').removeAttribute('inert');returnFocus?.focus()};if(!['setup','result'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Laufende Hochstapler-Runde beenden?',doExit);return}if(!['setup','result'].includes(phase)&&!collectionConfirm('Laufende Hochstapler-Runde beenden?'))return;doExit()};
 app.addEventListener('toggle',e=>{if(e.target?.id==='hs-custom-panel')customOpen=!!e.target.open;},true);
 app.addEventListener('input',e=>{if(e.target.matches('[data-name]')){const i=Number(e.target.dataset.name);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveHSSetup();}else if(e.target.id==='hs-custom-cat'){customDraftCat=e.target.value;}else if(e.target.id==='hs-custom-text'){customDraftText=e.target.value;}});
 app.addEventListener('focusin',e=>{if(e.target.matches('[data-name]'))selectName(e.target)});
-app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();setup();document.getElementById('hs-count')?.focus()}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra','custom'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}
+app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();setup();document.getElementById('hs-count')?.focus()}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra','custom'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}if(e.target.id==='hs-spy-hint'){spyHint=!!e.target.checked;saveHSSetup();}
 if(e.target.id==='hs-custom-file'){const file=e.target.files?.[0];e.target.value='';if(!file)return;const ct=CUSTOM_TEXT[uiLang()];if(file.size>EXTRA_MAX_CHARS*2){customFeedback={kind:'err',text:ct.errSize};renderCustomPanelParts();return;}file.text().then(raw=>{const cleanTxt=String(raw||'').replace(/^\uFEFF/,'');const isJson=/\.json$/i.test(file.name)||cleanTxt.trimStart().startsWith('{');let res;if(isJson){let parsed;try{parsed=parseExtra(cleanTxt)}catch(err){customFeedback={kind:'err',text:customErrorMsg(err?.message||'json')};renderCustomPanelParts();return;}res=mergeCustomParsed(parsed);}else{const baseName=file.name.replace(/\.[^.]+$/,'').replace(/[\u0000-\u001f\u007f<>|]+/g,' ').trim().slice(0,40);const targetCat=cleanCustomCat(customDraftCat)||cleanCustomCat(baseName)||ct.defaultCat;res=addCustomTextTerms(targetCat,cleanTxt,true);}customFeedback={kind:res.ok?'ok':'err',text:res.msg};renderTermsStatus();}).catch(()=>{customFeedback={kind:'err',text:ct.errFormat};renderCustomPanelParts();});}});
-out.addEventListener('click',e=>{const delCatBtn=e.target.closest('[data-hs-del-cat]');if(delCatBtn&&phase==='setup'){const cName=delCatBtn.dataset.hsDelCat,ct=CUSTOM_TEXT[uiLang()];const doDel=()=>{const next=cloneCustomMap();next.delete(cName);const r=saveCustomMap(next);if(r.ok&&category===cName&&sourceMode!=='all')category='Alle Kategorien';customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.deletedCat(cName):customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmDelCat(cName),doDel);else if(collectionConfirm(ct.confirmDelCat(cName)))doDel();return}const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}
+out.addEventListener('click',e=>{const mv=e.target.closest('[data-hs-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.hsMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveHSSetup();setup();}return}const tg=e.target.closest('[data-hs-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.hsToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveHSSetup();setup();}return}const delCatBtn=e.target.closest('[data-hs-del-cat]');if(delCatBtn&&phase==='setup'){const cName=delCatBtn.dataset.hsDelCat,ct=CUSTOM_TEXT[uiLang()];const doDel=()=>{const next=cloneCustomMap();next.delete(cName);const r=saveCustomMap(next);if(r.ok&&category===cName&&sourceMode!=='all')category='Alle Kategorien';customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.deletedCat(cName):customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmDelCat(cName),doDel);else if(collectionConfirm(ct.confirmDelCat(cName)))doDel();return}const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}
 if(a==='customAdd'&&phase==='setup'){const res=addCustomTextTerms(customDraftCat,customDraftText,false);customFeedback={kind:res.ok?'ok':'err',text:res.msg};if(res.ok){customDraftText='';const tEl=document.getElementById('hs-custom-text');if(tEl)tEl.value='';const cEl=document.getElementById('hs-custom-cat');if(cEl&&res.cat){customDraftCat=res.cat;cEl.value=res.cat;}}renderTermsStatus();return}
 if(a==='customImport'&&phase==='setup'){document.getElementById('hs-custom-file')?.click();return}
 if(a==='customExport'&&phase==='setup'){exportCustomJson();return}
-if(a==='customClear'&&phase==='setup'&&custom.count){const ct=CUSTOM_TEXT[uiLang()];const doClear=()=>{const r=saveCustomMap(new Map());customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.cleared:customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmClear,doClear);else if(collectionConfirm(ct.confirmClear))doClear();return}if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('hs-name-'+a.slice(5));if(input)selectName(input)}else if(a==='start'&&['setup','result','discuss'].includes(phase))start();else if(a==='setup'&&['result','discuss'].includes(phase))setup();else if(a==='show'&&phase==='reveal'&&!visible)reveal();else if(a==='next'&&phase==='reveal'&&visible){visible=false;if(++index<count)handoff();else discuss()}else if(a==='question'&&phase==='discuss'){if(++turn===count){turn=0;round++}discuss()}else if(a==='challenge'&&phase==='discuss')challenge();else if(a==='resume'&&phase==='challenge')discuss();else if(a==='vote'&&phase==='challenge'){index=0;votes=[];voteHandoff()}else if(a==='ballot'&&phase==='vote'&&!visible)ballot();else if(a.startsWith('pick-')&&phase==='vote'&&visible){if(votes.length!==index)return;const c=Number(a.slice(5));if(!Number.isInteger(c)||c<0||c>=count||c===index)return;votes.push(c);visible=false;if(++index<count)voteHandoff();else tally()}else if(a==='solution'&&phase==='guess')solution();else if(a==='right'&&phase==='judge')result(true,'Der Hochstapler hat den Begriff im letzten Versuch erraten.');else if(a==='wrong'&&phase==='judge')result(false,'Ihr habt den Hochstapler enttarnt. Sein letzter Rateversuch war falsch.')});
+if(a==='customClear'&&phase==='setup'&&custom.count){const ct=CUSTOM_TEXT[uiLang()];const doClear=()=>{const r=saveCustomMap(new Map());customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.cleared:customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmClear,doClear);else if(collectionConfirm(ct.confirmClear))doClear();return}if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('hs-name-'+a.slice(5));if(input)selectName(input)}else if(a==='start'&&['setup','result','discuss'].includes(phase))start();else if(a==='setup'&&['result','discuss'].includes(phase))setup();else if(a==='show'&&phase==='reveal'&&!visible)reveal();else if(a==='next'&&phase==='reveal'&&visible){visible=false;if(++index<roundSlots.length)handoff();else discuss()}else if(a==='question'&&phase==='discuss'){if(++turn===roundSlots.length){turn=0;round++}discuss()}else if(a==='challenge'&&phase==='discuss')challenge();else if(a==='resume'&&phase==='challenge')discuss();else if(a==='vote'&&phase==='challenge'){index=0;votes=[];voteHandoff()}else if(a==='ballot'&&phase==='vote'&&!visible)ballot();else if(a.startsWith('pick-')&&phase==='vote'&&visible){if(votes.length!==index)return;const c=Number(a.slice(5));if(!Number.isInteger(c)||c<0||c>=roundSlots.length||c===index)return;votes.push(c);visible=false;if(++index<roundSlots.length)voteHandoff();else tally()}else if(a==='solution'&&phase==='guess')solution();else if(a==='right'&&phase==='judge')result(true,'Der Hochstapler hat den Begriff im letzten Versuch erraten.');else if(a==='wrong'&&phase==='judge')result(false,'Ihr habt den Hochstapler enttarnt. Sein letzter Rateversuch war falsch.')});
 function cover(){if(!app.hidden){if(phase==='reveal'&&visible)handoff();if(phase==='vote'&&visible)voteHandoff()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
 })();
@@ -8633,8 +8766,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});w
 <script>
 (()=>{ 'use strict';const app=document.getElementById('ww-app'),out=document.getElementById('ww-content'),menu=document.getElementById('screen-menu');
 const wwPal=i=>window.collectionPlayerPalette(i);
+const wwSlotPal=i=>wwPal(people[i]&&Number.isInteger(people[i].slotIdx)?people[i].slotIdx:i);
 function wwNamedMarkup(name,idx){
- const pal=wwPal(idx);
+ const pal=wwSlotPal(idx);
  return `<span data-no-translate style="color:${pal.color};font-weight:800">${esc(name)}</span>`;
 }
 const art=[
@@ -8663,10 +8797,10 @@ const NIGHT_STEPS=[
  {id:'wolves',roleIdx:1,firstNightOnly:false,title:'Werwölfe wählen ein Opfer',say:'„Die Werwölfe öffnen die Augen und einigen sich leise auf ein gemeinsames Opfer für diese Nacht.“',hint:'Merke dir das gewählte Opfer für den Tagesanbruch (oder nutze unten das markierte Nacht-Opfer). Danach schließen die Werwölfe die Augen.'},
  {id:'witch',roleIdx:3,firstNightOnly:false,title:'Hexe (Heiltrank & Gifttrank)',say:'„Die Hexe öffnet die Augen. Ich zeige dir das heutige Nachtopfer – möchtest du deinen Heiltrank einsetzen oder deinen Gifttrank nutzen?“',hint:'Jeder Trank steht nur einmal pro Partie zur Verfügung. Danach schließt die Hexe die Augen.'}
 ];
-let amounts=[2,2,1,1,1,0,0],names=Array.from({length:30},(_,i)=>'Spieler '+(i+1)),edited=Array(30).fill(false);
+let amounts=[2,2,1,1,1,0,0],names=Array.from({length:30},(_,i)=>'Spieler '+(i+1)),edited=Array(30).fill(false),activeFlags=Array(30).fill(true);
 let hideRoleDetail=false;
-function saveWWSetup(){try{localStorage.setItem('collection-werwolf-setup',JSON.stringify({names,edited,hideRoleDetail}))}catch(_){}}
-try{const st=JSON.parse(localStorage.getItem('collection-werwolf-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));hideRoleDetail=st.hideRoleDetail===true;}}catch(_){}
+function saveWWSetup(){try{localStorage.setItem('collection-werwolf-setup',JSON.stringify({names,edited,activeFlags,hideRoleDetail}))}catch(_){}}
+try{const st=JSON.parse(localStorage.getItem('collection-werwolf-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);hideRoleDetail=st.hideRoleDetail===true;}}catch(_){}
 let people=[],phase='setup',deal=0,shown=false,previousFocus=null,pending=-1,revealTarget=-1,lovers=[],selected=[],loveLocked=false,deathHistory=[];
 let nightLovePick=[],dayNumber=1,nightStepIdx=0,nightTarget=-1,nightHealed=false,nightPoisonTarget=-1,lastNightDeaths=[],votes=[],statsRecorded=false,hunterShotPending=null,hunterShotDone=false;
 const esc=window.escapeHTML;
@@ -8748,14 +8882,15 @@ function checkWinCondition(){
  if(w>=v&&w>0)return {side:'wolves',title:'Die Werwölfe gewinnen!',reason:'Die Werwölfe sind nun mindestens so zahlreich wie die übrigen Dorfbewohner.'};
  return null;
 }
-function nameFields(){const n=total();return n>=4&&n<=30?names.slice(0,n).map((v,i)=>{const pal=wwPal(i);return `<div class="ww-player-setup" style="--ww-p-color:${pal.color}"><span class="ww-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><label for="ww-name-${i}" style="margin:0 0 3px;font-size:12px">Spieler ${i+1} · ${pal.de}</label><input id="ww-name-${i}" data-ww-name="${i}" type="text" maxlength="32" autocomplete="off" value="${esc(v)}"></div></div>`;}).join(''):'<p class="ww-note">Wähle insgesamt 4 bis 30 Rollen, um Namen einzutragen.</p>'}
+function wwVisibleSlots(){const n=total();if(n<4||n>30)return 0;let act=0,i=0;while(i<30&&act<n){if(activeFlags[i]!==false)act++;i++;}return i;}
+function nameFields(){const vis=wwVisibleSlots();return vis?names.slice(0,vis).map((v,i)=>{const pal=wwPal(i);const isAct=activeFlags[i]!==false;return `<div class="ww-player-setup${isAct?'':' pg-player-inactive'}" style="--ww-p-color:${pal.color}"><span class="ww-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="ww-name-${i}">Spieler ${i+1} · ${pal.de}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-ww-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-ww-move="${i}:1" ${i===vis-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-ww-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input id="ww-name-${i}" data-ww-name="${i}" type="text" maxlength="32" autocomplete="off" value="${esc(v)}"></div></div>`;}).join(''):'<p class="ww-note">Wähle insgesamt 4 bis 30 Rollen, um Namen einzutragen.</p>'}
 function refreshRoleSteppers(){roles.forEach((r,i)=>{document.getElementById('ww-value-'+i).textContent=String(amounts[i]);document.getElementById('ww-minus-'+i).disabled=amounts[i]<=(i===1?1:0);document.getElementById('ww-plus-'+i).disabled=amounts[i]>=r.max||total()>=30;});document.getElementById('ww-total').textContent=total()+' Spieler · '+(total()-amounts[1])+' Dorfseite · '+amounts[1]+' Werwölfe';document.getElementById('ww-names').innerHTML=nameFields();document.getElementById('ww-error').textContent='';}
 function adjustRole(i,delta){if(!Number.isInteger(i)||!roles[i]||![-1,1].includes(delta))return;const next=amounts[i]+delta;if(next<(i===1?1:0)||next>roles[i].max||(delta>0&&total()>=30))return;amounts[i]=next;refreshRoleSteppers();}
 function variantNote(on){return on?'Beim Ausscheiden wird nur offengelegt, ob die Person zum Dorf oder zu den Werwölfen gehörte. Die Spielleitung liest alle Rollen und Optionen weiterhin vor – auch wenn die Rolle ausgeschieden ist, zum Beispiel die Hexe –, damit keine Rolle verraten wird. Die Auswahl in der Nacht bleibt für ausgeschiedene Rollen inaktiv.':'Standard: Beim Ausscheiden wird die genaue Rolle aufgedeckt. Mit „Ohne Rollendetail“ wird nur offengelegt, ob die Person zum Dorf oder zu den Werwölfen gehörte.'}
 function setup(){phase='setup';paint(`<p class="ww-note">Ein Gerät · verdeckte Rollen · geführte Spielleitung</p><div class="ww-box"><h2>Rollen zusammenstellen</h2><p class="ww-note">Die Summe aller Rollen ist eure Spielerzahl. Eine zusätzliche Spielleitung ohne eigene Karte zählt nicht mit. Spezialrollen gehören zunächst zum Dorf.</p>${roles.map((r,i)=>`<div class="ww-count ww-stepper-row"><span id="ww-role-label-${i}" class="ww-stepper-label">${icon(i)}<span>${r.name}</span></span><div class="ww-stepper" role="group" aria-labelledby="ww-role-label-${i}"><button type="button" id="ww-minus-${i}" data-ww="step-${i}--1" aria-label="${r.name}: Anzahl verringern" ${amounts[i]<=(i===1?1:0)?'disabled':''}>−</button><output id="ww-value-${i}" aria-label="${r.name}: Anzahl">${amounts[i]}</output><button type="button" id="ww-plus-${i}" data-ww="step-${i}-1" aria-label="${r.name}: Anzahl erhöhen" ${amounts[i]>=r.max||total()>=30?'disabled':''}>+</button></div></div>`).join('')}<p id="ww-total" aria-live="polite">${total()} Spieler · ${total()-amounts[1]} Dorfseite · ${amounts[1]} Werwölfe</p><p class="ww-note">Mindestens ein Werwolf und eine Dorfrolle. Für eine ausgewogene Runde sollten die Werwölfe zu Beginn weniger als die Hälfte der Spieler sein.</p></div><div class="ww-box"><h2>Spielvariante</h2><label class="ww-select-row"><input type="checkbox" id="ww-variant" ${hideRoleDetail?'checked':''}><span>Ohne Rollendetail</span></label><p id="ww-variant-note" class="ww-note">${variantNote(hideRoleDetail)}</p></div><div class="ww-box"><h2>Spielernamen &amp; Farben</h2><div id="ww-names">${nameFields()}</div><p id="ww-error" class="ww-error" role="alert"></p>${btn('Rollenkarten mischen & ziehen','start',true)}</div>`)}
-function start(){const n=total(),err=document.getElementById('ww-error')||{};if(!amounts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=roles[i].max)||n<4||n>30||amounts[1]<1||n-amounts[1]<1){err.textContent='Bitte 4–30 gültige Rollen wählen, darunter mindestens einen Werwolf und eine Dorfrolle.';return}const active=names.slice(0,n).map(v=>v.trim());if(active.some(v=>!v)||new Set(active.map(v=>v.toLocaleLowerCase('de'))).size!==n){err.textContent='Bitte unterschiedliche, nicht leere Spielernamen eingeben.';return}active.forEach((v,i)=>names[i]=v);saveWWSetup();const deck=[];amounts.forEach((c,r)=>{for(let i=0;i<c;i++)deck.push(r)});for(let i=deck.length-1;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}people=active.map((name,i)=>({name,role:deck[i],dead:false}));gameHideRoleDetail=hideRoleDetail;witchHealUsed=false;witchPoisonUsed=false;lovers=[];selected=[];nightLovePick=[];loveLocked=false;deathHistory=[];dayNumber=1;nightStepIdx=0;nightTarget=-1;nightHealed=false;nightPoisonTarget=-1;lastNightDeaths=[];votes=[];statsRecorded=false;hunterShotPending=null;hunterShotDone=false;deal=0;phase='deal';handoff()}
-function handoff(){const pal=wwPal(deal);shown=false;paint(`<p class="ww-note">Karte ${deal+1} von ${people.length} · ${pal.de}</p><div class="ww-box" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${wwNamedMarkup(people[deal].name,deal)}</h2><p>Die anderen schauen weg. Ziehe deine Karte erst, wenn du allein auf den Bildschirm siehst.</p>${btn('Meine Rollenkarte ziehen','draw',true)}</div>`)}
-function draw(){const pal=wwPal(deal);shown=true;const r=people[deal].role,role=roles[r];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(people[deal].name,deal)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(r)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${btn(deal===people.length-1?'Verdecken & Einleitung starten':'Verdecken & weitergeben','next',true)}</div>`)}
+function start(){const n=total(),err=document.getElementById('ww-error')||{};if(!amounts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=roles[i].max)||n<4||n>30||amounts[1]<1||n-amounts[1]<1){err.textContent='Bitte 4–30 gültige Rollen wählen, darunter mindestens einen Werwolf und eine Dorfrolle.';return}const vis=wwVisibleSlots();const activeSlots=names.slice(0,vis).map((v,i)=>({idx:i,nm:v.trim(),act:activeFlags[i]!==false})).filter(x=>x.act).slice(0,n);if(activeSlots.length<n){err.textContent='Bitte ausreichend aktive Spieler aktivieren oder Rollenanzahl verringern.';return}const active=activeSlots.map(x=>x.nm);if(active.some(v=>!v)||new Set(active.map(v=>v.toLocaleLowerCase('de'))).size!==n){err.textContent='Bitte unterschiedliche, nicht leere Spielernamen eingeben.';return}activeSlots.forEach(x=>names[x.idx]=x.nm);saveWWSetup();const deck=[];amounts.forEach((c,r)=>{for(let i=0;i<c;i++)deck.push(r)});for(let i=deck.length-1;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}people=activeSlots.map((s,i)=>({name:s.nm,role:deck[i],dead:false,slotIdx:s.idx}));gameHideRoleDetail=hideRoleDetail;witchHealUsed=false;witchPoisonUsed=false;lovers=[];selected=[];nightLovePick=[];loveLocked=false;deathHistory=[];dayNumber=1;nightStepIdx=0;nightTarget=-1;nightHealed=false;nightPoisonTarget=-1;lastNightDeaths=[];votes=[];statsRecorded=false;hunterShotPending=null;hunterShotDone=false;deal=0;phase='deal';handoff()}
+function handoff(){const pal=wwSlotPal(deal);shown=false;paint(`<p class="ww-note">Karte ${deal+1} von ${people.length} · ${pal.de}</p><div class="ww-box" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${wwNamedMarkup(people[deal].name,deal)}</h2><p>Die anderen schauen weg. Ziehe deine Karte erst, wenn du allein auf den Bildschirm siehst.</p>${btn('Meine Rollenkarte ziehen','draw',true)}</div>`)}
+function draw(){const pal=wwSlotPal(deal);shown=true;const r=people[deal].role,role=roles[r];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(people[deal].name,deal)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(r)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${btn(deal===people.length-1?'Verdecken & Einleitung starten':'Verdecken & weitergeben','next',true)}</div>`)}
 
 function introPage(){
  phase='intro';shown=false;
@@ -8887,7 +9022,7 @@ function renderDawn(){
 function openDiscussion(){
  phase='discussion';
  const alive=aliveIndices();
- paint(`<div class="ww-guide-banner ww-phase-day"><span class="ww-phase-tag">Tag ${dayNumber} · Diskussion</span><h2>Diskussionsrunde</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf ist wach. Diskutiert nun offen, wer sich verdächtig verhalten hat und wer ein Werwolf sein könnte.“')}<p class="ww-note">Noch lebend: <strong>${alive.length}</strong> von ${people.length} Spielern (${aliveWolvesCount()} Werwölfe · ${aliveVillageCount()} Dorfseite).</p><div class="ww-players-strip" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${alive.map(i=>`<span class="ww-tracks" style="display:inline-block"><span style="display:inline-block;padding:5px 9px;border-radius:9px;border:1px solid ${wwPal(i).color};background:#062919">${wwNamedMarkup(people[i].name,i)}</span></span>`).join('')}</div>${btn('Dorfversammlung & Abstimmung starten','openVote',true)}${btn('Zur Dorf-Übersicht','board')}</div>`);
+ paint(`<div class="ww-guide-banner ww-phase-day"><span class="ww-phase-tag">Tag ${dayNumber} · Diskussion</span><h2>Diskussionsrunde</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf ist wach. Diskutiert nun offen, wer sich verdächtig verhalten hat und wer ein Werwolf sein könnte.“')}<p class="ww-note">Noch lebend: <strong>${alive.length}</strong> von ${people.length} Spielern (${aliveWolvesCount()} Werwölfe · ${aliveVillageCount()} Dorfseite).</p><div class="ww-players-strip" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${alive.map(i=>`<span class="ww-tracks" style="display:inline-block"><span style="display:inline-block;padding:5px 9px;border-radius:9px;border:1px solid ${wwSlotPal(i).color};background:#062919">${wwNamedMarkup(people[i].name,i)}</span></span>`).join('')}</div>${btn('Dorfversammlung & Abstimmung starten','openVote',true)}${btn('Zur Dorf-Übersicht','board')}</div>`);
 }
 
 function openVote(){
@@ -8905,7 +9040,7 @@ function renderVote(){
   :leaders.length===1
    ?`Aktuelle Mehrheit / Höchststimmen: ${people[leaders[0]].name} (${maxVotes} Stimmen)`
    :`Gleichstand (${maxVotes} Stimmen) bei: ${leaders.map(i=>people[i].name).join(', ')}`;
- paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Dorfversammlung</span><h2>Wer soll verbannt werden?</h2>${scriptBox('Spielleitung vorlesen','„Die Diskussion endet. Das Dorf stimmt nun ab: Wer soll heute aus dem Dorf verbannt werden?“')}<p class="ww-note">${esc(summaryText)}</p></div><div class="ww-box">${moderatorControl()}${alive.map(i=>`<div class="ww-vote-row" style="border-color:${wwPal(i).color}"><div>${selectionPerson(i)}</div><div class="ww-vote-stepper"><button type="button" data-ww="vminus-${i}" aria-label="Stimme für ${esc(people[i].name)} verringern">−</button><span class="ww-vote-count" id="ww-vcount-${i}">${votes[i]||0}</span><button type="button" data-ww="vplus-${i}" aria-label="Stimme für ${esc(people[i].name)} erhöhen">+</button></div></div>`).join('')}${leaders.length===1?(moderatorRoles?selectionButton('Angeklagten verbannen: ',leaders[0],'banish',true):btn('Angeklagten verbannen ('+people[leaders[0]].name+')','banish',true)):'<p class="ww-note">Bei Gleichstand oder noch offener Wahl: Stichwahl besprechen oder ohne Verbannung in die nächste Nacht gehen.</p>'}${btn('Keine Verbannung · Nacht '+ (dayNumber+1) +' beginnen','nextNightFromDay')}${btn('Zur Dorf-Übersicht','board')}</div>`);
+ paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Dorfversammlung</span><h2>Wer soll verbannt werden?</h2>${scriptBox('Spielleitung vorlesen','„Die Diskussion endet. Das Dorf stimmt nun ab: Wer soll heute aus dem Dorf verbannt werden?“')}<p class="ww-note">${esc(summaryText)}</p></div><div class="ww-box">${moderatorControl()}${alive.map(i=>`<div class="ww-vote-row" style="border-color:${wwSlotPal(i).color}"><div>${selectionPerson(i)}</div><div class="ww-vote-stepper"><button type="button" data-ww="vminus-${i}" aria-label="Stimme für ${esc(people[i].name)} verringern">−</button><span class="ww-vote-count" id="ww-vcount-${i}">${votes[i]||0}</span><button type="button" data-ww="vplus-${i}" aria-label="Stimme für ${esc(people[i].name)} erhöhen">+</button></div></div>`).join('')}${leaders.length===1?(moderatorRoles?selectionButton('Angeklagten verbannen: ',leaders[0],'banish',true):btn('Angeklagten verbannen ('+people[leaders[0]].name+')','banish',true)):'<p class="ww-note">Bei Gleichstand oder noch offener Wahl: Stichwahl besprechen oder ohne Verbannung in die nächste Nacht gehen.</p>'}${btn('Keine Verbannung · Nacht '+ (dayNumber+1) +' beginnen','nextNightFromDay')}${btn('Zur Dorf-Übersicht','board')}</div>`);
 }
 
 function finishDayToNextNight(){
@@ -8922,9 +9057,9 @@ function winPage(win){
  paint(`<div class="ww-guide-banner ww-phase-day"><span class="ww-phase-tag">Spielende · Tag ${dayNumber}</span><div style="font-size:42px;text-align:center" aria-hidden="true">${win.side==='draw'?'⚖️':(win.side==='wolves'?'🐺':'👑')}</div><h2 style="text-align:center">${esc(win.title)}</h2><p style="text-align:center">${esc(win.reason)}</p></div><div class="ww-box"><h3>Alle Rollen im Überblick</h3><ul>${people.map((p,i)=>`<li>${wwNamedMarkup(p.name,i)} – <strong>${esc(roles[p.role].name)}</strong> ${p.dead?'(tot)':'(lebend)'}</li>`).join('')}</ul>${btn('Neue Runde – gleiche Namen & Rollen','rematch',true)}<button type="button" onclick="window.PartygamesStats?.open('werwolf')">▤ Statistik</button>${btn('Rollen & Spieler ändern','configure')}</div>`);
 }
 
-function board(){phase='board';shown=false;const alive=people.filter(p=>!p.dead).length;const win=checkWinCondition();paint(`<p class="ww-note">${alive} lebend · ${people.length-alive} tot · ${people.length} Spieler · Tag ${dayNumber}</p>${win?`<div class="ww-guide-banner ww-phase-day"><strong>${esc(win.title)}</strong> ${esc(win.reason)} ${btn('Siegbildschirm anzeigen','showWin')}</div>`:''}<p class="ww-note">${gameHideRoleDetail?'Eine Karte antippen und bestätigen, um aufzudecken, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie als tot zu markieren.':'Eine Karte antippen und bestätigen, um die Rolle aufzudecken und den Spieler als tot zu markieren.'}</p>${moderatorControl()}<div class="ww-grid">${people.map((p,i)=>{const pal=wwPal(i);return `<button type="button" data-ww="card-${i}" class="${p.dead?'ww-dead':''}" style="--ww-p-color:${pal.color}" aria-label="${esc(p.name)}: ${p.dead?'tot, '+publicRoleName(p):moderatorRoles?'lebend, '+roles[p.role].name:'lebend, Rolle verdeckt'}"><span class="ww-symbol" aria-hidden="true">${p.dead?publicIcon(p):'?'}</span><span class="ww-card-name">${selectionPerson(i)}</span><span>${p.dead?esc(publicRoleName(p))+' · tot':moderatorRoles?'Lebend · Spielleitungsansicht':'Lebend · verdeckt'}</span></button>`;}).join('')}</div><div class="ww-box"><h3>Spielleitungs-Steuerung</h3>${btn('Nacht '+dayNumber+' / Ablaufplan öffnen','beginNight',true)}${btn('Diskussionsrunde öffnen','openDiscussion')}${btn('Dorfversammlung (Abstimmung) öffnen','openVote')}${amounts[5]===1?btn(loveLocked?'Spielleiter – Verliebte ansehen / anpassen':'Spielleiter – Verliebte festlegen','loveGate'):''}${deathHistory.length?btn('Letztes Ausscheiden rückgängig machen','undo'):''}<p class="ww-note">Markiert nur endgültig ausgeschiedene Personen. Ein verliebter Partner stirbt automatisch mit. Jäger-Aktionen führt ihr danach manuell aus.</p>${btn('Neue Runde – gleiche Namen & Rollen','rematch')}${btn('Rollen & Spieler ändern','configure')}</div>`)}
-function confirmDeath(i){const pal=wwPal(i);pending=i;revealTarget=i;phase='confirm';paint(`<div class="ww-box" style="border-color:${pal.color}"><h2>${selectionPerson(i,true)} ausscheiden lassen?</h2>${moderatorNotice()}<p>${gameHideRoleDetail?'Nach Bestätigung wird für alle sichtbar, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie wird als tot markiert.':'Nach Bestätigung wird die Rolle für alle sichtbar und diese Person als tot markiert.'}</p><p class="ww-note">Ein gegebenenfalls verbundener verliebter Partner stirbt automatisch mit und wird ebenfalls aufgedeckt. Diese Aktion ist nicht für eine geheime Seherinnen-Abfrage gedacht.</p>${btn('Spielleiter – Rolle erneut ansehen','revealShow')}${btn(gameHideRoleDetail?'Ja – Zugehörigkeit aufdecken & als tot markieren':'Ja – Rolle aufdecken & als tot markieren','kill',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
-function revealShow(){const pal=wwPal(revealTarget);phase='revealShow';const p=people[revealTarget],role=roles[p.role];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(p.name,revealTarget)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(p.role)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${lovers.includes(revealTarget)?'<p class="ww-note">Diese Person ist verliebt.</p>':''}${btn('Zurück zur Ausscheidungsfrage','confirmBack',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
+function board(){phase='board';shown=false;const alive=people.filter(p=>!p.dead).length;const win=checkWinCondition();paint(`<p class="ww-note">${alive} lebend · ${people.length-alive} tot · ${people.length} Spieler · Tag ${dayNumber}</p>${win?`<div class="ww-guide-banner ww-phase-day"><strong>${esc(win.title)}</strong> ${esc(win.reason)} ${btn('Siegbildschirm anzeigen','showWin')}</div>`:''}<p class="ww-note">${gameHideRoleDetail?'Eine Karte antippen und bestätigen, um aufzudecken, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie als tot zu markieren.':'Eine Karte antippen und bestätigen, um die Rolle aufzudecken und den Spieler als tot zu markieren.'}</p>${moderatorControl()}<div class="ww-grid">${people.map((p,i)=>{const pal=wwSlotPal(i);return `<button type="button" data-ww="card-${i}" class="${p.dead?'ww-dead':''}" style="--ww-p-color:${pal.color}" aria-label="${esc(p.name)}: ${p.dead?'tot, '+publicRoleName(p):moderatorRoles?'lebend, '+roles[p.role].name:'lebend, Rolle verdeckt'}"><span class="ww-symbol" aria-hidden="true">${p.dead?publicIcon(p):'?'}</span><span class="ww-card-name">${selectionPerson(i)}</span><span>${p.dead?esc(publicRoleName(p))+' · tot':moderatorRoles?'Lebend · Spielleitungsansicht':'Lebend · verdeckt'}</span></button>`;}).join('')}</div><div class="ww-box"><h3>Spielleitungs-Steuerung</h3>${btn('Nacht '+dayNumber+' / Ablaufplan öffnen','beginNight',true)}${btn('Diskussionsrunde öffnen','openDiscussion')}${btn('Dorfversammlung (Abstimmung) öffnen','openVote')}${amounts[5]===1?btn(loveLocked?'Spielleiter – Verliebte ansehen / anpassen':'Spielleiter – Verliebte festlegen','loveGate'):''}${deathHistory.length?btn('Letztes Ausscheiden rückgängig machen','undo'):''}<p class="ww-note">Markiert nur endgültig ausgeschiedene Personen. Ein verliebter Partner stirbt automatisch mit. Jäger-Aktionen führt ihr danach manuell aus.</p>${btn('Neue Runde – gleiche Namen & Rollen','rematch')}${btn('Rollen & Spieler ändern','configure')}</div>`)}
+function confirmDeath(i){const pal=wwSlotPal(i);pending=i;revealTarget=i;phase='confirm';paint(`<div class="ww-box" style="border-color:${pal.color}"><h2>${selectionPerson(i,true)} ausscheiden lassen?</h2>${moderatorNotice()}<p>${gameHideRoleDetail?'Nach Bestätigung wird für alle sichtbar, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie wird als tot markiert.':'Nach Bestätigung wird die Rolle für alle sichtbar und diese Person als tot markiert.'}</p><p class="ww-note">Ein gegebenenfalls verbundener verliebter Partner stirbt automatisch mit und wird ebenfalls aufgedeckt. Diese Aktion ist nicht für eine geheime Seherinnen-Abfrage gedacht.</p>${btn('Spielleiter – Rolle erneut ansehen','revealShow')}${btn(gameHideRoleDetail?'Ja – Zugehörigkeit aufdecken & als tot markieren':'Ja – Rolle aufdecken & als tot markieren','kill',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
+function revealShow(){const pal=wwSlotPal(revealTarget);phase='revealShow';const p=people[revealTarget],role=roles[p.role];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(p.name,revealTarget)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(p.role)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${lovers.includes(revealTarget)?'<p class="ww-note">Diese Person ist verliebt.</p>':''}${btn('Zurück zur Ausscheidungsfrage','confirmBack',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
 function loveGate(){phase='loveGate';paint(`<div class="ww-box"><h2>Nur für die Spielleitung</h2><p>Die anderen Spieler schauen weg. Amor bestimmt das Paar mündlich in der ersten Nacht.</p><p class="ww-note">${loveLocked?'Das Paar wurde bereits festgelegt. Eine Korrektur ist vor dem ersten Ausscheiden möglich.':'Wähle anschließend genau zwei unterschiedliche Personen. Die Verbindung bleibt auf der öffentlichen Übersicht verborgen.'}</p>${btn('Ich bin die Spielleitung – weiter','loveOpen',true)}${btn('Zurück','backFromLove')}</div>`)}
 function loveSelect(){phase='loveSelect';selected=lovers.slice();paint(`<div class="ww-box"><h2>Die zwei Verliebten</h2><p class="ww-note">Nur für die Spielleitung. Genau zwei Personen auswählen. Amor darf selbst Teil des Paars sein. Die Rollen werden nur in dieser Spielleitungsansicht angezeigt.</p>${people.map((p,i)=>`<label class="ww-select-row"><input type="checkbox" data-lover="${i}" ${selected.includes(i)?'checked':''} ${p.dead?'disabled':''}><span>${selectionPerson(i,true)}${p.dead?' (tot)':''}</span></label>`).join('')}<p id="ww-love-count">${selected.length} von 2 ausgewählt</p><p id="ww-love-error" class="ww-error" role="alert"></p>${btn('Paar bestätigen & verdecken','loveSave',true)}${btn('Abbrechen & verdecken','backFromLove')}</div>`)}
 function kill(){
@@ -8947,14 +9082,14 @@ function toggleWerwolfRules(){
  rulesPage();
  if(btn)btn.textContent='Zurück zum Spiel';
 }
-function open(rulesOnly){window.PartygamesCelebration?.stop();previousFocus=document.activeElement;app.hidden=false;menu.inert=true;people=[];wwBeforeRulesHtml='';const btn=document.getElementById('ww-rules-button');if(btn)btn.textContent=rulesOnly?'Zurück zum Spiel':'Spielregeln';if(rulesOnly)rulesPage();else setup()}window.CollectionNameSources.push(()=>names.slice(0,total()).concat(people.map(p=>p.name)));
+function open(rulesOnly){window.PartygamesCelebration?.stop();previousFocus=document.activeElement;app.hidden=false;menu.inert=true;people=[];wwBeforeRulesHtml='';const btn=document.getElementById('ww-rules-button');if(btn)btn.textContent=rulesOnly?'Zurück zum Spiel':'Spielregeln';if(rulesOnly)rulesPage();else setup()}window.CollectionNameSources.push(()=>names.slice(0,wwVisibleSlots()).filter((_,i)=>activeFlags[i]!==false).concat(people.map(p=>p.name)));
 window.CollectionGameNav??={};window.CollectionGameNav.ww={within(){if(moderatorRoles&&['board','vote'].includes(phase)){moderatorRoles=false;if(phase==='board')board();else renderVote();return true}if(phase==='moderatorGate'){moderatorResume=null;pending=-1;selected=[];board();return true}if(phase==='deal'&&shown){handoff();return true}if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate();return true}if(phase==='revealShow'&&people[pending]){confirmDeath(pending);return true}if(phase==='loveGate'||phase==='confirm'){pending=-1;selected=[];board();return true}return false},leave(destination){if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde verlassen? Rollen, Verliebte und Markierungen gehen verloren.'))return false;window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];loveLocked=false;shown=false;pending=-1;hunterShotPending=null;hunterShotDone=false;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openWerwolfRules();else window.openWerwolf()}};
 window.openWerwolf=()=>open(false);window.openWerwolfRules=()=>open(true);
 document.getElementById('ww-rules-button').onclick=()=>toggleWerwolfRules();
 document.getElementById('ww-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];pending=-1;shown=false;hunterShotPending=null;hunterShotDone=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.',doExit);return}if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.'))return;doExit()};
 out.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){const i=Number(t.dataset.wwName);names[i]=t.value;edited[i]=true;t.dataset.nameEdited='1';saveWWSetup();}});
 out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{const t=e.target;if(t.id==='ww-variant'&&phase==='setup'){hideRoleDetail=t.checked;saveWWSetup();const note=document.getElementById('ww-variant-note');if(note)note.textContent=variantNote(hideRoleDetail);return}if(t.hasAttribute('data-lover')&&phase==='loveSelect'){const i=Number(t.dataset.lover);if(t.checked){if(selected.length>=2){t.checked=false;document.getElementById('ww-love-error').textContent='Bitte zuerst eine Auswahl entfernen.';return}if(!selected.includes(i))selected.push(i)}else selected=selected.filter(x=>x!==i);document.getElementById('ww-love-count').textContent=selected.length+' von 2 ausgewählt';document.getElementById('ww-love-error').textContent=''}});
-out.addEventListener('click',e=>{const b=e.target.closest('[data-ww]');if(!b)return;const a=b.dataset.ww;
+out.addEventListener('click',e=>{const mv=e.target.closest('[data-ww-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.wwMove.split(':').map(Number);const j=i+d;const vis=wwVisibleSlots();if(j>=0&&j<vis){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveWWSetup();setup();}return}const tg=e.target.closest('[data-ww-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.wwToggle);if(i>=0&&i<30){activeFlags[i]=activeFlags[i]===false?true:false;saveWWSetup();setup();}return}const b=e.target.closest('[data-ww]');if(!b)return;const a=b.dataset.ww;
  if(a.startsWith('step-')&&phase==='setup'){const match=/^step-(\d+)-(-?1)$/.exec(a);if(match)adjustRole(Number(match[1]),Number(match[2]));}
  else if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('ww-name-'+a.slice(5));if(input){input.focus();input.select();requestAnimationFrame(()=>{if(document.activeElement===input)input.select()})}}
  else if(a==='moderatorContinue'&&phase==='moderatorGate'){
@@ -9033,7 +9168,7 @@ out.addEventListener('click',e=>{const b=e.target.closest('[data-ww]');if(!b)ret
  else if(a==='backFromLove'){selected=[];if(phase==='loveView'||phase==='loveSelect'||phase==='loveGate'){board();}}
  else if(a==='board'&&['intro','night','dawn','discussion','vote','confirm','revealShow','loveGate','loveSelect','loveView','hunterResult'].includes(phase)){selected=[];pending=-1;moderatorRoles=false;board()}
  else if(a==='undo'&&phase==='board'&&deathHistory.length){if(collectionConfirm('Letztes Ausscheiden zurücknehmen? Ein mitgestorbener Partner wird ebenfalls wieder als lebend markiert.')){const batch=deathHistory.pop();batch.forEach(i=>people[i].dead=false);if(batch.some(i=>people[i]?.role===4)){hunterShotDone=false;hunterShotPending=null;}if(batch.potions){if(batch.potions.heal)witchHealUsed=false;if(batch.potions.poison)witchPoisonUsed=false}board()}}
- else if(a==='rematch'&&['board','gameover'].includes(phase)){if(collectionConfirm('Neue Runde starten? Rollen, Verliebte und Markierungen werden gelöscht.')){window.PartygamesCelebration?.stop();names=people.map(p=>p.name).concat(names.slice(people.length));phase='setup';start();if(phase==='setup')setup()}}
+ else if(a==='rematch'&&['board','gameover'].includes(phase)){if(collectionConfirm('Neue Runde starten? Rollen, Verliebte und Markierungen werden gelöscht.')){window.PartygamesCelebration?.stop();phase='setup';start();if(phase==='setup')setup()}}
  else if(a==='configure'&&['board','gameover'].includes(phase)){if(collectionConfirm('Runde beenden und Einstellungen ändern?')){window.PartygamesCelebration?.stop();people=[];setup()}}
 });
 function backFromLove(){selected=[];board();}
@@ -9065,32 +9200,34 @@ class SHGame {
 
 const SH_ART={"fascistSheet": "./assets/sh-fascist.webp", "liberalSheet": "./assets/sh-liberal.webp", "roleSheet": "./assets/sh-roles.webp"};
 (()=>{'use strict';const app=document.getElementById('sh-app'),out=document.getElementById('sh-content'),menu=document.getElementById('screen-menu');
-let count=5,names=Array.from({length:10},(_,i)=>'Spieler '+(i+1)),edited=Array(10).fill(false);
-function saveSHSetup(){try{localStorage.setItem('collection-sh-setup',JSON.stringify({names,edited,count}))}catch(_){}}
-try{const st=JSON.parse(localStorage.getItem('collection-sh-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(st.count)&&st.count>=5&&st.count<=10)count=st.count;}}catch(_){}
+let count=5,names=Array.from({length:10},(_,i)=>'Spieler '+(i+1)),edited=Array(10).fill(false),activeFlags=Array(10).fill(true);
+function saveSHSetup(){try{localStorage.setItem('collection-sh-setup',JSON.stringify({names,edited,activeFlags,count}))}catch(_){}}
+try{const st=JSON.parse(localStorage.getItem('collection-sh-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);if(Number.isInteger(st.count)&&st.count>=5&&st.count<=10)count=st.count;}}catch(_){}
 let g=null,phase='setup',deal=0,voters=[],ballots=[],voteIndex=0,nominee=null,afterGate=null,gateName='',gateIdx=-1,privateActive=false,previousFocus=null,action='none',target=null,notice='',nextAction=null,boardsExpanded=true;
 const esc=window.escapeHTML;
 const shPal=i=>window.collectionPlayerPalette(i);
-const shName=(n,i)=>window.collectionNameMarkup(n,i);
-const b=(label,a,primary=false)=>{const m=/^(?:nominate|power)-(\d+)$/.exec(a);return `<button type="button" data-sh="${a}" class="${primary?'sh-primary':''}"${m?` style="border-color:${shPal(Number(m[1])).color}"`:''}>${m?shName(label,Number(m[1])):esc(label)}</button>`;};
+const shSlotIdx=i=>g&&Array.isArray(g.slotIndices)&&Number.isInteger(g.slotIndices[i])?g.slotIndices[i]:i;
+const shSlotPal=i=>shPal(shSlotIdx(i));
+const shName=(n,i)=>window.collectionNameMarkup(n,shSlotIdx(i));
+const b=(label,a,primary=false)=>{const m=/^(?:nominate|power)-(\d+)$/.exec(a);return `<button type="button" data-sh="${a}" class="${primary?'sh-primary':''}"${m?` style="border-color:${shSlotPal(Number(m[1])).color}"`:''}>${m?shName(label,Number(m[1])):esc(label)}</button>`;};
 const team=x=>x==='L'?'Liberal':'Faschistisch';const role=x=>x==='H'?'Hitler':x==='F'?'Faschist':'Liberal';const roleIcon=(x,inline=false)=>{const cls=`${inline?'sh-role-icon-inline':'sh-role-icon'} sh-role-${x}`;if(x==='L')return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5 L53 13 V31 C53 45 43.5 54.5 32 59 C20.5 54.5 11 45 11 31 V13 Z" fill="#174a75" stroke="#93c5fd" stroke-width="3"/><path d="M32 16 V46 M21 24 H43 M25 46 H39" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/><path d="M21 24 L16 34 H26 Z M43 24 L38 34 H48 Z" fill="#93c5fd"/></svg>`;if(x==='H')return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#58131d" stroke="#fbbf24" stroke-width="3"/><rect x="21" y="13" width="22" height="15" rx="2" fill="#fbbf24"/><rect x="15" y="27" width="34" height="4" rx="2" fill="#fde68a"/><circle cx="32" cy="43" r="9" fill="none" stroke="#fbbf24" stroke-width="3"/><path d="M32 37 L34 41 L38 41 L35 44 L36 48 L32 45.5 L28 48 L29 44 L26 41 L30 41 Z" fill="#fde68a"/></svg>`;return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,4 60,32 32,60 4,32" fill="#7d2c20" stroke="#fca5a5" stroke-width="3"/><path d="M35 14 L22 33 H32 L28 50 L43 30 H33 Z" fill="#fecaca"/></svg>`;};
 function paint(c){out.innerHTML=c;out.focus();app.scrollTop=0;app.dataset.navPage=phase==='setup'?'setup':phase==='rules'?'rules':'play';window.CollectionNav?.sync();}
 function boardGraphic(kind){const liberal=kind==='L',done=liberal?g.l:g.f,max=liberal?5:6;const powers=g.n<=6?['–','–','Vorschau','Hinrichtung','Hinrichtung + Veto','Sieg']:g.n<=8?['–','Untersuchung','Sonderwahl','Hinrichtung','Hinrichtung + Veto','Sieg']:['Untersuchung','Untersuchung','Sonderwahl','Hinrichtung','Hinrichtung + Veto','Sieg'];return `<section class="sh-game-board sh-game-board-${kind.toLowerCase()}" aria-label="${liberal?'Liberales':'Faschistisches'} Gesetzesbrett: ${done} von ${max}"><div class="sh-board-heading"><strong>${liberal?'Liberale Gesetze':'Faschistische Gesetze'}</strong><span>${done} / ${max}</span></div><div class="sh-board-slots" style="--sh-slots:${max}">${Array.from({length:max},(_,i)=>`<div class="sh-board-slot ${i<done?'sh-filled':''} ${i===done?'sh-next':''}" aria-label="Feld ${i+1}, ${i<done?'beschlossen':'offen'}${liberal?'':', '+powers[i]}"><span class="sh-slot-number">${i+1}</span><span class="sh-slot-mark" aria-hidden="true">${i<done?'✓':'○'}</span><small>${liberal?(i===4?'Sieg':'Liberal'):powers[i]}</small></div>`).join('')}</div>${!liberal&&g.f>=3?'<p class="sh-board-warning">Hitler als Kanzler gewählt = faschistischer Sieg</p>':''}</section>`}
 function stats(){return g?`<div class="sh-tracks"><span>Liberal: ${g.l}/5</span><span>Faschistisch: ${g.f}/6</span><span>Fehlwahlen: ${g.tracker}/3</span></div><details class="sh-boards" ${boardsExpanded?'open':''}><summary>Gesetzesbretter & Wahlzähler</summary>${boardGraphic('L')}${boardGraphic('F')}<div class="sh-election-track" aria-label="${g.tracker} von 3 Fehlwahlen">${[1,2,3].map(i=>`<span class="${i<=g.tracker?'sh-failed':''}">${i===3?'3 · Chaos':i}</span>`).join('')}</div></details>`:''}
-function gate(who,fn,idx=-1){const resolvedIdx=idx>=0?idx:(g?g.names.indexOf(who):-1);const pal=resolvedIdx>=0?shPal(resolvedIdx):null;privateActive=false;gateName=who;gateIdx=resolvedIdx;afterGate=fn;phase='gate';paint(`<div class="sh-box"${pal?` style="border-color:${pal.color}"`:''}><p>Gerät weitergeben an</p><h2>${shName(who,resolvedIdx)}</h2><p>Nur diese Person schaut auf den Bildschirm. Die anderen schauen weg.</p>${b('Private Ansicht öffnen','openGate',true)}</div>`)}
-function setup(){phase='setup';paint(`<p class="sh-note">5–10 Spieler · ein Gerät · Sitzreihenfolge im Uhrzeigersinn</p><div class="sh-box"><h2>Spiel vorbereiten</h2><label for="sh-count">Spieleranzahl</label><select id="sh-count">${[5,6,7,8,9,10].map(n=>`<option ${n===count?'selected':''}>${n}</option>`).join('')}</select><p>${count-(count<7?1:count<9?2:3)-1} Liberale · ${count<7?1:count<9?2:3} Faschisten · 1 Hitler</p><p class="sh-note">Namen in Sitzreihenfolge eingeben. Die Präsidentschaft wandert in dieser Reihenfolge weiter. Rollen und Karten bleiben nur bis zum Neuladen erhalten.</p><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=shPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;return `<div class="sh-player-setup" style="--p-color:${pal.color}"><span class="sh-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><label for="sh-name-${i}" style="margin:0 0 3px;font-size:12px">Spieler ${i+1} · ${esc(colLabel)}</label><input type="text" id="sh-name-${i}" data-sh-name="${i}" maxlength="32" value="${esc(n)}" autocomplete="off"></div></div>`;}).join('')}<p id="sh-error" class="sh-error" role="alert"></p>${b('Rollen mischen & verteilen','start',true)}</div>`)}
-function start(){const active=names.slice(0,count).map(n=>n.trim());if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==count){document.getElementById('sh-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}active.forEach((n,i)=>names[i]=n);saveSHSetup();window.PartygamesCelebration?.stop();g=new SHGame(active);deal=0;dealGate()}
-function dealGate(){gate(g.names[deal],()=>{const pal=shPal(deal);phase='role';privateActive=true;const r=g.roles[deal];let known='Du kennst die Rollen der anderen nicht.';if(r==='F'||(r==='H'&&g.n<=6)){const others=g.roles.map((r,i)=>i!==deal&&r!=='L'?`${shName(g.names[i],i)}: ${role(r)}`:null).filter(Boolean);known='Deine bekannten Mitspieler: '+others.join(' · ')}paint(`<div class="sh-box" style="border-color:${pal.color}"><p>Nur für ${shName(g.names[deal],deal)}</p><h2>Deine geheime Rolle</h2><div class="sh-role-badge sh-role-${r}">${roleIcon(r)}<div class="sh-secret" style="padding:0">${role(r)}</div></div><p>Parteizugehörigkeit: ${team(r==='L'?'L':'F')}</p><p>${known}</p><p class="sh-note">Bei 7–10 Spielern kennt Hitler die anderen Faschisten nicht. Bei 5–6 Spielern kennen sich beide.</p>${b(deal===g.n-1?'Verdecken & Spiel starten':'Verdecken & weitergeben','nextRole',true)}</div>`)},deal)}
-function nomination(){const pal=shPal(g.p);privateActive=false;phase='nominate';if(g.winner)return end();paint(stats()+`<div class="sh-box" style="border-color:${pal.color}"><p>Präsidentschaftskandidat</p><h2>${shName(g.names[g.p],g.p)}</h2><p>Nominiere einen wählbaren Kanzler. Diskutiert offen, bevor ihr abstimmt.</p>${g.eligible().map(i=>b(g.names[i],'nominate-'+i)).join('')}<p class="sh-note">Die letzte gewählte Regierung ist für das Kanzleramt gesperrt. Bei höchstens fünf lebenden Spielern ist nur der letzte Kanzler gesperrt.</p></div>`+publicPlayers())}
+function gate(who,fn,idx=-1){const resolvedIdx=idx>=0?idx:(g?g.names.indexOf(who):-1);const pal=resolvedIdx>=0?shSlotPal(resolvedIdx):null;privateActive=false;gateName=who;gateIdx=resolvedIdx;afterGate=fn;phase='gate';paint(`<div class="sh-box"${pal?` style="border-color:${pal.color}"`:''}><p>Gerät weitergeben an</p><h2>${shName(who,resolvedIdx)}</h2><p>Nur diese Person schaut auf den Bildschirm. Die anderen schauen weg.</p>${b('Private Ansicht öffnen','openGate',true)}</div>`)}
+function setup(){phase='setup';paint(`<p class="sh-note">5–10 Spieler · ein Gerät · Sitzreihenfolge im Uhrzeigersinn</p><div class="sh-box"><h2>Spiel vorbereiten</h2><label for="sh-count">Spieleranzahl</label><select id="sh-count">${[5,6,7,8,9,10].map(n=>`<option ${n===count?'selected':''}>${n}</option>`).join('')}</select><p>${count-(count<7?1:count<9?2:3)-1} Liberale · ${count<7?1:count<9?2:3} Faschisten · 1 Hitler</p><p class="sh-note">Namen in Sitzreihenfolge eingeben. Die Präsidentschaft wandert in dieser Reihenfolge weiter. Rollen und Karten bleiben nur bis zum Neuladen erhalten.</p><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=shPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;const isAct=activeFlags[i]!==false;return `<div class="sh-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="sh-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="sh-name-${i}">Spieler ${i+1} · ${esc(colLabel)}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-sh-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-sh-move="${i}:1" ${i===count-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-sh-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input type="text" id="sh-name-${i}" data-sh-name="${i}" maxlength="32" value="${esc(n)}" autocomplete="off"></div></div>`;}).join('')}<p id="sh-error" class="sh-error" role="alert"></p>${b('Rollen mischen & verteilen','start',true)}</div>`)}
+function start(){const slots=names.slice(0,count).map((n,i)=>({idx:i,nm:n.trim(),act:activeFlags[i]!==false})).filter(x=>x.act);if(slots.length<5){document.getElementById('sh-error').textContent='Bitte mindestens 5 aktive Spieler auswählen.';return}const active=slots.map(x=>x.nm);if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==active.length){document.getElementById('sh-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}slots.forEach(x=>names[x.idx]=x.nm);saveSHSetup();window.PartygamesCelebration?.stop();g=new SHGame(active);g.slotIndices=slots.map(x=>x.idx);deal=0;dealGate()}
+function dealGate(){gate(g.names[deal],()=>{const pal=shSlotPal(deal);phase='role';privateActive=true;const r=g.roles[deal];let known='Du kennst die Rollen der anderen nicht.';if(r==='F'||(r==='H'&&g.n<=6)){const others=g.roles.map((r,i)=>i!==deal&&r!=='L'?`${shName(g.names[i],i)}: ${role(r)}`:null).filter(Boolean);known='Deine bekannten Mitspieler: '+others.join(' · ')}paint(`<div class="sh-box" style="border-color:${pal.color}"><p>Nur für ${shName(g.names[deal],deal)}</p><h2>Deine geheime Rolle</h2><div class="sh-role-badge sh-role-${r}">${roleIcon(r)}<div class="sh-secret" style="padding:0">${role(r)}</div></div><p>Parteizugehörigkeit: ${team(r==='L'?'L':'F')}</p><p>${known}</p><p class="sh-note">Bei 7–10 Spielern kennt Hitler die anderen Faschisten nicht. Bei 5–6 Spielern kennen sich beide.</p>${b(deal===g.n-1?'Verdecken & Spiel starten':'Verdecken & weitergeben','nextRole',true)}</div>`)},deal)}
+function nomination(){const pal=shSlotPal(g.p);privateActive=false;phase='nominate';if(g.winner)return end();paint(stats()+`<div class="sh-box" style="border-color:${pal.color}"><p>Präsidentschaftskandidat</p><h2>${shName(g.names[g.p],g.p)}</h2><p>Nominiere einen wählbaren Kanzler. Diskutiert offen, bevor ihr abstimmt.</p>${g.eligible().map(i=>b(g.names[i],'nominate-'+i)).join('')}<p class="sh-note">Die letzte gewählte Regierung ist für das Kanzleramt gesperrt. Bei höchstens fünf lebenden Spielern ist nur der letzte Kanzler gesperrt.</p></div>`+publicPlayers())}
 function publicPlayers(){return `<details><summary>Spieler & Gesetze</summary><ul>${g.names.map((n,i)=>`<li>${shName(n,i)}${g.alive[i]?'':' – ausgeschieden; Rolle geheim'}</li>`).join('')}</ul><ol>${g.log.map(x=>`<li>${team(x.card)}${x.chaos?' – automatisch durch Wahlchaos':''}</li>`).join('')}</ol><p class="sh-note">Nachziehstapel: ${g.deck.length} · Ablage: ${g.discard.length} (Inhalte geheim)</p></details>`}
 function electionDiscussion(){privateActive=false;phase='electionDiscussion';paint(stats()+`<div class="sh-box"><h2>Regierung zur Wahl</h2><p>Präsident: <strong>${shName(g.names[g.p],g.p)}</strong><br>Kanzler: <strong>${shName(g.names[nominee],nominee)}</strong></p><p>Diskutiert und entscheidet gemeinsam am Tisch. Das Gerät bleibt offen liegen. Tragt anschließend das Ergebnis ein.</p>${b('Wahl beschlossen','electionYes',true)}${b('Wahl abgelehnt','electionNo')}${b('Kanzler-Vorschlag ändern','changeNomination')}<p class="sh-note">Eure Hausvariante: keine geheimen Einzelstimmen am Gerät. Falls ihr per Handzeichen abstimmt, benötigt die Regierung mehr als die Hälfte der Stimmen; Gleichstand bedeutet Ablehnung.</p></div>`)}
 function electionResult(accepted){privateActive=false;const result=g.decide(nominee,accepted);phase='voteResult';notice=result.chaos?`Dritte abgelehnte Regierung: ${team(result.card)}es Gesetz automatisch beschlossen. Keine Präsidentenaktion. Amtszeit-Sperren aufgehoben.`:result.accepted?'Die Regierung wurde gewählt.':'Die Regierung wurde abgelehnt. Die Präsidentschaft wandert weiter.';nextAction=()=>{if(g.winner)return end();if(result.accepted)presidentGate();else{g.advance();nomination()}};paint(stats()+`<div class="sh-box"><h2>${accepted?'Wahl beschlossen':'Wahl abgelehnt'}</h2><p>${esc(notice)}</p>${g.winner?`<p>${esc(g.reason)}</p>`:''}${b(g.winner?'Spielergebnis anzeigen':result.accepted?'Weiter zum Präsidenten':'Nächste Wahl','continue',true)}</div>`)}
 function policyButtons(cards,prefix){return cards.map((c,i)=>`<button type="button" data-sh="${prefix}-${i}" class="sh-policy sh-policy-${c.toLowerCase()}"><span>${i+1}</span> ${team(c)}es Gesetz</button>`).join('')}
-function presidentGate(){gate(g.names[g.p],()=>{const pal=shPal(g.p);phase='president';privateActive=true;paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Präsident (${shName(g.names[g.p],g.p)}): ein Gesetz ablegen</h2><p>Wähle genau eine Karte zum verdeckten Ablegen. Die übrigen zwei gehen gemeinsam an den Kanzler. Danach wird die Ansicht verdeckt – erst dann das Gerät an den Kanzler weitergeben.</p>${policyButtons(g.hand,'discardP')}<p class="sh-note">Nicht sprechen, keine Hinweise geben. Die Ablage bleibt geheim.</p></div>`)},g.p)}
-function chancellorGate(){gate(g.names[g.c],()=>{const pal=shPal(g.c);phase='chancellor';privateActive=true;paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Kanzler (${shName(g.names[g.c],g.c)}): ein Gesetz beschließen</h2><p>Wähle das Gesetz, das öffentlich beschlossen werden soll. Die andere Karte wird verdeckt abgelegt. Danach kann das Gerät offen in der Tischmitte bleiben.</p>${policyButtons(g.hand,'enact')}${g.f>=5&&!g.vetoDenied?b('Veto beim Präsidenten beantragen','requestVeto'):''}${g.vetoDenied?'<p>Der Präsident hat das Veto abgelehnt. Du musst ein Gesetz beschließen.</p>':''}<p class="sh-note">Während der Gesetzgebung nicht sprechen und keine Karten zufällig wählen.</p></div>`)},g.c)}
+function presidentGate(){gate(g.names[g.p],()=>{const pal=shSlotPal(g.p);phase='president';privateActive=true;paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Präsident (${shName(g.names[g.p],g.p)}): ein Gesetz ablegen</h2><p>Wähle genau eine Karte zum verdeckten Ablegen. Die übrigen zwei gehen gemeinsam an den Kanzler. Danach wird die Ansicht verdeckt – erst dann das Gerät an den Kanzler weitergeben.</p>${policyButtons(g.hand,'discardP')}<p class="sh-note">Nicht sprechen, keine Hinweise geben. Die Ablage bleibt geheim.</p></div>`)},g.p)}
+function chancellorGate(){gate(g.names[g.c],()=>{const pal=shSlotPal(g.c);phase='chancellor';privateActive=true;paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Kanzler (${shName(g.names[g.c],g.c)}): ein Gesetz beschließen</h2><p>Wähle das Gesetz, das öffentlich beschlossen werden soll. Die andere Karte wird verdeckt abgelegt. Danach kann das Gerät offen in der Tischmitte bleiben.</p>${policyButtons(g.hand,'enact')}${g.f>=5&&!g.vetoDenied?b('Veto beim Präsidenten beantragen','requestVeto'):''}${g.vetoDenied?'<p>Der Präsident hat das Veto abgelehnt. Du musst ein Gesetz beschließen.</p>':''}<p class="sh-note">Während der Gesetzgebung nicht sprechen und keine Karten zufällig wählen.</p></div>`)},g.c)}
 function afterPolicy(card,result){privateActive=false;phase='policyResult';action=result.power;paint(stats()+`<div class="sh-box"><h2>${team(card)}es Gesetz beschlossen</h2><p>${g.winner?esc(g.reason):action==='none'?'Keine Präsidentenaktion. Eine neue Wahl folgt.':'Der Präsident muss die freigeschaltete Aktion ausführen.'}</p>${g.f>=5?'<p>Veto-Recht ist freigeschaltet.</p>':''}${b(g.winner?'Spielergebnis anzeigen':'Weiter','policyNext',true)}</div>`)}
-function powerScreen(){const pal=shPal(g.p);if(g.winner)return end();if(action==='none'){g.advance();return nomination()}phase='power';privateActive=false;const title={investigate:'Parteizugehörigkeit untersuchen',special:'Sonderwahl ansetzen',peek:'Die nächsten drei Gesetze ansehen',execute:'Einen Spieler hinrichten'}[action];let candidates=g.living().filter(i=>i!==g.p&&(action!=='investigate'||!g.investigated.has(i)));paint(stats()+`<div class="sh-box" style="border-color:${pal.color}"><p>Präsident: ${shName(g.names[g.p],g.p)}</p><h2>${title}</h2>${action==='peek'?b('Gerät für geheime Einsicht übergeben','peek',true):(action==='investigate'&&!candidates.length?'<p class="sh-note">Alle lebenden Mitspieler wurden bereits untersucht.</p>'+b('Weiter ohne Untersuchung','skipPower',true):candidates.map(i=>b(g.names[i],'power-'+i)).join(''))}<p class="sh-note">${action==='investigate'?'Es wird nur die Partei sichtbar, niemals die Sonderrolle Hitler. Jede Person kann höchstens einmal untersucht werden.':action==='special'?'Nach der Sonderwahl kehrt die Reihenfolge zur Person nach dem aktuellen Präsidenten zurück.':action==='execute'?'Ausgeschiedene Personen dürfen nicht mehr sprechen, abstimmen oder ein Amt übernehmen. Außer beim Tod Hitlers bleibt die Rolle geheim.':'Die Kartenreihenfolge bleibt unverändert.'}</p></div>`)}
-function vetoPresident(){const pal=shPal(g.p);privateActive=false;phase='veto';paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Veto des Kanzlers</h2><p>Die Gesetzeskarten sind wieder verdeckt. Präsident <strong>${shName(g.names[g.p],g.p)}</strong> entscheidet laut, ob er dem Veto zustimmt. Das Gerät muss nicht weitergereicht werden.</p><p>Bei Zustimmung werden beide Gesetze abgelegt und der Wahlzähler steigt. Bei Ablehnung öffnet der Kanzler seine Karten erneut und muss ein Gesetz beschließen.</p>${b('Präsident stimmt dem Veto zu','vetoYes',true)}${b('Präsident lehnt das Veto ab','vetoNo')}</div>`)}
+function powerScreen(){const pal=shSlotPal(g.p);if(g.winner)return end();if(action==='none'){g.advance();return nomination()}phase='power';privateActive=false;const title={investigate:'Parteizugehörigkeit untersuchen',special:'Sonderwahl ansetzen',peek:'Die nächsten drei Gesetze ansehen',execute:'Einen Spieler hinrichten'}[action];let candidates=g.living().filter(i=>i!==g.p&&(action!=='investigate'||!g.investigated.has(i)));paint(stats()+`<div class="sh-box" style="border-color:${pal.color}"><p>Präsident: ${shName(g.names[g.p],g.p)}</p><h2>${title}</h2>${action==='peek'?b('Gerät für geheime Einsicht übergeben','peek',true):(action==='investigate'&&!candidates.length?'<p class="sh-note">Alle lebenden Mitspieler wurden bereits untersucht.</p>'+b('Weiter ohne Untersuchung','skipPower',true):candidates.map(i=>b(g.names[i],'power-'+i)).join(''))}<p class="sh-note">${action==='investigate'?'Es wird nur die Partei sichtbar, niemals die Sonderrolle Hitler. Jede Person kann höchstens einmal untersucht werden.':action==='special'?'Nach der Sonderwahl kehrt die Reihenfolge zur Person nach dem aktuellen Präsidenten zurück.':action==='execute'?'Ausgeschiedene Personen dürfen nicht mehr sprechen, abstimmen oder ein Amt übernehmen. Außer beim Tod Hitlers bleibt die Rolle geheim.':'Die Kartenreihenfolge bleibt unverändert.'}</p></div>`)}
+function vetoPresident(){const pal=shSlotPal(g.p);privateActive=false;phase='veto';paint(`<div class="sh-box" style="border-color:${pal.color}"><h2>Veto des Kanzlers</h2><p>Die Gesetzeskarten sind wieder verdeckt. Präsident <strong>${shName(g.names[g.p],g.p)}</strong> entscheidet laut, ob er dem Veto zustimmt. Das Gerät muss nicht weitergereicht werden.</p><p>Bei Zustimmung werden beide Gesetze abgelegt und der Wahlzähler steigt. Bei Ablehnung öffnet der Kanzler seine Karten erneut und muss ein Gesetz beschließen.</p>${b('Präsident stimmt dem Veto zu','vetoYes',true)}${b('Präsident lehnt das Veto ab','vetoNo')}</div>`)}
 function end(){privateActive=false;phase='end';window.PartygamesCelebration?.celebrate(app,g.winner==='L'?['🕊️','★']:['⚡','★']);if(!g.statsRecorded&&window.PartygamesStats){g.statsRecorded=true;window.PartygamesStats.recordMultiGame('secret_hitler',{winner:g.winner==='L'?'Liberale':'Faschisten',liberalWins:g.winner==='L'?1:0,fascistWins:g.winner==='F'?1:0,detail:'L '+g.l+'/5 · F '+g.f+'/6 · '+g.n+' Sp.',players:g.names.map((nm,i)=>({name:nm,won:g.winner==='L'?g.roles[i]==='L':g.roles[i]!=='L'}))});}const logItems=g.log.map((x,idx)=>`<li>Runde ${idx+1}: ${team(x.card)}${x.chaos?' (Wahlchaos)':''}</li>`).join('');paint(stats()+`<div class="sh-box" style="border-color:${g.winner==='L'?'#60a5fa':'#f87171'}"><div style="font-size:42px;text-align:center;margin-bottom:4px" aria-hidden="true">👑</div><h2 style="text-align:center">${g.winner==='L'?'Die Liberalen gewinnen':'Die Faschisten gewinnen'}</h2><p style="text-align:center">${esc(g.reason)}</p><h3>Alle Rollen</h3><ul>${g.names.map((n,i)=>`<li>${shName(n,i)}: ${roleIcon(g.roles[i],true)}${role(g.roles[i])}</li>`).join('')}</ul><details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700;color:#fde68a">Gesetzesverlauf (${g.log.length})</summary><ol style="margin-top:8px">${logItems||'<li>Keine Gesetze beschlossen</li>'}</ol></details><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div style="grid-column:1 / -1">${b('Revanche · gleiche Spieler','start',true)}</div><button type="button" onclick="window.PartygamesStats?.open('secret_hitler')">▤ Statistik</button>${b('Spieler anpassen','new')}</div></div>`)}
 function rules(){phase='rules';paint(`<div class="sh-box"><h2>Spielregeln – Secret Hitler</h2><p>Für 5–10 Spieler. Ihr seid heimlich Liberale, Faschisten oder Hitler. Diskutiert, bildet Regierungen und versucht, eure Seite zum Sieg zu führen. Über eure Rolle und geheime Informationen dürft ihr lügen.</p><h3>1. Ziele und Rollen</h3><ul><li>Die Liberalen gewinnen mit fünf liberalen Gesetzen oder Hitlers Hinrichtung.</li><li>Die Faschisten gewinnen mit sechs faschistischen Gesetzen oder Hitlers Wahl zum Kanzler, wenn bereits mindestens drei faschistische Gesetze liegen.</li><li>5/6 Spieler: 3/4 Liberale, 1 Faschist und Hitler. 7/8 Spieler: 4/5 Liberale, 2 Faschisten und Hitler. 9/10 Spieler: 5/6 Liberale, 3 Faschisten und Hitler.</li><li>Liberale kennen keine anderen Rollen. Faschisten kennen ihre Mitstreiter und Hitler. Bei 5–6 Spielern kennt auch Hitler den Faschisten; bei 7–10 Spielern kennt Hitler die anderen Faschisten nicht.</li></ul><h3>2. Regierung wählen</h3><p>Gebt Namen im Uhrzeigersinn ein und seht eure Rollen einzeln geheim an. Der erste Präsidentschaftskandidat wird zufällig bestimmt; danach wandert die Kandidatur im Uhrzeigersinn weiter. Er nominiert einen wählbaren Kanzler, aber nicht sich selbst.</p><p>Der zuletzt gewählte Kanzler ist für das Kanzleramt gesperrt. Bei mehr als fünf Lebenden ist auch der zuletzt gewählte Präsident gesperrt.</p><p>Diskutiert den Vorschlag und stimmt über das Regierungspaar ab. Alle Lebenden dürfen abstimmen; mehr als die Hälfte muss zustimmen. Gleichstand bedeutet Ablehnung. In dieser Ein-Gerät-Variante stimmt ihr am Tisch ab und tragt nur das Gesamtergebnis ein. Im Original werden Ja/Nein-Karten gleichzeitig aufgedeckt.</p><p>Bei Ablehnung rückt die Präsidentschaft weiter und der Wahlzähler steigt. Nach drei Fehlwahlen wird das oberste Gesetz sofort beschlossen, ohne Präsidentenaktion. Wahlzähler und bisherige Amtssperren werden aufgehoben. Jedes beschlossene Gesetz setzt den Wahlzähler zurück.</p><h3>3. Gesetze beschließen</h3><p>Nach erfolgreicher Wahl sieht der Präsident drei Gesetze allein und legt eines verdeckt ab. Der Kanzler erhält die übrigen zwei, beschließt eines und legt das andere verdeckt ab. Dabei nicht sprechen, keine Hinweise geben und nicht zufällig auswählen. Danach dürft ihr darüber sprechen oder lügen.</p><p>Der Stapel enthält sechs liberale und elf faschistische Gesetze. Ablagen bleiben geheim. Sind nach einer Gesetzgebung weniger als drei Karten übrig, werden Rest und Ablage neu gemischt.</p><h3>4. Präsidentenaktionen</h3><p>Einige faschistische Gesetze lösen eine Aktion aus. Der Präsident muss sie vor der nächsten Wahl ausführen. Der Aktionsplan richtet sich nach der Spielerzahl zu Beginn:</p><ul><li>5–6 Spieler: 3. Gesetz Vorschau; 4. und 5. Gesetz Hinrichtung.</li><li>7–8 Spieler: 2. Gesetz Untersuchung; 3. Gesetz Sonderwahl; 4. und 5. Gesetz Hinrichtung.</li><li>9–10 Spieler: 1. und 2. Gesetz Untersuchung; 3. Gesetz Sonderwahl; 4. und 5. Gesetz Hinrichtung.</li><li>Untersuchung: Sieh geheim die Partei einer anderen lebenden Person. Hitler gehört zur faschistischen Partei; seine Sonderrolle bleibt verborgen. Jede Person darf nur einmal untersucht werden.</li><li>Vorschau: Sieh die nächsten drei Gesetze geheim an, ohne ihre Reihenfolge zu ändern.</li><li>Sonderwahl: Bestimme einen anderen Lebenden als nächsten Präsidentschaftskandidaten. Danach geht es hinter dem Präsidenten weiter, der die Sonderwahl angeordnet hat. Amtssperren gelten weiterhin.</li><li>Hinrichtung: Eine andere lebende Person scheidet aus und darf nicht mehr sprechen, abstimmen oder ein Amt übernehmen. Nur bei Hitlers Tod wird seine Rolle bekannt; dann gewinnen die Liberalen sofort.</li></ul><h3>5. Veto</h3><p>Nach fünf faschistischen Gesetzen darf der Kanzler ein Veto vorschlagen. Stimmt der Präsident zu, werden beide Gesetze verdeckt abgelegt und der Wahlzähler steigt um eins. Die Amtssperren bleiben bestehen, außer es entsteht Wahlchaos. Lehnt der Präsident ab, muss der Kanzler ein Gesetz beschließen und darf in dieser Sitzung kein weiteres Veto verlangen.</p><h3>6. Geheim bleiben und fair spielen</h3><p>Bei Diskussionen und Abstimmungen bleibt das Gerät offen in der Mitte. Nur die jeweils berechtigte Person sieht Rollen, Gesetze, Untersuchung oder Vorschau. Verdeckt die Ansicht vor der Weitergabe. Bei einem spielentscheidenden Hitler-Sieg oder Hitlers Tod darf Hitler seine Rolle nicht leugnen.</p><details><summary>Vorlagen, Quellen und Lizenz</summary><h3>Originalgrafiken aus der Vorlage</h3><p>Tippe eine Tafel an, um sie zu vergrößern. Diese öffentlichen Druckvorlagen zeigen keine aktuelle Rollenverteilung und keine geheimen Karten.</p>${b('Faschistische Gesetzesvorlage ansehen','art-fascistSheet')}${b('Liberale Gesetzesvorlage ansehen','art-liberalSheet')}${b('Rollenkarten-Vorlage ansehen','art-roleSheet')}<h3>Quellen, Urheber & Lizenz</h3><p>Secret Hitler von Mike Boxleiter, Tommy Maranges und Mac Schubert. Grundlage: Secret_Hitler_Rules.pdf und Secret_Hitler_Print_and_Play.pdf.</p><p>Diese nicht-offizielle digitale Bearbeitung ersetzt Karten, Wahlabgabe und Spielbrett durch eine Ein-Gerät-Oberfläche; eigene UI mit einer kompakten Gesetzesübersicht und ergänzenden Bildtafeln aus dem Print-and-Play-PDF. Die Secret-Hitler-Bearbeitung wird unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> bereitgestellt. Keine kommerzielle Nutzung; Weitergabe von Bearbeitungen unter gleicher Lizenz. Offizielles Spiel: <a href="https://www.secrethitler.com/" target="_blank" rel="noopener">secrethitler.com</a>. Die Lizenzhinweise des Originals sind zu beachten.</p></details></div>`)}
 document.getElementById('sh-art-close').onclick=()=>document.getElementById('sh-art-dialog').close();
@@ -9107,7 +9244,7 @@ function toggleSecretHitlerRules(){
  rules();
  if(btn)btn.textContent='Zurück zum Spiel';
 }
-function open(onlyRules){window.PartygamesCelebration?.stop();previousFocus=document.activeElement;app.hidden=false;menu.inert=true;g=null;privateActive=false;afterGate=null;shBeforeRulesHtml='';const btn=document.getElementById('sh-rules-button');if(btn)btn.textContent=onlyRules?'Zurück zum Spiel':'Spielregeln';if(onlyRules)rules();else setup()}window.CollectionNameSources.push(()=>names.slice(0,count).concat(g?g.names:[]));
+function open(onlyRules){window.PartygamesCelebration?.stop();previousFocus=document.activeElement;app.hidden=false;menu.inert=true;g=null;privateActive=false;afterGate=null;shBeforeRulesHtml='';const btn=document.getElementById('sh-rules-button');if(btn)btn.textContent=onlyRules?'Zurück zum Spiel':'Spielregeln';if(onlyRules)rules();else setup()}window.CollectionNameSources.push(()=>names.slice(0,count).filter((_,i)=>activeFlags[i]!==false).concat(g?g.names:[]));
 window.CollectionGameNav??={};window.CollectionGameNav.sh={within(){if(privateActive){gate(gateName,afterGate,gateIdx);return true}if(phase==='electionDiscussion'){nomination();return true}if(phase==='executionConfirm'){powerScreen();return true}return false},leave(destination){if(!['setup','rules','end'].includes(phase)&&!collectionConfirm('Secret-Hitler-Partie verlassen? Rollen und Spielstand gehen verloren.'))return false;window.PartygamesCelebration?.stop();g=null;afterGate=null;nextAction=null;privateActive=false;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openSecretHitlerRules();else window.openSecretHitler()}};
 window.openSecretHitler=()=>open(false);window.openSecretHitlerRules=()=>open(true);
 document.getElementById('sh-rules-button').onclick=()=>toggleSecretHitlerRules();
@@ -9115,7 +9252,7 @@ document.getElementById('sh-exit').onclick=()=>{const doExit=()=>{window.Partyga
 out.addEventListener('toggle',e=>{if(e.target.classList?.contains('sh-boards'))boardsExpanded=e.target.open},true);
 out.addEventListener('input',e=>{if(e.target.hasAttribute('data-sh-name')){const i=Number(e.target.dataset.shName);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveSHSetup();}});
 out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-sh-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{if(e.target.id==='sh-count'){count=Number(e.target.value);saveSHSetup();setup();document.getElementById('sh-count')?.focus()}});
-out.addEventListener('click',e=>{const t=e.target.closest('[data-sh]');if(!t)return;const a=t.dataset.sh;
+out.addEventListener('click',e=>{const mv=e.target.closest('[data-sh-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.shMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveSHSetup();setup();}return}const tg=e.target.closest('[data-sh-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.shToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveSHSetup();setup();}return}const t=e.target.closest('[data-sh]');if(!t)return;const a=t.dataset.sh;
 if(a.startsWith('art-')&&!privateActive&&SH_ART[a.slice(4)]){const dialog=document.getElementById('sh-art-dialog');document.getElementById('sh-art-large').src=SH_ART[a.slice(4)];dialog.showModal();return}
 if(a.startsWith('edit-')&&phase==='setup'){const i=document.getElementById('sh-name-'+a.slice(5));i.focus();i.select();requestAnimationFrame(()=>{if(document.activeElement===i)i.select()})}
 else if(a==='start'&&['setup','end'].includes(phase))start();
@@ -9131,11 +9268,11 @@ else if(a==='policyNext'&&phase==='policyResult')powerScreen();
 else if(a==='requestVeto'&&phase==='chancellor'&&g.f>=5&&!g.vetoDenied){privateActive=false;vetoPresident()}
 else if(['vetoYes','vetoNo'].includes(a)&&phase==='veto'){privateActive=false;const result=g.veto(a==='vetoYes');if(result.denied)chancellorGate();else{phase='voteResult';nextAction=()=>{if(g.winner)end();else{g.advance();nomination()}};paint(stats()+`<div class="sh-box"><h2>Veto angenommen</h2><p>Beide Gesetze wurden verdeckt abgelegt. Der Wahlzähler ist gestiegen.</p>${result.chaos?`<p>Wahlchaos: ${team(result.card)}es Gesetz automatisch beschlossen. Keine Präsidentenaktion.</p>`:''}${b('Weiter','continue',true)}</div>`)}}
 else if(a==='peek'&&phase==='power'&&action==='peek')gate(g.names[g.p],()=>{phase='peek';privateActive=true;paint(`<div class="sh-box"><h2>Geheime Vorschau</h2><p>Die obersten drei Gesetze, in Ziehreihenfolge:</p><ol>${g.deck.slice(0,3).map(c=>`<li>${team(c)}</li>`).join('')}</ol>${b('Verdecken & weiter','finishPower',true)}</div>`)},g.p);
-else if(a.startsWith('power-')&&phase==='power'){target=Number(a.slice(6));if(!g.alive[target]||target===g.p)return;if(action==='special'){g.special(target);nomination()}else if(action==='investigate'){if(g.investigated.has(target))return;gate(g.names[g.p],()=>{phase='investigation';privateActive=true;const membership=g.roles[target]==='L'?'L':'F';paint(`<div class="sh-box"><h2>Parteizugehörigkeit</h2><p>${shName(g.names[target],target)}</p><div class="sh-role-badge sh-role-${membership}">${roleIcon(membership)}<div class="sh-secret" style="padding:0">${team(membership)}</div></div><p>Die Sonderrolle wird nicht angezeigt.</p>${b('Verdecken & weiter','finishPower',true)}</div>`)},g.p)}else if(action==='execute'){phase='executionConfirm';paint(`<div class="sh-box" style="border-color:${shPal(target).color}"><h2>${shName(g.names[target],target)} hinrichten?</h2><p>Die Person scheidet endgültig aus. Nur wenn sie Hitler ist, wird dies bekanntgegeben.</p>${b('Hinrichtung bestätigen','execute',true)}${b('Abbrechen','cancelExecution')}</div>`)}}
+else if(a.startsWith('power-')&&phase==='power'){target=Number(a.slice(6));if(!g.alive[target]||target===g.p)return;if(action==='special'){g.special(target);nomination()}else if(action==='investigate'){if(g.investigated.has(target))return;gate(g.names[g.p],()=>{phase='investigation';privateActive=true;const membership=g.roles[target]==='L'?'L':'F';paint(`<div class="sh-box"><h2>Parteizugehörigkeit</h2><p>${shName(g.names[target],target)}</p><div class="sh-role-badge sh-role-${membership}">${roleIcon(membership)}<div class="sh-secret" style="padding:0">${team(membership)}</div></div><p>Die Sonderrolle wird nicht angezeigt.</p>${b('Verdecken & weiter','finishPower',true)}</div>`)},g.p)}else if(action==='execute'){phase='executionConfirm';paint(`<div class="sh-box" style="border-color:${shSlotPal(target).color}"><h2>${shName(g.names[target],target)} hinrichten?</h2><p>Die Person scheidet endgültig aus. Nur wenn sie Hitler ist, wird dies bekanntgegeben.</p>${b('Hinrichtung bestätigen','execute',true)}${b('Abbrechen','cancelExecution')}</div>`)}}
 else if(a==='skipPower'&&phase==='power'&&action==='investigate'&&g.living().filter(i=>i!==g.p&&!g.investigated.has(i)).length===0){privateActive=false;g.advance();nomination()}
 else if(a==='finishPower'&&['peek','investigation'].includes(phase)){if(phase==='investigation')g.investigate(target);privateActive=false;g.advance();nomination()}
 else if(a==='cancelExecution'&&phase==='executionConfirm')powerScreen();
-else if(a==='execute'&&phase==='executionConfirm'){g.execute(target);privateActive=false;if(g.winner)end();else{phase='voteResult';nextAction=()=>{g.advance();nomination()};paint(stats()+`<div class="sh-box" style="border-color:${shPal(target).color}"><h2>${shName(g.names[target],target)} ist ausgeschieden</h2><p>Die Rolle bleibt geheim. Die Person war nicht Hitler.</p>${b('Nächste Wahl','continue',true)}</div>`)}}
+else if(a==='execute'&&phase==='executionConfirm'){g.execute(target);privateActive=false;if(g.winner)end();else{phase='voteResult';nextAction=()=>{g.advance();nomination()};paint(stats()+`<div class="sh-box" style="border-color:${shSlotPal(target).color}"><h2>${shName(g.names[target],target)} ist ausgeschieden</h2><p>Die Rolle bleibt geheim. Die Person war nicht Hitler.</p>${b('Nächste Wahl','continue',true)}</div>`)}}
 else if(a==='new'&&phase==='end'){window.PartygamesCelebration?.stop();g=null;setup()}
 });
 function cover(){if(!app.hidden&&privateActive){privateActive=false;gate(gateName,afterGate,gateIdx)}}document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
@@ -9189,18 +9326,19 @@ function cover(){if(!app.hidden&&privateActive){privateActive=false;gate(gateNam
 window.MiaGame=MiaGame;</script><script  id="mia-ui">(()=>{ 'use strict';
 const app=document.getElementById('mx-app'),out=document.getElementById('mx-content'),menu=document.getElementById('screen-menu'),rules=document.getElementById('mx-rules');
 const PALETTE=window.COLLECTION_PLAYER_PALETTE;
-let names=Array.from({length:12},(_,i)=>'Spieler '+(i+1)),edited=Array(12).fill(false),count=4,startLives=3,mode='lives',g=null,view='setup',rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
+let names=Array.from({length:12},(_,i)=>'Spieler '+(i+1)),edited=Array(12).fill(false),activeFlags=Array(12).fill(true),count=4,startLives=3,mode='lives',g=null,view='setup',rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
 let draftBid=null,hasRolledThisTurn=false,peekHidden=false,pendingBlindFinish=null;
 const L=window.collectionL;
 const drinking=()=>g?g.mode==='drinks':mode==='drinks';
 const esc=window.escapeHTML;
 function palOf(i){return PALETTE[i%PALETTE.length];}
+function pPal(i){const si=g&&Array.isArray(g.slotIndices)&&Number.isInteger(g.slotIndices[i])?g.slotIndices[i]:i;return palOf(si);}
 const buzz=window.PartygamesUI.buzz;
 function name(i){if(g)return g.names[i];const raw=names[i];return !edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw}
 const person=i=>'<span data-no-translate>'+esc(name(i))+'</span>';
 function button(label,action,primary=false){return '<button type="button" data-mx="'+action+'"'+(primary?' class="mx-primary"':'')+'>'+esc(label)+'</button>'}
-function save(){try{localStorage.setItem('collection-meiern-setup',JSON.stringify({names,edited,count,startLives,mode}))}catch(e){}}
-try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;}}catch(e){}
+function save(){try{localStorage.setItem('collection-meiern-setup',JSON.stringify({names,edited,activeFlags,count,startLives,mode}))}catch(e){}}
+try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(stored.activeFlags))activeFlags=activeFlags.map((_,i)=>stored.activeFlags[i]!==false);if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;}}catch(e){}
 
 function allowedBids(){
  if(!g)return MiaGame.order;
@@ -9310,7 +9448,7 @@ function diceRowHTML(open=false,dice=null,wobbleHidden=false,pal=null){
 }
 function renderPlayersStrip(){
  return '<div class="mx-players-strip">'+g.names.map((_,i)=>{
-  const pal=palOf(i);
+  const pal=pPal(i);
   const out=!drinking()&&g.lives[i]===0;
   const isTurn=g.phase!=='over'&&i===g.current;
   const statText=drinking()?(g.drinks[i]+' '+L('verloren','lost','verloren')):(out?L('Ausgeschieden','Eliminated','Utscheeden'):g.lives[i]+' '+L('Leben','lives','Leven'));
@@ -9335,7 +9473,7 @@ function bidSelectorHTML(){
   +'</div>';
 }
 function heading(){
- const pal=palOf(g.current);
+ const pal=pPal(g.current);
  return '<p class="mx-note mx-round-meta">'+L('Runde ','Round ','Runn ')+g.round+' · '+(drinking()?L('Trinken (18+)','Drinking (18+)','Drinken (18+)'):L('Leben','Lives','Leven'))+' · '+L('Farbe: ','Color: ','Farbe: ')+esc(L(pal.de,pal.en))+'</p>';
 }
 function render(focus=false){
@@ -9343,10 +9481,10 @@ function render(focus=false){
  document.getElementById('mx-rules-button').textContent=L('Spielregeln','Rules','Spölregeln');document.getElementById('mx-exit').textContent=L('Zum Menü','Main menu','Zum Menü');
  app.dataset.navPage=g?'play':'setup';app.classList.toggle('mx-playing',!!(g&&view!=='handoff'&&g.phase==='claim'));
  if(!g){
-  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spölmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spelertahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);return '<div class="mx-player-setup"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><label for="mx-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Bloots minschliche Mitspelers. Offline an een Gerät – keene echten Wörpel nödig.')+'</p></div>';
+  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spölmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spelertahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);const isAct=activeFlags[i]!==false;return '<div class="mx-player-setup'+(isAct?'':' pg-player-inactive')+'"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="mx-name-'+i+'">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-mx-move="'+i+':-1"'+(i===0?' disabled':'')+' title="'+esc(L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-mx-move="'+i+':1"'+(i===count-1?' disabled':'')+' title="'+esc(L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-mx-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Bloots minschliche Mitspelers. Offline an een Gerät – keene echten Wörpel nödig.')+'</p></div>';
  }
  else if(view==='handoff'){
-  const pal=palOf(g.current);
+  const pal=pPal(g.current);
   const prevBidLine=g.bid!==null
    ?'<p style="font-size:17px;font-weight:900;color:#fde68a;margin:10px 0">'+person(g.bidder)+(g.blindHigher?esc(L(' hat „höher“ angesagt.',' called “higher”.',' hett „hööger“ anseggt.')):(esc(L(' hat ',' announced ',' hett '))+esc(label(g.bid))+esc(L(' angesagt.','.',' anseggt.'))))+'</p>'
    :'<p class="mx-note" style="margin:10px 0">'+esc(L('Neue Runde – noch kein Wert angesagt.','New round — no bid announced yet.','Neeje Runn – noch keen Wert anseggt.'))+'</p>';
@@ -9359,7 +9497,7 @@ function render(focus=false){
    +'</div>';
  }
  else if(g.phase==='claim'){
-  const pal=palOf(g.current);
+  const pal=pPal(g.current);
   const open=!rolling&&!peekHidden&&!!g.mayPeek&&Array.isArray(g.dice)&&g.dice.length===2;
   const claimBidText=(g.unbeatenMia&&g.bid===21)?L('„höher“','“higher”','„hööger“'):label(g.bid);
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box mx-play-box" style="border-color:'+pal.die+'">'
@@ -9374,7 +9512,7 @@ function render(focus=false){
    +'</div>';
  }
  else if(g.phase==='roll'){
-  const pal=palOf(g.current);
+  const pal=pPal(g.current);
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box" style="border-color:'+pal.die+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
    +'<p class="mx-note">'+esc(L('Runde eröffnen: verdeckt würfeln und danach ansagen.','Open the round: roll secretly and announce afterward.','Runn eröffnen: verdeckt wörpeln un danach ansagen.'))+'</p>'
@@ -9384,7 +9522,7 @@ function render(focus=false){
    +'</div>';
  }
  else if(g.phase==='respond'){
-  const pal=palOf(g.current);
+  const pal=pPal(g.current);
   const canAct=!rolling&&!hasRolledThisTurn;
   const showOpenMia=g.bid===21&&!g.blindHigher;
   const canReroll=canAct&&!showOpenMia;
@@ -9411,8 +9549,8 @@ function render(focus=false){
   const isDrinkOver=g.phase==='over'&&drinking();
   const minDrinks=isDrinkOver?Math.min(...g.drinks):0;
   const drinkWinners=isDrinkOver?g.names.map((_,i)=>g.drinks[i]===minDrinks?i:-1).filter(i=>i>=0):[];
-  const loserPal=palOf(r.loser);
-  const winPal=g.phase==='over'?(isDrinkOver?(drinkWinners.length?palOf(drinkWinners[0]):loserPal):(typeof g.winner==='number'?palOf(g.winner):loserPal)):loserPal;
+  const loserPal=pPal(r.loser);
+  const winPal=g.phase==='over'?(isDrinkOver?(drinkWinners.length?pPal(drinkWinners[0]):loserPal):(typeof g.winner==='number'?pPal(g.winner):loserPal)):loserPal;
   if(g.phase==='over'&&!g.celebrated){
    g.celebrated=true;
    window.PartygamesCelebration?.celebrate(app,isDrinkOver?['🍻','🎲']:['🎲','★']);
@@ -9458,12 +9596,12 @@ function cover(){
 }
 function startGame(){
  cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;
- try{const currentNames=names.slice(0,count).map((_,i)=>name(i));g=new MiaGame(currentNames,startLives,MiaGame.random,mode);if(g)g.blindHigher=false;save();view='handoff';render(true)}catch(e){g=null;const error=document.getElementById('mx-error');if(error)error.textContent=L('Bitte 2–12 unterschiedliche, nicht leere Namen eingeben.','Please enter 2–12 different, non-empty names.','Bitte 2–12 unterschiedliche, nich leere Namen eingeben.')}
+ try{const activeSlots=names.slice(0,count).map((_,i)=>({idx:i,nm:name(i),act:activeFlags[i]!==false})).filter(x=>x.act);if(activeSlots.length<2){const error=document.getElementById('mx-error');if(error)error.textContent=L('Bitte mindestens 2 aktive Spieler auswählen.','Select at least 2 active players.','Bitte tominnst 2 aktive Spelers wählen.');return;}g=new MiaGame(activeSlots.map(x=>x.nm),startLives,MiaGame.random,mode);if(g){g.blindHigher=false;g.slotIndices=activeSlots.map(x=>x.idx);}save();view='handoff';render(true)}catch(e){g=null;const error=document.getElementById('mx-error');if(error)error.textContent=L('Bitte 2–12 unterschiedliche, nicht leere Namen eingeben.','Please enter 2–12 different, non-empty names.','Bitte 2–12 unterschiedliche, nich leere Namen eingeben.')}
 }
 function leave(destination,force=false){if(!force&&g&&g.phase!=='over'&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.'),()=>leave(destination,true));return false}if(!force&&g&&g.phase!=='over'&&!collectionConfirm(L('Meiern-Partie verlassen? Der Spielstand geht verloren.','Leave Mia? The current game will be lost.','Meiern-Partie verlaten? Der Spielstand geht verloren.')))return false;cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;g=null;view='setup';if(destination==='setup')render(true);else{app.hidden=true;out.replaceChildren();menu.inert=false;previousFocus?.focus()}return true}
 window.openMeiern=()=>{if(!app.hidden)return;cancelRoll();window.PartygamesCelebration?.stop();draftBid=null;hasRolledThisTurn=false;peekHidden=false;previousFocus=document.activeElement;g=null;view='setup';app.hidden=false;menu.inert=true;render(true)};
 window.CollectionGameNav??={};window.CollectionGameNav.mx={within(){return false;},leave,open(){window.openMeiern()}};
-window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count));
+window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count).filter((_,i)=>activeFlags[i]!==false));
 document.getElementById('mx-exit').onclick=()=>leave('hide');
 out.addEventListener('input',e=>{if(e.target.matches('[data-mx-name]')){const i=Number(e.target.dataset.mxName);names[i]=e.target.value;edited[i]=true;save()}});
 out.addEventListener('change',e=>{
@@ -9474,6 +9612,8 @@ out.addEventListener('change',e=>{
 });
 out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-mx-name]')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});
 out.addEventListener('click',e=>{
+ const mv=e.target.closest('[data-mx-move]');if(mv&&!g){const [i,d]=mv.dataset.mxMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];save();render();}return}
+ const tg=e.target.closest('[data-mx-toggle]');if(tg&&!g){const i=Number(tg.dataset.mxToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;save();render();}return}
  const target=e.target.closest('button[data-mx]');if(!target||target.disabled)return;const a=target.dataset.mx;
  if(a==='start'&&!g){startGame();return}if(!g)return;
  if(a==='ready'&&view==='handoff'){hasRolledThisTurn=false;peekHidden=false;view='turn';render(true);return;}
@@ -9493,7 +9633,7 @@ out.addEventListener('click',e=>{
  else if(a==='challenge'&&!hasRolledThisTurn&&g.phase==='respond'&&!rolling){g.challenge();buzz([80,50,120]);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='result';render(true);return;}
  else if(a==='accept'&&g.phase==='respond'&&g.bid===21&&!g.blindHigher&&!rolling){g.acceptMia();buzz(60);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='result';render(true);return;}
  else if(a==='next'&&g.phase==='round'){g.nextRound();draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true);return;}
- else if(a==='rematch'&&g.phase==='over'){window.PartygamesCelebration?.stop();const previous=g;g=null;try{g=new MiaGame(previous.names,startLives,MiaGame.random,previous.mode);draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true)}catch(e){g=previous}}
+ else if(a==='rematch'&&g.phase==='over'){window.PartygamesCelebration?.stop();const previous=g;g=null;try{g=new MiaGame(previous.names,startLives,MiaGame.random,previous.mode);if(g&&Array.isArray(previous.slotIndices))g.slotIndices=previous.slotIndices.slice();draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='handoff';render(true)}catch(e){g=previous}}
  else if(a==='end'&&drinking()&&g.phase==='round'){g.phase='over';render(true);return;}
  else if(a==='setup'&&g.phase==='over'){window.PartygamesCelebration?.stop();g=null;draftBid=null;hasRolledThisTurn=false;peekHidden=false;view='setup';render(true)}
 });
@@ -10127,7 +10267,7 @@ function aiDecide(dice,sheet,rollsLeft,level='strong'){
  }
  return {hold:[0,1,2,3,4].map(i=>!!(chosen.mask&(1<<i)))};
 }
-let names=Array.from({length:8},(_,i)=>'Spieler '+(i+1)),edited=Array(8).fill(false),count=2,gameMode='digital',multiYahtzeeRule='scratch-100',aiTypes=Array(8).fill('human');
+let names=Array.from({length:8},(_,i)=>'Spieler '+(i+1)),edited=Array(8).fill(false),activeFlags=Array(8).fill(true),count=2,gameMode='digital',multiYahtzeeRule='scratch-100',aiTypes=Array(8).fill('human');
 let entryOrder='free',knVariant='classic';
 let g=null,rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
 
@@ -10213,12 +10353,13 @@ function knNotifyLeave(){
 }
 knResetOnline(false);
 
-function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes}))}catch(e){}}
+function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,activeFlags,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes}))}catch(e){}}
 try{
  const st=JSON.parse(localStorage.getItem('collection-kniffeln-setup'));
  if(st&&Array.isArray(st.names)){
   names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});
   edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));
+  if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);
   if(Number.isInteger(st.count)&&st.count>=1&&st.count<=8)count=st.count;
   if(['digital','online','sheet'].includes(st.gameMode))gameMode=st.gameMode;
   if(MULTI_RULES.includes(st.multiYahtzeeRule))multiYahtzeeRule=st.multiYahtzeeRule;
@@ -10229,8 +10370,10 @@ try{
 }catch(e){}
 
 function knPal(i){return window.collectionPlayerPalette(i);}
-function pName(i){const raw=g?g.names[i]:names[i];return (!g||g.mode!=='online')&&!edited[i]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(i+1):raw;}
-const person=i=>'<span data-no-translate style="color:'+knPal(i).color+';font-weight:800">'+esc(pName(i))+'</span>';
+function knSlotIdx(i){return g&&g.mode!=='online'&&Array.isArray(g.slotIndices)&&Number.isInteger(g.slotIndices[i])?g.slotIndices[i]:i;}
+function knGamePal(i){return knPal(knSlotIdx(i));}
+function pName(i){const raw=g?g.names[i]:names[i];const si=knSlotIdx(i);return (!g||g.mode!=='online')&&!edited[si]&&/^(Spieler|Player) \d+$/.test(raw)?L('Spieler ','Player ','Speler ')+(si+1):raw;}
+const person=i=>'<span data-no-translate style="color:'+knGamePal(i).color+';font-weight:800">'+esc(pName(i))+'</span>';
 
 function makeEmptySheet(opts={}){
  const s={
@@ -10487,11 +10630,12 @@ function importKniffelnCSVText(text,overrideMode){
 }
 
 function normalizeAiLevel(v){return v==='normal'?'normal':(v==='strong'||v===true?'strong':false);}
-function createGame(playerNames,mode,ai){
+function createGame(playerNames,mode,ai,slotIndices=null){
  if(!Array.isArray(playerNames)||playerNames.length<1||playerNames.length>8||!['digital','sheet'].includes(mode))throw Error('Invalid setup');
  const clean=playerNames.map(n=>String(n).trim().slice(0,24));
  if(clean.some(n=>!n)||new Set(clean.map(n=>n.toLocaleLowerCase())).size!==clean.length)throw Error('Invalid names');
  return {turnId:0,manualBonusAdded:false,manualExtremeBonusAdded:false,
+  ...(Array.isArray(slotIndices)&&slotIndices.length===clean.length?{slotIndices:slotIndices.slice()}:{}),
   mode,multiRule:multiYahtzeeRule,
   knVariant,entryOrder,
   names:clean,
@@ -10783,7 +10927,7 @@ function renderScoreSheet(){
   const pChipHTML=(showChips&&pChips>0)
    ?'<button type="button" data-kn="extra-chip" class="kn-chips-btn'+(isReady?' kn-chips-ready':'')+'"'+(isReady?'':' disabled')+' title="'+esc(L('Extra-Wurf (4. Wurf)','Extra roll (4th roll)','Extra-Wörp (4. Worp)'))+'"><span>'+esc(L('Extra-Wurf','Extra roll','Extra-Wörp'))+'</span><span class="kn-chip-dots">'+'<span class="kn-chip-dot"></span>'.repeat(pChips)+'</span></button>'
    :'';
-  html+='<th class="'+(isAct?'kn-active-col':'')+'" style="border-top:3px solid '+knPal(i).color+'"><div class="kn-player-head">'+(isAct?'<span class="kn-col-pill">'+person(i)+'</span>':'<span>'+person(i)+'</span>')+pChipHTML+'</div></th>';
+  html+='<th class="'+(isAct?'kn-active-col':'')+'" style="border-top:3px solid '+knGamePal(i).color+'"><div class="kn-player-head">'+(isAct?'<span class="kn-col-pill">'+person(i)+'</span>':'<span>'+person(i)+'</span>')+pChipHTML+'</div></th>';
  });
  html+='</tr></thead><tbody>';
 
@@ -11536,7 +11680,7 @@ function render(focus=false){
   +'<p class="kn-note">'+esc(multiYahtzeeRule==='scratch-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & freies Feld streichen (0) · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & scratch open box (0) · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & freies Feld strieken (0) · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt.'):L('Mehrere Kniffel: +100 Pkt. & freies Feld streichen (0).','Extra Yahtzees: +100 pts & scratch open box (0).','Mehrere Kniffel: +100 Pkt. & freies Feld strieken (0).')):multiYahtzeeRule==='joker-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & Joker rule · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: Joker-Regel nur bei 2× 6er (Extrem: +100 Pkt.) · 5er ohne Bonus.','Extra Yahtzees: Joker rule for 2× 6-of-a-kind only (+100 pts) · no 5-of-a-kind bonus.','Mehrere Kniffel: Joker-Regel bloots bi 2× 6er (Extrem: +100 Pkt.) · 5er ahn Bonus.'):L('Mehrere Kniffel: +100 Pkt. & Joker-Regel.','Extra Yahtzees: +100 pts & Joker rule.','Mehrere Kniffel: +100 Pkt. & Joker-Regel.')):multiYahtzeeRule==='bonus-50-free'?(knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts & any open box (max).','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).'):L('Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.','Extra Yahtzees: +50 pts & any open box at max score.','Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.')):L('Mehrere Kniffel: kein Zusatzbonus.','Extra Yahtzees: no extra bonus.','Mehrere Kniffel: keen Zusatzbonus.'))+'</p>'
   
   +'<h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">'+esc(L('Spielernamen & Farben','Player names & colors','Spielernamen & Farben'))+'</h3>'
-  +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);return '<div class="kn-player-setup" style="--p-color:'+pal.color+'"><span class="kn-swatch" style="background:'+pal.color+'"></span><div style="flex:1;min-width:0"><label for="kn-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false">'+(gameMode==='digital'?'<select id="kn-type-'+i+'" class="kn-player-type" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'" style="margin-top:6px"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'')+'</div></div>';}).join('')+'</div>'
+  +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);const isAct=activeFlags[i]!==false;return '<div class="kn-player-setup'+(isAct?'':' pg-player-inactive')+'" style="--p-color:'+pal.color+'"><span class="kn-swatch" style="background:'+pal.color+'"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="kn-name-'+i+'">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-kn-move="'+i+':-1"'+(i===0?' disabled':'')+' title="'+esc(L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-kn-move="'+i+':1"'+(i===count-1?' disabled':'')+' title="'+esc(L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-kn-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div><input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false">'+(gameMode==='digital'?'<select id="kn-type-'+i+'" class="kn-player-type" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'" style="margin-top:6px"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'')+'</div></div>';}).join('')+'</div>'
   +'<p id="kn-error" role="alert"></p>'
   +'<button type="button" data-kn="start" class="kn-primary" style="width:100%;margin-top:10px">'+esc(L('Spiel starten','Start game','Spöl starten'))+'</button>'
   +'<div style="margin-top:12px;padding-top:12px;border-top:1px solid #3f7c5c">'
@@ -11578,7 +11722,7 @@ function render(focus=false){
    if(!g.celebrated){g.celebrated=true;window.PartygamesCelebration?.celebrate(app,['🎲','★']);}
    const maxScore=Math.max(...totals.map(t=>t.grand));
    const winnerIndices=g.names.map((_,i)=>totals[i].grand===maxScore?i:-1).filter(i=>i>=0);
-   const winBorder=winnerIndices.length===1?';border-color:'+knPal(winnerIndices[0]).color:'';
+   const winBorder=winnerIndices.length===1?';border-color:'+knGamePal(winnerIndices[0]).color:'';
    topHTML='<div class="kn-box" style="text-align:center'+winBorder+'"><div style="font-size:42px;margin-bottom:4px" aria-hidden="true">👑</div><h2>'+esc(L('Spiel beendet!','Game over!','Spöl beendt!'))+'</h2>'
    +'<p style="font-size:18px;font-weight:900;color:#fde68a">'+esc(winnerIndices.length>1?L('Gleichstand: ','Tie: ','Gleichstand: '):L('Gewonnen: ','Winner: ','Gewonnen: '))+winnerIndices.map(i=>person(i)).join(', ')+' ('+maxScore+' '+esc(L('Punkte','points','Punten'))+')</p>'
    +(g.mode==='online'&&knOnline&&!knOnline.isHost
@@ -11598,7 +11742,7 @@ function render(focus=false){
    const curSheet=g.sheets[g.current];
    const tdCat=isTopDown(curSheet)?nextTopDownCat(curSheet):null;
    const tdHint=tdCat?'<p class="kn-note" style="margin:6px 0 0">'+esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en))+'</p>':'';
-   topHTML='<div class="kn-box'+(rolling?' kn-rolling':'')+'" style="border-color:'+knPal(g.current).color+'">'
+   topHTML='<div class="kn-box'+(rolling?' kn-rolling':'')+'" style="border-color:'+knGamePal(g.current).color+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
    +'<span class="kn-note">'+esc(L('Runde ','Round ','Runn ')+g.round+'/'+totalRounds+' · '+L('Versuche übrig: ','Rolls left: ','Versuche übrig: ')+g.rollsLeft)+'</span>'
@@ -11606,14 +11750,14 @@ function render(focus=false){
    +tdHint
    +aiNoteHTML()
    +'</div>'
-   +'<div class="kn-dice-sticky'+(rolling?' kn-rolling':'')+'" style="border-color:'+knPal(g.current).color+'"><div class="kn-dice-row'+(isExtremeKniffel(g)?' kn-dice-extreme':'')+'">'
+   +'<div class="kn-dice-sticky'+(rolling?' kn-rolling':'')+'" style="border-color:'+knGamePal(g.current).color+'"><div class="kn-dice-row'+(isExtremeKniffel(g)?' kn-dice-extreme':'')+'">'
    +g.dice.map((d,idx)=>{
     const held=g.held[idx]&&g.hasRolled;
     const description=[L('Würfel ','Die ','Wörpel ')+(idx+1),String(d),held?L('gehalten','held','gehalten'):''].filter(Boolean).join(' · ');
     return '<button type="button" class="kn-die-btn'+(held?' kn-held':'')+((isD10Kniffel(g)&&idx===5)?' kn-die-d10':'')+'" data-kn-turn="'+g.turnId+'" data-kn-hold="'+idx+'"'+((g.hasRolled&&!rolling&&g.rollsLeft>0&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx)))?'':' disabled')+' aria-pressed="'+held+'" aria-label="'+esc(description)+'">'+dieSVG(d,isD10Kniffel(g)&&idx===5)+'<span class="kn-die-tag">'+(held?esc(L('Gehalten','Held','Gehalten')):'')+'</span></button>';
    }).join('')
    +'</div></div>'
-   +'<div class="kn-box" style="padding:10px 12px;margin-top:0;border-color:'+knPal(g.current).color+'"><button type="button" data-kn-turn="'+g.turnId+'" data-kn="roll" class="kn-primary" style="width:100%"'+((rolling||g.rollsLeft<=0||isAITurn()||(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx)))?' disabled':'')+'>'
+   +'<div class="kn-box" style="padding:10px 12px;margin-top:0;border-color:'+knGamePal(g.current).color+'"><button type="button" data-kn-turn="'+g.turnId+'" data-kn="roll" class="kn-primary" style="width:100%"'+((rolling||g.rollsLeft<=0||isAITurn()||(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx)))?' disabled':'')+'>'
    +esc((g.mode==='online'&&knOnline&&g.current!==knOnline.myIdx)?(pName(g.current)+' '+L('ist am Zug …','is taking their turn …','is am Toog …')):isAITurn()?L('KI-Zug: ','AI turn: ','KI-Toog: ')+pName(g.current)+(rolling?L(' würfelt …',' is rolling …',' wörpelt …'):' …'):rolling?L('Würfelt …','Rolling …','Würfelt …'):!g.hasRolled?L('1. Wurf ausführen','Roll dice (1st roll)','1. Worp ausführen'):g.rollsLeft>0?(g.extraRollUsed?L('4. Wurf ausführen (Extra-Wurf)','Roll 4th time (Extra roll)','4. Worp ausführen (Extra-Wörp)'):L('Erneut würfeln ('+g.rollsLeft+' übrig)','Roll again ('+g.rollsLeft+' left)','Nochmaal wörpeln ('+g.rollsLeft+' över)')):L('Keine Würfe mehr – Kategorie wählen','No rolls left — choose a category','Keene Wörp mehr – Kategorie wählen'))
    +'</button>'
    
@@ -11621,7 +11765,7 @@ function render(focus=false){
   }else{
    const curSheet=g.sheets[g.current];
    const tdCat=isTopDown(curSheet)?nextTopDownCat(curSheet):null;
-   topHTML='<div class="kn-box" style="border-color:'+knPal(g.current).color+'">'
+   topHTML='<div class="kn-box" style="border-color:'+knGamePal(g.current).color+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
    +'<span class="kn-note">'+esc(L('Runde ','Round ','Runn ')+g.round+'/'+totalRounds+' · '+L('Kniffel-Block','Score sheet','Kniffel-Block'))+'</span>'
@@ -11662,13 +11806,19 @@ function cancelRoll(){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=fal
 
 function startGame(){
  if(g||app.hidden||!Number.isInteger(count)||count<1||count>8)return;
- const clean=names.slice(0,count).map((_,i)=>pName(i).trim().slice(0,24));
+ const activeSlots=names.slice(0,count).map((_,i)=>({idx:i,nm:pName(i).trim().slice(0,24),act:activeFlags[i]!==false})).filter(x=>x.act);
+ if(activeSlots.length<1){
+  const err=document.getElementById('kn-error');
+  if(err)err.textContent=L('Bitte mindestens 1 aktiven Spieler auswählen.','Select at least 1 active player.','Bitte tominnst 1 aktiven Speler wählen.');
+  return;
+ }
+ const clean=activeSlots.map(x=>x.nm);
  if(clean.some(n=>!n)||new Set(clean.map(n=>n.toLocaleLowerCase())).size!==clean.length){
   const err=document.getElementById('kn-error');
   if(err)err.textContent=L('Bitte unterschiedliche, nicht leere Spielernamen eingeben.','Please enter distinct, non-empty player names.','Bitte unterschiedliche, nich leere Spielernamen eingeben.');
   return;
  }
- const types=clean.map((_,i)=>gameMode==='digital'&&i>0?normalizeAiLevel(aiTypes[i]):false);
+ const types=activeSlots.map((s,pos)=>gameMode==='digital'&&pos>0&&s.idx>0?normalizeAiLevel(aiTypes[s.idx]):false);
  const finalNames=clean.map((n,i)=>{const base=n.replace(/\s*\(KI\s+(?:normal|stark)\)\s*$/i,'').trim()||n;return types[i]==='normal'?base.slice(0,11)+' (KI normal)':types[i]==='strong'?base.slice(0,12)+' (KI stark)':n;});
  if(new Set(finalNames.map(n=>n.toLocaleLowerCase())).size!==finalNames.length){
   const err=document.getElementById('kn-error');
@@ -11676,7 +11826,7 @@ function startGame(){
   return;
  }
  saveSetup();
- g=createGame(finalNames,gameMode,types);
+ g=createGame(finalNames,gameMode,types,activeSlots.map(x=>x.idx));
  
  render(true);
 }
@@ -11695,7 +11845,7 @@ window.openKniffeln=(mode)=>{if(!app||!app.hidden)return;try{cancelRoll();previo
 
 window.CollectionGameNav??={};
 window.CollectionGameNav.kn={within(){return false},leave,open(){window.openKniffeln(gameMode)}};
-window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count));
+window.CollectionNameSources.push(()=>g?g.names:names.slice(0,count).filter((_,i)=>activeFlags[i]!==false));
 
 document.getElementById('kn-exit').onclick=()=>leave('hide');
 out.addEventListener('input',e=>{
@@ -11768,6 +11918,8 @@ out.addEventListener('keydown',e=>{
  }
 });
 out.addEventListener('click',async e=>{
+ const mv=e.target.closest('[data-kn-move]');if(mv&&!g){const [i,d]=mv.dataset.knMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];if(i>0&&j>0){[aiTypes[i],aiTypes[j]]=[aiTypes[j],aiTypes[i]];}else{aiTypes[0]='human';}saveSetup();render();}return}
+ const tg=e.target.closest('[data-kn-toggle]');if(tg&&!g){const i=Number(tg.dataset.knToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveSetup();render();}return}
  const tipCell=e.target.closest('[data-kn-cat-tip]');
  if(tipCell){knToggleCatTip(tipCell,tipCell.dataset.knCatTip);return;}
  const btn=e.target.closest('button');if(!btn||btn.disabled||!out.contains(btn))return;
@@ -11852,7 +12004,7 @@ out.addEventListener('click',async e=>{
    render(true);
    return;
   }
-  cancelRoll();g=createGame(g.names,g.mode,g.ai);render(true);return;
+  cancelRoll();g=createGame(g.names,g.mode,g.ai,g.slotIndices||null);render(true);return;
  }
  if(act==='setup'&&g.over){
   cancelRoll();
@@ -11958,14 +12110,16 @@ const MAX_DICE=5;
 let names=PALETTE.map((_,i)=>'Spieler '+(i+1));
 let edited=Array(6).fill(false);
 let count=4;
+let activeFlags=Array(6).fill(true);
 let rulePalifico=true;
 let ruleCalza=true;
 let ruleWildOnes=true;
-function savePerudoSetup(){try{localStorage.setItem('collection-perudo-setup',JSON.stringify({names,edited,count,rulePalifico,ruleCalza,ruleWildOnes}))}catch(_){}}
+function savePerudoSetup(){try{localStorage.setItem('collection-perudo-setup',JSON.stringify({names,edited,activeFlags,count,rulePalifico,ruleCalza,ruleWildOnes}))}catch(_){}}
 try{
  const st=JSON.parse(localStorage.getItem('collection-perudo-setup'));
  if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});}
  if(st&&Array.isArray(st.edited)){edited=edited.map((v,i)=>st.edited[i]===true&&names[i]!=='Spieler '+(i+1));}
+ if(st&&Array.isArray(st.activeFlags)){activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);}
  if(st&&Number.isInteger(st.count)&&st.count>=2&&st.count<=6)count=st.count;
  if(st&&typeof st.rulePalifico==='boolean')rulePalifico=st.rulePalifico;
  if(st&&typeof st.ruleCalza==='boolean')ruleCalza=st.ruleCalza;
@@ -12120,12 +12274,14 @@ function aliveCount(players){
 function startNewMatch(reuseNames=null){
  cancelRoll();
  window.PartygamesCelebration?.stop();
- const active=Array.isArray(reuseNames)&&reuseNames.length>=2
-  ?reuseNames.slice()
-  :names.slice(0,count).map((_,i)=>{
+ const activeSlots=Array.isArray(reuseNames)&&reuseNames.length>=2
+  ?reuseNames.map((entry,i)=>typeof entry==='object'&&entry?{name:String(entry.name||'').trim().slice(0,24)||L('Spieler ','Player ','Speler ')+(i+1),slotIdx:Number.isInteger(entry.slotIdx)?entry.slotIdx:i}:{name:String(entry||'').trim().slice(0,24)||L('Spieler ','Player ','Speler ')+(i+1),slotIdx:i})
+  :names.slice(0,count).map((_,i)=>({i,act:activeFlags[i]!==false})).filter(x=>x.act).map(({i})=>{
    const t=pName(i).trim();
-   return t?t.slice(0,24):L('Spieler ','Player ','Speler ')+(i+1);
+   return {name:t?t.slice(0,24):L('Spieler ','Player ','Speler ')+(i+1),slotIdx:i};
   });
+ if(activeSlots.length<2){const err=document.getElementById('pr-error');if(err)err.textContent=L('Bitte mindestens 2 aktive Spieler auswählen.','Select at least 2 active players.','Bitte tominnst 2 aktive Spelers wählen.');return;}
+ const active=activeSlots.map(s=>s.name);
  if(new Set(active.map(n=>n.toLocaleLowerCase())).size!==active.length){
   const err=document.getElementById('pr-error');
   if(err)err.textContent=L('Bitte für jeden Spieler einen eindeutigen Namen eingeben.','Please enter a unique name for each player.','Bitte för jeden Speler eenen eendüdigen Naam ingeven.');
@@ -12149,9 +12305,10 @@ function startNewMatch(reuseNames=null){
   rulePalifico,
   ruleCalza,
   ruleWildOnes,
-  players:active.map((name,i)=>({
-   name,
-   pal:PALETTE[i%PALETTE.length],
+  players:activeSlots.map(s=>({
+   name:s.name,
+   slotIdx:s.slotIdx,
+   pal:PALETTE[s.slotIdx%PALETTE.length],
    dice:Array(MAX_DICE).fill(null),
    out:false
   }))
@@ -12339,9 +12496,10 @@ function renderSetup(){
   +'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'
   +Array.from({length:count},(_,i)=>{
    const pal=PALETTE[i%PALETTE.length];
-   return '<div class="pr-player-setup">'
+   const isAct=activeFlags[i]!==false;
+   return '<div class="pr-player-setup'+(isAct?'':' pg-player-inactive')+'">'
     +'<span class="pr-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span>'
-    +'<div style="flex:1;min-width:0"><label for="pr-name-'+i+'" style="margin:0 0 3px;font-size:12px">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label>'
+    +'<div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="pr-name-'+i+'">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-pr-move="'+i+':-1"'+(i===0?' disabled':'')+' title="'+esc(L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-pr-move="'+i+':1"'+(i===count-1?' disabled':'')+' title="'+esc(L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-pr-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div>'
     +'<input id="pr-name-'+i+'" data-pr-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div>'
     +'</div>';
   }).join('')
@@ -12618,12 +12776,14 @@ out.addEventListener('change',e=>{
  else if(t.id==='pr-calza'){ruleCalza=t.value==='1';savePerudoSetup();render();}
 });
 out.addEventListener('click',async e=>{
+ const mv=e.target.closest('[data-pr-move]');if(mv){const [i,d]=mv.dataset.prMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];savePerudoSetup();render();}return}
+ const tg=e.target.closest('[data-pr-toggle]');if(tg){const i=Number(tg.dataset.prToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;savePerudoSetup();render();}return}
  const b=e.target.closest('button[data-pr]');
  if(!b||b.disabled||!out.contains(b))return;
  const act=b.dataset.pr;
  if(act==='start'){startNewMatch();return;}
  if(act==='setup'){cancelRoll();window.PartygamesCelebration?.stop();g=null;render(true);return;}
- if(act==='rematch'){startNewMatch(g?.players?.map(p=>p.name)||null);return;}
+ if(act==='rematch'){startNewMatch(g?.players?.map((p,i)=>({name:p.name,slotIdx:Number.isInteger(p.slotIdx)?p.slotIdx:i}))||null);return;}
  if(!g)return;
  if(act==='ready-to-roll'&&g.phase==='pass'){
   g.phase=g.roundRolled?'turn':'handoff';
