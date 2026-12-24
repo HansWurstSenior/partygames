@@ -4,11 +4,11 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.2.3" name="application-version"/>
-<meta name="application-build" content="10.2.3-web-install-firefox-win"/>
+<meta content="10.2.4" name="application-version"/>
+<meta name="application-build" content="10.2.4-opera-bugfixes-cleanup"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Partygames 10.2.3 · Zehn Partyspiele</title>
+<title>Partygames 10.2.4 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -2208,33 +2208,12 @@ html[data-theme="dark"] #bg-settings-content .bg-note{color:#c9c9c9 !important}
 #bg-stats-modal button.bg-danger{background:#7f1d1d;border-color:#f87171;color:#fff}
 .bg-stats-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 @media (max-width:480px){.bg-stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bg-stat-card{background:#0b4229;border:1px solid #438261;border-radius:13px;padding:9px 10px}
-.bg-stat-lbl{font-size:11px;font-weight:700;color:#bee4cc;text-transform:uppercase;letter-spacing:.03em}
-.bg-stat-val{font-size:18px;font-weight:900;color:#fde68a;margin-top:2px;line-height:1.2}
-.bg-stat-sub{font-size:11px;color:#d1fae5;margin-top:2px;opacity:.9}
-.bg-stats-table-wrap{overflow-x:auto;border:1px solid #438261;border-radius:12px;background:#062d1b}
-.bg-stats-table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
-.bg-stats-table th,.bg-stats-table td{padding:7px 8px;border-bottom:1px solid rgba(113,172,137,.2);white-space:nowrap}
-dialog#pg-stats-modal .bg-stats-table{font-size:11.5px}
-dialog#pg-stats-modal .bg-stats-table th,dialog#pg-stats-modal .bg-stats-table td{padding:6px 5px}
-dialog#pg-stats-modal .bg-stats-table td.pg-stat-name-cell{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-dialog#pg-stats-modal .bg-stats-table td.pg-stat-name-cell.is-expanded{max-width:none;white-space:normal;overflow-break:anywhere;word-break:break-word}
-.bg-stats-table th{color:#fde68a;font-weight:800;background:rgba(0,0,0,.18)}
-.bg-stats-table tr:last-child td{border-bottom:0}
-.bg-hist-list{display:flex;flex-direction:column;gap:6px}
-.bg-hist-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:#062d1b;border:1px solid rgba(113,172,137,.32);font-size:12.5px}
-.bg-hist-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800}
-.bg-hist-badge.win{background:rgba(34,197,94,.22);color:#86efac;border:1px solid rgba(74,222,128,.4)}
-.bg-hist-badge.loss{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(248,113,113,.4)}
 .bg-stats-footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(113,172,137,.28)}
 .bg-stats-footer button{flex:1 1 135px}
 .bg-banner-stats{margin-top:6px;padding-top:6px;border-top:1px solid rgba(253,230,138,.25);font-size:12px;font-weight:600;color:#d1fae5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 html[data-theme="dark"] #bg-stats-modal{background:#1d1d1d !important;border-color:#777 !important;color:#fff !important}
 html[data-theme="dark"] #bg-stats-modal button{background:#303030 !important;color:#fff !important;border-color:#888 !important}
 html[data-theme="dark"] #bg-stats-modal button.bg-danger{background:#7f1d1d !important;border-color:#f87171 !important}
-html[data-theme="dark"] .bg-stat-card{background:#252525 !important;border-color:#555 !important}
-html[data-theme="dark"] .bg-stat-lbl,html[data-theme="dark"] .bg-stat-sub{color:#d4d4d8 !important}
-html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-item{background:#161616 !important;border-color:#444 !important}
 
 /* Unified Setup Header Row & Clean Statistics Modal across all games (v8.3.4) */
 .pg-setup-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -2442,7 +2421,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer" data-no-translate><p id="collection-version-label">v10.2.3 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.2.4 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -5198,20 +5177,6 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             }
             closePinModal();
             connectToInternetLobby(targetCode, pin);
-        }
-
-        function connectManual() {
-            const nr = Number(document.getElementById('inet-join-room-code').value);
-            const pin = document.getElementById('inet-join-pin').value.trim();
-            if (!(Number.isInteger(nr) && nr >= 1 && nr <= ROOM_SLOTS.length)) {
-                showNotice('Fehler', `Bitte eine Raum-Nr. zwischen 1 und ${ROOM_SLOTS.length} eingeben.`);
-                return;
-            }
-            if (!/^\d{4}$/.test(pin)) {
-                showNotice('Fehler', 'Der Zugangscode besteht aus 4 Ziffern.');
-                return;
-            }
-            connectToInternetLobby(String(999 + nr), pin);
         }
 
         function handleHostReceivedData(data, conn) {
@@ -8681,7 +8646,7 @@ out.addEventListener('click',e=>{const b=e.target.closest('[data-ww]');if(!b)ret
  else if(a==='configure'&&['board','gameover'].includes(phase)){if(collectionConfirm('Runde beenden und Einstellungen ändern?')){window.PartygamesCelebration?.stop();people=[];setup()}}
 });
 function backFromLove(){selected=[];board();}
-function cover(){if(app.hidden)return;if(['night','confirm','revealShow'].includes(phase)){moderatorPrivacyGate(phase==='night'?'night':'confirm');return;}if(moderatorRoles){moderatorRoles=false;if(phase==='board')board();else if(phase==='vote')renderVote();}if(phase==='deal'&&shown)handoff();else if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate()}else if(phase==='revealShow'&&people[pending]){confirmDeath(pending)}}document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);
+function cover(){if(app.hidden)return;if(['night','confirm','revealShow'].includes(phase)){moderatorPrivacyGate(phase==='night'?'night':'confirm');return;}if(moderatorRoles){moderatorRoles=false;if(phase==='board')board();else if(phase==='vote')renderVote();}if(phase==='deal'&&shown)handoff();else if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate()}else if(phase==='revealShow'&&people[pending]){confirmDeath(pending)}}document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
 })();</script>
 <dialog aria-labelledby="sh-art-title" id="sh-art-dialog"><header><h2 id="sh-art-title">Originalgrafik aus der Druckvorlage</h2><button id="sh-art-close" type="button">Schließen</button></header><img alt="Originalgrafik aus dem Secret-Hitler-Print-and-Play-PDF" id="sh-art-large"/><p>Secret Hitler · Mike Boxleiter, Tommy Maranges &amp; Mac Schubert · CC BY-NC-SA 4.0. Originalgrafik zugeschnitten und komprimiert.</p></dialog><section aria-label="Secret Hitler" hidden="" id="sh-app"><div class="sh-wrap"><header><h1>Secret Hitler</h1><div class="sh-header-actions"><button id="sh-rules-button" type="button">Spielregeln</button><button id="sh-exit" type="button">Zum Menü</button></div></header><main id="sh-content" tabindex="-1"></main></div></section><script>
 class SHGame {
@@ -8958,10 +8923,11 @@ function renderPlayersStrip(){
   const out=!drinking()&&g.lives[i]===0;
   const isTurn=g.phase!=='over'&&i===g.current;
   const statText=drinking()?(g.drinks[i]+' '+L('verloren','lost','verloren')):(out?L('Ausgeschieden','Eliminated','Utscheeden'):g.lives[i]+' '+L('Leben','lives','Leven'));
+  const chipStat=out?L('Raus','Out','Rut'):statText;
   const tip=name(i)+' · '+L(pal.de,pal.en)+' · '+statText;
   return '<div class="mx-player-chip'+(isTurn?' mx-is-turn':'')+(out?' mx-is-out':'')+'" style="--mx-p-color:'+pal.die+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'
    +'<strong class="mx-chip-name">'+person(i)+'</strong>'
-   +'<div class="mx-chip-stat">'+esc(statText)+'</div></div>';
+   +'<div class="mx-chip-stat">'+esc(chipStat)+'</div></div>';
  }).join('')+'</div>';
 }
 function bidSelectorHTML(){
@@ -19161,6 +19127,7 @@ function bgFinishGame(winnerCol, mult, reasonNotice = '', meta = null) {
  turnBackup = null;
  pendingSteps = [];
  bgLastLanded = { pt: -1, ts: 0 };
+ bgCloseResignModal();
  buzz([45, 50, 75]);
  bgRecordFinishedGame(g);
  bgCelebrateWin();
@@ -20093,6 +20060,7 @@ function bgApplyStateFromHost(state, myColor) {
  selectedFrom = null;
  pendingSteps = [];
  turnBackup = (g.phase === 'move' && !g.noMoves) ? bgCloneBoardState(g) : null;
+ if (g.phase === 'game-over' || g.phase === 'match-over' || g.phase === 'double-offer' || g.phase === 'resign-offer') bgCloseResignModal();
  if ((prevPhase === 'roll' || prevPhase === 'move' || prevPhase === 'double-offer' || prevPhase === 'resign-offer') && (g.phase === 'game-over' || g.phase === 'match-over')) {
   bgRecordFinishedGame(g);
   bgCelebrateWin();
@@ -21451,10 +21419,10 @@ function bgRenderRules() {
  document.getElementById('bg-rules-title').textContent = L('Backgammon – Spielregeln', 'Backgammon – Rules', 'Backgammon – Spölregeln');
  document.getElementById('bg-rules-close').textContent = L('Schließen', 'Close', 'Tomaken');
  rulesOut.innerHTML = window.gameLanguage === 'en'
-  ? `<p>Classic Backgammon for 2 players — online, on one device, or against the 7-level AI.</p><h3>Core Rules</h3><ul><li><strong>Goal:</strong> Move all 15 checkers into your home board (points 1–6 for White, 19–24 for Black) and bear them off first.</li><li><strong>Dice &amp; Doubles:</strong> Play both rolled dice (separately or with one checker). Rolling doubles lets you play that number four times.</li><li><strong>Hitting &amp; Bar:</strong> Landing on a single enemy checker (blot) sends it to the bar. Bar checkers must re-enter before any other move. Points with 2+ opposing checkers are blocked.</li><li><strong>Scoring:</strong> Normal win = 1× cube, Gammon (opponent has 0 off) = 2×, Backgammon (0 off + checker on bar or in winner’s home) = 3×.</li></ul>`
+  ? `<p>Classic Backgammon for 2 players — online, on one device, or against the 7-level AI.</p><h3>Core Rules</h3><ul><li><strong>Goal:</strong> Move all 15 checkers into your home board (points 1–6 for White, 19–24 for Black) and bear them off first.</li><li><strong>Dice &amp; Doubles:</strong> Play both rolled dice (separately or with one checker). Rolling doubles lets you play that number four times.</li><li><strong>Hitting &amp; Bar:</strong> Landing on a single enemy checker (blot) sends it to the bar. Bar checkers must re-enter before any other move. Points with 2+ opposing checkers are blocked.</li><li><strong>Scoring:</strong> Normal win = 1× cube, Gammon (opponent has 0 off) = 2×, Backgammon (0 off + checker on bar or in winner’s home) = 3×.</li><li><strong>Matches &amp; Options:</strong> Play single games or matches to 3, 5, 7, 9, or 11 points. Optional doubling cube with Jacoby (single game) and Beaver (redouble to ×4 keeping the cube). “Options” toggles controls, auto-roll, theme, point numbers, and a mirrored board (home board on the left).</li><li><strong>Resign, Review &amp; .mat:</strong> Resign offers Single (×1), Gammon (×2), or Backgammon (×3) for your opponent (or AI) to accept or play on. Match Review highlights top errors and dice luck (separate from PR); the last 5 matches can also be downloaded as JellyFish <code>.mat</code> files from Statistics.</li></ul>`
   : window.gameLanguage === 'pd'
-  ? `<p>Klassisch Backgammon för 2 Spelers – online, an een Gerät oder gegen de 7-Stufen-KI.</p><h3>Regeln up eenen Blick</h3><ul><li><strong>Teel:</strong> Bring all 15 Stenen in dien Heimfeld (Punkte 1–6 för Witt, 19–24 för Swatt) un drag se toeerst ut.</li><li><strong>Wörpeln &amp; Pasch:</strong> Spöl beide Wörpelogen. Bi eenen Pasch dröffst du de Tall veermaal teihn.</li><li><strong>Slahn &amp; Bar:</strong> Landst du up eenen eenzelnen gegnerschen Steen, geiht de up de Bar un mutt toeerst wedder instiegen. Punkte mit 2+ gegnersche Stenen sünd blockeert.</li><li><strong>Weerten:</strong> Normal = 1×, Gammon (Gegner 0 rut) = 2×, Backgammon (0 rut + Steen up Bar/Heimfeld) = 3×.</li></ul>`
-  : `<p>Klassisches Backgammon für 2 Spieler – online, an einem Gerät oder gegen die 7-Stufen-KI.</p><h3>Regeln im Überblick</h3><ul><li><strong>Spielziel:</strong> Bringe alle 15 eigenen Steine in dein Heimfeld (Weiß: Punkte 1–6, Schwarz: Punkte 19–24) und trage sie als Erster komplett aus.</li><li><strong>Würfeln &amp; Pasch:</strong> Ziehe mit beiden gewürfelten Zahlen (mit einem oder zwei Steinen). Bei einem Pasch wird die Augenzahl viermal gezogen. Solange der Zug nicht bestätigt ist, kannst du Teilzüge mit „Zug zurück“ rückgängig machen.</li><li><strong>Schlagen &amp; Bar:</strong> Ein einzelner gegnerischer Stein (Blot) wird geschlagen und auf die Bar in der Mitte gesetzt. Steine auf der Bar müssen zuerst wieder einsteigen. Punkte mit 2+ gegnerischen Steinen sind blockiert.</li><li><strong>Wertung &amp; Dopplerwürfel:</strong> Normaler Sieg = 1×, Gammon (Gegner hat 0 Steine abgetragen) = 2×, Backgammon (0 abgetragen + Stein auf Bar oder im Sieger-Heimfeld) = 3× (multipliziert mit dem optionalen Dopplerwürfel).</li></ul>`;
+  ? `<p>Klassisch Backgammon för 2 Spelers – online, an een Gerät oder gegen de 7-Stufen-KI.</p><h3>Regeln up eenen Blick</h3><ul><li><strong>Teel:</strong> Bring all 15 Stenen in dien Heimfeld (Punkte 1–6 för Witt, 19–24 för Swatt) un drag se toeerst ut.</li><li><strong>Wörpeln &amp; Pasch:</strong> Spöl beide Wörpelogen. Bi eenen Pasch dröffst du de Tall veermaal teihn.</li><li><strong>Slahn &amp; Bar:</strong> Landst du up eenen eenzelnen gegnerschen Steen, geiht de up de Bar un mutt toeerst wedder instiegen. Punkte mit 2+ gegnersche Stenen sünd blockeert.</li><li><strong>Weerten:</strong> Normal = 1×, Gammon (Gegner 0 rut) = 2×, Backgammon (0 rut + Steen up Bar/Heimfeld) = 3×.</li><li><strong>Matches &amp; Opschonen:</strong> Enkelspöl oder Matches bet 3, 5, 7, 9 oder 11 Punkte. Optional Verdubbel-Wörpel mit Jacoby (Enkelspöl) un Beaver (×4, Wörpel behollen). In „Opschonen“ givt dat ok en Spegel-Brett (Heemfeld links).</li><li><strong>Upgaav, Trüggkiek &amp; .mat:</strong> „Upgeven“ bütt Enkel (×1), Gammon (×2) oder Backgammon (×3) an. De Trüggkiek wiest Top-Fehler un Wörpelglück (Luck, getrennt vun PR); de lesten 5 Matches laat sik ut de Statistik as <code>.mat</code> daalladen.</li></ul>`
+  : `<p>Klassisches Backgammon für 2 Spieler – online, an einem Gerät oder gegen die 7-Stufen-KI.</p><h3>Regeln im Überblick</h3><ul><li><strong>Spielziel:</strong> Bringe alle 15 eigenen Steine in dein Heimfeld (Weiß: Punkte 1–6, Schwarz: Punkte 19–24) und trage sie als Erster komplett aus.</li><li><strong>Würfeln &amp; Pasch:</strong> Ziehe mit beiden gewürfelten Zahlen (mit einem oder zwei Steinen). Bei einem Pasch wird die Augenzahl viermal gezogen. Solange der Zug nicht bestätigt ist, kannst du Teilzüge mit „Zug zurück“ rückgängig machen.</li><li><strong>Schlagen &amp; Bar:</strong> Ein einzelner gegnerischer Stein (Blot) wird geschlagen und auf die Bar in der Mitte gesetzt. Steine auf der Bar müssen zuerst wieder einsteigen. Punkte mit 2+ gegnerischen Steinen sind blockiert.</li><li><strong>Wertung &amp; Dopplerwürfel:</strong> Normaler Sieg = 1×, Gammon (Gegner hat 0 Steine abgetragen) = 2×, Backgammon (0 abgetragen + Stein auf Bar oder im Sieger-Heimfeld) = 3× (multipliziert mit dem optionalen Dopplerwürfel).</li><li><strong>Matches &amp; Optionen:</strong> Einzelspiel oder Matches bis 3, 5, 7, 9 oder 11 Punkte. Optionaler Dopplerwürfel mit Jacoby-Regel (Einzelspiel: kein Gammon/Backgammon vor ×2) und Beaver-Regel (Rück-Doppler auf ×4 mit Behalten des Würfels). Über „Optionen“ lassen sich Steuerung, Auto-Würfeln, Design, Punktnummern und das Spiegel-Brett (Heimfeld links) live umschalten.</li><li><strong>Aufgabe, Rückschau &amp; .mat:</strong> „Aufgeben“ bietet Einfach (×1), Gammon (×2) oder Backgammon (×3) an, das Gegner oder KI annehmen oder ablehnen können. Die Rückschau zeigt Top-Fehler und Würfelglück (Luck, getrennt von PR); die letzten 5 Matches lassen sich aus Spielende-Banner und Statistik als JellyFish-<code>.mat</code> speichern.</li></ul>`;
 }
 
 // ============================================================================
@@ -21737,6 +21705,9 @@ function bgLeave(mode = 'hide') {
  bgStopCelebration();
  bgCloseReviewModal();
  bgCloseResignModal();
+ bgCloseSettingsModal();
+ bgCloseStatsModal();
+ bgCloseDiagnostics();
  g = null; selectedFrom = null; turnBackup = null; pendingSteps = []; csvFeedback = '';
  if (bgLandscapeMode) bgSetLandscape(false);
  if (bgOnline) { bgNotifyLeave(); bgResetOnline(true); }
@@ -22114,7 +22085,7 @@ window.addEventListener('collection-languagechange', () => {
                 if (/SamsungBrowser/i.test(ua)) return { id: 'android-samsung', isIOS: false, isAndroid: true, inApp: false, appName: '' };
                 if (/Firefox|Fennec/i.test(ua)) return { id: 'android-firefox', isIOS: false, isAndroid: true, inApp: false, appName: '' };
                 if (/EdgA\//i.test(ua)) return { id: 'android-edge', isIOS: false, isAndroid: true, inApp: false, appName: '' };
-                if (/OPR\/|Opera/i.test(ua)) return { id: 'android-edge', isIOS: false, isAndroid: true, inApp: false, appName: '' };
+                if (/OPR\/|Opera/i.test(ua)) return { id: 'android-opera', isIOS: false, isAndroid: true, inApp: false, appName: '' };
                 if (/Chrome|Chromium/i.test(ua)) return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
                 return { id: 'android-chrome', isIOS: false, isAndroid: true, inApp: false, appName: '' };
             }
@@ -22201,13 +22172,24 @@ window.addEventListener('collection-languagechange', () => {
                     ]
                 },
                 {
+                    id: 'android-opera',
+                    warn: true,
+                    label: 'Android · Opera',
+                    lead: pwaT('Opera auf Android legt in der Regel nur eine Startbildschirm-Verknüpfung an (keine echte App/WebAPK im App-Drawer). Für eine vollwertige App nutze am besten Chrome oder Samsung Internet.', 'Opera for Android usually creates only a home-screen shortcut (not a full WebAPK in the app drawer). For a full app experience, use Chrome or Samsung Internet.', 'Opera op Android leggt normalerwies bloots een Verknüppen op’n Startbildschirm an (keen echte App in’n App-Drawer). För en echte App bruuk Chrome oder Samsung Internet.'),
+                    steps: [
+                        ['dots', pwaT('Tippe oben rechts auf das <b>⋮-Menü</b>.', 'Tap the <b>⋮ menu</b> in the top-right corner.', 'Tipp baben rechts op dat <b>⋮-Menü</b>.')],
+                        ['plus', pwaT('Wähle <b>„Hinzufügen zu…“</b> → <b>„Startseite“</b> (damit ist der Android-Startbildschirm gemeint).', 'Choose <b>“Add to…”</b> → <b>“Home screen”</b>.', 'Wähl <b>„Hinnerdoon to…“</b> → <b>„Startseite“</b> (dormit is de Startbildschirm meent).')],
+                        ['install', pwaT('Bestätige mit <b>„Hinzufügen“</b>. Oder kopiere unten den Link für <b>Chrome</b> (echte App-Installation).', 'Confirm with <b>“Add”</b>. Or copy the link below to install via <b>Chrome</b>.', 'Bestätige mit <b>„Hinnerdoon“</b>. Oder kopeer ünnen den Link för <b>Chrome</b>.')]
+                    ]
+                },
+                {
                     id: 'android-edge',
                     warn: false,
-                    label: 'Android · Edge / Opera',
+                    label: 'Android · Edge',
                     lead: pwaT('Über das Browsermenü lässt sich Partygames als App ablegen:', 'You can save Partygames as an app from the browser menu:', 'Över dat Browsermenü kannst du Partygames as App afleggen:'),
                     steps: [
                         ['bars', pwaT('Öffne das Browsermenü (<b>≡</b> oder <b>⋮</b>).', 'Open the browser menu (<b>≡</b> or <b>⋮</b>).', 'Maak dat Browsermenü up (<b>≡</b> oder <b>⋮</b>).')],
-                        ['install', pwaT('Tippe auf <b>„Zum Telefon hinzufügen“</b>, <b>„App installieren“</b> oder <b>„Startbildschirm“</b>.', 'Tap <b>“Add to phone”</b>, <b>“Install app”</b>, or <b>“Home screen”</b>.', 'Tipp op <b>„To’t Telefon hinnerdoon“</b>, <b>„App installeren“</b> oder <b>„Startbildschirm“</b>.')],
+                        ['install', pwaT('Tippe auf <b>„Zum Telefon hinzufügen“</b> oder <b>„App installieren“</b>.', 'Tap <b>“Add to phone”</b> or <b>“Install app”</b>.', 'Tipp op <b>„To’t Telefon hinnerdoon“</b> oder <b>„App installeren“</b>.')],
                         ['plus', pwaT('Bestätige das Hinzufügen.', 'Confirm adding the app.', 'Bestätige dat Hinnerdoon.')]
                     ]
                 },
@@ -22363,7 +22345,7 @@ window.addEventListener('collection-languagechange', () => {
                 + '</div></li>'
             ).join('');
 
-            const copyPrimary = guide.id === 'inapp' || guide.id === 'ios-other' || guide.id === 'desktop-firefox';
+            const copyPrimary = guide.id === 'inapp' || guide.id === 'ios-other' || guide.id === 'desktop-firefox' || guide.id === 'android-opera';
             const directReady = canDirectInstall();
             const copyBtnHtml = url
                 ? '<button type="button" id="pwa-copy-link-btn" class="' + (copyPrimary && !directReady ? 'pwa-primary-btn' : '') + '">'
@@ -22516,6 +22498,7 @@ window.addEventListener('collection-languagechange', () => {
         const BK_PREFIX_RE = /^(partygames_|collection-|schwimmen_)/;
         const BK_BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
         const BK_MAX_BYTES = 4500000;
+        const BK_MAX_VAL_CHARS = 3500000;
         const dlg = document.getElementById('pg-backup-modal');
         const box = document.getElementById('pg-backup-content');
         const titleEl = document.getElementById('pg-backup-title');
@@ -22717,19 +22700,27 @@ window.addEventListener('collection-languagechange', () => {
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
                 throw new Error(bkT('Unerwartetes Dateiformat.', 'Unexpected file format.', 'Unverwacht Dateiformat.'));
             }
-            if (parsed.format && parsed.format !== 'partygames-backup') {
-                throw new Error(bkT('Unbekanntes Backup-Format: ', 'Unknown backup format: ', 'Unbekannt Backup-Format: ') + String(parsed.format));
-            }
-            if (!parsed.keys || typeof parsed.keys !== 'object' || Array.isArray(parsed.keys)) {
-                if (parsed.chess && parsed.kniffeln) {
+            if (parsed.format !== 'partygames-backup') {
+                if (!parsed.format && parsed.chess && parsed.kniffeln) {
                     throw new Error(bkT('Das ist eine reine Statistik-JSON (über „Statistik laden“ im Statistik-Dialog importieren), kein Gesamt-Backup.', 'That is a stats-only JSON (import it via “Import Stats” inside the Statistics dialog), not a full backup.', 'Dat is eene reine Statistik-JSON, keen Gesamt-Backup.'));
                 }
+                throw new Error(bkT('Unbekanntes oder fehlendes Backup-Format (erwartet: partygames-backup).', 'Unknown or missing backup format (expected: partygames-backup).', 'Unbekannt oder fehlend Backup-Format (erwartet: partygames-backup).'));
+            }
+            if (parsed.schemaVersion !== undefined && parsed.schemaVersion !== 1) {
+                throw new Error(bkT('Nicht unterstützte Backup-Schema-Version: ', 'Unsupported backup schema version: ', 'Nich ünnerstütt Backup-Schema-Verschoon: ') + String(parsed.schemaVersion));
+            }
+            if (!parsed.keys || typeof parsed.keys !== 'object' || Array.isArray(parsed.keys)) {
                 throw new Error(bkT('In der Datei fehlen die Backup-Einträge (Feld „keys“).', 'Backup entries (“keys” field) are missing in this file.', 'In de Datei fehlt dat Feld „keys“.'));
             }
             const cleanEntries = {};
             let count = 0;
+            let totalValBytes = 0;
             for (const [k, v] of Object.entries(parsed.keys)) {
-                if (isValidBackupKey(k) && typeof v === 'string') {
+                if (isValidBackupKey(k) && typeof v === 'string' && v.length <= BK_MAX_VAL_CHARS) {
+                    totalValBytes += byteSize(v);
+                    if (totalValBytes > BK_MAX_BYTES) {
+                        throw new Error(bkT('Die Backup-Einträge überschreiten das Größenlimit (4,5 MB).', 'Backup entries exceed the size limit (4.5 MB).', 'De Backup-Indrääg sünd to groot (max. 4,5 MB).'));
+                    }
                     cleanEntries[k] = v;
                     count++;
                 }
