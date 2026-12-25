@@ -4,13 +4,13 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.4.0" name="application-version"/>
-<meta name="application-build" content="10.4.0-audit-fixes-and-hardening"/>
+<meta content="10.4.4" name="application-version"/>
+<meta name="application-build" content="10.4.4-compact-roster-positions"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.4.0 · Zehn Partyspiele</title>
+<title>Partygames 10.4.4 · Zehn Partyspiele</title>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -149,6 +149,11 @@
         const safe = /^[=+\-@\t\r]/.test(raw) && !isSafeNum ? "'" + raw : raw;
         const needsQuote = quoteComma ? /[;"\r\n,]/ : /[;"\r\n]/;
         return needsQuote.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
+    };
+    window.pgMoveItem = (arr, from, to) => {
+        if (!Array.isArray(arr) || from === to || from < 0 || to < 0 || from >= arr.length || to >= arr.length) return;
+        const [item] = arr.splice(from, 1);
+        arr.splice(to, 0, item);
     };
 })();</script><link href="./manifest.webmanifest" rel="manifest"/>
 <meta content="#073421" name="theme-color"/>
@@ -1431,6 +1436,22 @@ html[data-theme="dark"] #kn-app .kn-sheet thead th.kn-active-col .kn-col-pill{ba
 #ww-app .ww-vote-stepper{display:inline-flex;align-items:center;gap:6px}
 #ww-app .ww-vote-stepper button{width:40px !important;min-width:40px !important;height:40px !important;min-height:40px !important;padding:0 !important;margin:0 !important;font-size:20px !important}
 #ww-app .ww-vote-count{min-width:28px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums;color:#fde68a}
+#ww-app .ww-vote-stepper button:disabled{opacity:.3;cursor:default;box-shadow:none}
+html[data-theme="dark"] #ww-app .ww-vote-stepper button:disabled{opacity:.3 !important}
+#ww-app .ww-vote-progress{margin:6px 0 0;font-size:13px;font-weight:700;color:#fde68a;font-variant-numeric:tabular-nums}
+#ww-app .ww-vote-progress.is-full{color:#86efac}
+html[data-theme="dark"] #ww-app .ww-vote-progress{color:#fde68a !important}
+html[data-theme="dark"] #ww-app .ww-vote-progress.is-full{color:#86efac !important}
+#ww-app select{background:#062415;color:white;border:1px solid #71ac89;border-radius:9px;padding:10px;font:16px system-ui;min-height:44px;min-width:0;width:100%}
+#ww-app select:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+#ww-app .ww-mayor-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 6px;margin-left:4px;border-radius:999px;background:rgba(251,191,36,.22);border:1px solid #fbbf24;color:#fde68a;font:800 11px/1.2 system-ui;vertical-align:middle}
+#ww-app .ww-mayor-box{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid #fbbf24;background:rgba(251,191,36,.12);color:#fef3c7}
+#ww-app .ww-mayor-box h3{margin:0 0 4px;font-size:15px;color:#fde68a}
+#ww-app .ww-mayor-box p{margin:0 0 8px;font-size:13px;line-height:1.4}
+#ww-app .ww-mayor-box button:last-child{margin-bottom:0}
+html[data-theme="dark"] #ww-app .ww-mayor-badge{background:rgba(251,191,36,.22) !important;border-color:#fbbf24 !important;color:#fde68a !important}
+html[data-theme="dark"] #ww-app .ww-mayor-box{background:#2d2511 !important;border-color:#fbbf24 !important;color:#fef3c7 !important}
+html[data-theme="dark"] #ww-app .ww-mayor-box h3{color:#fde68a !important}
 html[data-theme="dark"] #ww-app .ww-guide-banner, html[data-theme="dark"] #ww-app .ww-script-box, html[data-theme="dark"] #ww-app .ww-step-item, html[data-theme="dark"] #ww-app .ww-vote-row{background:#171717 !important;border-color:#585858 !important;color:#fff !important}
 html[data-theme="dark"] #ww-app .ww-step-item.ww-step-current{border-color:#fff !important;background:#262626 !important}
 #ww-app .ww-selection-role{font-size:.92em;font-weight:500;white-space:normal;overflow-wrap:anywhere}
@@ -1609,7 +1630,7 @@ html[data-theme="dark"] .kn-fixed-modal-card,html[data-theme="dark"] #modal-pin>
 #hs-app header button,#ww-app header button,#sh-app header button,#mx-app header button,#kn-app header button,#pr-app header button{min-height:36px}
 #hs-app input,#hs-app select,#ww-app input,#sh-app input,#sh-app select,#mx-app input,#mx-app select,#kn-app input,#kn-app select,#pr-app input,#pr-app select{min-height:38px !important;padding:7px 9px !important;font-size:14.5px !important}
 #hs-app label,#ww-app label,#sh-app label,#mx-app label,#kn-app label,#pr-app label,.swim-kn-label{margin:7px 0 3px !important;font-size:12.5px !important}
-#ww-app .ww-player-setup,#hs-app .hs-player-setup,#sh-app .sh-player-setup,#mx-app .mx-player-setup,#kn-app .kn-player-setup,.swim-player-setup-row{margin:5px 0 !important;padding:5px 8px !important}
+#ww-app .ww-player-setup,#hs-app .hs-player-setup,#sh-app .sh-player-setup,#mx-app .mx-player-setup,#pr-app .pr-player-setup,#kn-app .kn-player-setup,.swim-player-setup-row{margin:4px 0 !important;padding:4px 7px !important;gap:5px !important}
 /* Meiern v10.2.0: compact play layout, 4-col player chips, Pasch & Mia colors */
 #mx-app.mx-playing{padding:8px 12px max(12px,env(safe-area-inset-bottom)) !important}
 #mx-app.mx-playing header{margin-bottom:6px !important}
@@ -2396,22 +2417,20 @@ html[data-theme="dark"] .bg-stat-lbl,html[data-theme="dark"] .bg-stat-sub{color:
 html[data-theme="dark"] .bg-stats-table-wrap,html[data-theme="dark"] .bg-hist-item{background:#161616 !important;border-color:#444 !important}
 
 .pg-stats-trigger{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important;color:inherit !important;font-weight:700 !important}
-/* v10.3.3: sortable & toggleable player setup rows (keeps color slot) */
-.pg-roster-head{display:flex;align-items:center;gap:6px;margin:0 0 4px;min-width:0}
-.pg-roster-head>label{margin:0 !important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pg-roster-controls{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto}
-.pg-roster-btn{display:inline-flex;align-items:center;justify-content:center;width:30px !important;height:34px !important;min-width:30px !important;min-height:34px !important;padding:0 !important;margin:0 !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background:#10482e !important;color:#fde68a !important;font:800 13px/1 system-ui !important;cursor:pointer;line-height:1}
-.pg-roster-btn:disabled{opacity:.35;cursor:default}
-.pg-roster-btn:focus-visible,.pg-roster-toggle:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
-.pg-roster-toggle{width:auto !important;min-width:56px !important;min-height:34px !important;height:34px !important;padding:0 9px !important;margin:0 !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background:#10482e !important;color:#d1fae5 !important;font:700 11.5px/1 system-ui !important;cursor:pointer;white-space:nowrap}
-@media(min-width:390px){.pg-roster-btn{width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important}.pg-roster-toggle{min-width:62px !important;min-height:38px !important;height:38px !important}}
-@media(min-width:480px){.pg-roster-btn{width:42px !important;height:42px !important;min-width:42px !important;min-height:42px !important}.pg-roster-toggle{min-width:68px !important;min-height:42px !important;height:42px !important}}
+/* v10.4.4: compact single-line player setup rows with numeric position selector */
+.pg-roster-row{display:flex;align-items:center;gap:5px;width:100%;min-width:0}
+.pg-roster-has-sub{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:4px !important}
+:is(#hs-app,#ww-app,#sh-app,#mx-app,#pr-app,#kn-app,#screen-setup-local) :is(.hs-swatch,.ww-swatch,.sh-swatch,.mx-swatch,.pr-swatch,.kn-swatch,.swim-swatch){width:16px !important;height:16px !important;flex:none}
+:is(#hs-app,#ww-app,#sh-app,#mx-app,#pr-app,#kn-app,#screen-setup-local) select.pg-roster-pos{appearance:none;-webkit-appearance:none;flex:none;width:46px !important;min-width:46px !important;max-width:46px !important;height:36px !important;min-height:36px !important;margin:0 !important;padding:0 14px 0 6px !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background-color:#10482e !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fde68a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 4px center !important;background-size:9px 6px !important;color:#fde68a !important;font:800 13px/1 system-ui !important;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;color-scheme:dark}
+:is(#hs-app,#ww-app,#sh-app,#mx-app,#pr-app,#kn-app,#screen-setup-local) select.pg-roster-pos:disabled{opacity:.42;cursor:default}
+:is(#hs-app,#ww-app,#sh-app,#mx-app,#pr-app,#kn-app,#screen-setup-local) :is(.hs-player-setup,.ww-player-setup,.sh-player-setup,.mx-player-setup,.pr-player-setup,.kn-player-setup,.pg-roster-row)>input{flex:1 1 0% !important;width:auto !important;min-width:0 !important;height:36px !important;min-height:36px !important;margin:0 !important;padding:4px 8px !important}
+:is(#kn-app,#screen-setup-local) select.pg-roster-sub{width:100% !important;height:34px !important;min-height:34px !important;margin:0 !important;padding:2px 8px !important;font-size:13px !important}
+.pg-roster-toggle{flex:none;width:auto !important;min-width:52px !important;height:36px !important;min-height:36px !important;padding:0 7px !important;margin:0 !important;border-radius:8px !important;border:1px solid #5c9c79 !important;background:#10482e !important;color:#d1fae5 !important;font:700 11px/1 system-ui !important;cursor:pointer;white-space:nowrap}
+.pg-roster-pos:focus-visible,.pg-roster-toggle:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
 .pg-roster-toggle.is-inactive{background:#522020 !important;border-color:#f87171 !important;color:#fecaca !important}
 .pg-player-inactive{opacity:.58;border-style:dashed !important}
 .pg-player-inactive input,.pg-player-inactive select{opacity:.75}
-.swim-player-setup-row .pg-swim-meta{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
-.swim-player-setup-row .pg-swim-fields{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
-html[data-theme="dark"] .pg-roster-btn,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-btn{background:#2d2d2d !important;background-image:none !important;border-color:#777 !important;color:#fde68a !important}
+html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app,#mx-app,#pr-app,#kn-app,#screen-setup-local) select.pg-roster-pos{background-color:#2d2d2d !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fde68a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 4px center !important;background-size:9px 6px !important;border-color:#777 !important;color:#fde68a !important}
 html[data-theme="dark"] .pg-roster-toggle,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-toggle{background:#2d2d2d !important;background-image:none !important;border-color:#777 !important;color:#e5e7eb !important}
 html[data-theme="dark"] .pg-roster-toggle.is-inactive,html[data-theme="dark"] :is(#hs-app,#ww-app,#sh-app) button.pg-roster-toggle.is-inactive{background:#522020 !important;background-image:none !important;border-color:#f87171 !important;color:#fecaca !important}
 
@@ -2580,7 +2599,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.0 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.4 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -4928,18 +4947,25 @@ function escapeHTML(str) {
         function swimColoredName(name, idx) {
             return window.collectionNameMarkup(name, swimPaletteIdx(idx));
         }
-        function syncSwimSlot1SwapButtons() {
+        function syncSwimSlot1PosSelects() {
             const list = document.getElementById('player-inputs-list');
             if (!list) return;
+            const posDef = window.collectionL ? window.collectionL('Position ändern', 'Change position', 'Positschoon ännern') : 'Position ändern';
+            const blkMsg = window.collectionL ? window.collectionL('Platz 1 muss ein Mensch bleiben', 'Slot 1 must remain human', 'Platz 1 mutt en Minsch blieven') : 'Platz 1 muss ein Mensch bleiben';
+            const posLbl = window.collectionL ? window.collectionL('Position von Spieler ', 'Position of player ', 'Positschoon vun Speler ') : 'Position von Spieler ';
             const blk = localAITypes.get(2) === 'ai';
-            const bDn = list.querySelector('[data-sw-move="1:1"]');
-            const bUp = list.querySelector('[data-sw-move="2:-1"]');
-            const dnDef = window.collectionL ? window.collectionL('Nach unten', 'Move down', 'Na ünnen') : 'Nach unten';
-            const upDef = window.collectionL ? window.collectionL('Nach oben', 'Move up', 'Na baven') : 'Nach oben';
-            const dnBlk = window.collectionL ? window.collectionL('Platz 1 muss ein Mensch bleiben', 'Slot 1 must remain human', 'Platz 1 mutt en Minsch blieven') : 'Platz 1 muss ein Mensch bleiben';
-            const upBlk = window.collectionL ? window.collectionL('KI kann nicht auf Platz 1', 'AI cannot move to slot 1', 'KI kann nich op Platz 1') : 'KI kann nicht auf Platz 1';
-            if (bDn) { bDn.disabled = playerCount <= 1 || blk; bDn.title = blk ? dnBlk : dnDef; bDn.setAttribute('aria-label', blk ? dnBlk : dnDef); }
-            if (bUp) { bUp.disabled = blk; bUp.title = blk ? upBlk : upDef; bUp.setAttribute('aria-label', blk ? upBlk : upDef); }
+            const s1 = list.querySelector('[data-sw-pos="1"]');
+            if (s1) {
+                s1.disabled = playerCount <= 1 || blk;
+                s1.title = blk ? blkMsg : posDef;
+                s1.setAttribute('aria-label', blk ? blkMsg : posLbl + '1');
+            }
+            for (let k = 2; k <= playerCount; k++) {
+                const sk = list.querySelector(`[data-sw-pos="${k}"]`);
+                if (!sk) continue;
+                const opt1 = sk.querySelector('option[value="1"]');
+                if (opt1) opt1.disabled = localAITypes.get(k) === 'ai';
+            }
         }
         function handleLocalPlayerTypeChange(event) {
             const select = event.currentTarget;
@@ -4948,7 +4974,7 @@ function escapeHTML(str) {
             if (select.value !== 'human' && select.value !== 'ai') return;
             localAITypes.set(index, select.value);
             saveSwimLocalSetup();
-            if (index === 2) syncSwimSlot1SwapButtons();
+            syncSwimSlot1PosSelects();
         }
 
         function flushSwimDrafts() {
@@ -4958,43 +4984,45 @@ function escapeHTML(str) {
                 localNameDrafts.set(input.id, input.value);
             }
         }
-        function moveSwimPlayer(index, delta) {
-            const target = index + delta;
-            if (target < 1 || target > playerCount) return;
-            if ((index === 1 && localAITypes.get(target) === 'ai') || (target === 1 && localAITypes.get(index) === 'ai')) return;
+        function moveSwimPlayerTo(from, target) {
+            if (!Number.isInteger(from) || !Number.isInteger(target) || from === target || from < 1 || target < 1 || from > playerCount || target > playerCount) return;
             flushSwimDrafts();
             const autoRe = /^(?:Spieler|Player|Speler) (\d+)$/;
             const defName = k => (window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ') + k;
-            const idA = 'input-p-' + index, idB = 'input-p-' + target;
-            const savedA = loadManualName(idA), savedB = loadManualName(idB);
-            const valA = localNameDrafts.has(idA) ? localNameDrafts.get(idA) : (savedA || defName(index));
-            const valB = localNameDrafts.has(idB) ? localNameDrafts.get(idB) : (savedB || defName(target));
-            localNameDrafts.set(idA, valB);
-            localNameDrafts.set(idB, valA);
-            if (savedA || !autoRe.test(valA.trim())) saveManualName({ id: idB, value: valA });
-            else { try { localStorage.removeItem(nameStorageKey(idB)); } catch (_) {} }
-            if (savedB || !autoRe.test(valB.trim())) saveManualName({ id: idA, value: valB });
-            else { try { localStorage.removeItem(nameStorageKey(idA)); } catch (_) {} }
-            const tmpAct = localActiveFlags[index - 1];
-            localActiveFlags[index - 1] = localActiveFlags[target - 1];
-            localActiveFlags[target - 1] = tmpAct;
-            if (index > 1 && target > 1) {
-                const tA = localAITypes.get(index) || 'human';
-                const tB = localAITypes.get(target) || 'human';
-                localAITypes.set(index, tB);
-                localAITypes.set(target, tA);
+            const items = [];
+            for (let k = 1; k <= playerCount; k++) {
+                const id = 'input-p-' + k;
+                const saved = loadManualName(id);
+                const val = localNameDrafts.has(id) ? localNameDrafts.get(id) : (saved || defName(k));
+                items.push({
+                    saved,
+                    val,
+                    isAuto: !saved && autoRe.test(val.trim()),
+                    act: localActiveFlags[k - 1] !== false,
+                    ai: k === 1 ? 'human' : (localAITypes.get(k) || 'human')
+                });
             }
+            window.pgMoveItem(items, from - 1, target - 1);
+            if (items[0].ai === 'ai') {
+                const sel = document.querySelector(`#player-inputs-list [data-sw-pos="${from}"]`);
+                if (sel) sel.value = String(from);
+                return;
+            }
+            items.forEach((it, idx) => {
+                const k = idx + 1;
+                const id = 'input-p-' + k;
+                localNameDrafts.set(id, it.val);
+                if (it.saved || !it.isAuto) saveManualName({ id, value: it.val });
+                else { try { localStorage.removeItem(nameStorageKey(id)); } catch (_) {} }
+                localActiveFlags[idx] = it.act;
+                if (k >= 2) localAITypes.set(k, it.ai);
+            });
             saveSwimLocalSetup();
             const scr = document.getElementById('screen-setup-local');
             const top = scr ? scr.scrollTop : 0, winTop = window.scrollY;
             renderPlayerInputs();
-            const list = document.getElementById('player-inputs-list');
-            if (list) {
-                for (const sel of [`[data-sw-move="${target}:${delta}"]`, `[data-sw-move="${target}:${-delta}"]`, `[data-sw-toggle="${target}"]`]) {
-                    const el = list.querySelector(sel);
-                    if (el && !el.disabled) { el.focus({ preventScroll: true }); break; }
-                }
-            }
+            const el = document.querySelector(`#player-inputs-list [data-sw-pos="${target}"]`);
+            if (el && !el.disabled) el.focus({ preventScroll: true });
             if (scr) scr.scrollTop = top;
             if (window.scrollY !== winTop) window.scrollTo(0, winTop);
         }
@@ -5017,43 +5045,47 @@ function escapeHTML(str) {
             flushSwimDrafts();
 
             const rows = document.createDocumentFragment();
-            const upLbl = window.collectionL ? window.collectionL('Nach oben', 'Move up', 'Na baven') : 'Nach oben';
-            const dnLbl = window.collectionL ? window.collectionL('Nach unten', 'Move down', 'Na ünnen') : 'Nach unten';
+            const posTitle = window.collectionL ? window.collectionL('Position ändern', 'Change position', 'Positschoon ännern') : 'Position ändern';
+            const posPrefix = window.collectionL ? window.collectionL('Position von Spieler ', 'Position of player ', 'Positschoon vun Speler ') : 'Position von Spieler ';
+            const plPrefix = window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ';
             const actLbl = window.collectionL ? window.collectionL('Aktiv', 'Active', 'Aktiv') : 'Aktiv';
             const pauseLbl = window.collectionL ? window.collectionL('Pause', 'Paused', 'Pause') : 'Pause';
             for (let index = 1; index <= playerCount; index++) {
                 const palette = window.collectionPlayerPalette(index - 1);
                 const isAct = localActiveFlags[index - 1] !== false;
                 const row = document.createElement('div');
-                row.className = 'flex items-center gap-2 swim-player-setup-row' + (isAct ? '' : ' pg-player-inactive');
+                row.className = 'swim-player-setup-row pg-roster-has-sub' + (isAct ? '' : ' pg-player-inactive');
                 row.style.setProperty('--swim-p-color', palette.color);
 
-                const meta = document.createElement('div');
-                meta.className = 'pg-swim-meta';
+                const line = document.createElement('div');
+                line.className = 'pg-roster-row';
 
                 const swatch = document.createElement('span');
                 swatch.className = 'swim-swatch';
                 swatch.style.background = palette.color;
 
-                const number = document.createElement('span');
-                number.className = 'text-xs font-black';
-                number.style.color = palette.color;
-                number.textContent = index + '. · ' + (window.gameLanguage === 'en' ? palette.en : palette.de);
+                const posSel = document.createElement('select');
+                posSel.className = 'pg-roster-pos';
+                posSel.dataset.swPos = String(index);
+                posSel.setAttribute('data-no-translate', '');
+                posSel.title = posTitle;
+                posSel.setAttribute('aria-label', posPrefix + index);
+                for (let k = 1; k <= playerCount; k++) {
+                    const opt = new Option(k + '.', String(k));
+                    if (k === index) opt.selected = true;
+                    if (k === 1 && index > 1 && localAITypes.get(index) === 'ai') opt.disabled = true;
+                    posSel.add(opt);
+                }
+                posSel.addEventListener('change', () => moveSwimPlayerTo(index, Number(posSel.value)));
 
-                const ctrls = document.createElement('div');
-                ctrls.className = 'pg-roster-controls';
-                const upBtn = document.createElement('button');
-                upBtn.type = 'button'; upBtn.className = 'pg-roster-btn'; upBtn.textContent = '↑';
-                upBtn.disabled = index === 1; upBtn.title = upLbl; upBtn.setAttribute('aria-label', upLbl);
-                upBtn.setAttribute('data-no-translate', '');
-                upBtn.dataset.swMove = index + ':-1';
-                upBtn.addEventListener('click', () => moveSwimPlayer(index, -1));
-                const dnBtn = document.createElement('button');
-                dnBtn.type = 'button'; dnBtn.className = 'pg-roster-btn'; dnBtn.textContent = '↓';
-                dnBtn.disabled = index === playerCount; dnBtn.title = dnLbl; dnBtn.setAttribute('aria-label', dnLbl);
-                dnBtn.setAttribute('data-no-translate', '');
-                dnBtn.dataset.swMove = index + ':1';
-                dnBtn.addEventListener('click', () => moveSwimPlayer(index, 1));
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'input-p-' + index;
+                input.maxLength = 40;
+                input.setAttribute('aria-label', plPrefix + index);
+                input.className = 'w-full bg-emerald-950 border border-emerald-700 rounded-lg px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-amber-400';
+                input.value = localNameDrafts.has(input.id) ? localNameDrafts.get(input.id) : plPrefix + index;
+
                 const tgBtn = document.createElement('button');
                 tgBtn.type = 'button'; tgBtn.className = 'pg-roster-toggle' + (isAct ? '' : ' is-inactive');
                 tgBtn.textContent = isAct ? actLbl : pauseLbl;
@@ -5061,24 +5093,12 @@ function escapeHTML(str) {
                 tgBtn.setAttribute('data-no-translate', '');
                 tgBtn.dataset.swToggle = String(index);
                 tgBtn.addEventListener('click', () => toggleSwimPlayer(index));
-                ctrls.append(upBtn, dnBtn, tgBtn);
-                meta.append(swatch, number, ctrls);
 
-                const fields = document.createElement('div');
-                fields.className = 'pg-swim-fields';
-
-                const input = document.createElement('input');
-                input.type = 'text';
-                input.id = 'input-p-' + index;
-                input.maxLength = 40;
-                input.className = 'w-full bg-emerald-950 border border-emerald-700 rounded-lg px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-amber-400';
-                input.value = localNameDrafts.has(input.id)
-                    ? localNameDrafts.get(input.id)
-                    : (window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ') + index;
+                line.append(swatch, posSel, input, tgBtn);
 
                 const type = document.createElement('select');
                 type.id = 'local-player-type-' + index;
-                type.className = 'swim-player-type';
+                type.className = 'swim-player-type pg-roster-sub';
                 type.dataset.playerIndex = String(index);
                 type.setAttribute('aria-label', 'Spielertyp');
                 type.add(new Option('Mensch', 'human'));
@@ -5087,13 +5107,12 @@ function escapeHTML(str) {
                 type.disabled = index === 1;
                 type.addEventListener('change', handleLocalPlayerTypeChange);
 
-                fields.append(input, type);
-                row.append(meta, fields);
+                row.append(line, type);
                 rows.appendChild(row);
             }
             list.replaceChildren(rows);
             setupNameEditors();
-            syncSwimSlot1SwapButtons();
+            syncSwimSlot1PosSelects();
         }
 
 
@@ -7922,30 +7941,30 @@ function saveManualName(input){
         function syncSwimRosterLang() {
             const list = document.getElementById('player-inputs-list');
             if (!list) return;
-            const upLbl = window.collectionL ? window.collectionL('Nach oben', 'Move up', 'Na baven') : 'Nach oben';
-            const dnLbl = window.collectionL ? window.collectionL('Nach unten', 'Move down', 'Na ünnen') : 'Nach unten';
+            const posTitle = window.collectionL ? window.collectionL('Position ändern', 'Change position', 'Positschoon ännern') : 'Position ändern';
+            const posPrefix = window.collectionL ? window.collectionL('Position von Spieler ', 'Position of player ', 'Positschoon vun Speler ') : 'Position von Spieler ';
+            const plPrefix = window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ';
             const actLbl = window.collectionL ? window.collectionL('Aktiv', 'Active', 'Aktiv') : 'Aktiv';
             const pauseLbl = window.collectionL ? window.collectionL('Pause', 'Paused', 'Pause') : 'Pause';
             list.querySelectorAll('.swim-player-setup-row').forEach((row, i) => {
-                const palette = window.collectionPlayerPalette(i);
-                const labelEl = row.querySelector('.pg-swim-meta > span:nth-child(2)');
-                if (labelEl) labelEl.textContent = (i + 1) + '. · ' + (window.gameLanguage === 'en' ? palette.en : palette.de);
-                const moveBtns = row.querySelectorAll('.pg-roster-btn');
-                if (moveBtns[0]) { moveBtns[0].title = upLbl; moveBtns[0].setAttribute('aria-label', upLbl); }
-                if (moveBtns[1]) { moveBtns[1].title = dnLbl; moveBtns[1].setAttribute('aria-label', dnLbl); }
+                const posSel = row.querySelector('.pg-roster-pos');
+                if (posSel) { posSel.title = posTitle; posSel.setAttribute('aria-label', posPrefix + (i + 1)); }
                 const inp = row.querySelector('input[id^="input-p-"]');
-                if (inp && !loadManualName(inp.id) && inp.dataset.nameEdited !== '1') {
-                    const m = /^(?:Spieler|Player|Speler) (\d+)$/.exec(inp.value.trim());
-                    if (m) {
-                        const nextAuto = (window.gameLanguage === 'en' ? 'Player ' : window.gameLanguage === 'pd' ? 'Speler ' : 'Spieler ') + m[1];
-                        inp.value = nextAuto;
-                        localNameDrafts.set(inp.id, nextAuto);
+                if (inp) {
+                    inp.setAttribute('aria-label', plPrefix + (i + 1));
+                    if (!loadManualName(inp.id) && inp.dataset.nameEdited !== '1') {
+                        const m = /^(?:Spieler|Player|Speler) (\d+)$/.exec(inp.value.trim());
+                        if (m) {
+                            const nextAuto = plPrefix + m[1];
+                            inp.value = nextAuto;
+                            localNameDrafts.set(inp.id, nextAuto);
+                        }
                     }
                 }
                 const tgBtn = row.querySelector('.pg-roster-toggle');
                 if (tgBtn) tgBtn.textContent = localActiveFlags[i] !== false ? actLbl : pauseLbl;
             });
-            syncSwimSlot1SwapButtons();
+            syncSwimSlot1PosSelects();
         }
         window.addEventListener('collection-languagechange', swimRenderOutcome);
         window.addEventListener('collection-languagechange', syncSwimRosterLang);
@@ -8075,8 +8094,8 @@ const dynamicEnglish=[
 [/^Hexentränke für Nacht (\d+)$/,m=>`Witch potions for Night ${m[1]}`],
 [/^Keine Verbannung · Nacht (\d+) beginnen$/,m=>`No exile · Start Night ${m[1]}`],
 [/^Angeklagten verbannen \((.+)\)$/,m=>`Exile accused (${window.collectionDisplayName(m[1])})`],
-[/^Aktuelle Mehrheit \/ Höchststimmen: (.+) \((\d+) Stimmen\)$/,m=>`Current majority / highest votes: ${window.collectionDisplayName(m[1])} (${m[2]} votes)`],
-[/^Gleichstand \((\d+) Stimmen\) bei: (.+)$/,m=>`Tie (${m[1]} votes) between: ${m[2]}`],
+[/^Aktuelle Mehrheit \/ Höchststimmen: (.+) \((\d+) (Stimme|Stimmen)\)$/,m=>`Current majority / highest votes: ${window.collectionDisplayName(m[1])} (${m[2]} ${m[3]==='Stimme'?'vote':'votes'})`],
+[/^Gleichstand \((\d+) (Stimme|Stimmen)\) bei: (.+)$/,m=>`Tie (${m[1]} ${m[2]==='Stimme'?'vote':'votes'}) between: ${m[3]}`],
 [/^(\d+) von (\d+) Spielern \((\d+) Werwölfe · (\d+) Dorfseite\)\.$/,m=>`${m[1]} of ${m[2]} players (${m[3]} Werewolves · ${m[4]} Village team).`],
 [/^„Guten Morgen, Düsterwald! Die Nacht ist vorbei – alle öffnen die Augen\. Traurige Nachricht zum Tagesanbruch: (.+) (?:hat|haben) die Nacht nicht überlebt\.[“”]?$/,m=>`“Good morning, Miller’s Hollow! Night is over — everyone open your eyes. Sad news at dawn: ${m[1]} did not survive the night.”`],
 [/^„Guten Morgen, Düsterwald! Die Nacht ist vorbei – alle öffnen die Augen\. Erstaunlicherweise hat heute Nacht niemand sein Leben verloren![“”]?$/,m=>`“Good morning, Miller’s Hollow! Night is over — everyone open your eyes. Surprisingly, nobody lost their life tonight!”`],
@@ -8281,8 +8300,8 @@ const dynamicPlatt = [
   [/^Angeklagten verbannen \((.+)\)$/, m => `Anklaagten verbannen (${window.collectionDisplayName(m[1])})`],
   [/^(.+) ist ausgeschieden!$/, m => `${window.collectionDisplayName(m[1])} is utscheeden!`],
   [/^(.+) wurde vom Jäger getroffen!$/, m => `${window.collectionDisplayName(m[1])} is vun’n Jäger dropen warrn!`],
-  [/^Aktuelle Mehrheit \/ Höchststimmen: (.+) \((\d+) Stimmen\)$/, m => `Aktuelle Mehrheit: ${window.collectionDisplayName(m[1])} (${m[2]} Stimmen)`],
-  [/^Gleichstand \((\d+) Stimmen\) bei: (.+)$/, m => `Gliekstand (${m[1]} Stimmen) bi: ${m[2]}`],
+  [/^Aktuelle Mehrheit \/ Höchststimmen: (.+) \((\d+) (Stimme|Stimmen)\)$/, m => `Aktuelle Mehrheit: ${window.collectionDisplayName(m[1])} (${m[2]} ${m[3]==='Stimme'?'Stimm':'Stimmen'})`],
+  [/^Gleichstand \((\d+) (Stimme|Stimmen)\) bei: (.+)$/, m => `Gliekstand (${m[1]} ${m[2]==='Stimme'?'Stimm':'Stimmen'}) bi: ${m[3]}`],
   [/^(\d+) von (\d+) Spielern \((\d+) Werwölfe · (\d+) Dorfseite\)\.$/, m => `${m[1]} van ${m[2]} Spelers (${m[3]} Werwülv · ${m[4]} Dörpsiet).`],
   [/^„Guten Morgen, Düsterwald! Die Nacht ist vorbei – alle öffnen die Augen\. Traurige Nachricht zum Tagesanbruch: (.+) (?:hat|haben) die Nacht nicht überlebt\.[“”]?$/, m => `„Goden Morgen, Düsterwald! De Nacht is vörbi – all maakt de Ogen up. Truurige Naricht: ${m[1]} hett de Nacht nich överleevt.”`],
   [/^„Guten Morgen, Düsterwald! Die Nacht ist vorbei – alle öffnen die Augen\. Erstaunlicherweise hat heute Nacht niemand sein Leben verloren![“”]?$/, m => `„Goden Morgen, Düsterwald! De Nacht is vörbi – all maakt de Ogen up. Disse Nacht is nüms storven!”`],
@@ -8888,7 +8907,7 @@ const hsName=(n,i)=>window.collectionNameMarkup(n,hsSlotPalIdx(i));
 function rand(n){const a=new Uint32Array(1),limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}
 function btn(t,a,p=false){const m=/^pick-(\d+)$/.exec(a);return `<button type="button" data-hs="${a}" class="${p?'hs-primary':''}"${m?` style="border-color:${hsSlotPal(Number(m[1])).color}"`:''}>${m?hsName(t,Number(m[1])):esc(t)}</button>`}
 function paint(c){const keep=keepView;keepView=false;const fSels=keepFocusSels;keepFocusSels=null;const top=app.scrollTop,winTop=window.scrollY;out.innerHTML=c;if(keep){let focused=false;if(Array.isArray(fSels)){for(const s of fSels){const el=out.querySelector(s);if(el&&!el.disabled){el.focus({preventScroll:true});focused=true;break;}}}if(!focused)out.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==winTop)window.scrollTo(0,winTop);}else{out.focus();app.scrollTop=0;}app.dataset.navPage=phase==='setup'?'setup':phase==='rules'?'rules':'play';window.CollectionNav?.sync();}
-function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Alle (Eingebaut + Zusatzliste + Eigene)</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option><option value="custom" ${sourceMode==='custom'?'selected':''}>Nur eigene Begriffe</option></select><label for="hs-spy-hint" style="display:flex;align-items:center;gap:8px;margin:10px 0 4px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="hs-spy-hint"${spyHint?' checked':''}><span>Hinweis für Hochstapler (Kategorie anzeigen)</span></label><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><details id="hs-custom-panel" class="hs-custom-panel" data-no-translate${customOpen?' open':''}>${customPanelInnerHTML()}</details><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;const isAct=activeFlags[i]!==false;return `<div class="hs-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="hs-name-${i}">Spieler ${i+1} · ${esc(colLabel)}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-hs-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-hs-move="${i}:1" ${i===count-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-hs-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(n)}"></div></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
+function setup(){phase='setup';paint(`<p class="hs-note">An einem Gerät · 3–9 Spieler · ohne Internet</p><div class="hs-card"><h2>Eure Runde</h2><p class="hs-note">Tragt eure Namen in der Sitzreihenfolge im Uhrzeigersinn ein. Die Aufdeckreihenfolge wird davon unabhängig zufällig gemischt.</p><label for="hs-count">Spieleranzahl</label><select id="hs-count">${Array.from({length:7},(_,i)=>`<option ${count===i+3?'selected':''}>${i+3}</option>`).join('')}</select><label for="hs-category">Begriffe</label><select id="hs-category">${categoryOptions()}</select><label for="hs-source">Begriffsquelle</label><select id="hs-source"><option value="all" ${sourceMode==='all'?'selected':''}>Alle (Eingebaut + Zusatzliste + Eigene)</option><option value="builtin" ${sourceMode==='builtin'?'selected':''}>Nur eingebaute Begriffe</option><option value="extra" ${sourceMode==='extra'?'selected':''}>Nur Zusatzliste</option><option value="custom" ${sourceMode==='custom'?'selected':''}>Nur eigene Begriffe</option></select><label for="hs-spy-hint" style="display:flex;align-items:center;gap:8px;margin:10px 0 4px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="hs-spy-hint"${spyHint?' checked':''}><span>Hinweis für Hochstapler (Kategorie anzeigen)</span></label><div id="hs-terms-status" class="hs-terms-status" role="status" aria-live="polite" data-no-translate></div><button type="button" id="hs-terms-update" data-hs="termsUpdate">Begriffe aktualisieren</button><details id="hs-custom-panel" class="hs-custom-panel" data-no-translate${customOpen?' open':''}>${customPanelInnerHTML()}</details><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=hsPal(i);const isAct=activeFlags[i]!==false;return `<div class="hs-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="hs-swatch" style="background:${pal.color}"></span><select class="pg-roster-pos" data-hs-pos="${i}" data-no-translate aria-label="${esc(window.collectionL('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))}" title="${esc(window.collectionL('Position ändern','Change position','Positschoon ännern'))}">${Array.from({length:count},(_,k)=>`<option value="${k}"${k===i?' selected':''}>${k+1}.</option>`).join('')}</select><input type="text" id="hs-name-${i}" data-name="${i}" maxlength="24" autocomplete="off" spellcheck="false" aria-label="${esc(window.collectionL('Spieler ','Player ','Speler ')+(i+1))}" value="${esc(n)}"><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-hs-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div>`;}).join('')}<p id="hs-error" class="hs-error" role="alert"></p>${btn('Rollen verteilen','start',true)}</div>`);renderTermsStatus()}
 function start(){const slots=Array.from({length:count},(_,i)=>({palIdx:i,name:(names[i]||'').trim(),act:activeFlags[i]!==false})).filter(s=>s.act);if(slots.length<3){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent='Bitte mindestens 3 aktive Spieler auswählen.';return}const active=slots.map(s=>s.name);if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==active.length){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}slots.forEach(s=>names[s.palIdx]=s.name);saveHSSetup();const pool=termPoolWithCats(category,termLang());if(!pool.length){const errEl=document.getElementById('hs-error');if(errEl)errEl.textContent=sourceMode==='extra'?'Keine Begriffe in der Zusatzliste für diese Auswahl. Bitte andere Begriffsquelle oder Kategorie wählen.':(sourceMode==='custom'?'Keine eigenen Begriffe für diese Auswahl. Bitte eigene Begriffe hinzufügen oder eine andere Begriffsquelle wählen.':'Keine Begriffe für diese Auswahl verfügbar.');return}const lk=termLang();let available=pool.filter(it=>!used.has(lk+':'+it.word));if(!available.length){pool.forEach(it=>used.delete(lk+':'+it.word));available=pool}const picked=available[rand(available.length)];word=picked.word;wordCat=picked.cat;used.add(lk+':'+word);window.PartygamesCelebration?.stop();statsRecorded=false;roundSlots=slots.map(s=>({name:s.name,palIdx:s.palIdx}));const nAct=roundSlots.length;spy=rand(nAct);revealOrder=Array.from({length:nAct},(_,i)=>i);for(let i=nAct-1;i>0;i--){const j=rand(i+1);[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]]}starter=revealOrder[nAct-1];index=0;votes=[];turn=0;round=1;phase='reveal';handoff()}
 function handoff(){const pIdx=revealOrder[index],pal=hsSlotPal(pIdx);visible=false;paint(`<p class="hs-note">Karte ${index+1} von ${roundSlots.length}</p><div class="hs-card" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${hsName(roundSlots[pIdx].name,pIdx)}</h2><p>Erst öffnen, wenn niemand sonst auf den Bildschirm schaut.</p>${btn('Meine Karte ansehen','show',true)}</div>`)}
 function reveal(){const pIdx=revealOrder[index],pal=hsSlotPal(pIdx);visible=true;paint(`<p class="hs-note">Nur für ${hsName(roundSlots[pIdx].name,pIdx)}</p><div class="hs-card" style="border-color:${pal.color}"><div class="hs-secret">${pIdx===spy?'hochstapler':'<span data-no-translate>'+esc(word)+'</span>'}</div>${pIdx===spy&&spyHint&&wordCat?`<p class="hs-spy-hint"><span>Hinweis:</span> <span${(Object.prototype.hasOwnProperty.call(banks,wordCat)||extra.cats.has(wordCat))?'':' data-no-translate'}>${esc(wordCat)}</span></p>`:''}<p>${pIdx===spy?'Du kennst den Begriff nicht. Höre gut zu und bleib unauffällig.':'Merke dir den Begriff. Verrate ihn nicht direkt.'}</p>${btn(index===roundSlots.length-1?'Verdecken & Assoziationsrunde starten':'Verdecken & weitergeben','next',true)}</div>`)}
@@ -8909,9 +8928,9 @@ document.getElementById('hs-exit').onclick=()=>{const doExit=()=>{window.Partyga
 app.addEventListener('toggle',e=>{if(e.target?.id==='hs-custom-panel')customOpen=!!e.target.open;},true);
 app.addEventListener('input',e=>{if(e.target.matches('[data-name]')){const i=Number(e.target.dataset.name);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveHSSetup();}else if(e.target.id==='hs-custom-cat'){customDraftCat=e.target.value;}else if(e.target.id==='hs-custom-text'){customDraftText=e.target.value;}});
 app.addEventListener('focusin',e=>{if(e.target.matches('[data-name]'))selectName(e.target)});
-app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();keepView=true;keepFocusSels=['#hs-count'];setup();}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra','custom'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}if(e.target.id==='hs-spy-hint'){spyHint=!!e.target.checked;saveHSSetup();}
+app.addEventListener('change',e=>{if(e.target.id==='hs-count'){count=Number(e.target.value);saveHSSetup();keepView=true;keepFocusSels=['#hs-count'];setup();}if(e.target.id==='hs-category'){category=e.target.value;saveHSSetup();}if(e.target.id==='hs-source'&&['all','builtin','extra','custom'].includes(e.target.value)){sourceMode=e.target.value;saveHSSetup();renderTermsStatus();}if(e.target.id==='hs-spy-hint'){spyHint=!!e.target.checked;saveHSSetup();}if(e.target.matches?.('[data-hs-pos]')&&phase==='setup'){const i=Number(e.target.dataset.hsPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);saveHSSetup();keepView=true;keepFocusSels=[`[data-hs-pos="${j}"]`];setup();}}
 if(e.target.id==='hs-custom-file'){const file=e.target.files?.[0];e.target.value='';if(!file)return;const ct=CUSTOM_TEXT[uiLang()];if(file.size>EXTRA_MAX_CHARS*2){customFeedback={kind:'err',text:ct.errSize};renderCustomPanelParts();return;}file.text().then(raw=>{const cleanTxt=String(raw||'').replace(/^\uFEFF/,'');const isJson=/\.json$/i.test(file.name)||cleanTxt.trimStart().startsWith('{');let res;if(isJson){let parsed;try{parsed=parseExtra(cleanTxt)}catch(err){customFeedback={kind:'err',text:customErrorMsg(err?.message||'json')};renderCustomPanelParts();return;}res=mergeCustomParsed(parsed);}else{const baseName=file.name.replace(/\.[^.]+$/,'').replace(/[\u0000-\u001f\u007f<>|]+/g,' ').trim().slice(0,40);const targetCat=cleanCustomCat(customDraftCat)||cleanCustomCat(baseName)||ct.defaultCat;res=addCustomTextTerms(targetCat,cleanTxt,true);}customFeedback={kind:res.ok?'ok':'err',text:res.msg};renderTermsStatus();}).catch(()=>{customFeedback={kind:'err',text:ct.errFormat};renderCustomPanelParts();});}});
-out.addEventListener('click',e=>{const mv=e.target.closest('[data-hs-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.hsMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveHSSetup();keepView=true;keepFocusSels=[`[data-hs-move="${j}:${d}"]`,`[data-hs-move="${j}:${-d}"]`,`[data-hs-toggle="${j}"]`];setup();}return}const tg=e.target.closest('[data-hs-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.hsToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveHSSetup();keepView=true;keepFocusSels=[`[data-hs-toggle="${i}"]`];setup();}return}const delCatBtn=e.target.closest('[data-hs-del-cat]');if(delCatBtn&&phase==='setup'){const cName=delCatBtn.dataset.hsDelCat,ct=CUSTOM_TEXT[uiLang()];const doDel=()=>{const next=cloneCustomMap();next.delete(cName);const r=saveCustomMap(next);if(r.ok&&category===cName&&sourceMode!=='all')category='Alle Kategorien';customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.deletedCat(cName):customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmDelCat(cName),doDel);else if(collectionConfirm(ct.confirmDelCat(cName)))doDel();return}const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}
+out.addEventListener('click',e=>{const tg=e.target.closest('[data-hs-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.hsToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveHSSetup();keepView=true;keepFocusSels=[`[data-hs-toggle="${i}"]`];setup();}return}const delCatBtn=e.target.closest('[data-hs-del-cat]');if(delCatBtn&&phase==='setup'){const cName=delCatBtn.dataset.hsDelCat,ct=CUSTOM_TEXT[uiLang()];const doDel=()=>{const next=cloneCustomMap();next.delete(cName);const r=saveCustomMap(next);if(r.ok&&category===cName&&sourceMode!=='all')category='Alle Kategorien';customFeedback={kind:r.ok?'ok':'err',text:r.ok?ct.deletedCat(cName):customErrorMsg(r.error)};renderTermsStatus();};if(typeof window.pgConfirm==='function')window.pgConfirm(ct.confirmDelCat(cName),doDel);else if(collectionConfirm(ct.confirmDelCat(cName)))doDel();return}const b=e.target.closest('[data-hs]');if(!b)return;const a=b.dataset.hs;if(a==='termsUpdate'){if(phase==='setup')refreshExtra(true);return}
 if(a==='customAdd'&&phase==='setup'){const res=addCustomTextTerms(customDraftCat,customDraftText,false);customFeedback={kind:res.ok?'ok':'err',text:res.msg};if(res.ok){customDraftText='';const tEl=document.getElementById('hs-custom-text');if(tEl)tEl.value='';const cEl=document.getElementById('hs-custom-cat');if(cEl&&res.cat){customDraftCat=res.cat;cEl.value=res.cat;}}renderTermsStatus();return}
 if(a==='customImport'&&phase==='setup'){document.getElementById('hs-custom-file')?.click();return}
 if(a==='customExport'&&phase==='setup'){exportCustomJson();return}
@@ -8957,14 +8976,14 @@ const NIGHT_STEPS=[
  {id:'witch',roleIdx:3,firstNightOnly:false,title:'Hexe (Heiltrank & Gifttrank)',say:'„Die Hexe öffnet die Augen. Ich zeige dir das heutige Nachtopfer – möchtest du deinen Heiltrank einsetzen oder deinen Gifttrank nutzen?“',hint:'Jeder Trank steht nur einmal pro Partie zur Verfügung. Danach schließt die Hexe die Augen.'}
 ];
 let amounts=[2,2,1,1,1,0,0],names=Array.from({length:30},(_,i)=>'Spieler '+(i+1)),edited=Array(30).fill(false),activeFlags=Array(30).fill(true);
-let hideRoleDetail=false;
-function saveWWSetup(){try{localStorage.setItem('collection-werwolf-setup',JSON.stringify({names,edited,activeFlags,hideRoleDetail}))}catch(_){}}
-try{const st=JSON.parse(localStorage.getItem('collection-werwolf-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);hideRoleDetail=st.hideRoleDetail===true;}}catch(_){}
+let hideRoleDetail=false,mayorMode='off';
+function saveWWSetup(){try{localStorage.setItem('collection-werwolf-setup',JSON.stringify({names,edited,activeFlags,hideRoleDetail,mayorMode}))}catch(_){}}
+try{const st=JSON.parse(localStorage.getItem('collection-werwolf-setup'));if(st&&Array.isArray(st.names)){names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,32):'';return v||n;});edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);hideRoleDetail=st.hideRoleDetail===true;mayorMode=st.mayorMode==='tiebreak'?'tiebreak':'off';}}catch(_){}
 let people=[],phase='setup',deal=0,shown=false,previousFocus=null,pending=-1,revealTarget=-1,lovers=[],selected=[],loveLocked=false,deathHistory=[];
 let nightLovePick=[],dayNumber=1,nightStepIdx=0,nightTarget=-1,nightHealed=false,nightPoisonTarget=-1,lastNightDeaths=[],votes=[],statsRecorded=false,hunterShotPending=null,hunterShotDone=false;
 const esc=window.escapeHTML;
 const btn=(t,a,primary=false)=>`<button type="button" data-ww="${a}" class="${primary?'ww-primary':''} ${['revealShow','loveGate','loveOpen','loveSave','kill','undo','banish'].includes(a)?'ww-admin':''}">${esc(t)}</button>`;
-let moderatorRoles=false,moderatorResume=null,gameHideRoleDetail=false,witchHealUsed=false,witchPoisonUsed=false;
+let moderatorRoles=false,moderatorResume=null,gameHideRoleDetail=false,gameMayorEnabled=false,mayorIdx=-1,mayorLostNotice=false,mayorReturnFn=null,lastBanishInfo=null,lastHunterResultInfo=null,witchHealUsed=false,witchPoisonUsed=false;
 const sideName=p=>p.role===1?'Werwolf':'Dorfseite';
 const publicRoleName=p=>gameHideRoleDetail?sideName(p):roles[p.role].name;
 const publicIcon=p=>icon(gameHideRoleDetail?(p.role===1?1:0):p.role);
@@ -8987,7 +9006,8 @@ function renderHunterShotBox(hunterIdx){
  return `<div class="ww-box"><h3>🏹 Jäger-Schuss</h3><p class="ww-note">${hName} ist ausgeschieden und darf jetzt noch eine lebende Person mit in den Tod nehmen (ein verliebter Partner stirbt automatisch mit).</p>${targets.map(i=>`<button type="button" data-ww="hunterPick-${i}" class="ww-selection-button"><span>Jäger-Schuss: </span>${wwNamedMarkup(people[i].name,i)}</button>`).join('')}${btn('Schuss überspringen (niemand)','hunterSkip')}</div>`;
 }
 function renderBanishResult(banishedIdx,removed){
- paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Verbannung</span><h2>${wwNamedMarkup(people[banishedIdx].name,banishedIdx)} wurde verbannt!</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf hat entschieden: '+people[banishedIdx].name+(gameHideRoleDetail?' verlässt das Dorf. Es wird aufgedeckt, ob die Person zum Dorf oder zu den Werwölfen gehörte.“':' verlässt das Dorf. Die Rolle wird aufgedeckt.“'))}<p>${gameHideRoleDetail?'Aufgedeckte Zugehörigkeit':'Aufgedeckte Rolle'}: <strong>${esc(publicRoleName(people[banishedIdx]))}</strong></p>${removed.length>1?`<p class="ww-note">Mitgestorben: ${removed.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}${hunterHint(removed)}${btn('Nächste Nacht beginnen →','nextNightFromDay',true)}${btn('Zur Dorf-Übersicht','board')}</div>`);
+ phase='banishResult';moderatorRoles=false;lastBanishInfo={banishedIdx,removed};
+ paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Verbannung</span><h2>${wwNamedMarkup(people[banishedIdx].name,banishedIdx)} wurde verbannt!</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf hat entschieden: '+people[banishedIdx].name+(gameHideRoleDetail?' verlässt das Dorf. Es wird aufgedeckt, ob die Person zum Dorf oder zu den Werwölfen gehörte.“':' verlässt das Dorf. Die Rolle wird aufgedeckt.“'))}<p>${gameHideRoleDetail?'Aufgedeckte Zugehörigkeit':'Aufgedeckte Rolle'}: <strong>${esc(publicRoleName(people[banishedIdx]))}</strong></p>${removed.length>1?`<p class="ww-note">Mitgestorben: ${removed.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}${hunterHint(removed)}${mayorSuccessorBanner()}${btn('Nächste Nacht beginnen →','nextNightFromDay',true)}${btn('Zur Dorf-Übersicht','board')}</div>`);
 }
 function renderHunterBoardPrompt(info){
  const removed=Array.isArray(info.removed)?info.removed:[];
@@ -8996,13 +9016,13 @@ function renderHunterBoardPrompt(info){
  paint(`<div class="ww-guide-banner ww-phase-dawn"><span class="ww-phase-tag">Tag ${dayNumber} · Jäger-Schuss</span><h2>${wwNamedMarkup(people[hIdx].name,hIdx)} ist ausgeschieden!</h2>${removed.length>1?`<p class="ww-note">Mitgestorben: ${removed.filter(i=>i!==hIdx).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}</div>${renderHunterShotBox(hIdx)}`);
 }
 function renderHunterResultScreen(source,targetIdx,shotRemoved){
- phase='hunterResult';moderatorRoles=false;
+ phase='hunterResult';moderatorRoles=false;lastHunterResultInfo={source,targetIdx,shotRemoved};
  const nav=source==='dawn'
   ?btn('Diskussionsrunde eröffnen','openDiscussion',true)+btn('Direkt zur Dorfversammlung','openVote')+btn('Zur Dorf-Übersicht','board')
   :source==='banish'
    ?btn('Nächste Nacht beginnen →','nextNightFromDay',true)+btn('Zur Dorf-Übersicht','board')
    :btn('Zur Dorf-Übersicht','board',true);
- paint(`<div class="ww-guide-banner ww-phase-dawn"><span class="ww-phase-tag">Tag ${dayNumber} · Jäger-Schuss</span><h2>${wwNamedMarkup(people[targetIdx].name,targetIdx)} wurde vom Jäger getroffen!</h2><p>${gameHideRoleDetail?'Aufgedeckte Zugehörigkeit':'Aufgedeckte Rolle'}: <strong>${esc(publicRoleName(people[targetIdx]))}</strong></p>${shotRemoved.length>1?`<p class="ww-note">Mitgestorben: ${shotRemoved.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}</div><div class="ww-box">${nav}</div>`);
+ paint(`<div class="ww-guide-banner ww-phase-dawn"><span class="ww-phase-tag">Tag ${dayNumber} · Jäger-Schuss</span><h2>${wwNamedMarkup(people[targetIdx].name,targetIdx)} wurde vom Jäger getroffen!</h2><p>${gameHideRoleDetail?'Aufgedeckte Zugehörigkeit':'Aufgedeckte Rolle'}: <strong>${esc(publicRoleName(people[targetIdx]))}</strong></p>${shotRemoved.length>1?`<p class="ww-note">Mitgestorben: ${shotRemoved.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}</div>${mayorSuccessorBanner()}<div class="ww-box">${nav}</div>`);
 }
 function selectionPerson(i,privateChoice=false){
  const p=people[i];if(!p)return '';
@@ -9042,7 +9062,7 @@ function checkWinCondition(){
  return null;
 }
 function wwVisibleSlots(){const n=total();if(n<4||n>30)return 0;let act=0,i=0;while(i<30&&act<n){if(activeFlags[i]!==false)act++;i++;}return i;}
-function nameFields(){const vis=wwVisibleSlots();return vis?names.slice(0,vis).map((v,i)=>{const pal=wwPal(i);const isAct=activeFlags[i]!==false;return `<div class="ww-player-setup${isAct?'':' pg-player-inactive'}" style="--ww-p-color:${pal.color}"><span class="ww-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="ww-name-${i}">Spieler ${i+1} · ${pal.de}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-ww-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-ww-move="${i}:1" ${i===vis-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-ww-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input id="ww-name-${i}" data-ww-name="${i}" type="text" maxlength="32" autocomplete="off" value="${esc(v)}"></div></div>`;}).join(''):'<p class="ww-note">Wähle insgesamt 4 bis 30 Rollen, um Namen einzutragen.</p>'}
+function nameFields(){const vis=wwVisibleSlots();return vis?names.slice(0,vis).map((v,i)=>{const pal=wwPal(i);const isAct=activeFlags[i]!==false;return `<div class="ww-player-setup${isAct?'':' pg-player-inactive'}" style="--ww-p-color:${pal.color}"><span class="ww-swatch" style="background:${pal.color}"></span><select class="pg-roster-pos" data-ww-pos="${i}" data-no-translate aria-label="${esc(wwL('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))}" title="${esc(wwL('Position ändern','Change position','Positschoon ännern'))}">${Array.from({length:vis},(_,k)=>`<option value="${k}"${k===i?' selected':''}>${k+1}.</option>`).join('')}</select><input id="ww-name-${i}" data-ww-name="${i}" type="text" maxlength="32" autocomplete="off" aria-label="${esc(wwL('Spieler ','Player ','Speler ')+(i+1))}" value="${esc(v)}"><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-ww-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div>`;}).join(''):'<p class="ww-note">Wähle insgesamt 4 bis 30 Rollen, um Namen einzutragen.</p>'}
 const wwL=(de,en,pd)=>window.collectionL?window.collectionL(de,en,pd):(window.gameLanguage==='en'?en:de);
 function wwBalanceState(){
  const n=total(),w=amounts[1]||0,v=n-w;
@@ -9088,10 +9108,49 @@ function syncWWBalance(){
 }
 function refreshRoleSteppers(){roles.forEach((r,i)=>{document.getElementById('ww-value-'+i).textContent=String(amounts[i]);document.getElementById('ww-minus-'+i).disabled=amounts[i]<=(i===1?1:0);document.getElementById('ww-plus-'+i).disabled=amounts[i]>=r.max||total()>=30;});document.getElementById('ww-total').textContent=total()+' Spieler · '+(total()-amounts[1])+' Dorfseite · '+(amounts[1]===1?'1 Werwolf':amounts[1]+' Werwölfe');syncWWBalance();document.getElementById('ww-names').innerHTML=nameFields();document.getElementById('ww-error').textContent='';}
 function adjustRole(i,delta){if(!Number.isInteger(i)||!roles[i]||![-1,1].includes(delta))return;const next=amounts[i]+delta;if(next<(i===1?1:0)||next>roles[i].max||(delta>0&&total()>=30))return;amounts[i]=next;refreshRoleSteppers();}
+function mayorNote(mode){
+ if(mode==='tiebreak')return wwL('Die Spielleitung kann jederzeit eine lebende Person zum Hauptmann bestimmen. Bei Gleichstand entscheidet der Hauptmann per Stichentscheid. Das Stimmenlimit bleibt die Anzahl lebender Personen.','The moderator can assign a living Mayor at any time. On a tie, the Mayor breaks the tie. The vote limit stays equal to the number of living players.','De Spölleitung kann jeder Tied en levenden Hauptmann fastleggen. Bi Gliekstand entscheedt de Hauptmann. Dat Stimmenlimit blifft de Tahl vun levende Lüüd.');
+ return wwL('Kein Hauptmann im Spiel. Das Stimmenlimit entspricht der Anzahl lebender Personen.','No Mayor in play. Vote limit equals the number of living players.','Keen Hauptmann in’t Spöl. Dat Stimmenlimit is de Tahl vun levende Lüüd.');
+}
+function mayorAlive(){return gameMayorEnabled&&mayorIdx>=0&&!!people[mayorIdx]&&!people[mayorIdx].dead;}
+function mayorBadge(i){return gameMayorEnabled&&mayorIdx===i?` <span class="ww-mayor-badge" title="${esc(wwL('Hauptmann','Mayor','Hauptmann'))}">★</span>`:'';}
+function mayorControlButton(){
+ if(!gameMayorEnabled||(mayorLostNotice&&!mayorAlive())||!aliveIndices().length)return '';
+ return `<button type="button" data-ww="mayorOpen" data-no-translate>${esc(mayorAlive()?wwL('★ Hauptmann ändern ('+people[mayorIdx].name+')','★ Change Mayor ('+people[mayorIdx].name+')','★ Hauptmann ännern ('+people[mayorIdx].name+')'):wwL('★ Hauptmann bestimmen','★ Assign Mayor','★ Hauptmann fastleggen'))}</button>`;
+}
+function mayorSuccessorBanner(){
+ if(!gameMayorEnabled||!mayorLostNotice||mayorAlive()||checkWinCondition()||!aliveIndices().length)return '';
+ return `<div class="ww-mayor-box" data-no-translate><h3>★ ${esc(wwL('Hauptmann-Nachfolge','Mayor successor','Hauptmann-Nafoleg'))}</h3><p>${esc(wwL('Der bisherige Hauptmann ist ausgeschieden. Bitte eine lebende Person als Nachfolge bestimmen.','The previous Mayor has been eliminated. Please assign a living player as successor.','De ole Hauptmann is utscheeden. Bitte eene levende Person as Nafoleg fastleggen.'))}</p><button type="button" data-ww="mayorOpen" class="ww-primary">${esc(wwL('Nachfolge wählen','Choose successor','Nafoleg wählen'))}</button></div>`;
+}
+function openMayorSelect(resumeFn){
+ mayorReturnFn=typeof resumeFn==='function'?resumeFn:()=>board();
+ moderatorRoles=false;
+ phase='mayorSelect';
+ const alive=aliveIndices();
+ paint(`<div class="ww-box" data-no-translate><h2>★ ${esc(mayorLostNotice?wwL('Hauptmann-Nachfolge bestimmen','Assign Mayor successor','Hauptmann-Nafoleg fastleggen'):wwL('Hauptmann bestimmen','Assign Mayor','Hauptmann fastleggen'))}</h2><p class="ww-note">${esc(mayorNote('tiebreak'))}</p>${alive.map(i=>`<button type="button" data-ww="mayorPick-${i}" class="ww-selection-button${mayorIdx===i?' ww-primary':''}" style="border-color:${wwSlotPal(i).color}">${wwNamedMarkup(people[i].name,i)}${mayorIdx===i?' ★':''}</button>`).join('')}${btn(wwL('Ohne Hauptmann fortfahren','Continue without Mayor','Ahn Hauptmann wiedermaken'),'mayorClear')}${btn(wwL('Zurück','Back','Trügg'),'mayorBack')}</div>`);
+}
+function finishMayorSelect(){
+ const fn=mayorReturnFn;
+ mayorReturnFn=null;
+ if(fn)fn();else board();
+}
+function syncWWMayorSetupLang(){
+ const lbl=document.getElementById('ww-mayor-label');
+ if(lbl)lbl.textContent=wwL('Hauptmannwahl (optional)','Mayor election (optional)','Hauptmannwahl (optional)');
+ const sel=document.getElementById('ww-mayor-mode');
+ if(sel){
+  const oOff=sel.querySelector('option[value="off"]');
+  const oTb=sel.querySelector('option[value="tiebreak"]');
+  if(oOff)oOff.textContent=wwL('Aus (ohne Hauptmann)','Off (no Mayor)','Ut (ahn Hauptmann)');
+  if(oTb)oTb.textContent=wwL('An · mit Stichentscheid','On · with tie-break','An · mit Stichentscheid');
+ }
+ const mn=document.getElementById('ww-mayor-note');
+ if(mn)mn.textContent=mayorNote(mayorMode);
+}
 function variantNote(on){return on?'Beim Ausscheiden wird nur offengelegt, ob die Person zum Dorf oder zu den Werwölfen gehörte. Die Spielleitung liest alle Rollen und Optionen weiterhin vor – auch wenn die Rolle ausgeschieden ist, zum Beispiel die Hexe –, damit keine Rolle verraten wird. Die Auswahl in der Nacht bleibt für ausgeschiedene Rollen inaktiv.':'Standard: Beim Ausscheiden wird die genaue Rolle aufgedeckt. Mit „Ohne Rollendetail“ wird nur offengelegt, ob die Person zum Dorf oder zu den Werwölfen gehörte.'}
-function setup(){phase='setup';paint(`<p class="ww-note">Ein Gerät · verdeckte Rollen · geführte Spielleitung</p><div class="ww-box"><h2>Rollen zusammenstellen</h2><p class="ww-note">Die Summe aller Rollen ist eure Spielerzahl. Eine zusätzliche Spielleitung ohne eigene Karte zählt nicht mit. Spezialrollen gehören zunächst zum Dorf.</p>${roles.map((r,i)=>`<div class="ww-count ww-stepper-row"><span id="ww-role-label-${i}" class="ww-stepper-label">${icon(i)}<span>${r.name}</span></span><div class="ww-stepper" role="group" aria-labelledby="ww-role-label-${i}"><button type="button" id="ww-minus-${i}" data-ww="step-${i}--1" aria-label="${r.name}: Anzahl verringern" ${amounts[i]<=(i===1?1:0)?'disabled':''}>−</button><output id="ww-value-${i}" aria-label="${r.name}: Anzahl">${amounts[i]}</output><button type="button" id="ww-plus-${i}" data-ww="step-${i}-1" aria-label="${r.name}: Anzahl erhöhen" ${amounts[i]>=r.max||total()>=30?'disabled':''}>+</button></div></div>`).join('')}<p id="ww-total" aria-live="polite">${total()} Spieler · ${total()-amounts[1]} Dorfseite · ${amounts[1]===1?'1 Werwolf':amounts[1]+' Werwölfe'}</p><div id="ww-balance" class="ww-balance" data-no-translate role="status" aria-live="polite" data-tone="${wwBalanceState().tone}">${wwBalanceMarkup()}</div><p class="ww-note">Mindestens ein Werwolf und eine Dorfrolle. Für eine ausgewogene Runde sollten die Werwölfe zu Beginn weniger als die Hälfte der Spieler sein.</p></div><div class="ww-box"><h2>Spielvariante</h2><label class="ww-select-row"><input type="checkbox" id="ww-variant" ${hideRoleDetail?'checked':''}><span>Ohne Rollendetail</span></label><p id="ww-variant-note" class="ww-note">${variantNote(hideRoleDetail)}</p></div><div class="ww-box"><h2>Spielernamen &amp; Farben</h2><div id="ww-names">${nameFields()}</div><p id="ww-error" class="ww-error" role="alert"></p>${btn('Rollenkarten mischen & ziehen','start',true)}</div>`)}
-function start(){const n=total(),err=document.getElementById('ww-error')||{};if(!amounts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=roles[i].max)||n<4||n>30||amounts[1]<1||n-amounts[1]<1){err.textContent='Bitte 4–30 gültige Rollen wählen, darunter mindestens einen Werwolf und eine Dorfrolle.';return}const vis=wwVisibleSlots();const activeSlots=names.slice(0,vis).map((v,i)=>({idx:i,nm:v.trim(),act:activeFlags[i]!==false})).filter(x=>x.act).slice(0,n);if(activeSlots.length<n){err.textContent='Bitte ausreichend aktive Spieler aktivieren oder Rollenanzahl verringern.';return}const active=activeSlots.map(x=>x.nm);if(active.some(v=>!v)||new Set(active.map(v=>v.toLocaleLowerCase('de'))).size!==n){err.textContent='Bitte unterschiedliche, nicht leere Spielernamen eingeben.';return}activeSlots.forEach(x=>names[x.idx]=x.nm);saveWWSetup();const deck=[];amounts.forEach((c,r)=>{for(let i=0;i<c;i++)deck.push(r)});for(let i=deck.length-1;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}people=activeSlots.map((s,i)=>({name:s.nm,role:deck[i],dead:false,slotIdx:s.idx}));gameHideRoleDetail=hideRoleDetail;witchHealUsed=false;witchPoisonUsed=false;lovers=[];selected=[];nightLovePick=[];loveLocked=false;deathHistory=[];dayNumber=1;nightStepIdx=0;nightTarget=-1;nightHealed=false;nightPoisonTarget=-1;lastNightDeaths=[];votes=[];statsRecorded=false;hunterShotPending=null;hunterShotDone=false;deal=0;phase='deal';handoff()}
-function handoff(){const pal=wwSlotPal(deal);shown=false;paint(`<p class="ww-note">Karte ${deal+1} von ${people.length} · ${pal.de}</p><div class="ww-box" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${wwNamedMarkup(people[deal].name,deal)}</h2><p>Die anderen schauen weg. Ziehe deine Karte erst, wenn du allein auf den Bildschirm siehst.</p>${btn('Meine Rollenkarte ziehen','draw',true)}</div>`)}
+function setup(){phase='setup';paint(`<p class="ww-note">Ein Gerät · verdeckte Rollen · geführte Spielleitung</p><div class="ww-box"><h2>Rollen zusammenstellen</h2><p class="ww-note">Die Summe aller Rollen ist eure Spielerzahl. Eine zusätzliche Spielleitung ohne eigene Karte zählt nicht mit. Spezialrollen gehören zunächst zum Dorf.</p>${roles.map((r,i)=>`<div class="ww-count ww-stepper-row"><span id="ww-role-label-${i}" class="ww-stepper-label">${icon(i)}<span>${r.name}</span></span><div class="ww-stepper" role="group" aria-labelledby="ww-role-label-${i}"><button type="button" id="ww-minus-${i}" data-ww="step-${i}--1" aria-label="${r.name}: Anzahl verringern" ${amounts[i]<=(i===1?1:0)?'disabled':''}>−</button><output id="ww-value-${i}" aria-label="${r.name}: Anzahl">${amounts[i]}</output><button type="button" id="ww-plus-${i}" data-ww="step-${i}-1" aria-label="${r.name}: Anzahl erhöhen" ${amounts[i]>=r.max||total()>=30?'disabled':''}>+</button></div></div>`).join('')}<p id="ww-total" aria-live="polite">${total()} Spieler · ${total()-amounts[1]} Dorfseite · ${amounts[1]===1?'1 Werwolf':amounts[1]+' Werwölfe'}</p><div id="ww-balance" class="ww-balance" data-no-translate role="status" aria-live="polite" data-tone="${wwBalanceState().tone}">${wwBalanceMarkup()}</div><p class="ww-note">Mindestens ein Werwolf und eine Dorfrolle. Für eine ausgewogene Runde sollten die Werwölfe zu Beginn weniger als die Hälfte der Spieler sein.</p></div><div class="ww-box"><h2>Spielvariante</h2><label class="ww-select-row"><input type="checkbox" id="ww-variant" ${hideRoleDetail?'checked':''}><span>Ohne Rollendetail</span></label><p id="ww-variant-note" class="ww-note">${variantNote(hideRoleDetail)}</p><div data-no-translate style="margin-top:12px"><label id="ww-mayor-label" for="ww-mayor-mode" style="display:block;font-size:13.5px;font-weight:700;margin:0 0 6px">${esc(wwL('Hauptmannwahl (optional)','Mayor election (optional)','Hauptmannwahl (optional)'))}</label><select id="ww-mayor-mode"><option value="off"${mayorMode==='off'?' selected':''}>${esc(wwL('Aus (ohne Hauptmann)','Off (no Mayor)','Ut (ahn Hauptmann)'))}</option><option value="tiebreak"${mayorMode==='tiebreak'?' selected':''}>${esc(wwL('An · mit Stichentscheid','On · with tie-break','An · mit Stichentscheid'))}</option></select><p id="ww-mayor-note" class="ww-note">${esc(mayorNote(mayorMode))}</p></div></div><div class="ww-box"><h2>Spielernamen &amp; Farben</h2><div id="ww-names">${nameFields()}</div><p id="ww-error" class="ww-error" role="alert"></p>${btn('Rollenkarten mischen & ziehen','start',true)}</div>`)}
+function start(){const n=total(),err=document.getElementById('ww-error')||{};if(!amounts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=roles[i].max)||n<4||n>30||amounts[1]<1||n-amounts[1]<1){err.textContent='Bitte 4–30 gültige Rollen wählen, darunter mindestens einen Werwolf und eine Dorfrolle.';return}const vis=wwVisibleSlots();const activeSlots=names.slice(0,vis).map((v,i)=>({idx:i,nm:v.trim(),act:activeFlags[i]!==false})).filter(x=>x.act).slice(0,n);if(activeSlots.length<n){err.textContent='Bitte ausreichend aktive Spieler aktivieren oder Rollenanzahl verringern.';return}const active=activeSlots.map(x=>x.nm);if(active.some(v=>!v)||new Set(active.map(v=>v.toLocaleLowerCase('de'))).size!==n){err.textContent='Bitte unterschiedliche, nicht leere Spielernamen eingeben.';return}activeSlots.forEach(x=>names[x.idx]=x.nm);saveWWSetup();const deck=[];amounts.forEach((c,r)=>{for(let i=0;i<c;i++)deck.push(r)});for(let i=deck.length-1;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}people=activeSlots.map((s,i)=>({name:s.nm,role:deck[i],dead:false,slotIdx:s.idx}));gameHideRoleDetail=hideRoleDetail;gameMayorEnabled=mayorMode==='tiebreak';mayorIdx=-1;mayorLostNotice=false;mayorReturnFn=null;lastBanishInfo=null;lastHunterResultInfo=null;witchHealUsed=false;witchPoisonUsed=false;lovers=[];selected=[];nightLovePick=[];loveLocked=false;deathHistory=[];dayNumber=1;nightStepIdx=0;nightTarget=-1;nightHealed=false;nightPoisonTarget=-1;lastNightDeaths=[];votes=[];statsRecorded=false;hunterShotPending=null;hunterShotDone=false;deal=0;phase='deal';handoff()}
+function handoff(){const pal=wwSlotPal(deal);shown=false;paint(`<p class="ww-note">Karte ${deal+1} von ${people.length}</p><div class="ww-box" style="border-color:${pal.color}"><p>Gerät weitergeben an</p><h2>${wwNamedMarkup(people[deal].name,deal)}</h2><p>Die anderen schauen weg. Ziehe deine Karte erst, wenn du allein auf den Bildschirm siehst.</p>${btn('Meine Rollenkarte ziehen','draw',true)}</div>`)}
 function draw(){const pal=wwSlotPal(deal);shown=true;const r=people[deal].role,role=roles[r];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(people[deal].name,deal)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(r)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${btn(deal===people.length-1?'Verdecken & Einleitung starten':'Verdecken & weitergeben','next',true)}</div>`)}
 
 function introPage(){
@@ -9172,7 +9231,14 @@ function applyEliminationList(list){
  };
  list.forEach(pushCascade);
  if(finalSet.length){
-  deathHistory.push(finalSet.slice());
+  const batch=finalSet.slice();
+  batch.prevMayor=mayorIdx;
+  if(mayorIdx>=0&&finalSet.includes(mayorIdx)){
+   mayorIdx=-1;
+   batch.mayorLost=true;
+   mayorLostNotice=true;
+  }
+  deathHistory.push(batch);
   finalSet.forEach(i=>people[i].dead=true);
  }
  return finalSet;
@@ -9218,7 +9284,7 @@ function renderDawn(){
   return;
  }
  phase='dawn';
- paint(`<div class="ww-guide-banner ww-phase-dawn"><span class="ww-phase-tag">Tag ${dayNumber} · Tagesanbruch</span><h2>Tagesanbruch</h2>${scriptBox('Spielleitung vorlesen',spoken)}<div class="ww-box"><h3>Todesfälle der Nacht</h3>${victimsMarkup}${hunterHint(lastNightDeaths)}</div>${btn('Diskussionsrunde eröffnen','openDiscussion',true)}${btn('Direkt zur Dorfversammlung','openVote')}${btn('Zur Dorf-Übersicht','board')}</div>`);
+ paint(`<div class="ww-guide-banner ww-phase-dawn"><span class="ww-phase-tag">Tag ${dayNumber} · Tagesanbruch</span><h2>Tagesanbruch</h2>${scriptBox('Spielleitung vorlesen',spoken)}<div class="ww-box"><h3>Todesfälle der Nacht</h3>${victimsMarkup}${hunterHint(lastNightDeaths)}${mayorSuccessorBanner()}</div>${btn('Diskussionsrunde eröffnen','openDiscussion',true)}${btn('Direkt zur Dorfversammlung','openVote')}${btn('Zur Dorf-Übersicht','board')}</div>`);
 }
 
 function openDiscussion(){
@@ -9233,16 +9299,42 @@ function openVote(){
  renderVote();
 }
 
+function voteTotal(alive){
+ return (alive||aliveIndices()).reduce((sum,i)=>sum+Math.max(0,votes[i]||0),0);
+}
+function voteProgressText(used,max){
+ return wwL('Abgegeben: '+used+' / '+max+' Stimmen','Votes cast: '+used+' / '+max,'Afgeven: '+used+' / '+max+' Stimmen');
+}
 function renderVote(){
  const alive=aliveIndices();
+ const maxAllowed=alive.length;
+ const totalVotes=voteTotal(alive);
+ const votesFull=totalVotes>=maxAllowed;
  const maxVotes=Math.max(0,...alive.map(i=>votes[i]||0));
  const leaders=alive.filter(i=>(votes[i]||0)===maxVotes&&maxVotes>0);
+ const voteWord=maxVotes===1?'Stimme':'Stimmen';
  const summaryText=maxVotes===0
   ?'Noch keine Stimmen gezählt.'
   :leaders.length===1
-   ?`Aktuelle Mehrheit / Höchststimmen: ${people[leaders[0]].name} (${maxVotes} Stimmen)`
-   :`Gleichstand (${maxVotes} Stimmen) bei: ${leaders.map(i=>people[i].name).join(', ')}`;
- paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Dorfversammlung</span><h2>Wer soll verbannt werden?</h2>${scriptBox('Spielleitung vorlesen','„Die Diskussion endet. Das Dorf stimmt nun ab: Wer soll heute aus dem Dorf verbannt werden?“')}<p class="ww-note">${esc(summaryText)}</p></div><div class="ww-box">${moderatorControl()}${alive.map(i=>`<div class="ww-vote-row" style="border-color:${wwSlotPal(i).color}"><div>${selectionPerson(i)}</div><div class="ww-vote-stepper"><button type="button" data-ww="vminus-${i}" aria-label="Stimme für ${esc(people[i].name)} verringern">−</button><span class="ww-vote-count" id="ww-vcount-${i}">${votes[i]||0}</span><button type="button" data-ww="vplus-${i}" aria-label="Stimme für ${esc(people[i].name)} erhöhen">+</button></div></div>`).join('')}${leaders.length===1?(moderatorRoles?selectionButton('Angeklagten verbannen: ',leaders[0],'banish',true):btn('Angeklagten verbannen ('+people[leaders[0]].name+')','banish',true)):'<p class="ww-note">Bei Gleichstand oder noch offener Wahl: Stichwahl besprechen oder ohne Verbannung in die nächste Nacht gehen.</p>'}${btn('Keine Verbannung · Nacht '+ (dayNumber+1) +' beginnen','nextNightFromDay')}${btn('Zur Dorf-Übersicht','board')}</div>`);
+   ?`Aktuelle Mehrheit / Höchststimmen: ${people[leaders[0]].name} (${maxVotes} ${voteWord})`
+   :`Gleichstand (${maxVotes} ${voteWord}) bei: ${leaders.map(i=>people[i].name).join(', ')}`;
+ const tieBreakBox=(leaders.length>1&&mayorAlive())
+  ?`<div class="ww-mayor-box" data-no-translate><h3>★ ${esc(wwL('Stichentscheid des Hauptmanns','Mayor tie-break','Stichentscheid vun’n Hauptmann'))}</h3><p>${esc(wwL('Falls die Abstimmung fertig ist, entscheidet '+people[mayorIdx].name+' bei Gleichstand:','If voting is finished, '+people[mayorIdx].name+' breaks the tie:','Wenn de Afstimmung fardig is, entscheedt '+people[mayorIdx].name+' bi Gliekstand:'))}</p>${leaders.map(i=>`<button type="button" data-ww="mayorBreak-${i}" class="ww-primary ww-admin" style="border-color:${wwSlotPal(i).color}">${esc(wwL('Verbannen: ','Exile: ','Verbannen: '))}${wwNamedMarkup(people[i].name,i)}</button>`).join('')}</div>`
+  :'';
+ paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Dorfversammlung</span><h2>Wer soll verbannt werden?</h2>${scriptBox('Spielleitung vorlesen','„Die Diskussion endet. Das Dorf stimmt nun ab: Wer soll heute aus dem Dorf verbannt werden?“')}<p class="ww-vote-progress${votesFull?' is-full':''}" id="ww-vote-progress" data-no-translate>${esc(voteProgressText(totalVotes,maxAllowed))}</p><p class="ww-note">${esc(summaryText)}</p></div><div class="ww-box">${mayorSuccessorBanner()}${mayorControlButton()}${moderatorControl()}${alive.map(i=>{const curV=votes[i]||0;return `<div class="ww-vote-row" style="border-color:${wwSlotPal(i).color}"><div>${selectionPerson(i)}${mayorBadge(i)}</div><div class="ww-vote-stepper"><button type="button" data-ww="vminus-${i}" aria-label="Stimme für ${esc(people[i].name)} verringern"${curV<=0?' disabled':''}>−</button><span class="ww-vote-count" id="ww-vcount-${i}">${curV}</span><button type="button" data-ww="vplus-${i}" aria-label="Stimme für ${esc(people[i].name)} erhöhen"${votesFull?' disabled':''}>+</button></div></div>`;}).join('')}${leaders.length===1?(moderatorRoles?selectionButton('Angeklagten verbannen: ',leaders[0],'banish',true):btn('Angeklagten verbannen ('+people[leaders[0]].name+')','banish',true)):tieBreakBox||'<p class="ww-note">Bei Gleichstand oder noch offener Wahl: Stichwahl besprechen oder ohne Verbannung in die nächste Nacht gehen.</p>'}${btn('Keine Verbannung · Nacht '+ (dayNumber+1) +' beginnen','nextNightFromDay')}${btn('Zur Dorf-Übersicht','board')}</div>`);
+}
+function executeBanish(banishedIdx){
+ const removed=applyEliminationList([banishedIdx]);
+ const hIdx=findDeadHunter(removed);
+ if(hIdx>=0){
+  hunterShotPending={hunterIdx:hIdx,source:'banish',banishedIdx,removed};
+  phase='hunterShot';moderatorRoles=false;
+  paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Verbannung</span><h2>${wwNamedMarkup(people[banishedIdx].name,banishedIdx)} wurde verbannt!</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf hat entschieden: '+people[banishedIdx].name+' verlässt das Dorf. Die Rolle wird aufgedeckt.“')}<p>Aufgedeckte Rolle: <strong>${esc(publicRoleName(people[banishedIdx]))}</strong></p>${removed.length>1?`<p class="ww-note">Mitgestorben: ${removed.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}</div>${renderHunterShotBox(hIdx)}`);
+  return;
+ }
+ const win=checkWinCondition();
+ if(win){winPage(win);return;}
+ renderBanishResult(banishedIdx,removed);
 }
 
 function finishDayToNextNight(){
@@ -9256,10 +9348,10 @@ function winPage(win){
  phase='gameover';hunterShotPending=null;
  window.PartygamesCelebration?.celebrate(app,win.side==='draw'?['⚖️','★']:(win.side==='wolves'?['🐺','★']:['🏡','★']));
  if(!statsRecorded&&window.PartygamesStats&&people.length){statsRecorded=true;window.PartygamesStats.recordMultiGame('werwolf',{winner:win.side==='draw'?'Unentschieden':(win.side==='wolves'?'Werwölfe':'Dorf'),villageWins:win.side==='village'?1:0,wolfWins:win.side==='wolves'?1:0,detail:'Tag '+dayNumber+' · '+people.length+' Sp.',players:people.map(p=>({name:p.name,won:win.side==='draw'?false:(win.side==='wolves'?p.role===1:p.role!==1)}))});}
- paint(`<div class="ww-guide-banner ww-phase-day"><span class="ww-phase-tag">Spielende · Tag ${dayNumber}</span><div style="font-size:42px;text-align:center" aria-hidden="true">${win.side==='draw'?'⚖️':(win.side==='wolves'?'🐺':'👑')}</div><h2 style="text-align:center">${esc(win.title)}</h2><p style="text-align:center">${esc(win.reason)}</p></div><div class="ww-box"><h3>Alle Rollen im Überblick</h3><ul>${people.map((p,i)=>`<li>${wwNamedMarkup(p.name,i)} – <strong>${esc(roles[p.role].name)}</strong> ${p.dead?'(tot)':'(lebend)'}</li>`).join('')}</ul>${btn('Neue Runde – gleiche Namen & Rollen','rematch',true)}<button type="button" onclick="window.PartygamesStats?.open('werwolf')">▤ Statistik</button>${btn('Rollen & Spieler ändern','configure')}</div>`);
+ paint(`<div class="ww-guide-banner ww-phase-day"><span class="ww-phase-tag">Spielende · Tag ${dayNumber}</span><div style="font-size:42px;text-align:center" aria-hidden="true">${win.side==='draw'?'⚖️':(win.side==='wolves'?'🐺':'👑')}</div><h2 style="text-align:center">${esc(win.title)}</h2><p style="text-align:center">${esc(win.reason)}</p></div><div class="ww-box"><h3>Alle Rollen im Überblick</h3><ul>${people.map((p,i)=>`<li>${wwNamedMarkup(p.name,i)}${mayorBadge(i)} – <strong>${esc(roles[p.role].name)}</strong> ${p.dead?'(tot)':'(lebend)'}</li>`).join('')}</ul>${btn('Neue Runde – gleiche Namen & Rollen','rematch',true)}<button type="button" onclick="window.PartygamesStats?.open('werwolf')">▤ Statistik</button>${btn('Rollen & Spieler ändern','configure')}</div>`);
 }
 
-function board(){phase='board';shown=false;const alive=people.filter(p=>!p.dead).length;const win=checkWinCondition();paint(`<p class="ww-note">${alive} lebend · ${people.length-alive} tot · ${people.length} Spieler · Tag ${dayNumber}</p>${win?`<div class="ww-guide-banner ww-phase-day"><strong>${esc(win.title)}</strong> ${esc(win.reason)} ${btn('Siegbildschirm anzeigen','showWin')}</div>`:''}<p class="ww-note">${gameHideRoleDetail?'Eine Karte antippen und bestätigen, um aufzudecken, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie als tot zu markieren.':'Eine Karte antippen und bestätigen, um die Rolle aufzudecken und den Spieler als tot zu markieren.'}</p>${moderatorControl()}<div class="ww-grid">${people.map((p,i)=>{const pal=wwSlotPal(i);return `<button type="button" data-ww="card-${i}" class="${p.dead?'ww-dead':''}" style="--ww-p-color:${pal.color}" aria-label="${esc(p.name)}: ${p.dead?'tot, '+publicRoleName(p):moderatorRoles?'lebend, '+roles[p.role].name:'lebend, Rolle verdeckt'}"><span class="ww-symbol" aria-hidden="true">${p.dead?publicIcon(p):'?'}</span><span class="ww-card-name">${selectionPerson(i)}</span><span>${p.dead?esc(publicRoleName(p))+' · tot':moderatorRoles?'Lebend · Spielleitungsansicht':'Lebend · verdeckt'}</span></button>`;}).join('')}</div><div class="ww-box"><h3>Spielleitungs-Steuerung</h3>${btn('Nacht '+dayNumber+' / Ablaufplan öffnen','beginNight',true)}${btn('Diskussionsrunde öffnen','openDiscussion')}${btn('Dorfversammlung (Abstimmung) öffnen','openVote')}${amounts[5]===1?btn(loveLocked?'Spielleiter – Verliebte ansehen / anpassen':'Spielleiter – Verliebte festlegen','loveGate'):''}${deathHistory.length?btn('Letztes Ausscheiden rückgängig machen','undo'):''}<p class="ww-note">Markiert nur endgültig ausgeschiedene Personen. Ein verliebter Partner stirbt automatisch mit. Jäger-Aktionen führt ihr danach manuell aus.</p>${btn('Neue Runde – gleiche Namen & Rollen','rematch')}${btn('Rollen & Spieler ändern','configure')}</div>`)}
+function board(){phase='board';shown=false;const alive=people.filter(p=>!p.dead).length;const win=checkWinCondition();paint(`<p class="ww-note">${alive} lebend · ${people.length-alive} tot · ${people.length} Spieler · Tag ${dayNumber}</p>${win?`<div class="ww-guide-banner ww-phase-day"><strong>${esc(win.title)}</strong> ${esc(win.reason)} ${btn('Siegbildschirm anzeigen','showWin')}</div>`:''}<p class="ww-note">${gameHideRoleDetail?'Eine Karte antippen und bestätigen, um aufzudecken, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie als tot zu markieren.':'Eine Karte antippen und bestätigen, um die Rolle aufzudecken und den Spieler als tot zu markieren.'}</p>${moderatorControl()}<div class="ww-grid">${people.map((p,i)=>{const pal=wwSlotPal(i);return `<button type="button" data-ww="card-${i}" class="${p.dead?'ww-dead':''}" style="--ww-p-color:${pal.color}" aria-label="${esc(p.name)}${mayorIdx===i&&gameMayorEnabled?', Hauptmann':''}: ${p.dead?'tot, '+publicRoleName(p):moderatorRoles?'lebend, '+roles[p.role].name:'lebend, Rolle verdeckt'}"><span class="ww-symbol" aria-hidden="true">${p.dead?publicIcon(p):'?'}</span><span class="ww-card-name">${selectionPerson(i)}${mayorBadge(i)}</span><span>${p.dead?esc(publicRoleName(p))+' · tot':moderatorRoles?'Lebend · Spielleitungsansicht':'Lebend · verdeckt'}</span></button>`;}).join('')}</div><div class="ww-box"><h3>Spielleitungs-Steuerung</h3>${mayorSuccessorBanner()}${mayorControlButton()}${btn('Nacht '+dayNumber+' / Ablaufplan öffnen','beginNight',true)}${btn('Diskussionsrunde öffnen','openDiscussion')}${btn('Dorfversammlung (Abstimmung) öffnen','openVote')}${amounts[5]===1?btn(loveLocked?'Spielleiter – Verliebte ansehen / anpassen':'Spielleiter – Verliebte festlegen','loveGate'):''}${deathHistory.length?btn('Letztes Ausscheiden rückgängig machen','undo'):''}<p class="ww-note">Markiert nur endgültig ausgeschiedene Personen. Ein verliebter Partner stirbt automatisch mit. Jäger-Aktionen führt ihr danach manuell aus.</p>${btn('Neue Runde – gleiche Namen & Rollen','rematch')}${btn('Rollen & Spieler ändern','configure')}</div>`)}
 function confirmDeath(i){const pal=wwSlotPal(i);pending=i;revealTarget=i;phase='confirm';paint(`<div class="ww-box" style="border-color:${pal.color}"><h2>${selectionPerson(i,true)} ausscheiden lassen?</h2>${moderatorNotice()}<p>${gameHideRoleDetail?'Nach Bestätigung wird für alle sichtbar, ob die Person zum Dorf oder zu den Werwölfen gehörte, und sie wird als tot markiert.':'Nach Bestätigung wird die Rolle für alle sichtbar und diese Person als tot markiert.'}</p><p class="ww-note">Ein gegebenenfalls verbundener verliebter Partner stirbt automatisch mit und wird ebenfalls aufgedeckt. Diese Aktion ist nicht für eine geheime Seherinnen-Abfrage gedacht.</p>${btn('Spielleiter – Rolle erneut ansehen','revealShow')}${btn(gameHideRoleDetail?'Ja – Zugehörigkeit aufdecken & als tot markieren':'Ja – Rolle aufdecken & als tot markieren','kill',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
 function revealShow(){const pal=wwSlotPal(revealTarget);phase='revealShow';const p=people[revealTarget],role=roles[p.role];paint(`<p class="ww-note">Nur für ${wwNamedMarkup(p.name,revealTarget)}</p><div class="ww-box" style="border-color:${pal.color}"><div class="ww-secret-icon">${icon(p.role)}</div><div class="ww-secret">${role.name}</div><p>${esc(role.desc)}</p>${lovers.includes(revealTarget)?'<p class="ww-note">Diese Person ist verliebt.</p>':''}${btn('Zurück zur Ausscheidungsfrage','confirmBack',true)}${btn('Abbrechen – Karte bleibt verdeckt','cancel')}</div>`)}
 function loveGate(){phase='loveGate';paint(`<div class="ww-box"><h2>Nur für die Spielleitung</h2><p>Die anderen Spieler schauen weg. Amor bestimmt das Paar mündlich in der ersten Nacht.</p><p class="ww-note">${loveLocked?'Das Paar wurde bereits festgelegt. Eine Korrektur ist vor dem ersten Ausscheiden möglich.':'Wähle anschließend genau zwei unterschiedliche Personen. Die Verbindung bleibt auf der öffentlichen Übersicht verborgen.'}</p>${btn('Ich bin die Spielleitung – weiter','loveOpen',true)}${btn('Zurück','backFromLove')}</div>`)}
@@ -9270,7 +9362,7 @@ function kill(){
  if(hIdx>=0){hunterShotPending={hunterIdx:hIdx,source:'board',removed:affected};renderHunterBoardPrompt(hunterShotPending);return;}
  const win=checkWinCondition();if(win){winPage(win);return;}board();
 }
-function rulesPage(){phase='rules';paint(`<div class="ww-box"><h2>Spielregeln – Werwolf</h2><p>Für 4–30 Spieler und eine zusätzliche Spielleitung ohne eigene Rolle. Das Dorf sucht die Werwölfe; die Werwölfe versuchen, das Dorf auszuschalten. Rollen bleiben bis zum Ausscheiden geheim.</p><h3>1. Rollen verteilen</h3><p>Wählt Rollen und Namen. Ihr braucht mindestens einen Werwolf und eine Dorfrolle. Für eine ausgeglichene Runde sollten Werwölfe deutlich in der Minderheit sein. Spezialrollen gehören zunächst zum Dorf. Jede Person sieht ihre Karte allein und verdeckt sie wieder.</p><h3>2. Die Nacht</h3><p>Alle schließen die Augen. Die Spielleitung ruft die Rollen einzeln auf und lässt sie danach wieder einschlafen. In der ersten Nacht handelt Amor zuerst; danach erfahren die Verliebten heimlich voneinander. Anschließend folgen Seherin, Werwölfe, Hexe und ggf. das blinzelnde Mädchen.</p><h3>3. Tagesanbruch, Diskussion &amp; Dorfversammlung</h3><p>Zum Tagesanbruch verkündet die Spielleitung die Opfer der Nacht. Danach diskutiert das Dorf und stimmt über eine Verbannung ab. Die gewählte Person scheidet aus und zeigt ihre Rolle. Danach beginnt die nächste Nacht.</p><h3>4. Verliebte und Jäger</h3><p>Amor bestimmt in der ersten Nacht zwei verschiedene Personen; er darf selbst dazugehören. Stirbt eine verliebte Person, stirbt ihr Partner sofort mit. Stirbt der Jäger, wählt er eine weitere lebende Person, die ebenfalls ausscheidet (im Standardmodus direkt über die Jäger-Schuss-Auswahl, bevor der Sieg geprüft wird). Die Spielleitung berücksichtigt alle Folgen, bevor ihr weiterspielt.</p><h3>5. Spielende</h3><p>Das Dorf gewinnt, wenn alle Werwölfe ausgeschieden sind. Die Werwölfe gewinnen, sobald sie mindestens so zahlreich sind wie die übrigen Lebenden. Die Spielleitung verkündet das Ergebnis.</p><h3>Alle Rollen auf einen Blick</h3>${roles.map((r,i)=>`<p><span class="ww-role-label">${icon(i)}<strong>${r.name}</strong></span><br>${esc(r.desc)}</p>`).join('')}</div>`)}
+function rulesPage(){phase='rules';paint(`<div class="ww-box"><h2>Spielregeln – Werwolf</h2><p>Für 4–30 Spieler und eine zusätzliche Spielleitung ohne eigene Rolle. Das Dorf sucht die Werwölfe; die Werwölfe versuchen, das Dorf auszuschalten. Rollen bleiben bis zum Ausscheiden geheim.</p><h3>1. Rollen verteilen</h3><p>Wählt Rollen und Namen. Ihr braucht mindestens einen Werwolf und eine Dorfrolle. Für eine ausgeglichene Runde sollten Werwölfe deutlich in der Minderheit sein. Spezialrollen gehören zunächst zum Dorf. Jede Person sieht ihre Karte allein und verdeckt sie wieder.</p><h3>2. Die Nacht</h3><p>Alle schließen die Augen. Die Spielleitung ruft die Rollen einzeln auf und lässt sie danach wieder einschlafen. In der ersten Nacht handelt Amor zuerst; danach erfahren die Verliebten heimlich voneinander. Anschließend folgen Seherin, Werwölfe, Hexe und ggf. das blinzelnde Mädchen.</p><h3>3. Tagesanbruch, Diskussion &amp; Dorfversammlung</h3><p>Zum Tagesanbruch verkündet die Spielleitung die Opfer der Nacht. Danach diskutiert das Dorf und stimmt über eine Verbannung ab. Die gewählte Person scheidet aus und zeigt ihre Rolle. Danach beginnt die nächste Nacht.</p><h3>4. Verliebte und Jäger</h3><p>Amor bestimmt in der ersten Nacht zwei verschiedene Personen; er darf selbst dazugehören. Stirbt eine verliebte Person, stirbt ihr Partner sofort mit. Stirbt der Jäger, wählt er eine weitere lebende Person, die ebenfalls ausscheidet (im Standardmodus direkt über die Jäger-Schuss-Auswahl, bevor der Sieg geprüft wird). Die Spielleitung berücksichtigt alle Folgen, bevor ihr weiterspielt.</p><p class="ww-note" id="ww-rules-mayor" data-no-translate><strong>${esc(wwL('Hauptmann (optional):','Mayor (optional):','Hauptmann (optional):'))}</strong> ${esc(wwL('Wenn in den Einstellungen aktiviert, kann die Spielleitung jederzeit eine lebende Person zum Hauptmann bestimmen. Bei Gleichstand entscheidet der Hauptmann per Stichentscheid; scheidet er aus, bestimmt ihr eine Nachfolge. Das Stimmenlimit bleibt die Anzahl lebender Personen.','When enabled in setup, the moderator can assign a living Mayor at any time. On a tie, the Mayor breaks the tie; if eliminated, name a successor. The vote limit remains equal to the number of living players.','Wenn in’t Setup anstellt, kann de Spölleitung jeder Tied en levenden Hauptmann fastleggen. Bi Gliekstand entscheedt de Hauptmann; scheedt he ut, legt ji eene Nafoleg fast. Dat Stimmenlimit blifft de Tahl vun levende Lüüd.'))}</p><h3>5. Spielende</h3><p>Das Dorf gewinnt, wenn alle Werwölfe ausgeschieden sind. Die Werwölfe gewinnen, sobald sie mindestens so zahlreich sind wie die übrigen Lebenden. Die Spielleitung verkündet das Ergebnis.</p><h3>Alle Rollen auf einen Blick</h3>${roles.map((r,i)=>`<p><span class="ww-role-label">${icon(i)}<strong>${r.name}</strong></span><br>${esc(r.desc)}</p>`).join('')}</div>`)}
 let wwBeforeRulesHtml='',wwBeforeRulesPhase='setup',wwBeforeRulesRoles=false;
 function toggleWerwolfRules(){
  const btn=document.getElementById('ww-rules-button');
@@ -9285,13 +9377,13 @@ function toggleWerwolfRules(){
  if(btn)btn.textContent='Zurück zum Spiel';
 }
 function open(rulesOnly){window.PartygamesCelebration?.stop();previousFocus=document.activeElement;app.hidden=false;menu.inert=true;people=[];wwBeforeRulesHtml='';const btn=document.getElementById('ww-rules-button');if(btn)btn.textContent=rulesOnly?'Zurück zum Spiel':'Spielregeln';if(rulesOnly)rulesPage();else setup()}window.CollectionNameSources.push(()=>names.slice(0,wwVisibleSlots()).filter((_,i)=>activeFlags[i]!==false).concat(people.map(p=>p.name)));
-window.CollectionGameNav??={};window.CollectionGameNav.ww={within(){if(moderatorRoles&&['board','vote'].includes(phase)){moderatorRoles=false;if(phase==='board')board();else renderVote();return true}if(phase==='moderatorGate'){moderatorResume=null;pending=-1;selected=[];board();return true}if(phase==='deal'&&shown){handoff();return true}if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate();return true}if(phase==='revealShow'&&people[pending]){confirmDeath(pending);return true}if(phase==='loveGate'||phase==='confirm'){pending=-1;selected=[];board();return true}return false},leave(destination){if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde verlassen? Rollen, Verliebte und Markierungen gehen verloren.'))return false;window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];loveLocked=false;shown=false;pending=-1;hunterShotPending=null;hunterShotDone=false;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openWerwolfRules();else window.openWerwolf()}};
+window.CollectionGameNav??={};window.CollectionGameNav.ww={within(){if(moderatorRoles&&['board','vote'].includes(phase)){moderatorRoles=false;if(phase==='board')board();else renderVote();return true}if(phase==='moderatorGate'){moderatorResume=null;pending=-1;selected=[];board();return true}if(phase==='deal'&&shown){handoff();return true}if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate();return true}if(phase==='revealShow'&&people[pending]){confirmDeath(pending);return true}if(phase==='mayorSelect'){finishMayorSelect();return true}if(phase==='loveGate'||phase==='confirm'){pending=-1;selected=[];board();return true}return false},leave(destination){if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde verlassen? Rollen, Verliebte und Markierungen gehen verloren.'))return false;window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];loveLocked=false;shown=false;pending=-1;hunterShotPending=null;hunterShotDone=false;gameMayorEnabled=false;mayorIdx=-1;mayorLostNotice=false;mayorReturnFn=null;lastBanishInfo=null;lastHunterResultInfo=null;if(destination==='setup')setup();else{phase='setup';out.replaceChildren();app.hidden=true;menu.inert=false}return true},open(view){if(view==='rules')window.openWerwolfRules();else window.openWerwolf()}};
 window.openWerwolf=()=>open(false);window.openWerwolfRules=()=>open(true);
 document.getElementById('ww-rules-button').onclick=()=>toggleWerwolfRules();
-document.getElementById('ww-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];pending=-1;shown=false;hunterShotPending=null;hunterShotDone=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.',doExit);return}if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.'))return;doExit()};
+document.getElementById('ww-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();people=[];lovers=[];selected=[];deathHistory=[];pending=-1;shown=false;hunterShotPending=null;hunterShotDone=false;gameMayorEnabled=false;mayorIdx=-1;mayorLostNotice=false;mayorReturnFn=null;lastBanishInfo=null;lastHunterResultInfo=null;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.',doExit);return}if(!['setup','rules'].includes(phase)&&!collectionConfirm('Werwolf-Runde beenden? Alle Rollen und Markierungen gehen verloren.'))return;doExit()};
 out.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){const i=Number(t.dataset.wwName);names[i]=t.value;edited[i]=true;t.dataset.nameEdited='1';saveWWSetup();}});
-out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{const t=e.target;if(t.id==='ww-variant'&&phase==='setup'){hideRoleDetail=t.checked;saveWWSetup();const note=document.getElementById('ww-variant-note');if(note)note.textContent=variantNote(hideRoleDetail);return}if(t.hasAttribute('data-lover')&&phase==='loveSelect'){const i=Number(t.dataset.lover);if(t.checked){if(selected.length>=2){t.checked=false;document.getElementById('ww-love-error').textContent='Bitte zuerst eine Auswahl entfernen.';return}if(!selected.includes(i))selected.push(i)}else selected=selected.filter(x=>x!==i);document.getElementById('ww-love-count').textContent=selected.length+' von 2 ausgewählt';document.getElementById('ww-love-error').textContent=''}});
-out.addEventListener('click',e=>{const mv=e.target.closest('[data-ww-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.wwMove.split(':').map(Number);const j=i+d;const vis=wwVisibleSlots();if(j>=0&&j<vis){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveWWSetup();keepView=true;keepFocusSels=[`[data-ww-move="${j}:${d}"]`,`[data-ww-move="${j}:${-d}"]`,`[data-ww-toggle="${j}"]`];setup();}return}const tg=e.target.closest('[data-ww-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.wwToggle);if(i>=0&&i<30){activeFlags[i]=activeFlags[i]===false?true:false;saveWWSetup();keepView=true;keepFocusSels=[`[data-ww-toggle="${i}"]`];setup();}return}const b=e.target.closest('[data-ww]');if(!b)return;const a=b.dataset.ww;
+out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-ww-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{const t=e.target;if(t.id==='ww-variant'&&phase==='setup'){hideRoleDetail=t.checked;saveWWSetup();const note=document.getElementById('ww-variant-note');if(note)note.textContent=variantNote(hideRoleDetail);return}if(t.id==='ww-mayor-mode'&&phase==='setup'){mayorMode=t.value==='tiebreak'?'tiebreak':'off';saveWWSetup();const mn=document.getElementById('ww-mayor-note');if(mn)mn.textContent=mayorNote(mayorMode);return}if(t.matches?.('[data-ww-pos]')&&phase==='setup'){const i=Number(t.dataset.wwPos),j=Number(t.value),vis=wwVisibleSlots();if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<vis&&j>=0&&j<vis){window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);saveWWSetup();keepView=true;keepFocusSels=[`[data-ww-pos="${j}"]`];setup();}return}if(t.hasAttribute('data-lover')&&phase==='loveSelect'){const i=Number(t.dataset.lover);if(t.checked){if(selected.length>=2){t.checked=false;document.getElementById('ww-love-error').textContent='Bitte zuerst eine Auswahl entfernen.';return}if(!selected.includes(i))selected.push(i)}else selected=selected.filter(x=>x!==i);document.getElementById('ww-love-count').textContent=selected.length+' von 2 ausgewählt';document.getElementById('ww-love-error').textContent=''}});
+out.addEventListener('click',e=>{const tg=e.target.closest('[data-ww-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.wwToggle);if(i>=0&&i<30){activeFlags[i]=activeFlags[i]===false?true:false;saveWWSetup();keepView=true;keepFocusSels=[`[data-ww-toggle="${i}"]`];setup();}return}const b=e.target.closest('[data-ww]');if(!b)return;const a=b.dataset.ww;
  if(a.startsWith('step-')&&phase==='setup'){const match=/^step-(\d+)-(-?1)$/.exec(a);if(match)adjustRole(Number(match[1]),Number(match[2]));}
  else if(a.startsWith('edit-')&&phase==='setup'){const input=document.getElementById('ww-name-'+a.slice(5));if(input){input.focus();input.select();requestAnimationFrame(()=>{if(document.activeElement===input)input.select()})}}
  else if(a==='moderatorContinue'&&phase==='moderatorGate'){
@@ -9318,25 +9410,47 @@ out.addEventListener('click',e=>{const mv=e.target.closest('[data-ww-move]');if(
  else if(a==='witchHeal'&&phase==='night'&&witchAlive()&&!witchHealUsed){nightHealed=!nightHealed;keepView=true;renderNight();}
  else if(a.startsWith('witchPoison-')&&phase==='night'&&witchAlive()&&!witchPoisonUsed){const idx=Number(a.slice(12));if(people[idx]&&!people[idx].dead){nightPoisonTarget=nightPoisonTarget===idx?-1:idx;keepView=true;renderNight();}}
  else if(a==='witchPoisonClear'&&phase==='night'&&witchAlive()&&!witchPoisonUsed){nightPoisonTarget=-1;keepView=true;renderNight();}
- else if(a.startsWith('vplus-')&&phase==='vote'){const idx=Number(a.slice(6));if(people[idx]&&!people[idx].dead){votes[idx]=(votes[idx]||0)+1;keepView=true;renderVote();}}
- else if(a.startsWith('vminus-')&&phase==='vote'){const idx=Number(a.slice(7));if(people[idx]&&!people[idx].dead){votes[idx]=Math.max(0,(votes[idx]||0)-1);keepView=true;renderVote();}}
+ else if(a.startsWith('vplus-')&&phase==='vote'){const idx=Number(a.slice(6));const alive=aliveIndices();if(people[idx]&&!people[idx].dead&&voteTotal(alive)<alive.length){votes[idx]=(votes[idx]||0)+1;keepView=true;renderVote();}}
+ else if(a.startsWith('vminus-')&&phase==='vote'){const idx=Number(a.slice(7));if(people[idx]&&!people[idx].dead&&(votes[idx]||0)>0){votes[idx]=Math.max(0,(votes[idx]||0)-1);keepView=true;renderVote();}}
+ else if(a==='mayorOpen'&&gameMayorEnabled&&['board','vote','dawn','banishResult','hunterResult'].includes(phase)){
+  const prevPhase=phase;
+  const resume=prevPhase==='vote'
+   ?()=>renderVote()
+   :prevPhase==='dawn'
+    ?()=>renderDawn()
+    :prevPhase==='banishResult'
+     ?()=>(lastBanishInfo?renderBanishResult(lastBanishInfo.banishedIdx,lastBanishInfo.removed):board())
+     :prevPhase==='hunterResult'
+      ?()=>(lastHunterResultInfo?renderHunterResultScreen(lastHunterResultInfo.source,lastHunterResultInfo.targetIdx,lastHunterResultInfo.shotRemoved):board())
+      :()=>board();
+  openMayorSelect(resume);
+ }
+ else if(a.startsWith('mayorPick-')&&phase==='mayorSelect'){
+  const idx=Number(a.slice(10));
+  if(Number.isInteger(idx)&&people[idx]&&!people[idx].dead){mayorIdx=idx;mayorLostNotice=false;finishMayorSelect();}
+ }
+ else if(a==='mayorClear'&&phase==='mayorSelect'){
+  mayorIdx=-1;mayorLostNotice=false;finishMayorSelect();
+ }
+ else if(a==='mayorBack'&&phase==='mayorSelect'){
+  finishMayorSelect();
+ }
  else if(a==='banish'&&phase==='vote'){
   const alive=aliveIndices();
+  if(voteTotal(alive)>alive.length)return;
   const maxVotes=Math.max(0,...alive.map(i=>votes[i]||0));
   const leaders=alive.filter(i=>(votes[i]||0)===maxVotes&&maxVotes>0);
   if(leaders.length!==1)return;
-  const banishedIdx=leaders[0];
-  const removed=applyEliminationList([banishedIdx]);
-  const hIdx=findDeadHunter(removed);
-  if(hIdx>=0){
-   hunterShotPending={hunterIdx:hIdx,source:'banish',banishedIdx,removed};
-   phase='hunterShot';moderatorRoles=false;
-   paint(`<div class="ww-guide-banner ww-phase-vote"><span class="ww-phase-tag">Tag ${dayNumber} · Verbannung</span><h2>${wwNamedMarkup(people[banishedIdx].name,banishedIdx)} wurde verbannt!</h2>${scriptBox('Spielleitung vorlesen','„Das Dorf hat entschieden: '+people[banishedIdx].name+' verlässt das Dorf. Die Rolle wird aufgedeckt.“')}<p>Aufgedeckte Rolle: <strong>${esc(publicRoleName(people[banishedIdx]))}</strong></p>${removed.length>1?`<p class="ww-note">Mitgestorben: ${removed.slice(1).map(i=>wwNamedMarkup(people[i].name,i)+' ('+esc(publicRoleName(people[i]))+')').join(', ')}</p>`:''}</div>${renderHunterShotBox(hIdx)}`);
-   return;
-  }
-  const win=checkWinCondition();
-  if(win){winPage(win);return;}
-  renderBanishResult(banishedIdx,removed);
+  executeBanish(leaders[0]);
+ }
+ else if(a.startsWith('mayorBreak-')&&phase==='vote'&&mayorAlive()){
+  const idx=Number(a.slice(11));
+  const alive=aliveIndices();
+  if(voteTotal(alive)>alive.length)return;
+  const maxVotes=Math.max(0,...alive.map(i=>votes[i]||0));
+  const leaders=alive.filter(i=>(votes[i]||0)===maxVotes&&maxVotes>0);
+  if(leaders.length<=1||!leaders.includes(idx))return;
+  executeBanish(idx);
  }
  else if(a.startsWith('hunterPick-')&&phase==='hunterShot'&&hunterShotPending){
   const idx=Number(a.slice(11));
@@ -9368,13 +9482,13 @@ out.addEventListener('click',e=>{const mv=e.target.closest('[data-ww-move]');if(
  else if(a==='loveOpen'&&phase==='loveGate'){if(deathHistory.length){phase='loveView';paint(`<div class="ww-box"><h2>Die zwei Verliebten</h2>${lovers.length===2?lovers.map(i=>'<p>'+selectionPerson(i,true)+'</p>').join(''):'<p>Noch kein Paar festgelegt.</p>'}<p>Nach dem ersten Ausscheiden könnt ihr das Paar nur noch ansehen.</p>${btn('Verdecken & zurück','backFromLove')}</div>`)}else loveSelect()}
  else if(a==='loveSave'&&phase==='loveSelect'){if(selected.length!==2||new Set(selected).size!==2||selected.some(i=>!people[i]||people[i].dead)){document.getElementById('ww-love-error').textContent='Bitte genau zwei lebende Personen auswählen.';return}lovers=selected.slice();loveLocked=true;selected=[];backFromLove()}
  else if(a==='backFromLove'){selected=[];if(phase==='loveView'||phase==='loveSelect'||phase==='loveGate'){board();}}
- else if(a==='board'&&['intro','night','dawn','discussion','vote','confirm','revealShow','loveGate','loveSelect','loveView','hunterResult'].includes(phase)){selected=[];pending=-1;moderatorRoles=false;board()}
- else if(a==='undo'&&phase==='board'&&deathHistory.length){if(collectionConfirm('Letztes Ausscheiden zurücknehmen? Ein mitgestorbener Partner wird ebenfalls wieder als lebend markiert.')){const batch=deathHistory.pop();batch.forEach(i=>people[i].dead=false);if(batch.some(i=>people[i]?.role===4)){hunterShotDone=false;hunterShotPending=null;}if(batch.potions){if(batch.potions.heal)witchHealUsed=false;if(batch.potions.poison)witchPoisonUsed=false}board()}}
+ else if(a==='board'&&['intro','night','dawn','discussion','vote','banishResult','confirm','revealShow','loveGate','loveSelect','loveView','hunterResult'].includes(phase)){selected=[];pending=-1;moderatorRoles=false;board()}
+ else if(a==='undo'&&phase==='board'&&deathHistory.length){if(collectionConfirm('Letztes Ausscheiden zurücknehmen? Ein mitgestorbener Partner wird ebenfalls wieder als lebend markiert.')){const batch=deathHistory.pop();batch.forEach(i=>people[i].dead=false);if(typeof batch.prevMayor==='number'){mayorIdx=batch.prevMayor;if(mayorIdx>=0&&people[mayorIdx]?.dead)mayorIdx=-1;}if(batch.mayorLost)mayorLostNotice=false;if(batch.some(i=>people[i]?.role===4)){hunterShotDone=false;hunterShotPending=null;}if(batch.potions){if(batch.potions.heal)witchHealUsed=false;if(batch.potions.poison)witchPoisonUsed=false}board()}}
  else if(a==='rematch'&&['board','gameover'].includes(phase)){if(collectionConfirm('Neue Runde starten? Rollen, Verliebte und Markierungen werden gelöscht.')){window.PartygamesCelebration?.stop();phase='setup';start();if(phase==='setup')setup()}}
  else if(a==='configure'&&['board','gameover'].includes(phase)){if(collectionConfirm('Runde beenden und Einstellungen ändern?')){window.PartygamesCelebration?.stop();people=[];setup()}}
 });
 function backFromLove(){selected=[];board();}
-function cover(){if(app.hidden)return;if(['night','confirm','revealShow'].includes(phase)){moderatorPrivacyGate(phase==='night'?'night':'confirm');return;}if(moderatorRoles){moderatorRoles=false;if(phase==='board')board();else if(phase==='vote')renderVote();}if(phase==='deal'&&shown)handoff();else if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate()}else if(phase==='revealShow'&&people[pending]){confirmDeath(pending)}}window.addEventListener('collection-languagechange',()=>{if(!app.hidden&&phase==='setup')syncWWBalance();});document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
+function cover(){if(app.hidden)return;if(['night','confirm','revealShow'].includes(phase)){moderatorPrivacyGate(phase==='night'?'night':'confirm');return;}if(moderatorRoles){moderatorRoles=false;if(phase==='board')board();else if(phase==='vote')renderVote();}if(phase==='deal'&&shown)handoff();else if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate()}else if(phase==='revealShow'&&people[pending]){confirmDeath(pending)}}window.addEventListener('collection-languagechange',()=>{if(!app.hidden&&phase==='setup'){syncWWBalance();syncWWMayorSetupLang();}else if(!app.hidden&&phase==='vote'){const vp=document.getElementById('ww-vote-progress');if(vp){const al=aliveIndices();vp.textContent=voteProgressText(voteTotal(al),al.length);}}else if(!app.hidden&&phase==='rules'){const rm=document.getElementById('ww-rules-mayor');if(rm)rm.innerHTML='<strong>'+esc(wwL('Hauptmann (optional):','Mayor (optional):','Hauptmann (optional):'))+'</strong> '+esc(wwL('Wenn in den Einstellungen aktiviert, kann die Spielleitung jederzeit eine lebende Person zum Hauptmann bestimmen. Bei Gleichstand entscheidet der Hauptmann per Stichentscheid; scheidet er aus, bestimmt ihr eine Nachfolge. Das Stimmenlimit bleibt die Anzahl lebender Personen.','When enabled in setup, the moderator can assign a living Mayor at any time. On a tie, the Mayor breaks the tie; if eliminated, name a successor. The vote limit remains equal to the number of living players.','Wenn in’t Setup anstellt, kann de Spölleitung jeder Tied en levenden Hauptmann fastleggen. Bi Gliekstand entscheedt de Hauptmann; scheedt he ut, legt ji eene Nafoleg fast. Dat Stimmenlimit blifft de Tahl vun levende Lüüd.'));}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
 })();</script>
 <dialog aria-labelledby="sh-art-title" id="sh-art-dialog"><header><h2 id="sh-art-title">Originalgrafik aus der Druckvorlage</h2><button id="sh-art-close" type="button">Schließen</button></header><img alt="Originalgrafik aus dem Secret-Hitler-Print-and-Play-PDF" id="sh-art-large"/><p>Secret Hitler · Mike Boxleiter, Tommy Maranges &amp; Mac Schubert · CC BY-NC-SA 4.0. Originalgrafik zugeschnitten und komprimiert.</p></dialog><section aria-label="Secret Hitler" hidden="" id="sh-app"><div class="sh-wrap"><header><h1>Secret Hitler</h1><div class="sh-header-actions"><button id="sh-rules-button" type="button">Spielregeln</button><button id="sh-exit" type="button">Zum Menü</button></div></header><main id="sh-content" tabindex="-1"></main></div></section><script>
 class SHGame {
@@ -9417,7 +9531,7 @@ function paint(c){const keep=keepView;keepView=false;const fSels=keepFocusSels;k
 function boardGraphic(kind){const liberal=kind==='L',done=liberal?g.l:g.f,max=liberal?5:6;const powers=g.n<=6?['–','–','Vorschau','Hinrichtung','Hinrichtung + Veto','Sieg']:g.n<=8?['–','Untersuchung','Sonderwahl','Hinrichtung','Hinrichtung + Veto','Sieg']:['Untersuchung','Untersuchung','Sonderwahl','Hinrichtung','Hinrichtung + Veto','Sieg'];return `<section class="sh-game-board sh-game-board-${kind.toLowerCase()}" aria-label="${liberal?'Liberales':'Faschistisches'} Gesetzesbrett: ${done} von ${max}"><div class="sh-board-heading"><strong>${liberal?'Liberale Gesetze':'Faschistische Gesetze'}</strong><span>${done} / ${max}</span></div><div class="sh-board-slots" style="--sh-slots:${max}">${Array.from({length:max},(_,i)=>`<div class="sh-board-slot ${i<done?'sh-filled':''} ${i===done?'sh-next':''}" aria-label="Feld ${i+1}, ${i<done?'beschlossen':'offen'}${liberal?'':', '+powers[i]}"><span class="sh-slot-number">${i+1}</span><span class="sh-slot-mark" aria-hidden="true">${i<done?'✓':'○'}</span><small>${liberal?(i===4?'Sieg':'Liberal'):powers[i]}</small></div>`).join('')}</div>${!liberal&&g.f>=3?'<p class="sh-board-warning">Hitler als Kanzler gewählt = faschistischer Sieg</p>':''}</section>`}
 function stats(){return g?`<div class="sh-tracks"><span>Liberal: ${g.l}/5</span><span>Faschistisch: ${g.f}/6</span><span>Fehlwahlen: ${g.tracker}/3</span></div><details class="sh-boards" ${boardsExpanded?'open':''}><summary>Gesetzesbretter & Wahlzähler</summary>${boardGraphic('L')}${boardGraphic('F')}<div class="sh-election-track" aria-label="${g.tracker} von 3 Fehlwahlen">${[1,2,3].map(i=>`<span class="${i<=g.tracker?'sh-failed':''}">${i===3?'3 · Chaos':i}</span>`).join('')}</div></details>`:''}
 function gate(who,fn,idx=-1){const resolvedIdx=idx>=0?idx:(g?g.names.indexOf(who):-1);const pal=resolvedIdx>=0?shSlotPal(resolvedIdx):null;privateActive=false;gateName=who;gateIdx=resolvedIdx;afterGate=fn;phase='gate';paint(`<div class="sh-box"${pal?` style="border-color:${pal.color}"`:''}><p>Gerät weitergeben an</p><h2>${shName(who,resolvedIdx)}</h2><p>Nur diese Person schaut auf den Bildschirm. Die anderen schauen weg.</p>${b('Private Ansicht öffnen','openGate',true)}</div>`)}
-function setup(){phase='setup';paint(`<p class="sh-note">5–10 Spieler · ein Gerät · Sitzreihenfolge im Uhrzeigersinn</p><div class="sh-box"><h2>Spiel vorbereiten</h2><label for="sh-count">Spieleranzahl</label><select id="sh-count">${[5,6,7,8,9,10].map(n=>`<option ${n===count?'selected':''}>${n}</option>`).join('')}</select><p>${count-(count<7?1:count<9?2:3)-1} Liberale · ${count<7?1:count<9?2:3} Faschisten · 1 Hitler</p><p class="sh-note">Namen in Sitzreihenfolge eingeben. Die Präsidentschaft wandert in dieser Reihenfolge weiter. Rollen und Karten bleiben nur bis zum Neuladen erhalten.</p><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=shPal(i);const colLabel=window.gameLanguage==='en'?pal.en:pal.de;const isAct=activeFlags[i]!==false;return `<div class="sh-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="sh-swatch" style="background:${pal.color}"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="sh-name-${i}">Spieler ${i+1} · ${esc(colLabel)}</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-sh-move="${i}:-1" ${i===0?'disabled':''} title="Nach oben" aria-label="Nach oben">↑</button><button type="button" class="pg-roster-btn" data-sh-move="${i}:1" ${i===count-1?'disabled':''} title="Nach unten" aria-label="Nach unten">↓</button><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-sh-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div></div><input type="text" id="sh-name-${i}" data-sh-name="${i}" maxlength="32" value="${esc(n)}" autocomplete="off"></div></div>`;}).join('')}<p id="sh-error" class="sh-error" role="alert"></p>${b('Rollen mischen & verteilen','start',true)}</div>`)}
+function setup(){phase='setup';paint(`<p class="sh-note">5–10 Spieler · ein Gerät · Sitzreihenfolge im Uhrzeigersinn</p><div class="sh-box"><h2>Spiel vorbereiten</h2><label for="sh-count">Spieleranzahl</label><select id="sh-count">${[5,6,7,8,9,10].map(n=>`<option ${n===count?'selected':''}>${n}</option>`).join('')}</select><p>${count-(count<7?1:count<9?2:3)-1} Liberale · ${count<7?1:count<9?2:3} Faschisten · 1 Hitler</p><p class="sh-note">Namen in Sitzreihenfolge eingeben. Die Präsidentschaft wandert in dieser Reihenfolge weiter. Rollen und Karten bleiben nur bis zum Neuladen erhalten.</p><h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">Spielernamen &amp; Farben</h3>${names.slice(0,count).map((n,i)=>{const pal=shPal(i);const isAct=activeFlags[i]!==false;return `<div class="sh-player-setup${isAct?'':' pg-player-inactive'}" style="--p-color:${pal.color}"><span class="sh-swatch" style="background:${pal.color}"></span><select class="pg-roster-pos" data-sh-pos="${i}" data-no-translate aria-label="${esc(window.collectionL('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))}" title="${esc(window.collectionL('Position ändern','Change position','Positschoon ännern'))}">${Array.from({length:count},(_,k)=>`<option value="${k}"${k===i?' selected':''}>${k+1}.</option>`).join('')}</select><input type="text" id="sh-name-${i}" data-sh-name="${i}" maxlength="32" value="${esc(n)}" autocomplete="off" aria-label="${esc(window.collectionL('Spieler ','Player ','Speler ')+(i+1))}"><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-sh-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div>`;}).join('')}<p id="sh-error" class="sh-error" role="alert"></p>${b('Rollen mischen & verteilen','start',true)}</div>`)}
 function start(){const slots=names.slice(0,count).map((n,i)=>({idx:i,nm:n.trim(),act:activeFlags[i]!==false})).filter(x=>x.act);if(slots.length<5){document.getElementById('sh-error').textContent='Bitte mindestens 5 aktive Spieler auswählen.';return}const active=slots.map(x=>x.nm);if(active.some(n=>!n)||new Set(active.map(n=>n.toLocaleLowerCase('de'))).size!==active.length){document.getElementById('sh-error').textContent='Bitte unterschiedliche, nicht leere Namen eingeben.';return}slots.forEach(x=>names[x.idx]=x.nm);saveSHSetup();window.PartygamesCelebration?.stop();g=new SHGame(active);g.slotIndices=slots.map(x=>x.idx);deal=0;dealGate()}
 function dealGate(){gate(g.names[deal],()=>{const pal=shSlotPal(deal);phase='role';privateActive=true;const r=g.roles[deal];let known='Du kennst die Rollen der anderen nicht.';if(r==='F'||(r==='H'&&g.n<=6)){const others=g.roles.map((r,i)=>i!==deal&&r!=='L'?`${shName(g.names[i],i)}: ${role(r)}`:null).filter(Boolean);known='Deine bekannten Mitspieler: '+others.join(' · ')}paint(`<div class="sh-box" style="border-color:${pal.color}"><p>Nur für ${shName(g.names[deal],deal)}</p><h2>Deine geheime Rolle</h2><div class="sh-role-badge sh-role-${r}">${roleIcon(r)}<div class="sh-secret" style="padding:0">${role(r)}</div></div><p>Parteizugehörigkeit: ${team(r==='L'?'L':'F')}</p><p>${known}</p><p class="sh-note">Bei 7–10 Spielern kennt Hitler die anderen Faschisten nicht. Bei 5–6 Spielern kennen sich beide.</p>${b(deal===g.n-1?'Verdecken & Spiel starten':'Verdecken & weitergeben','nextRole',true)}</div>`)},deal)}
 function nomination(){const pal=shSlotPal(g.p);privateActive=false;phase='nominate';if(g.winner)return end();paint(stats()+`<div class="sh-box" style="border-color:${pal.color}"><p>Präsidentschaftskandidat</p><h2>${shName(g.names[g.p],g.p)}</h2><p>Nominiere einen wählbaren Kanzler. Diskutiert offen, bevor ihr abstimmt.</p>${g.eligible().map(i=>b(g.names[i],'nominate-'+i)).join('')}<p class="sh-note">Die letzte gewählte Regierung ist für das Kanzleramt gesperrt. Bei höchstens fünf lebenden Spielern ist nur der letzte Kanzler gesperrt.</p></div>`+publicPlayers())}
@@ -9453,8 +9567,8 @@ document.getElementById('sh-rules-button').onclick=()=>toggleSecretHitlerRules()
 document.getElementById('sh-exit').onclick=()=>{const doExit=()=>{window.PartygamesCelebration?.stop();g=null;afterGate=null;nextAction=null;privateActive=false;out.replaceChildren();app.hidden=true;menu.inert=false;previousFocus?.focus()};if(!['setup','rules','end'].includes(phase)&&typeof window.pgConfirm==='function'){window.pgConfirm('Secret-Hitler-Partie beenden? Rollen und Spielstand werden gelöscht.',doExit);return}if(!['setup','rules','end'].includes(phase)&&!collectionConfirm('Secret-Hitler-Partie beenden? Rollen und Spielstand werden gelöscht.'))return;doExit()};
 out.addEventListener('toggle',e=>{if(e.target.classList?.contains('sh-boards'))boardsExpanded=e.target.open},true);
 out.addEventListener('input',e=>{if(e.target.hasAttribute('data-sh-name')){const i=Number(e.target.dataset.shName);names[i]=e.target.value;edited[i]=true;e.target.dataset.nameEdited='1';saveSHSetup();}});
-out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-sh-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{if(e.target.id==='sh-count'){count=Number(e.target.value);saveSHSetup();keepView=true;keepFocusSels=['#sh-count'];setup();}});
-out.addEventListener('click',e=>{const mv=e.target.closest('[data-sh-move]');if(mv&&phase==='setup'){const [i,d]=mv.dataset.shMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];saveSHSetup();keepView=true;keepFocusSels=[`[data-sh-move="${j}:${d}"]`,`[data-sh-move="${j}:${-d}"]`,`[data-sh-toggle="${j}"]`];setup();}return}const tg=e.target.closest('[data-sh-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.shToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveSHSetup();keepView=true;keepFocusSels=[`[data-sh-toggle="${i}"]`];setup();}return}const t=e.target.closest('[data-sh]');if(!t)return;const a=t.dataset.sh;
+out.addEventListener('focusin',e=>{const t=e.target;if(t.hasAttribute('data-sh-name')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});out.addEventListener('change',e=>{if(e.target.id==='sh-count'){count=Number(e.target.value);saveSHSetup();keepView=true;keepFocusSels=['#sh-count'];setup();}else if(e.target.matches?.('[data-sh-pos]')&&phase==='setup'){const i=Number(e.target.dataset.shPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);saveSHSetup();keepView=true;keepFocusSels=[`[data-sh-pos="${j}"]`];setup();}}});
+out.addEventListener('click',e=>{const tg=e.target.closest('[data-sh-toggle]');if(tg&&phase==='setup'){const i=Number(tg.dataset.shToggle);if(i>=0&&i<count){activeFlags[i]=activeFlags[i]===false?true:false;saveSHSetup();keepView=true;keepFocusSels=[`[data-sh-toggle="${i}"]`];setup();}return}const t=e.target.closest('[data-sh]');if(!t)return;const a=t.dataset.sh;
 if(a.startsWith('art-')&&!privateActive&&SH_ART[a.slice(4)]){const dialog=document.getElementById('sh-art-dialog');document.getElementById('sh-art-large').src=SH_ART[a.slice(4)];dialog.showModal();return}
 if(a.startsWith('edit-')&&phase==='setup'){const i=document.getElementById('sh-name-'+a.slice(5));i.focus();i.select();requestAnimationFrame(()=>{if(document.activeElement===i)i.select()})}
 else if(a==='start'&&['setup','end'].includes(phase))start();
@@ -9655,7 +9769,7 @@ function renderPlayersStrip(){
   const isTurn=g.phase!=='over'&&i===g.current;
   const statText=drinking()?(g.drinks[i]+' '+L('verloren','lost','verloren')):(out?L('Ausgeschieden','Eliminated','Utscheeden'):g.lives[i]+' '+L('Leben','lives','Leven'));
   const chipStat=out?L('Raus','Out','Rut'):statText;
-  const tip=name(i)+' · '+L(pal.de,pal.en)+' · '+statText;
+  const tip=name(i)+' · '+statText;
   return '<div class="mx-player-chip'+(isTurn?' mx-is-turn':'')+(out?' mx-is-out':'')+'" style="--mx-p-color:'+pal.die+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'
    +'<strong class="mx-chip-name">'+person(i)+'</strong>'
    +'<div class="mx-chip-stat">'+esc(chipStat)+'</div></div>';
@@ -9675,15 +9789,14 @@ function bidSelectorHTML(){
   +'</div>';
 }
 function heading(){
- const pal=pPal(g.current);
- return '<p class="mx-note mx-round-meta">'+L('Runde ','Round ','Runn ')+g.round+' · '+(drinking()?L('Trinken (18+)','Drinking (18+)','Drinken (18+)'):L('Leben','Lives','Leven'))+' · '+L('Farbe: ','Color: ','Farbe: ')+esc(L(pal.de,pal.en))+'</p>';
+ return '<p class="mx-note mx-round-meta">'+L('Runde ','Round ','Runn ')+g.round+' · '+(drinking()?L('Trinken (18+)','Drinking (18+)','Drinken (18+)'):L('Leben','Lives','Leven'))+'</p>';
 }
 function render(focus=false){
  document.getElementById('mx-title').textContent=L('Meiern','Mia','Meiern');app.setAttribute('aria-label',L('Meiern','Mia','Meiern'));
  document.getElementById('mx-rules-button').textContent=L('Spielregeln','Rules','Spölregeln');document.getElementById('mx-exit').textContent=L('Zum Menü','Main menu','Zum Menü');
  app.dataset.navPage=g?'play':'setup';app.classList.toggle('mx-playing',!!(g&&view!=='handoff'&&g.phase==='claim'));
  if(!g){
-  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spölmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spelertahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);const isAct=activeFlags[i]!==false;return '<div class="mx-player-setup'+(isAct?'':' pg-player-inactive')+'"><span class="mx-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="mx-name-'+i+'">'+L('Spieler ','Player ','Speler ')+(i+1)+' · '+esc(L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-mx-move="'+i+':-1"'+(i===0?' disabled':'')+' title="'+esc(L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-mx-move="'+i+':1"'+(i===count-1?' disabled':'')+' title="'+esc(L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-mx-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Bloots minschliche Mitspelers. Offline an een Gerät – keene echten Wörpel nödig.')+'</p></div>';
+  out.innerHTML='<p class="mx-note">'+L('Offline · 2–12 Menschen · ein Gerät','Offline · 2–12 people · one device','Offline · 2–12 Minschen · een Gerät')+'</p><div class="mx-box"><div class="pg-setup-head-row"><h2>'+L('Auf einem Gerät spielen','Play on one device','Up een Gerät spölen')+'</h2></div><p>'+L('Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Person am Zug darf ihren Wurf sehen.','Sit clockwise in the order of your names. Only the current player may see their roll.','Setzt euch in der Reihenfolge eurer Namen im Uhrzeigersinn. Nur die Minsch am Toog darf ihren Worp sehen.')+'</p><label for="mx-mode">'+L('Spielmodus','Game mode','Spölmodus')+'</label><select id="mx-mode"><option value="lives"'+(mode==='lives'?' selected':'')+'>'+L('Leben','Lives','Leven')+'</option><option value="drinks"'+(mode==='drinks'?' selected':'')+'>'+L('Trinken (18+)','Drinking (18+)','Drinken (18+)')+'</option></select>'+(drinking()?'<p class="mx-note">'+L('Nur für Volljährige: Wer die Runde verliert, muss einen trinken. Freiwillig und auch alkoholfrei möglich. Kein Ausscheiden, auch bei Mäxchen nur eine Trinkaufforderung.','Adults only: whoever loses the round takes a drink. Participation is voluntary and alcohol-free drinks are welcome. Nobody is eliminated; even Mia means just one drinking prompt.','Bloots för Volljährige: Wokeen de Runn verleert, mutt eenen drinken. Freewillig un ok alkoholfrie mööglich. Keen Utscheden, ok bi Mäxchen bloots een Drinken-Opforderung.')+'</p>':'')+'<div class="mx-setup-options"><div><label for="mx-count">'+L('Spieleranzahl','Number of players','Spelertahl')+'</label><select id="mx-count">'+Array.from({length:11},(_,i)=>'<option value="'+(i+2)+'"'+(count===i+2?' selected':'')+'>'+(i+2)+'</option>').join('')+'</select></div><div'+(drinking()?' hidden':'')+'><label for="mx-lives">'+L('Leben pro Person','Lives per player','Leven pro Minsch')+'</label><select id="mx-lives">'+[3,5,6].map(v=>'<option'+(v===startLives?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+'<h3>'+esc(L('Spieler & Würfelfarben','Players & dice colors','Spelers & Wörpelfarven'))+'</h3>'+names.slice(0,count).map((_,i)=>{const pal=palOf(i);const isAct=activeFlags[i]!==false;return '<div class="mx-player-setup'+(isAct?'':' pg-player-inactive')+'"><span class="mx-swatch" style="background:'+pal.die+'" aria-hidden="true"></span><select class="pg-roster-pos" data-mx-pos="'+i+'" data-no-translate aria-label="'+esc(L('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))+'" title="'+esc(L('Position ändern','Change position','Positschoon ännern'))+'">'+Array.from({length:count},(_,k)=>'<option value="'+k+'"'+(k===i?' selected':'')+'>'+(k+1)+'.</option>').join('')+'</select><input id="mx-name-'+i+'" data-mx-name="'+i+'" value="'+esc(name(i))+'" maxlength="24" autocomplete="off" spellcheck="false" aria-label="'+esc(L('Spieler ','Player ','Speler ')+(i+1))+'"><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-mx-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div>';}).join('')+'<p id="mx-error" role="alert"></p>'+button(L('Spiel starten','Start game','Spöl starten'),'start',true)+'<p class="mx-note">'+L('Nur menschliche Mitspieler. Offline an einem Gerät – keine echten Würfel nötig.','Human players only. Offline on one device — no physical dice needed.','Bloots minschliche Mitspelers. Offline an een Gerät – keene echten Wörpel nödig.')+'</p></div>';
  }
  else if(view==='handoff'){
   const pal=pPal(g.current);
@@ -9694,7 +9807,6 @@ function render(focus=false){
    +'<p class="mx-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät övergeven'))+'</p>'
    +prevBidLine
    +'<h2 style="margin:8px 0 6px">'+esc(L('Nächster Spieler ist ','Next player is ','Nächster Speler is '))+person(g.current)+'</h2>'
-   +'<p class="mx-note">'+esc(L('Würfelfarbe: ','Dice color: ','Würfelfarbe: ')+L(pal.de,pal.en))+'</p>'
    +button(L('Weiter','Continue','Wieder'),'ready',true)
    +'</div>';
  }
@@ -9703,7 +9815,7 @@ function render(focus=false){
   const open=!rolling&&!peekHidden&&!!g.mayPeek&&Array.isArray(g.dice)&&g.dice.length===2;
   const claimBidText=(g.unbeatenMia&&g.bid===21)?L('„höher“','“higher”','„hööger“'):label(g.bid);
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box mx-play-box" style="border-color:'+pal.die+'">'
-   +'<div class="mx-play-head"><h2>'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
+   +'<div class="mx-play-head"><h2>'+person(g.current)+'</h2></div>'
    +(g.bid!==null?'<p class="mx-play-sub" style="font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(claimBidText)+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>':'<p class="mx-note mx-play-sub">'+esc(L('Erste Ansage ist frei.','Opening bid can be any value.','Eerste Ansage is free.'))+'</p>')
    +diceRowHTML(open,open?g.dice:null,rolling,pal)
    +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
@@ -9716,7 +9828,7 @@ function render(focus=false){
  else if(g.phase==='roll'){
   const pal=pPal(g.current);
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box" style="border-color:'+pal.die+'">'
-   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2></div>'
    +'<p class="mx-note">'+esc(L('Runde eröffnen: verdeckt würfeln und danach ansagen.','Open the round: roll secretly and announce afterward.','Runn eröffnen: verdeckt wörpeln un danach ansagen.'))+'</p>'
    +diceRowHTML(false,null,rolling,pal)
    +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
@@ -9730,7 +9842,7 @@ function render(focus=false){
   const canReroll=canAct&&!showOpenMia;
   const bidCallText=g.blindHigher?esc(L('„höher“','“higher”','„hööger“')):esc(label(g.bid));
   out.innerHTML=heading()+renderPlayersStrip()+'<div class="mx-box" style="border-color:'+pal.die+'">'
-   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2><span class="mx-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(pal.de,pal.en))+'</span></div>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">'+person(g.current)+'</h2></div>'
    +'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+bidCallText+' <span class="mx-note" style="font-weight:600">('+esc(name(g.bidder))+')</span></p>'
    +diceRowHTML(false,null,rolling,pal)
    +(rolling?'<p class="mx-note" style="text-align:center;font-weight:800;color:#fde68a" role="status">'+L('Würfelt …','Rolling …','Wörpelt …')+'</p>':'')
@@ -9811,10 +9923,10 @@ out.addEventListener('change',e=>{
  if(e.target.id==='mx-mode'){mode=e.target.value==='drinks'?'drinks':'lives';save();render();document.getElementById('mx-mode')?.focus()}
  if(e.target.id==='mx-count'){count=Number(e.target.value);save();render();document.getElementById('mx-count')?.focus()}
  if(e.target.id==='mx-lives'){startLives=Number(e.target.value);save()}
+ if(e.target.matches?.('[data-mx-pos]')){const i=Number(e.target.dataset.mxPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){const top=app.scrollTop,wt=window.scrollY;window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);save();render();const el=out.querySelector(`[data-mx-pos="${j}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}}
 });
 out.addEventListener('focusin',e=>{const t=e.target;if(t.matches('[data-mx-name]')){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}requestAnimationFrame(()=>{if(document.activeElement===t){t.select();try{t.setSelectionRange(0,t.value.length);}catch(_){}}})}});
 out.addEventListener('click',e=>{
- const mv=e.target.closest('[data-mx-move]');if(mv&&!g){const [i,d]=mv.dataset.mxMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){const top=app.scrollTop,wt=window.scrollY;[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];save();render();for(const s of [`[data-mx-move="${j}:${d}"]`,`[data-mx-move="${j}:${-d}"]`,`[data-mx-toggle="${j}"]`]){const el=out.querySelector(s);if(el&&!el.disabled){el.focus({preventScroll:true});break;}}app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const tg=e.target.closest('[data-mx-toggle]');if(tg&&!g){const i=Number(tg.dataset.mxToggle);if(i>=0&&i<count){const top=app.scrollTop,wt=window.scrollY;activeFlags[i]=activeFlags[i]===false?true:false;save();render();const el=out.querySelector(`[data-mx-toggle="${i}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const target=e.target.closest('button[data-mx]');if(!target||target.disabled)return;const a=target.dataset.mx;
  if(a==='start'&&!g){startGame();return}if(!g)return;
@@ -11879,7 +11991,7 @@ function render(focus=false){
   +'<p class="kn-note">'+esc(multiYahtzeeRule==='scratch-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & freies Feld streichen (0) · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & scratch open box (0) · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & freies Feld strieken (0) · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt.'):L('Mehrere Kniffel: +100 Pkt. & freies Feld streichen (0).','Extra Yahtzees: +100 pts & scratch open box (0).','Mehrere Kniffel: +100 Pkt. & freies Feld strieken (0).')):multiYahtzeeRule==='joker-100'?(knVariant==='pro'?L('Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.','Extra Yahtzees: +50 pts & Joker rule · 2× 6-of-a-kind: +100 pts.','Mehrere Kniffel: +50 Pkt. & Joker-Regel · 2× 6er (Extrem): +100 Pkt.'):knVariant==='extreme'?L('Mehrere Kniffel: Joker-Regel nur bei 2× 6er (Extrem: +100 Pkt.) · 5er ohne Bonus.','Extra Yahtzees: Joker rule for 2× 6-of-a-kind only (+100 pts) · no 5-of-a-kind bonus.','Mehrere Kniffel: Joker-Regel bloots bi 2× 6er (Extrem: +100 Pkt.) · 5er ahn Bonus.'):L('Mehrere Kniffel: +100 Pkt. & Joker-Regel.','Extra Yahtzees: +100 pts & Joker rule.','Mehrere Kniffel: +100 Pkt. & Joker-Regel.')):multiYahtzeeRule==='bonus-50-free'?(knVariant==='extreme'?L('Mehrere Kniffel: 5er ohne Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).','Extra Yahtzees: no 5-of-a-kind bonus · 2× 6-of-a-kind: +100 pts & any open box (max).','Mehrere Kniffel: 5er ahn Bonus · 2× 6er (Extrem): +100 Pkt. & freies Feld (Max.).'):L('Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.','Extra Yahtzees: +50 pts & any open box at max score.','Mehrere Kniffel: +50 Pkt. & freies Feld mit Höchstpunktzahl.')):L('Mehrere Kniffel: kein Zusatzbonus.','Extra Yahtzees: no extra bonus.','Mehrere Kniffel: keen Zusatzbonus.'))+'</p>'
   
   +'<h3 style="margin:14px 0 6px;font-size:15px;color:#fcd34d">'+esc(L('Spielernamen & Farben','Player names & colors','Spielernamen & Farben'))+'</h3>'
-  +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);const isAct=activeFlags[i]!==false;const blkAiUp=gameMode==='digital'&&i===1&&aiTypes[1]!=='human';const blkAiDn=gameMode==='digital'&&i===0&&count>1&&aiTypes[1]!=='human';return '<div class="kn-player-setup'+(isAct?'':' pg-player-inactive')+'" style="--p-color:'+pal.color+'"><span class="kn-swatch" style="background:'+pal.color+'"></span><div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="kn-name-'+i+'">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-kn-move="'+i+':-1"'+(i===0||blkAiUp?' disabled':'')+' title="'+esc(blkAiUp?L('KI kann nicht auf Platz 1','AI cannot move to slot 1','KI kann nich op Platz 1'):L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(blkAiUp?L('KI kann nicht auf Platz 1','AI cannot move to slot 1','KI kann nich op Platz 1'):L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-kn-move="'+i+':1"'+(i===count-1||blkAiDn?' disabled':'')+' title="'+esc(blkAiDn?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(blkAiDn?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-kn-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div><input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false">'+(gameMode==='digital'?'<select id="kn-type-'+i+'" class="kn-player-type" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'" style="margin-top:6px"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'')+'</div></div>';}).join('')+'</div>'
+  +'<div class="kn-name-grid">'+names.slice(0,count).map((_,i)=>{const pal=knPal(i);const isAct=activeFlags[i]!==false;const isDig=gameMode==='digital';const isAiRow=isDig&&i>0&&aiTypes[i]!=='human';const blkSlot0=isDig&&i===0&&count>1&&aiTypes[1]!=='human';const posTitle=blkSlot0?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Position ändern','Change position','Positschoon ännern');const posOpts=Array.from({length:count},(_,k)=>'<option value="'+k+'"'+(k===i?' selected':'')+((isAiRow&&k===0)?' disabled':'')+'>'+(k+1)+'.</option>').join('');const rowHtml='<span class="kn-swatch" style="background:'+pal.color+'"></span>'+'<select class="pg-roster-pos" data-kn-pos="'+i+'" data-no-translate'+(blkSlot0?' disabled':'')+' title="'+esc(posTitle)+'" aria-label="'+esc(blkSlot0?posTitle:(L('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1)))+'">'+posOpts+'</select>'+'<input id="kn-name-'+i+'" data-kn-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false" aria-label="'+esc(L('Spieler ','Player ','Speler ')+(i+1))+'">'+'<button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-kn-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button>';const aiSel=isDig?'<select id="kn-type-'+i+'" class="kn-player-type pg-roster-sub" data-kn-type="'+i+'" aria-label="'+esc(L('Spielertyp von Spieler ','Player type of player ','Spielertyp van Speler ')+(i+1))+'"'+(i===0?' disabled':'')+'><option value="human"'+(i===0||aiTypes[i]==='human'||!aiTypes[i]?' selected':'')+'>'+esc(L('Mensch','Human','Mensch'))+'</option><option value="normal"'+(i>0&&aiTypes[i]==='normal'?' selected':'')+'>'+esc(L('KI (normal)','AI (normal)','KI (normal)'))+'</option><option value="strong"'+(i>0&&(aiTypes[i]==='strong'||aiTypes[i]===true)?' selected':'')+'>'+esc(L('KI (stark)','AI (strong)','KI (stark)'))+'</option></select>':'';return isDig?'<div class="kn-player-setup pg-roster-has-sub'+(isAct?'':' pg-player-inactive')+'" style="--p-color:'+pal.color+'"><div class="pg-roster-row">'+rowHtml+'</div>'+aiSel+'</div>':'<div class="kn-player-setup'+(isAct?'':' pg-player-inactive')+'" style="--p-color:'+pal.color+'">'+rowHtml+'</div>';}).join('')+'</div>'
   +'<p id="kn-error" role="alert"></p>'
   +'<button type="button" data-kn="start" class="kn-primary" style="width:100%;margin-top:10px">'+esc(L('Spiel starten','Start game','Spöl starten'))+'</button>'
   +'<div style="margin-top:12px;padding-top:12px;border-top:1px solid #3f7c5c">'
@@ -12083,7 +12195,8 @@ out.addEventListener('change',e=>{
   return;
  }
  if(g)return;
- if(e.target.matches?.('[data-kn-type]')){const i=Number(e.target.dataset.knType);if(Number.isInteger(i)&&i>0&&i<8){aiTypes[i]=['normal','strong'].includes(e.target.value)?e.target.value:'human';saveSetup();if(i===1&&gameMode==='digital'){const blk=aiTypes[1]!=='human';const bDn=out.querySelector('[data-kn-move="0:1"]'),bUp=out.querySelector('[data-kn-move="1:-1"]');if(bDn){bDn.disabled=count<=1||blk;const t=blk?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Nach unten','Move down','Na ünnen');bDn.title=t;bDn.setAttribute('aria-label',t);}if(bUp){bUp.disabled=blk;const t=blk?L('KI kann nicht auf Platz 1','AI cannot move to slot 1','KI kann nich op Platz 1'):L('Nach oben','Move up','Na baven');bUp.title=t;bUp.setAttribute('aria-label',t);}}}return;}
+ if(e.target.matches?.('[data-kn-pos]')&&!g){const i=Number(e.target.dataset.knPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){const nextAi=aiTypes.slice(0,count);window.pgMoveItem(nextAi,i,j);if(gameMode==='digital'&&nextAi[0]!=='human'){e.target.value=String(i);return;}const top=app.scrollTop,wt=window.scrollY;const nmSlice=names.slice(0,count),edSlice=edited.slice(0,count),acSlice=activeFlags.slice(0,count),aiSlice=aiTypes.slice(0,count);window.pgMoveItem(nmSlice,i,j);window.pgMoveItem(edSlice,i,j);window.pgMoveItem(acSlice,i,j);window.pgMoveItem(aiSlice,i,j);nmSlice.forEach((v,k)=>{names[k]=v;});edSlice.forEach((v,k)=>{edited[k]=v;});acSlice.forEach((v,k)=>{activeFlags[k]=v;});aiSlice.forEach((v,k)=>{aiTypes[k]=k===0?'human':v;});saveSetup();render();const el=out.querySelector(`[data-kn-pos="${j}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return;}
+ if(e.target.matches?.('[data-kn-type]')){const i=Number(e.target.dataset.knType);if(Number.isInteger(i)&&i>0&&i<8){aiTypes[i]=['normal','strong'].includes(e.target.value)?e.target.value:'human';saveSetup();if(gameMode==='digital'){const pSel=out.querySelector(`[data-kn-pos="${i}"]`),opt0=pSel?.querySelector('option[value="0"]');if(opt0)opt0.disabled=aiTypes[i]!=='human';if(i===1){const blk=aiTypes[1]!=='human',s0=out.querySelector('[data-kn-pos="0"]');if(s0){s0.disabled=count<=1||blk;const t=blk?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Position ändern','Change position','Positschoon ännern');s0.title=t;s0.setAttribute('aria-label',blk?t:(L('Position von Spieler ','Position of player ','Positschoon vun Speler ')+'1'));}}}}return;}
  if(e.target.id==='kn-count'){const next=Number(e.target.value);if(Number.isInteger(next)&&next>=1&&next<=8)count=next;saveSetup();render();document.getElementById('kn-count')?.focus();}
  if(e.target.dataset.knSetting==='multi-rule'){const fid=e.target.id;if(MULTI_RULES.includes(e.target.value))multiYahtzeeRule=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
  if(e.target.dataset.knSetting==='entry-order'){const fid=e.target.id;if(ENTRY_ORDERS.includes(e.target.value))entryOrder=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}if(e.target.dataset.knSetting==='variant'){const fid=e.target.id;if(KN_VARIANTS.includes(e.target.value))knVariant=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
@@ -12117,7 +12230,6 @@ out.addEventListener('keydown',e=>{
  }
 });
 out.addEventListener('click',async e=>{
- const mv=e.target.closest('[data-kn-move]');if(mv&&!g){const [i,d]=mv.dataset.knMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count&&!(gameMode==='digital'&&((i===0&&aiTypes[j]!=='human')||(j===0&&aiTypes[i]!=='human')))){const top=app.scrollTop,wt=window.scrollY;[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];if(i>0&&j>0){[aiTypes[i],aiTypes[j]]=[aiTypes[j],aiTypes[i]];}else{aiTypes[0]='human';}saveSetup();render();for(const s of [`[data-kn-move="${j}:${d}"]`,`[data-kn-move="${j}:${-d}"]`,`[data-kn-toggle="${j}"]`]){const el=out.querySelector(s);if(el&&!el.disabled){el.focus({preventScroll:true});break;}}app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const tg=e.target.closest('[data-kn-toggle]');if(tg&&!g){const i=Number(tg.dataset.knToggle);if(i>=0&&i<count){const top=app.scrollTop,wt=window.scrollY;activeFlags[i]=activeFlags[i]===false?true:false;saveSetup();render();const el=out.querySelector(`[data-kn-toggle="${i}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const tipCell=e.target.closest('[data-kn-cat-tip]');
  if(tipCell){knToggleCatTip(tipCell,tipCell.dataset.knCatTip);return;}
@@ -12697,9 +12809,10 @@ function renderSetup(){
    const pal=PALETTE[i%PALETTE.length];
    const isAct=activeFlags[i]!==false;
    return '<div class="pr-player-setup'+(isAct?'':' pg-player-inactive')+'">'
-    +'<span class="pr-swatch" style="background:'+pal.die+'" title="'+esc(L(pal.de,pal.en))+'"></span>'
-    +'<div style="flex:1;min-width:0"><div class="pg-roster-head"><label for="pr-name-'+i+'">'+esc(L('Spieler ','Player ','Speler ')+(i+1)+' · '+L(pal.de,pal.en))+'</label><div class="pg-roster-controls"><button type="button" class="pg-roster-btn" data-pr-move="'+i+':-1"'+(i===0?' disabled':'')+' title="'+esc(L('Nach oben','Move up','Na baven'))+'" aria-label="'+esc(L('Nach oben','Move up','Na baven'))+'">↑</button><button type="button" class="pg-roster-btn" data-pr-move="'+i+':1"'+(i===count-1?' disabled':'')+' title="'+esc(L('Nach unten','Move down','Na ünnen'))+'" aria-label="'+esc(L('Nach unten','Move down','Na ünnen'))+'">↓</button><button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-pr-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button></div></div>'
-    +'<input id="pr-name-'+i+'" data-pr-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false"></div>'
+    +'<span class="pr-swatch" style="background:'+pal.die+'" aria-hidden="true"></span>'
+    +'<select class="pg-roster-pos" data-pr-pos="'+i+'" data-no-translate aria-label="'+esc(L('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))+'" title="'+esc(L('Position ändern','Change position','Positschoon ännern'))+'">'+Array.from({length:count},(_,k)=>'<option value="'+k+'"'+(k===i?' selected':'')+'>'+(k+1)+'.</option>').join('')+'</select>'
+    +'<input id="pr-name-'+i+'" data-pr-name="'+i+'" value="'+esc(pName(i))+'" maxlength="24" autocomplete="off" spellcheck="false" aria-label="'+esc(L('Spieler ','Player ','Speler ')+(i+1))+'">'
+    +'<button type="button" class="pg-roster-toggle'+(isAct?'':' is-inactive')+'" data-pr-toggle="'+i+'" aria-pressed="'+isAct+'">'+(isAct?L('Aktiv','Active','Aktiv'):L('Pause','Paused','Pause'))+'</button>'
     +'</div>';
   }).join('')
   +'<p id="pr-error" role="alert"></p>'
@@ -12713,7 +12826,6 @@ function renderPlayersStrip(){
   return '<div class="pr-player-chip'+(isTurn?' pr-is-turn':'')+(p.out?' pr-is-out':'')+'" style="--pr-p-color:'+p.pal.die+'">'
    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">'
    +'<strong style="overflow-wrap:anywhere">'+person(i)+'</strong>'
-   +'<span class="pr-note" style="font-size:11px">'+esc(L(p.pal.de,p.pal.en))+'</span>'
    +'</div>'
    +'<div style="margin-top:4px;font-weight:800;color:#fde68a">'
    +(p.out?esc(L('Ausgeschieden','Eliminated','Utscheeden')):p.dice.length+' '+esc(p.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))
@@ -12741,7 +12853,7 @@ function renderPlay(){
    +'<p class="pr-note" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800">'+esc(L('Gerät übergeben','Pass the device','Gerät övergeven'))+'</p>'
    +prevBidLine
    +'<h2 style="margin:8px 0 6px">'+esc(L('Nächster Spieler ist ','Next player is ','Nächster Speler is '))+person(g.current)+'</h2>'
-   +'<p class="pr-note">'+esc(L('Würfelfarbe: ','Dice color: ','Wörpelfarv: ')+L(curP.pal.de,curP.pal.en)+' · '+curP.dice.length+' '+(curP.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))+'</p>'
+   +'<p class="pr-note">'+esc(curP.dice.length+' '+(curP.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))+'</p>'
    
    +'<button type="button" data-pr="ready-to-roll" class="pr-primary" style="width:100%;margin-top:14px">'+esc(L('Ich bin bereit','I’m ready','Ik bün klaar'))+'</button>'
    +'</div>';
@@ -12754,7 +12866,7 @@ function renderPlay(){
    +'<div class="pr-box" style="border-color:'+curP.pal.die+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
-   +'<span class="pr-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(curP.pal.de,curP.pal.en)+' ('+curP.dice.length+')')+'</span>'
+   +'<span class="pr-note">'+esc(curP.dice.length+' '+(curP.dice.length===1?L('Würfel','die','Wörpel'):L('Würfel','dice','Wörpel')))+'</span>'
    +'</div>'
    +(g.currentBid?'<p style="font-size:16px;font-weight:800;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc(L('Rundenstart: Alle verbliebenen Würfel werden einmal verdeckt geworfen.','Round start: roll all remaining dice once, face down.','Runnenstart: All Wörpels, de över sünd, warrt eenmaal verdeckt smeten.'))+'</p>')
    +'<div class="pr-dice-row" aria-label="'+esc(L('Verdeckte Würfel','Hidden dice','Verdeckte Wörpel'))+'">'
@@ -12782,7 +12894,6 @@ function renderPlay(){
    +'<div class="pr-box" style="border-color:'+curP.pal.die+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
-   +'<span class="pr-note">'+esc(L('Würfel: ','Dice: ','Wörpel: ')+L(curP.pal.de,curP.pal.en))+'</span>'
    +'</div>'
    +(g.currentBid?'<p style="font-size:16px;font-weight:900;color:#fde68a">'+esc(L('Zu überbieten: ','Bid to beat: ','To övertrumpfen: '))+esc(bidSummaryText(g.currentBid))+' <span class="pr-note" style="font-weight:600">('+esc(pName(g.lastBidder))+')</span></p>':'<p class="pr-note">'+esc((g.palificoActive||!g.ruleWildOnes?L('Erstes Gebot festlegen (1–6).','Set the opening bid (1–6).','Eerst Gebot fastleggen (1–6).'):L('Erstes Gebot festlegen (2–6; 1er sind Joker).','Set the opening bid (2–6; 1s are wild).','Eerst Gebot fastleggen (2–6; 1er sünd Joker).')))+'</p>')
    +'<div class="pr-dice-row" aria-label="'+esc(g.revealed?L('Deine geheimen Würfel','Your secret dice','Diene geheimen Wörpel'):L('Verdeckte Würfel','Hidden dice','Verdeckte Wörpel'))+'">'
@@ -12836,7 +12947,7 @@ function renderPlay(){
     const shown=sd.diceBefore?.[i]||p.dice;
     if(!shown.length)return '<div class="pr-reveal-card pr-is-out" style="--pr-p-color:'+p.pal.die+'"><strong>'+person(i)+'</strong><div class="pr-note">'+esc(L('Ausgeschieden','Eliminated','Utscheeden'))+'</div></div>';
     return '<div class="pr-reveal-card" style="--pr-p-color:'+p.pal.die+'">'
-     +'<div style="display:flex;justify-content:space-between;gap:6px"><strong>'+person(i)+'</strong><span class="pr-note">'+esc(L(p.pal.de,p.pal.en))+'</span></div>'
+     +'<div><strong>'+person(i)+'</strong></div>'
      +'<div class="pr-reveal-dice">'+shown.map(d=>dieSVG(d,p.pal)).join('')+'</div>'
      +'</div>';
    }).join('')+'</div>'
@@ -12973,9 +13084,9 @@ out.addEventListener('change',e=>{
  else if(t.id==='pr-wild'){ruleWildOnes=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-palifico'){rulePalifico=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-calza'){ruleCalza=t.value==='1';savePerudoSetup();render();}
+ else if(t.matches?.('[data-pr-pos]')){const i=Number(t.dataset.prPos),j=Number(t.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){const top=app.scrollTop,wt=window.scrollY;window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);savePerudoSetup();render();const el=out.querySelector(`[data-pr-pos="${j}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}}
 });
 out.addEventListener('click',async e=>{
- const mv=e.target.closest('[data-pr-move]');if(mv){const [i,d]=mv.dataset.prMove.split(':').map(Number);const j=i+d;if(j>=0&&j<count){const top=app.scrollTop,wt=window.scrollY;[names[i],names[j]]=[names[j],names[i]];[edited[i],edited[j]]=[edited[j],edited[i]];[activeFlags[i],activeFlags[j]]=[activeFlags[j],activeFlags[i]];savePerudoSetup();render();for(const s of [`[data-pr-move="${j}:${d}"]`,`[data-pr-move="${j}:${-d}"]`,`[data-pr-toggle="${j}"]`]){const el=out.querySelector(s);if(el&&!el.disabled){el.focus({preventScroll:true});break;}}app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const tg=e.target.closest('[data-pr-toggle]');if(tg){const i=Number(tg.dataset.prToggle);if(i>=0&&i<count){const top=app.scrollTop,wt=window.scrollY;activeFlags[i]=activeFlags[i]===false?true:false;savePerudoSetup();render();const el=out.querySelector(`[data-pr-toggle="${i}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return}
  const b=e.target.closest('button[data-pr]');
  if(!b||b.disabled||!out.contains(b))return;
