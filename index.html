@@ -4,13 +4,84 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.4.8" name="application-version"/>
-<meta name="application-build" content="10.4.8-roster-min-active"/>
+<meta content="10.4.10" name="application-version"/>
+<meta name="application-build" content="10.4.10-swim-online-hardening"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.4.8 · Zehn Partyspiele</title>
+<title>Partygames 10.4.10 · Zehn Partyspiele</title>
+<script id="pg-early-diag">(()=>{
+ 'use strict';
+ let level='error';
+ try{if(localStorage.getItem('partygames_diag_level')==='debug')level='debug';}catch(_){}
+ const cleanUri=u=>{
+  const s=String(u||'');
+  if(!s||/^(inline|eval|data|blob|wasm-eval|trusted-types-sink)$/i.test(s))return s;
+  try{const p=new URL(s,location.href);return (p.origin===location.origin?'':p.origin)+p.pathname;}catch(_){return s.split(/[?#]/)[0].slice(0,120);}
+ };
+ const state={
+  level,
+  bootAt:new Date().toISOString(),
+  promptEvent:null,
+  beforeInstallPromptFired:false,
+  beforeInstallPromptCount:0,
+  beforeInstallPromptAt:null,
+  beforeInstallPromptPlatforms:[],
+  appInstalledFired:false,
+  appInstalledAt:null,
+  lastUserChoice:null,
+  lastWebInstallResult:null,
+  cspViolations:[],
+  events:[],
+  onPrompt:null
+ };
+ function push(kind,detail){
+  state.events.push({ts:new Date().toISOString(),kind:String(kind||'boot'),...(detail&&typeof detail==='object'?detail:{})});
+  if(state.events.length>40)state.events.splice(0,state.events.length-40);
+  try{window.PartygamesAppDiagLog?.log?.(kind,detail);}catch(_){}
+ }
+ state.push=push;
+ state.cleanUri=cleanUri;
+ window.__pgEarlyDiag=state;
+ push('boot',{
+  readyState:document.readyState,
+  secureContext:!!window.isSecureContext,
+  protocol:location.protocol,
+  standalone:!!(window.matchMedia?.('(display-mode: standalone)')?.matches||navigator.standalone)
+ });
+ window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  state.promptEvent=e;
+  state.beforeInstallPromptFired=true;
+  state.beforeInstallPromptCount++;
+  state.beforeInstallPromptAt=new Date().toISOString();
+  state.beforeInstallPromptPlatforms=Array.isArray(e.platforms)?e.platforms.slice(0,8).map(String):[];
+  push('beforeinstallprompt',{count:state.beforeInstallPromptCount,platforms:state.beforeInstallPromptPlatforms});
+  if(typeof state.onPrompt==='function'){try{state.onPrompt(e);}catch(_){}}
+ });
+ window.addEventListener('appinstalled',()=>{
+  state.promptEvent=null;
+  state.appInstalledFired=true;
+  state.appInstalledAt=new Date().toISOString();
+  push('appinstalled',{});
+ });
+ document.addEventListener('securitypolicyviolation',e=>{
+  const item={
+   ts:new Date().toISOString(),
+   effectiveDirective:String(e.effectiveDirective||''),
+   violatedDirective:String(e.violatedDirective||''),
+   blockedURI:cleanUri(e.blockedURI),
+   disposition:String(e.disposition||''),
+   sourceFile:cleanUri(e.sourceFile),
+   line:Number(e.lineNumber)||0,
+   col:Number(e.columnNumber)||0
+  };
+  state.cspViolations.push(item);
+  if(state.cspViolations.length>30)state.cspViolations.splice(0,state.cspViolations.length-30);
+  push('csp-violation',item);
+ });
+})();</script>
 <script id="collection-language-helpers">(() => {
     'use strict';
 
@@ -700,6 +771,7 @@ html[data-theme="dark"] .swim-rule-chip{background:rgba(255,255,255,.08);border-
 #swim-last-action{margin-top:4px;font-size:11px;font-weight:700;color:#fde68a;text-align:center;min-height:15px;opacity:.92}
 #swim-last-action.hidden{display:none !important}
 #screen-game #btn-789-new.hidden{display:none !important}
+#screen-game :is(#btn-smart-swap,#btn-pass,#btn-knock,#btn-789-new):disabled{opacity:.42 !important;cursor:default !important;animation:none !important;filter:grayscale(.35)}
 #new-center-banner{left:5px;right:5px;top:31px;z-index:25;position:static !important;inset:auto !important;width:100%;margin:0 0 5px !important;padding:4px 8px !important;font-size:11px !important;line-height:1.3;box-shadow:none !important;animation:none !important;pointer-events:none}
 #modal-hand-789{overflow-y:auto;overscroll-behavior:contain;align-items:flex-end;padding:12px 10px max(12px,env(safe-area-inset-bottom))}
 #modal-hand-789 > div{width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:16px}
@@ -710,7 +782,7 @@ html[data-theme="dark"] .swim-rule-chip{background:rgba(255,255,255,.08);border-
 #secondary-action-buttons button,#btn-smart-swap{min-height:44px}
 #screen-game #modal-hand-789{position:static !important;inset:auto !important;z-index:auto !important;width:100%;padding:0 !important;background:transparent !important;backdrop-filter:none !important;overflow:visible !important;display:block;max-height:none !important}
 #screen-game #modal-hand-789.hidden{display:none !important}
-#screen-game #modal-hand-789 > div{width:100%;max-width:none;max-height:none;overflow:visible;padding:10px;border-width:1px;border-radius:12px;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#screen-game #modal-hand-789 > div{width:100%;max-width:none;max-height:none;overflow:visible;padding:10px;border:2px solid #fbbf24 !important;border-radius:12px;box-shadow:0 0 0 3px rgba(251,191,36,.24) !important;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #screen-game #modal-hand-789 h3{grid-column:1/-1;font-size:13px;margin:0}
 #screen-game #hand-789-description{grid-column:1/-1;font-size:11px;line-height:1.35;margin:0;text-align:left}
 #screen-game #modal-hand-789 button{width:100%;min-height:44px;padding:8px 5px;margin:0;font-size:12px}
@@ -2623,7 +2695,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.8 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.10 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3614,7 +3686,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
     }
 
     function netLog(event, fields = {}) {
-        const allowed = ['source','reason','role','room','protocol','namespace','attempt','status','state','side','purpose','type','msgType','bytes','code','ms','found','localType','remoteType','transport','hidden','server','connection','rttMs','family','streak'];
+        const allowed = ['source','reason','role','room','protocol','namespace','attempt','status','state','side','purpose','type','msgType','action','bytes','code','ms','found','localType','remoteType','transport','hidden','server','connection','rttMs','family','streak'];
         const data = {};
         for (const key of allowed) {
             if (Object.prototype.hasOwnProperty.call(fields, key)) {
@@ -3717,7 +3789,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
         });
         c.on('close', () => { closed = true; clearTimeout(watchTimer); netLog('channel.close', { role, room, ms: Date.now() - started }); });
         c.on('error', e => netLog('channel.error', { role, room, type: netSafeWord(e?.type || e?.name) }));
-        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','KN_RESUME','KN_RESUMED','KN_ACT','KN_STATE','KN_ROLLING','KN_LEFT','BG_DISCOVER','BG_ROOM_INFO','BG_JOIN','BG_LOBBY','BG_REJECT','BG_RESUME','BG_ACT','BG_STATE','BG_LEFT','CH_DISCOVER','CH_ROOM_INFO','CH_JOIN','CH_LOBBY','CH_REJECT','CH_RESUME','CH_ACT','CH_STATE','CH_LEFT','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR','PK_RESUME','PK_RESUMED','PK_ACT','PK_STATE','PK_LEFT'];
+        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','NET_STATUS','PLAYER_ACTION','GAME_STATE_UPDATE','ACTION_REJECTED','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','KN_RESUME','KN_RESUMED','KN_ACT','KN_STATE','KN_ROLLING','KN_LEFT','BG_DISCOVER','BG_ROOM_INFO','BG_JOIN','BG_LOBBY','BG_REJECT','BG_RESUME','BG_ACT','BG_STATE','BG_LEFT','CH_DISCOVER','CH_ROOM_INFO','CH_JOIN','CH_LOBBY','CH_REJECT','CH_RESUME','CH_ACT','CH_STATE','CH_LEFT','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR','PK_RESUME','PK_RESUMED','PK_ACT','PK_STATE','PK_LEFT'];
         const record = (direction, d) => {
             if (d && types.includes(d.type)) netLog('message.' + direction, { role, room, type: d.type, protocol: Number.isInteger(d.protocol) ? d.protocol : ONLINE_PROTOCOL });
         };
@@ -4465,9 +4537,65 @@ function mountLobbyBadges() {
     });
 
 
+    const DIAG_LEVEL_KEY = 'partygames_diag_level';
+    const DIAG_DEBUG_LIMIT = 250;
+    const PG_KEY_RE = /^(partygames_|collection-|schwimmen_|pg_|bg_|ch_|pk_|kn_|swim_|mw_|pd_|ww_|sh_|hs_)/i;
+    const earlyDiag = (typeof window !== 'undefined' && window.__pgEarlyDiag) ? window.__pgEarlyDiag : null;
     const appRuntimeErrors = [];
     const appDebugLogs = [];
     let appDiagLogLevel = 'error'; // 'error' | 'debug'
+    try {
+        if (localStorage.getItem(DIAG_LEVEL_KEY) === 'debug' || earlyDiag?.level === 'debug') appDiagLogLevel = 'debug';
+    } catch (_) {}
+
+    function diagCleanPath(u) {
+        const s = String(u || '');
+        if (!s) return '';
+        if (earlyDiag?.cleanUri) return earlyDiag.cleanUri(s);
+        try {
+            const p = new URL(s, location.href);
+            return (p.origin === location.origin ? '' : p.origin) + p.pathname;
+        } catch (_) {
+            return s.split(/[?#]/)[0].slice(0, 120);
+        }
+    }
+    function diagCleanScriptUrl(u) {
+        const s = String(u || '');
+        if (!s) return '';
+        try {
+            const p = new URL(s, location.href);
+            const v = p.searchParams.get('v');
+            return (p.origin === location.origin ? '' : p.origin) + p.pathname + (v ? '?v=' + v.slice(0, 24) : '');
+        } catch (_) {
+            return s.split('#')[0].slice(0, 140);
+        }
+    }
+    function diagByteLen(str) {
+        try { return new Blob([String(str || '')]).size; } catch (_) { return String(str || '').length; }
+    }
+    function detectDiagBrowser() {
+        const ua = navigator.userAgent || '';
+        const isInApp = /\b(WhatsApp|Instagram|Signal|Telegram|FBAN|FBAV|FB_IAB|FBIOS|Twitter|Line|LinkedInApp|MicroMessenger|Snapchat|Pinterest|TikTok|BytedanceWebview|musical_ly|Reddit|Discord|Slack|Teams|GSA)\b/i.test(ua) || (/Android/i.test(ua) && /\bwv\b/i.test(ua));
+        let name = 'other';
+        if (/SamsungBrowser\//i.test(ua)) name = 'Samsung Internet';
+        else if (/Firefox\/|FxiOS\//i.test(ua)) name = 'Firefox';
+        else if (/EdgA\/|EdgiOS\/|Edg\//i.test(ua)) name = 'Edge';
+        else if (/OPR\/|OPiOS\/|Opera/i.test(ua)) name = 'Opera';
+        else if (/DuckDuckGo\//i.test(ua)) name = 'DuckDuckGo';
+        else if (/Brave\//i.test(ua)) name = 'Brave';
+        else if (/CriOS\/|Chrome\/|Chromium\//i.test(ua)) name = 'Chrome';
+        else if (/Safari\//i.test(ua)) name = 'Safari-family';
+        return { name, isInApp };
+    }
+    function getDisplayMode() {
+        try {
+            if (window.matchMedia?.('(display-mode: standalone)')?.matches) return 'standalone';
+            if (window.matchMedia?.('(display-mode: minimal-ui)')?.matches) return 'minimal-ui';
+            if (window.matchMedia?.('(display-mode: fullscreen)')?.matches) return 'fullscreen';
+            if (navigator.standalone === true) return 'standalone-ios';
+        } catch (_) {}
+        return 'browser';
+    }
     function pushAppDebugLog(kind, detail) {
         if (appDiagLogLevel !== 'debug') return;
         appDebugLogs.push({
@@ -4475,13 +4603,18 @@ function mountLobbyBadges() {
             kind: String(kind || 'debug'),
             ...(detail && typeof detail === 'object' ? detail : { msg: String(detail || '') })
         });
-        if (appDebugLogs.length > 120) appDebugLogs.splice(0, appDebugLogs.length - 120);
+        if (appDebugLogs.length > DIAG_DEBUG_LIMIT) appDebugLogs.splice(0, appDebugLogs.length - DIAG_DEBUG_LIMIT);
+    }
+    function persistDiagLevel(lvl) {
+        appDiagLogLevel = (lvl === 'debug') ? 'debug' : 'error';
+        if (earlyDiag) earlyDiag.level = appDiagLogLevel;
+        try { localStorage.setItem(DIAG_LEVEL_KEY, appDiagLogLevel); } catch (_) {}
     }
     if (typeof window !== 'undefined') {
         window.PartygamesAppDiagLog = Object.freeze({
             getLevel: () => appDiagLogLevel,
             setLevel: lvl => {
-                appDiagLogLevel = (lvl === 'debug') ? 'debug' : 'error';
+                persistDiagLevel(lvl);
                 pushAppDebugLog('level-change', { level: appDiagLogLevel });
             },
             clear: () => { appDebugLogs.length = 0; },
@@ -4498,9 +4631,27 @@ function mountLobbyBadges() {
         });
         window.addEventListener('online', () => pushAppDebugLog('network', { online: true }));
         window.addEventListener('offline', () => pushAppDebugLog('network', { online: false }));
+        window.addEventListener('collection-languagechange', ev => {
+            pushAppDebugLog('lang-change', { lang: String(ev?.detail || document.documentElement.lang || '') });
+        });
+        window.addEventListener('pageshow', ev => {
+            pushAppDebugLog('pageshow', { persisted: !!ev?.persisted, screen: detectActiveGameLabel() });
+        });
+        window.addEventListener('pagehide', ev => {
+            pushAppDebugLog('pagehide', { persisted: !!ev?.persisted, screen: detectActiveGameLabel() });
+        });
         if (navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === 'function') {
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                pushAppDebugLog('sw-controllerchange', { controlled: !!navigator.serviceWorker.controller });
+                const c = navigator.serviceWorker.controller;
+                const info = { controlled: !!c, scriptURL: c ? diagCleanScriptUrl(c.scriptURL) : '' };
+                pushAppDebugLog('sw-controllerchange', info);
+                earlyDiag?.push?.('sw-controllerchange', info);
+            });
+            navigator.serviceWorker.addEventListener('message', ev => {
+                const t = ev?.data?.type;
+                if (typeof t === 'string') {
+                    pushAppDebugLog('sw-message', { type: t.slice(0, 48), version: String(ev?.data?.version || '').slice(0, 20), code: String(ev?.data?.code || '').slice(0, 32) });
+                }
             });
         }
         window.addEventListener('error', ev => {
@@ -4508,7 +4659,9 @@ function mountLobbyBadges() {
                 ts: new Date().toISOString(),
                 kind: 'error',
                 msg: String(ev?.message || 'Error').slice(0, 180),
-                line: Number(ev?.lineno) || 0
+                file: diagCleanPath(ev?.filename || ''),
+                line: Number(ev?.lineno) || 0,
+                col: Number(ev?.colno) || 0
             };
             appRuntimeErrors.push(entry);
             if (appRuntimeErrors.length > 25) appRuntimeErrors.splice(0, appRuntimeErrors.length - 25);
@@ -4530,32 +4683,159 @@ function mountLobbyBadges() {
     }
 
     function detectActiveGameLabel() {
-        const map = [
+        const appMap = [
             ['bg-app', 'Backgammon'],
             ['ch-app', 'Schach'],
             ['pk-app', 'Pokern'],
             ['kn-app', 'Kniffeln'],
-            ['swim-app', 'Schwimmen'],
-            ['mw-app', 'Meiern'],
-            ['pd-app', 'Perudo'],
+            ['mx-app', 'Meiern'],
+            ['pr-app', 'Perudo'],
             ['ww-app', 'Werwolf'],
             ['sh-app', 'Secret Hitler'],
             ['hs-app', 'Hochstapler']
         ];
-        for (const [id, label] of map) {
+        for (const [id, label] of appMap) {
             const el = document.getElementById(id);
             if (el && !el.hidden) return label;
+        }
+        const swimMap = [
+            ['screen-game', 'Schwimmen'],
+            ['screen-pass', 'Schwimmen (Übergabe)'],
+            ['screen-setup-local', 'Schwimmen (Setup lokal)'],
+            ['screen-setup-internet', 'Schwimmen (Setup online)']
+        ];
+        for (const [id, label] of swimMap) {
+            const el = document.getElementById(id);
+            if (el && !el.classList.contains('hidden')) return label;
         }
         return 'Startseite';
     }
 
+    async function diagFetchProbe(relPath, mode = 'text', timeoutMs = 3500) {
+        const out = { url: relPath, ok: false, status: null, contentType: '', sizeBytes: null, redirected: false, error: '' };
+        let abs;
+        try {
+            abs = new URL(relPath, location.href);
+            abs.searchParams.set('pg-diag', Date.now().toString(36));
+        } catch (err) {
+            out.error = String(err?.message || 'bad-url').slice(0, 80);
+            return out;
+        }
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+            const res = await fetch(abs.href, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+            out.ok = !!res.ok;
+            out.status = res.status;
+            out.redirected = !!res.redirected;
+            out.contentType = String(res.headers.get('content-type') || '').slice(0, 80);
+            const buf = await res.arrayBuffer();
+            out.sizeBytes = buf.byteLength;
+            if (mode === 'json') {
+                const txt = new TextDecoder('utf-8').decode(buf);
+                try {
+                    const j = JSON.parse(txt);
+                    out.parseOk = true;
+                    out.parsed = j;
+                } catch (pe) {
+                    out.parseOk = false;
+                    out.error = 'json:' + String(pe?.message || pe).slice(0, 80);
+                }
+            } else if (mode === 'png') {
+                const bytes = new Uint8Array(buf);
+                const sigOk = bytes.length >= 24 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
+                out.pngValid = sigOk;
+                if (sigOk) {
+                    const dv = new DataView(buf);
+                    out.dimensions = dv.getUint32(16, false) + 'x' + dv.getUint32(20, false);
+                }
+            }
+        } catch (err) {
+            out.error = String(err?.name === 'AbortError' ? 'timeout' : (err?.message || err)).slice(0, 80);
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+        return out;
+    }
+
+    function summarizeManifestObj(m) {
+        if (!m || typeof m !== 'object') return null;
+        const icons = Array.isArray(m.icons) ? m.icons.slice(0, 8).map(ic => ({
+            src: String(ic?.src || ''),
+            sizes: String(ic?.sizes || ''),
+            type: String(ic?.type || ''),
+            purpose: String(ic?.purpose || '')
+        })) : [];
+        return {
+            id: m.id ?? null,
+            name: m.name ?? null,
+            short_name: m.short_name ?? null,
+            lang: m.lang ?? null,
+            start_url: m.start_url ?? null,
+            scope: m.scope ?? null,
+            display: m.display ?? null,
+            orientation: m.orientation ?? null,
+            launch_handler: m.launch_handler ?? null,
+            iconCount: Array.isArray(m.icons) ? m.icons.length : 0,
+            icons
+        };
+    }
+
+    async function inspectCacheMatch(relPath, appCacheNames, parseJson = false) {
+        const res = { matched: false, cachesWithEntry: [], status: null, contentType: '', sizeBytes: null, parseOk: null };
+        if (typeof caches === 'undefined') return res;
+        let absHref = '';
+        try { absHref = new URL(relPath, location.href).href; } catch (_) { return res; }
+        for (const cName of appCacheNames) {
+            if (!/^partygames-/i.test(cName)) continue;
+            try {
+                const c = await caches.open(cName);
+                const hit = await c.match(absHref);
+                if (hit) {
+                    res.cachesWithEntry.push(cName);
+                    if (!res.matched) {
+                        res.matched = true;
+                        res.status = hit.status;
+                        res.contentType = String(hit.headers.get('content-type') || '').slice(0, 80);
+                        const buf = await hit.arrayBuffer();
+                        res.sizeBytes = buf.byteLength;
+                        if (parseJson) {
+                            try {
+                                res.parsed = JSON.parse(new TextDecoder('utf-8').decode(buf));
+                                res.parseOk = true;
+                            } catch (_) {
+                                res.parseOk = false;
+                            }
+                        }
+                    }
+                }
+            } catch (_) {}
+        }
+        return res;
+    }
+
     async function buildAppDiagnosticsText() {
+        const isDebug = appDiagLogLevel === 'debug';
         const version = document.querySelector('meta[name="application-version"]')?.content || '';
         const build = document.querySelector('meta[name="application-build"]')?.content || '';
         const lang = document.documentElement.lang || window.gameLanguage || 'de';
         const theme = document.documentElement.getAttribute('data-theme') || 'default';
-        const standalone = !!(window.matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone);
-        let swInfo = { supported: 'serviceWorker' in navigator, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller), state: 'none', cacheNames: [] };
+        const displayMode = getDisplayMode();
+        const standalone = displayMode === 'standalone' || displayMode === 'standalone-ios';
+        const browserInfo = detectDiagBrowser();
+        const manifestLink = document.querySelector('link[rel="manifest"]');
+        const manifestHref = manifestLink ? (manifestLink.getAttribute('href') || '') : '';
+        const pwaBtnEl = document.getElementById('pwa-install');
+
+        let swInfo = {
+            supported: 'serviceWorker' in navigator,
+            controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+            state: 'none',
+            cacheNames: [],
+            registrationCount: 0
+        };
+        let cacheDetails = [];
+        let regDetails = [];
         try {
             if (navigator.serviceWorker?.getRegistration) {
                 const reg = await navigator.serviceWorker.getRegistration();
@@ -4563,33 +4843,106 @@ function mountLobbyBadges() {
                     const worker = reg.active || reg.waiting || reg.installing;
                     swInfo.state = worker ? worker.state : 'registered-no-worker';
                     swInfo.scope = reg.scope ? new URL(reg.scope).pathname : '';
+                    swInfo.updateViaCache = reg.updateViaCache || '';
+                    swInfo.scriptURL = worker ? diagCleanScriptUrl(worker.scriptURL) : '';
                 }
+            }
+            if (navigator.serviceWorker?.controller) {
+                swInfo.controllerScriptURL = diagCleanScriptUrl(navigator.serviceWorker.controller.scriptURL);
+            }
+            if (isDebug && navigator.serviceWorker?.getRegistrations) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                swInfo.registrationCount = regs.length;
+                regDetails = regs.map(r => ({
+                    scope: r.scope ? new URL(r.scope).pathname : '',
+                    updateViaCache: r.updateViaCache || '',
+                    installing: r.installing ? { state: r.installing.state, scriptURL: diagCleanScriptUrl(r.installing.scriptURL) } : null,
+                    waiting: r.waiting ? { state: r.waiting.state, scriptURL: diagCleanScriptUrl(r.waiting.scriptURL) } : null,
+                    active: r.active ? { state: r.active.state, scriptURL: diagCleanScriptUrl(r.active.scriptURL) } : null
+                }));
+            } else if (navigator.serviceWorker?.getRegistrations) {
+                swInfo.registrationCount = (await navigator.serviceWorker.getRegistrations()).length;
             }
             if (typeof caches !== 'undefined' && caches.keys) {
                 swInfo.cacheNames = await caches.keys();
+                if (isDebug) {
+                    for (const cName of swInfo.cacheNames) {
+                        try {
+                            const c = await caches.open(cName);
+                            const keys = await c.keys();
+                            const entry = { name: cName, entryCount: keys.length };
+                            if (/^partygames-/i.test(cName)) {
+                                entry.paths = keys.slice(0, 40).map(req => {
+                                    try { return new URL(req.url).pathname; } catch (_) { return '?'; }
+                                }).sort();
+                            }
+                            cacheDetails.push(entry);
+                        } catch (err) {
+                            cacheDetails.push({ name: cName, error: String(err?.message || 'open-failed').slice(0, 60) });
+                        }
+                    }
+                }
             }
         } catch (_) {}
 
         let storageInfo = { localStorageKeys: 0, pgKeys: [], quotaMB: null, usageMB: null };
+        let pgKeySizes = {};
+        let totalLocalStorageBytes = 0;
+        let foreignKeysCount = 0;
+        let sessionStorageKeysCount = 0;
+        let storagePersisted = null;
         try {
             storageInfo.localStorageKeys = localStorage.length;
             for (let i = 0; i < localStorage.length; i++) {
                 const k = localStorage.key(i);
-                if (k && /^(partygames|pg_|bg_|ch_|pk_|kn_|swim_|mw_|pd_|ww_|sh_|hs_)/i.test(k)) {
+                if (!k) continue;
+                const v = localStorage.getItem(k) || '';
+                const b = diagByteLen(k) + diagByteLen(v);
+                totalLocalStorageBytes += b;
+                if (PG_KEY_RE.test(k)) {
                     storageInfo.pgKeys.push(k);
+                    pgKeySizes[k] = b;
+                } else {
+                    foreignKeysCount++;
                 }
             }
             storageInfo.pgKeys.sort();
+            sessionStorageKeysCount = sessionStorage.length;
             if (navigator.storage?.estimate) {
                 const est = await navigator.storage.estimate();
                 if (Number.isFinite(est?.quota)) storageInfo.quotaMB = Math.round(est.quota / 1048576);
                 if (Number.isFinite(est?.usage)) storageInfo.usageMB = +(est.usage / 1048576).toFixed(2);
             }
+            if (isDebug && navigator.storage?.persisted) {
+                storagePersisted = await navigator.storage.persisted();
+            }
         } catch (_) {}
+
+        const pwaSummary = {
+            standalone,
+            displayMode,
+            secureContext: !!window.isSecureContext,
+            protocol: location.protocol,
+            manifestLinkFound: !!manifestLink,
+            manifestLinkHref: manifestHref,
+            detectedEnv: typeof window.pgDetectPwaEnv === 'function' ? window.pgDetectPwaEnv() : null,
+            installBtnHidden: pwaBtnEl ? !!pwaBtnEl.hidden : null,
+            installBtnReady: pwaBtnEl ? pwaBtnEl.classList.contains('pwa-ready') : null,
+            installBtnText: pwaBtnEl ? String(pwaBtnEl.textContent || '').trim() : '',
+            webInstallApiAvailable: typeof navigator.install === 'function',
+            beforeInstallPromptFired: !!earlyDiag?.beforeInstallPromptFired,
+            beforeInstallPromptCount: Number(earlyDiag?.beforeInstallPromptCount) || 0,
+            beforeInstallPromptAt: earlyDiag?.beforeInstallPromptAt || null,
+            beforeInstallPromptPlatforms: earlyDiag?.beforeInstallPromptPlatforms || [],
+            appInstalledFired: !!earlyDiag?.appInstalledFired,
+            appInstalledAt: earlyDiag?.appInstalledAt || null,
+            lastUserChoice: earlyDiag?.lastUserChoice || null,
+            lastWebInstallResult: earlyDiag?.lastWebInstallResult || null
+        };
 
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
         const navEntry = performance.getEntriesByType?.('navigation')?.[0] || null;
-        const browser = /Firefox\//.test(navigator.userAgent) ? 'Firefox' : /Edg\//.test(navigator.userAgent) ? 'Edge' : /Chrome\//.test(navigator.userAgent) ? 'Chrome' : /Safari\//.test(navigator.userAgent) ? 'Safari-family' : 'other';
+        const cspViolations = earlyDiag?.cspViolations || [];
 
         const report = {
             app: 'Partygames',
@@ -4609,13 +4962,15 @@ function mountLobbyBadges() {
                 saveData: !!conn.saveData
             } : null,
             device: {
-                browser,
+                browser: browserInfo.name,
+                isInAppWebView: browserInfo.isInApp,
                 platform: navigator.platform || '',
                 viewport: `${window.innerWidth}x${window.innerHeight}`,
                 dpr: window.devicePixelRatio || 1,
                 touchPoints: navigator.maxTouchPoints || 0,
                 hidden: !!document.hidden
             },
+            pwa: pwaSummary,
             serviceWorker: swInfo,
             storage: storageInfo,
             turnAndWebRTC: getConnectionStatus(),
@@ -4627,17 +4982,178 @@ function mountLobbyBadges() {
                 domContentLoadedMs: Math.round(navEntry.domContentLoadedEventEnd || 0),
                 loadEventMs: Math.round(navEntry.loadEventEnd || 0)
             } : null,
+            cspViolationsCount: cspViolations.length,
+            ...(cspViolations.length ? { cspViolations } : {}),
             logLevel: appDiagLogLevel,
-            runtimeErrors: appRuntimeErrors,
-            ...(appDiagLogLevel === 'debug' ? {
-                debugMeta: {
-                    bufferedEvents: appDebugLogs.length,
-                    knVariant: (document.getElementById('kn-app')?.dataset?.knVariant || null),
-                    screen: document.documentElement.getAttribute('data-app-screen') || '?'
-                },
-                debugLogs: appDebugLogs
-            } : {})
+            runtimeErrors: appRuntimeErrors
         };
+
+        if (isDebug) {
+            const manifestUrl = manifestHref || './manifest.webmanifest';
+            const [manifestServer, manifestCache, swServer, termsCache] = await Promise.all([
+                location.protocol === 'file:' ? Promise.resolve({ skipped: 'file-protocol' }) : diagFetchProbe(manifestUrl, 'json'),
+                inspectCacheMatch(manifestUrl, swInfo.cacheNames, true),
+                location.protocol === 'file:' ? Promise.resolve({ skipped: 'file-protocol' }) : diagFetchProbe('./sw.js', 'text'),
+                inspectCacheMatch('./hochstapler-begriffe.json', swInfo.cacheNames, false)
+            ]);
+            const manifestForIcons = manifestServer?.parsed || manifestCache?.parsed || null;
+            const iconList = Array.isArray(manifestForIcons?.icons) ? manifestForIcons.icons.slice(0, 6) : [];
+            const iconChecks = [];
+            if (iconList.length) {
+                const iconResults = await Promise.all(iconList.map(async ic => {
+                    const src = String(ic?.src || '');
+                    const [srv, cch] = await Promise.all([
+                        location.protocol === 'file:' ? Promise.resolve({ skipped: 'file-protocol' }) : diagFetchProbe(src, 'png'),
+                        inspectCacheMatch(src, swInfo.cacheNames, false)
+                    ]);
+                    return {
+                        src,
+                        sizes: String(ic?.sizes || ''),
+                        purpose: String(ic?.purpose || ''),
+                        server: srv,
+                        cache: { matched: cch.matched, status: cch.status, contentType: cch.contentType, sizeBytes: cch.sizeBytes, cachesWithEntry: cch.cachesWithEntry }
+                    };
+                }));
+                iconChecks.push(...iconResults);
+            }
+
+            const hasAdBlockerCache = swInfo.cacheNames.some(n => /adguard|ublock|adblock/i.test(n));
+            const manSummary = summarizeManifestObj(manifestServer?.parsed);
+            const manCacheSummary = summarizeManifestObj(manifestCache?.parsed);
+            const hasIcon192 = iconList.some(ic => /192x192/.test(String(ic?.sizes || '')));
+            const hasIcon512 = iconList.some(ic => /512x512/.test(String(ic?.sizes || '')));
+            const hasMaskable = iconList.some(ic => /maskable/i.test(String(ic?.purpose || '')));
+            const mCt = String(manifestServer?.contentType || '');
+            const manifestCtOk = /application\/(manifest\+)?json/i.test(mCt);
+            const allIconsOk = iconChecks.length > 0 && iconChecks.every(ic => ic.server?.ok && ic.server?.pngValid !== false);
+            const refOrigin = (() => { try { return document.referrer ? new URL(document.referrer).origin : ''; } catch (_) { return ''; } })();
+            const uaData = navigator.userAgentData ? {
+                brands: Array.isArray(navigator.userAgentData.brands) ? navigator.userAgentData.brands.map(b => `${b.brand}/${b.version}`) : [],
+                mobile: !!navigator.userAgentData.mobile,
+                platform: String(navigator.userAgentData.platform || '')
+            } : null;
+            const mem = performance.memory ? {
+                usedJSHeapMB: +(performance.memory.usedJSHeapSize / 1048576).toFixed(1),
+                limitJSHeapMB: +(performance.memory.jsHeapSizeLimit / 1048576).toFixed(1)
+            } : null;
+            const sortedPgKeySizes = {};
+            for (const k of Object.keys(pgKeySizes).sort()) sortedPgKeySizes[k] = pgKeySizes[k];
+
+            report.debugMeta = {
+                bufferedEvents: appDebugLogs.length,
+                earlyBootEvents: (earlyDiag?.events || []).length,
+                maxBufferedEvents: DIAG_DEBUG_LIMIT,
+                levelPersisted: true,
+                knVariant: (document.getElementById('kn-app')?.dataset?.knVariant || null),
+                screen: document.documentElement.getAttribute('data-app-screen') || '?',
+                bootAt: earlyDiag?.bootAt || null
+            };
+            report.debugDetails = {
+                environment: {
+                    userAgent: String(navigator.userAgent || '').slice(0, 320),
+                    uaData,
+                    languages: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 6) : [navigator.language || ''],
+                    timezone: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } })(),
+                    hardwareConcurrency: navigator.hardwareConcurrency || null,
+                    deviceMemoryGB: navigator.deviceMemory || null,
+                    screen: `${screen.width}x${screen.height}`,
+                    availScreen: `${screen.availWidth}x${screen.availHeight}`,
+                    orientation: screen.orientation?.type || '',
+                    prefersColorScheme: window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light',
+                    prefersReducedMotion: !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches,
+                    cookiesEnabled: navigator.cookieEnabled !== false,
+                    isSecureContext: !!window.isSecureContext,
+                    visibilityState: document.visibilityState || '',
+                    referrerOrigin: refOrigin,
+                    origin: location.origin === 'null' ? location.protocol : location.origin,
+                    pathname: location.pathname
+                },
+                pwaAudit: {
+                    manifestServer: {
+                        url: manifestServer.url,
+                        ok: manifestServer.ok,
+                        status: manifestServer.status,
+                        redirected: manifestServer.redirected,
+                        contentType: manifestServer.contentType,
+                        sizeBytes: manifestServer.sizeBytes,
+                        parseOk: manifestServer.parseOk,
+                        error: manifestServer.error,
+                        skipped: manifestServer.skipped || null,
+                        summary: manSummary
+                    },
+                    manifestCache: {
+                        matched: manifestCache.matched,
+                        status: manifestCache.status,
+                        contentType: manifestCache.contentType,
+                        sizeBytes: manifestCache.sizeBytes,
+                        parseOk: manifestCache.parseOk,
+                        cachesWithEntry: manifestCache.cachesWithEntry,
+                        summary: manCacheSummary
+                    },
+                    iconChecks,
+                    swScriptServer: swServer,
+                    termsCache: {
+                        matched: termsCache.matched,
+                        status: termsCache.status,
+                        sizeBytes: termsCache.sizeBytes,
+                        cachesWithEntry: termsCache.cachesWithEntry
+                    },
+                    installabilityHints: {
+                        httpsOrLocalhost: location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname),
+                        manifestLinked: !!manifestLink,
+                        manifestServerOk: !!manifestServer.ok,
+                        manifestServerJsonOk: !!manifestServer.parseOk,
+                        manifestServerContentTypeOk: manifestCtOk,
+                        manifestCacheMatched: !!manifestCache.matched,
+                        manifestCacheValidJson: manifestCache.parseOk === true,
+                        hasStartUrl: !!manifestForIcons?.start_url,
+                        hasScope: !!manifestForIcons?.scope,
+                        hasStandaloneDisplay: manifestForIcons?.display === 'standalone',
+                        hasIcon192,
+                        hasIcon512,
+                        hasMaskableIcon: hasMaskable,
+                        allIconsServerOk: allIconsOk,
+                        swSupported: swInfo.supported,
+                        swControlled: swInfo.controlled,
+                        swState: swInfo.state,
+                        notStandalone: !standalone,
+                        beforeInstallPromptFired: !!earlyDiag?.beforeInstallPromptFired,
+                        adGuardOrBlockerCacheDetected: hasAdBlockerCache,
+                        cspViolationsCount: cspViolations.length
+                    }
+                },
+                serviceWorkerDetails: {
+                    registrations: regDetails,
+                    caches: cacheDetails
+                },
+                storageDetails: {
+                    pgKeySizesBytes: sortedPgKeySizes,
+                    foreignLocalStorageKeysCount: foreignKeysCount,
+                    totalLocalStorageBytes,
+                    sessionStorageKeysCount,
+                    indexedDbSupported: typeof indexedDB !== 'undefined',
+                    storagePersisted
+                },
+                performanceDetails: {
+                    navType: navEntry?.type || '',
+                    redirectCount: navEntry?.redirectCount ?? null,
+                    ttfbMs: navEntry ? Math.round(Math.max(0, (navEntry.responseStart || 0) - (navEntry.requestStart || 0))) : null,
+                    responseMs: navEntry ? Math.round(Math.max(0, (navEntry.responseEnd || 0) - (navEntry.responseStart || 0))) : null,
+                    domInteractiveMs: navEntry ? Math.round(navEntry.domInteractive || 0) : null,
+                    domContentLoadedMs: navEntry ? Math.round(navEntry.domContentLoadedEventEnd || 0) : null,
+                    loadEventMs: navEntry ? Math.round(navEntry.loadEventEnd || 0) : null,
+                    transferSizeBytes: navEntry?.transferSize ?? null,
+                    encodedBodySizeBytes: navEntry?.encodedBodySize ?? null,
+                    decodedBodySizeBytes: navEntry?.decodedBodySize ?? null,
+                    scriptCount: document.scripts?.length || 0,
+                    resourceCount: performance.getEntriesByType?.('resource')?.length ?? null,
+                    memory: mem
+                },
+                recentNetEvents: netDiagnosticLog.slice(-30)
+            };
+            report.earlyBootEvents = earlyDiag?.events || [];
+            report.debugLogs = appDebugLogs;
+        }
         return JSON.stringify(report, null, 2);
     }
 
@@ -4660,7 +5176,7 @@ function mountLobbyBadges() {
         await renderAppDiagnostics();
     };
     window.toggleAppDiagLogLevel = async function toggleAppDiagLogLevel() {
-        appDiagLogLevel = (appDiagLogLevel === 'debug') ? 'error' : 'debug';
+        persistDiagLevel(appDiagLogLevel === 'debug' ? 'error' : 'debug');
         if (appDiagLogLevel === 'debug') {
             pushAppDebugLog('debug-enabled', { screen: detectActiveGameLabel(), version: document.querySelector('meta[name="application-version"]')?.content || '' });
         }
@@ -4681,10 +5197,12 @@ function mountLobbyBadges() {
         if (titleEl) titleEl.textContent = tr('App-Diagnose', 'App Diagnostics', 'App-Diagnose');
         if (closeBtn) closeBtn.textContent = tr('Schließen', 'Close', 'Tomaken');
         if (noteEl) noteEl.textContent = tr(
-            'System-, PWA-, Service-Worker-, Speicher- und TURN/WebRTC-Status auf einen Blick. Enthält keine Passwörter, Tokens, Zugangscodes oder Spielernamen.',
-            'System, PWA, Service Worker, storage, and TURN/WebRTC status at a glance. Contains no passwords, tokens, access codes, or player names.',
-            'System-, PWA-, Service-Worker-, Spieker- un TURN/WebRTC-Status op een Blick. Bargt keen Passwöör, Tokens, Togangscodes oder Spelernaams.'
+            'System-, PWA-, Service-Worker-, Speicher- und TURN/WebRTC-Status. Im Modus „Log: Debug“ (bleibt beim Neuladen aktiv) werden zusätzlich Browser-Kennung, Manifest-/Icon-Prüfungen, Cache-Details und Speichergrößen ergänzt – ohne Passwörter, Tokens, Zugangscodes, Spielernamen oder gespeicherte Inhalte.',
+            'System, PWA, Service Worker, storage, and TURN/WebRTC status. In “Log: Debug” mode (persists across reloads), browser user agent, manifest/icon checks, cache details, and key sizes are added — still no passwords, tokens, access codes, player names, or stored values.',
+            'System-, PWA-, Service-Worker-, Spieker- un TURN/WebRTC-Status. In „Log: Debug“ (blifft bi’t Neuladen an) kaamt ok Browser-Kennung, Manifest-/Icon-Tests, Cache-Details un Spiekergrötten dorto – ahn Passwöör, Tokens, Togangscodes, Spelernaams oder Inhollen.'
         );
+        const clrBtn = document.getElementById('btn-app-diag-clearlog');
+        if (clrBtn) clrBtn.textContent = tr('Debug-Log leeren', 'Clear debug log', 'Debug-Log leeren');
         if (copyBtn) copyBtn.textContent = tr('Kopieren', 'Copy', 'Koperen');
         if (saveBtn) saveBtn.textContent = tr('Speichern / Datei teilen', 'Save / Share file', 'Spiekern / Datei delen');
         if (refBtn) refBtn.textContent = tr('Aktualisieren', 'Refresh', 'Opfrischen');
@@ -4704,6 +5222,7 @@ function mountLobbyBadges() {
         document.body.style.overflow = 'hidden';
         const fb = document.getElementById('app-diag-feedback');
         if (fb) fb.textContent = '';
+        pushAppDebugLog('diag-open', { screen: detectActiveGameLabel() });
         modal.classList.remove('hidden');
         await renderAppDiagnostics();
         document.getElementById('btn-app-diag-close')?.focus();
@@ -5579,24 +6098,39 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (recoveryHostMessage(data,conn)) return;
             if (data.type === 'PONG') return;
             if (data.type === 'PLAYER_ACTION') {
-                if (netBlocked()) return;
-                if (gamePhase !== 'playing' || data.roundId !== roundId || data.turnId !== turnId) return;
-                if (!Number.isInteger(data.playerIdx) || data.playerIdx !== currentPlayerIdx) return;
+                const actName = typeof data.action === 'string' && /^[A-Z0-9_]{1,24}$/.test(data.action) ? data.action : 'unknown';
+                const rejectAction = (reason, syncGuest = false) => {
+                    netLog('swim.action-rejected', { role: conn ? 'host-rx' : 'host-local', room: currentRoomCode, action: actName, reason });
+                    if (conn && conn.open) {
+                        const viewer = players.findIndex(p => p.peerId === conn.peer);
+                        if (syncGuest && viewer >= 0 && gamePhase === 'playing') {
+                            netSend(conn, { type: 'GAME_STATE_UPDATE', state: swimViewerGameState(viewer) });
+                        }
+                        if (viewer >= 0) {
+                            netSend(conn, { type: 'ACTION_REJECTED', reason });
+                        }
+                    } else if (!conn) {
+                        showSwimTransientHint(swimReasonHint(reason));
+                    }
+                };
+                if (netBlocked()) { rejectAction('paused', false); return; }
+                if (gamePhase !== 'playing' || data.roundId !== roundId || data.turnId !== turnId) { rejectAction('stale-turn', true); return; }
+                if (!Number.isInteger(data.playerIdx) || data.playerIdx !== currentPlayerIdx) { rejectAction('not-turn', true); return; }
                 const actor = players[data.playerIdx];
-                if (!actor || actor.isOut || (conn && (!peerConns.includes(conn) || actor.peerId !== conn.peer || !conn.lobbyReady))) return;
+                if (!actor || actor.isOut || (conn && (!peerConns.includes(conn) || actor.peerId !== conn.peer || !conn.lobbyReady))) { rejectAction('unauthorized', false); return; }
                 if (starterPending) {
-                    if (currentPlayerIdx !== roundStartPlayerIdx || !['START_KEEP','START_SWAP'].includes(data.action)) return;
+                    if (currentPlayerIdx !== roundStartPlayerIdx || !['START_KEEP','START_SWAP'].includes(data.action)) { rejectAction('starter-pending', true); return; }
                     turnId++;
                     resolveStarterChoice(data.action === 'START_SWAP');
                     return;
                 }
-                if (!['SWAP_ONE','SWAP_ALL','SWAP_789','PASS','KNOCK','DRAW_HAND_789','KEEP_HAND_789'].includes(data.action)) return;
+                if (!['SWAP_ONE','SWAP_ALL','SWAP_789','PASS','KNOCK','DRAW_HAND_789','KEEP_HAND_789'].includes(data.action)) { rejectAction('invalid-action', false); return; }
                 const decisionAction = ['DRAW_HAND_789','KEEP_HAND_789'].includes(data.action);
-                if (hand789Decision !== null && !decisionAction) return;
-                if (decisionAction && (!hand789Decision || !hasHand789(actor.hand) || actor.hand789Declined)) return;
-                if (data.action === 'SWAP_ONE' && (!validCardIndex(data.handIdx) || !validCardIndex(data.centerIdx) || !actor.hand[data.handIdx] || !centerCards[data.centerIdx])) return;
-                if (data.action === 'SWAP_789' && !checkCenterHas789()) return;
-                if (data.action === 'KNOCK' && knockerIdx === null && (playerTurnCounts[data.playerIdx] || 0) < 1) return;
+                if (hand789Decision !== null && !decisionAction) { rejectAction('hand-789-pending', true); return; }
+                if (decisionAction && (!hand789Decision || !hasHand789(actor.hand) || actor.hand789Declined)) { rejectAction('hand-789-invalid', true); return; }
+                if (data.action === 'SWAP_ONE' && (!validCardIndex(data.handIdx) || !validCardIndex(data.centerIdx) || !actor.hand[data.handIdx] || !centerCards[data.centerIdx])) { rejectAction('invalid-card', true); return; }
+                if (data.action === 'SWAP_789' && !checkCenterHas789()) { rejectAction('no-789', true); return; }
+                if (data.action === 'KNOCK' && knockerIdx === null && (playerTurnCounts[data.playerIdx] || 0) < 1) { rejectAction('first-turn-knock', false); return; }
                 if (data.action === 'KNOCK' && knockerIdx !== null) data = {...data, action:'PASS'};
                 saveSwimUndoSnap();
                 turnId++;
@@ -5660,6 +6194,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     isNewCenterCards = true;
                     consecutivePasses = 0;
                     setSwimLastAction(`${actor.name}: 7–8–9 neu gezogen`);
+                    netLog('swim.swap-789', { role: conn ? 'host-rx' : 'host-local', room: currentRoomCode, action: 'SWAP_789' });
                     if (isHost) broadcastGameState(); // 7-8-9 neu: derselbe Spieler bleibt am Zug
                 } else if (data.action === 'PASS') {
                     lastSwappedCenterIdx = null;
@@ -5770,6 +6305,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 showWinnerModal(data.winnerName);
             } else if (data.type === 'NEXT_ROUND_START') {
                 document.getElementById('modal-round-end').classList.add('hidden');
+            } else if (data.type === 'ACTION_REJECTED') {
+                netLog('swim.action-rejected-rx', { role: 'guest', room: currentRoomCode, reason: data.reason });
+                showSwimTransientHint(swimReasonHint(data.reason));
             } else if (data.type === 'ERROR') {
                 showNotice("Fehler", data.msg);
                 if (!isHost) teardownNetwork(); // abgelehnt: Verbindung beenden, Raumliste bleibt offen
@@ -6094,7 +6632,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         function actionSwap789() {
             if (starterPending) return;
-            if(netBlocked())return;
+            if (netBlocked()) { showSwimTransientHint(swimReasonHint('paused')); return; }
             if (!checkCenterHas789()) return;
             if (gamePhase !== 'playing' || hand789Decision !== null || (mode === 'local' && hasMovedLocal)) return;
             if (mode === 'online' && currentPlayerIdx !== myPlayerIdx) return;
@@ -6418,7 +6956,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             });
 
             const btn789 = document.getElementById('btn-789-new');
-            if (!starterPending && checkCenterHas789() && isMyTurn && !hasMovedLocal) {
+            if (!starterPending && checkCenterHas789() && isMyTurn && !hasMovedLocal && hand789Decision === null) {
                 btn789.classList.remove('hidden');
             } else {
                 btn789.classList.add('hidden');
@@ -6455,9 +6993,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
             ['btn-smart-swap', 'btn-pass', 'btn-knock', 'btn-789-new'].forEach(id => {
                 const btn = document.getElementById(id);
-                btn.disabled = starterPending || netBlocked() || !isMyTurn || gamePhase !== 'playing' || hand789Decision !== null;
-                if (!isMyTurn) btn.classList.add('opacity-40');
-                else btn.classList.remove('opacity-40');
+                const isDisabled = starterPending || netBlocked() || !isMyTurn || gamePhase !== 'playing' || hand789Decision !== null;
+                btn.disabled = isDisabled;
+                btn.classList.toggle('opacity-40', isDisabled);
             });
             renderHand789Dialog();
             renderStarterUI();
@@ -7039,6 +7577,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             switch (d.type) {
                 case 'PING': case 'PONG': case 'GAME_ABORTED': case 'NEXT_ROUND_START': return true;
                 case 'PLAYER_LEFT_NOTICE': return typeof d.msg==='string'&&d.msg.length<=300;
+                case 'ACTION_REJECTED': return typeof d.reason==='string'&&d.reason.length<=40;
                 case 'REMATCH_START': return typeof d.id==='string'&&d.id.length>0&&d.id.length<=64;
                 case 'ERROR': return typeof d.msg === 'string' && d.msg.length <= 1000;
                 case 'GAME_OVER_EVENT': return typeof d.winnerName === 'string' && d.winnerName.length <= 40 && (d.matchHistory === undefined || validStats(d.matchHistory)) && (d.gameKey === undefined || (typeof d.gameKey === 'string' && d.gameKey.length <= 140));
@@ -7153,7 +7692,62 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             if (mode === 'online' && isHost) broadcastGameState();
             renderBoard();
         }
+        let swimHintTimer = null;
+        function showSwimTransientHint(msg, ms = 3500) {
+            const el = document.getElementById('swim-last-action');
+            if (!el || !msg) return;
+            clearTimeout(swimHintTimer);
+            el.textContent = String(msg).slice(0, 140);
+            el.classList.remove('hidden');
+            swimHintTimer = setTimeout(() => {
+                swimHintTimer = null;
+                const cur = document.getElementById('swim-last-action');
+                if (!cur) return;
+                cur.textContent = lastActionText;
+                cur.classList.toggle('hidden', !lastActionText);
+            }, ms);
+        }
+        function swimReasonHint(reason) {
+            const l = window.gameLanguage;
+            const t = (de, en, pd) => l === 'en' ? en : (l === 'pd' ? pd : de);
+            switch (reason) {
+                case 'stale-turn':
+                    return t('Spielstand aktualisiert – bitte erneut versuchen.', 'Game state synced — please try again.', 'Spölstand opfrischt – bitte nochmal versöken.');
+                case 'paused':
+                    return t('Partie ist kurz pausiert – warte auf Verbindung.', 'Game is briefly paused — waiting for connection.', 'Spöl is kort pauseert – tööv op Verbinnen.');
+                case 'not-turn':
+                    return t('Du bist gerade nicht am Zug.', 'It is not your turn right now.', 'Du büst jüst nich an’n Toog.');
+                case 'no-789':
+                    return t('In der Mitte liegen aktuell keine 7, 8 und 9.', 'The center does not currently hold 7, 8 and 9.', 'In de Mitt liggt jüst keen 7, 8 un 9.');
+                case 'send-failed':
+                    return t('Verbindung wird geprüft – Aktion nicht gesendet.', 'Checking connection — action was not sent.', 'Verbinnen warrt prüüft – Akschoon nich schickt.');
+                default:
+                    return t('Aktion konnte gerade nicht ausgeführt werden.', 'Action could not be completed right now.', 'Akschoon kunn jüst nich maakt warrn.');
+            }
+        }
+        function swimViewerGameState(viewer) {
+            return {
+                players: publicPlayers(viewer),
+                starterPending,
+                playerTurnCounts,
+                roundStartPlayerIdx,
+                centerCards: starterPending ? [] : centerCards,
+                currentPlayerIdx,
+                knockerIdx,
+                consecutivePasses,
+                roundNumber,
+                lastSwappedCenterIdx,
+                isNewCenterCards,
+                gamePhase,
+                roundId,
+                turnId,
+                hand789Decision: viewer === currentPlayerIdx ? hand789Decision : null,
+                lastActionText
+            };
+        }
         function setSwimLastAction(msg) {
+            clearTimeout(swimHintTimer);
+            swimHintTimer = null;
             lastActionText = String(msg || '').slice(0, 120);
             const el = document.getElementById('swim-last-action');
             if (!el) return;
@@ -7286,7 +7880,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
         function netSend(c,d) { try { if(c?.open) { c.send(d); return true; } } catch(_){} return false; }
         function guestSend(d) {
             const ok=netSend(peerConns[0],d);
-            if(!ok&&netActive()&&!isHost){netLog('guest.send-failed',{role:'guest',room:currentRoomCode});retryNetNow();}
+            if(!ok&&netActive()&&!isHost){netLog('guest.send-failed',{role:'guest',room:currentRoomCode,action:typeof d?.action==='string'?d.action:''});showSwimTransientHint(swimReasonHint('send-failed'));retryNetNow();}
             return ok;
         }
         function netActive() { return !!netSession && mode==='online'; }
@@ -7425,7 +8019,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const idx=players.findIndex(p=>p.peerId===c.peer);if(idx<0)return;
             netSend(c,{type:'NET_SYNC_BEGIN',phase:gamePhase});
             if(gamePhase==='playing'){
-                const state={players:publicPlayers(idx),starterPending,playerTurnCounts,roundStartPlayerIdx,centerCards:starterPending ? [] : centerCards,currentPlayerIdx,knockerIdx,consecutivePasses,roundNumber,lastSwappedCenterIdx,isNewCenterCards,gamePhase,roundId,turnId,hand789Decision:idx===currentPlayerIdx?hand789Decision:null};
+                const state=swimViewerGameState(idx);
                 netSend(c,{type:'GAME_STATE_UPDATE',state});
             }else if(gamePhase==='roundEnded'&&lastRoundPayload){
                 const visible=publicPlayers(idx, true);
@@ -8046,6 +8640,7 @@ function saveManualName(input){
             chooseStarter,
             chooseHand789,
             actionSwap789,
+            actionHostUndo,
             handleSmartSwapClick,
             closeConfirmModal,
             confirmSwapAllAction,
@@ -10224,6 +10819,7 @@ function observe(worker){
  if(!worker||observed.has(worker))return;observed.add(worker);let previous=worker.state;
  worker.addEventListener('statechange',()=>{
   const state=worker.state;
+  try{window.PartygamesAppDiagLog?.log?.('sw-statechange',{from:previous,to:state});}catch(_){}
   if(state==='redundant'&&previous==='installing'){
    installFailure=installFailure||'INSTALL_FAILED';if(!busy){status='incomplete';failure=installFailure;render();}
   }
@@ -10245,7 +10841,7 @@ async function waitForInstall(){
 async function check(){
  if(busy||applying)return;
  if(!supported){status='unsupported';render();return;}
- busy=true;lastAttempt=Date.now();status='checking';failure='';installFailure='';remote=null;render();
+ busy=true;lastAttempt=Date.now();status='checking';failure='';installFailure='';remote=null;try{window.PartygamesAppDiagLog?.log?.('sw-update-check-start',{current});}catch(_){}render();
  try{
   const existing=await navigator.serviceWorker.getRegistration(scopeURL.href);
   if(existing?.scope===scopeURL.href)connect(existing);
@@ -10265,9 +10861,11 @@ async function check(){
   if(actual.version!==remote.version){status='stale';failure='SERVER_WORKER_MISMATCH';}
   else if(compare(current,remote.version)>0){status='stale';failure='SERVER_VERSION_OLDER';}
   else{lastCheck=Date.now();status=waiting?'ready':activatedElsewhere?'updated':'latest';}
+  try{window.PartygamesAppDiagLog?.log?.('sw-update-result',{status,failure:failure||'',current,remote:remote?.version||''});}catch(_){}
  }catch(error){
   failure=installFailure||error.message||'CHECK_FAILED';
   status=!navigator.onLine?'offline':/INSTALL|RELEASE_MISMATCH/.test(failure)?'incomplete':'error';
+  try{window.PartygamesAppDiagLog?.log?.('sw-update-error',{status,failure:String(failure).slice(0,60)});}catch(_){}
   console.warn('Partygames update check',error);
   try{await discover()}catch(ignored){}
  }finally{busy=false;render();}
@@ -10296,6 +10894,7 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type!=='PARTYGAMES_INSTALL_ERROR'||!remote||event.data.version!==remote.version)return;
   installFailure=event.data.code==='RELEASE_MISMATCH'?'RELEASE_MISMATCH':'INSTALL_FAILED';
+  try{window.PartygamesAppDiagLog?.log?.('sw-install-error',{code:installFailure,version:String(event.data.version||'')});}catch(_){}
   if(!busy){status='incomplete';failure=installFailure;render();}
  });
  navigator.serviceWorker.addEventListener('controllerchange',async()=>{
@@ -22845,6 +23444,7 @@ window.addEventListener('collection-languagechange', () => {
         const color = document.querySelector('meta[name="theme-color"]');
         if (color) color.content = theme === 'dark' ? '#141414' : '#073421';
         try { localStorage.setItem('collection-theme', theme); } catch (_) {}
+        try { window.PartygamesAppDiagLog?.log?.('theme-change', { theme }); } catch (_) {}
         syncMenuDarkButtons();
     };
     window.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default');
@@ -22959,7 +23559,8 @@ window.addEventListener('collection-languagechange', () => {
     // 7. PWA install button, Web Install API fallback & OS-/browser-specific modal (v10.2.1 / v10.2.3)
     const pwaBtn = document.getElementById('pwa-install');
     if (pwaBtn) {
-        let promptEvent = null;
+        const earlyPwa = window.__pgEarlyDiag || null;
+        let promptEvent = earlyPwa?.promptEvent || null;
         let webInstallFailed = false;
         let selectedGuide = '';
         let copyState = ''; // '' | 'ok' | 'manual'
@@ -22991,6 +23592,7 @@ window.addEventListener('collection-languagechange', () => {
             warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17.5h.01"/></svg>'
         };
 
+        window.pgDetectPwaEnv = detectPwaEnv;
         function detectPwaEnv() {
             const ua = navigator.userAgent || '';
             const platform = navigator.platform || '';
@@ -23229,7 +23831,16 @@ window.addEventListener('collection-languagechange', () => {
             if (!promptEvent) return false;
             const event = promptEvent;
             promptEvent = null;
-            try { await event.prompt(); await event.userChoice; } catch (e) { console.warn('Install prompt unavailable', e); }
+            try {
+                window.PartygamesAppDiagLog?.log?.('pwa-prompt-call', {});
+                await event.prompt();
+                const choice = await event.userChoice;
+                if (earlyPwa) { earlyPwa.promptEvent = null; earlyPwa.lastUserChoice = String(choice?.outcome || 'unknown'); }
+                window.PartygamesAppDiagLog?.log?.('pwa-prompt-choice', { outcome: String(choice?.outcome || 'unknown') });
+            } catch (e) {
+                window.PartygamesAppDiagLog?.log?.('pwa-prompt-error', { msg: String(e?.message || e).slice(0, 80) });
+                console.warn('Install prompt unavailable', e);
+            }
             syncPwa();
             return true;
         }
@@ -23237,11 +23848,17 @@ window.addEventListener('collection-languagechange', () => {
         async function triggerWebInstall() {
             if (!hasWebInstall()) return 'fallback';
             try {
+                window.PartygamesAppDiagLog?.log?.('pwa-webinstall-call', {});
                 await navigator.install();
+                if (earlyPwa) earlyPwa.lastWebInstallResult = 'ok';
+                window.PartygamesAppDiagLog?.log?.('pwa-webinstall-result', { result: 'ok' });
                 syncPwa();
                 return 'ok';
             } catch (e) {
-                if (e && e.name === 'AbortError') return 'abort';
+                const aborted = !!(e && e.name === 'AbortError');
+                if (earlyPwa) earlyPwa.lastWebInstallResult = aborted ? 'abort' : String(e?.name || e?.message || 'error').slice(0, 60);
+                window.PartygamesAppDiagLog?.log?.('pwa-webinstall-result', { result: aborted ? 'abort' : 'error', msg: String(e?.message || e).slice(0, 80) });
+                if (aborted) return 'abort';
                 console.warn('Web Install API unavailable', e);
                 webInstallFailed = true;
                 syncPwa();
@@ -23329,6 +23946,7 @@ window.addEventListener('collection-languagechange', () => {
             pwaFocus = document.activeElement;
             selectedGuide = '';
             copyState = '';
+            try { window.PartygamesAppDiagLog?.log?.('pwa-modal-open', { env: detectPwaEnv().id, directReady: canDirectInstall() }); } catch (_) {}
             renderPwaModal();
             if (!pwaDlg.open) pwaDlg.showModal();
         }
@@ -23402,7 +24020,13 @@ window.addEventListener('collection-languagechange', () => {
         }
 
         syncPwa();
-        matchMedia('(display-mode: standalone)').addEventListener('change', syncPwa);
+        if (earlyPwa) {
+            earlyPwa.onPrompt = e => { promptEvent = e; syncPwa(); };
+        }
+        matchMedia('(display-mode: standalone)').addEventListener('change', ev => {
+            try { window.PartygamesAppDiagLog?.log?.('display-mode-change', { standalone: !!ev?.matches }); } catch (_) {}
+            syncPwa();
+        });
         window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent = e; syncPwa(); });
         window.addEventListener('appinstalled', () => { promptEvent = null; pwaBtn.hidden = true; closePwaModal(); });
         window.addEventListener('collection-languagechange', () => {
@@ -23410,6 +24034,7 @@ window.addEventListener('collection-languagechange', () => {
             if (pwaDlg?.open) renderPwaModal();
         });
         pwaBtn.addEventListener('click', async () => {
+            try { window.PartygamesAppDiagLog?.log?.('pwa-install-click', { hasPrompt: !!promptEvent, hasWebInstall: hasWebInstall(), env: detectPwaEnv().id }); } catch (_) {}
             if (promptEvent) {
                 await triggerNativePrompt();
                 return;
