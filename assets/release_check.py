@@ -278,8 +278,9 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
     kp_m = re.search(r'\bconst\s+KNOWN_PREFIXES\s*=\s*\[(.*?)\];', net_js, re.S)
     known_prefixes = set(re.findall(r"['\"]([^'\"]+)['\"]", kp_m.group(1))) if kp_m else set()
     bg_mod_js = find_script_by_id(html_text, "backgammon-game") or (external_js or {}).get("js/backgammon-game.js", "")
+    swim_mod_js = find_script_by_id(html_text, "schwimmen-game") or (external_js or {}).get("js/schwimmen-game.js", "")
     module_specs = [
-        ("schwimmen", find_script_by_id(html_text, "schwimmen-game"), "ROOM_PREFIX", "ONLINE_PROTOCOL"),
+        ("schwimmen", swim_mod_js, "ROOM_PREFIX", "ONLINE_PROTOCOL"),
         ("kniffeln", find_script_by_id(html_text, "kniffeln-game"), "KN_ROOM_PREFIX", "KN_PROTOCOL"),
         ("pokern", find_poker_script(html_text), "PK_ROOM_PREFIX", "PK_PROTOCOL"),
         ("schach", find_script_by_id(html_text, "schach-game"), "CH_ROOM_PREFIX", "CH_PROTOCOL"),
@@ -428,9 +429,10 @@ def main() -> int:
     html_path_obj = Path(args.html_path)
     html_text = html_path_obj.read_text(encoding="utf-8")
     ext_js_local: dict[str, str] = {}
-    bg_local = html_path_obj.parent / "js" / "backgammon-game.js"
-    if bg_local.is_file():
-        ext_js_local["js/backgammon-game.js"] = bg_local.read_text(encoding="utf-8")
+    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js"):
+        ext_local = html_path_obj.parent / ext_rel
+        if ext_local.is_file():
+            ext_js_local[ext_rel] = ext_local.read_text(encoding="utf-8")
     errs = check_html(html_text, ext_js_local)
     try:
         sw_text = Path(args.sw_path).read_text(encoding="utf-8")
@@ -469,7 +471,7 @@ def main() -> int:
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
-                zip_ext_js = {"js/backgammon-game.js": zf.read("js/backgammon-game.js").decode("utf-8")} if "js/backgammon-game.js" in names else {}
+                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js") if r in names}
                 errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
