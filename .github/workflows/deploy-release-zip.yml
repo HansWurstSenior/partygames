@@ -1,0 +1,293 @@
+name: Release-ZIP entpacken, taggen & Pages deployen
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  unpack-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Release-ZIP prüfen, entpacken & Release-Infos auslesen
+        id: unpack
+        shell: python3 {0}
+        run: |
+          import json, os, re, shutil, stat, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+
+          repo = Path(".").resolve()
+          releases_dir = repo / "releases"
+          zips = sorted(
+              [p for p in releases_dir.iterdir() if p.is_file() and p.suffix.lower() == ".zip"]
+          ) if releases_dir.is_dir() else []
+
+          if not zips:
+              print("Keine Release-ZIP in releases/ gefunden – überspringe Entpacken, Tag und Release.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  f.write("unpacked=false\n")
+              sys.exit(0)
+
+          def zip_sort_key(p):
+              m = re.search(r"(\d+)\.(\d+)\.(\d+)", p.name)
+              if m:
+                  return (1, tuple(int(x) for x in m.groups()), p.stat().st_mtime, p.name)
+              return (0, (0, 0, 0), p.stat().st_mtime, p.name)
+
+          target_zip = sorted(zips, key=zip_sort_key)[-1]
+          print(f"Verarbeite neueste ZIP: {target_zip.name} (gesamt: {len(zips)})")
+
+          def has_live_turn_config(js_text):
+              ep = re.search(r"PARTYGAMES_TURN_ENDPOINT\s*=\s*(['\"])(.*?)\1", js_text)
+              if ep and ep.group(2).strip():
+                  return True
+              srv = re.search(r"PARTYGAMES_ICE_SERVERS\s*=\s*\[(.*?)\]", js_text, flags=re.S)
+              return bool(srv and re.search(r"turns?:", srv.group(1), flags=re.I))
+
+          def safe_rel_parts(raw_name):
+              norm = raw_name.replace("\\", "/")
+              if norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+                  raise ValueError(f"Absoluter Pfad in ZIP blockiert: {raw_name}")
+              parts = [p for p in norm.split("/") if p not in ("", ".")]
+              if any(p == ".." for p in parts):
+                  raise ValueError(f"Pfad-Ausbruch (..) in ZIP blockiert: {raw_name}")
+              return parts
+
+          def build_release_notes(repo_root, ver, zip_name):
+              sw_path = repo_root / "sw.js"
+              if sw_path.is_file():
+                  sw_text = sw_path.read_text(encoding="utf-8", errors="ignore")
+                  m = re.search(r"\bconst\s+RELEASE_HISTORY\s*=\s*(\[.*?\])\s*;", sw_text, flags=re.S)
+                  if m:
+                      try:
+                          history = json.loads(m.group(1))
+                          entry = next(
+                              (e for e in history if isinstance(e, dict) and str(e.get("version", "")).lstrip("v") == ver.lstrip("v")),
+                              None
+                          )
+                          if entry and isinstance(entry.get("changes"), dict):
+                              sections = []
+                              for code, heading in (("de", "Deutsch"), ("en", "English"), ("pd", "Plattdeutsch")):
+                                  items = entry["changes"].get(code)
+                                  if isinstance(items, list) and items:
+                                      bullets = "\n".join(f"- {str(it).strip()}" for it in items if str(it).strip())
+                                      if bullets:
+                                          sections.append(f"### {heading}\n{bullets}")
+                              if sections:
+                                  return "\n\n".join(sections) + f"\n\n---\nArchiv-Datei: `{zip_name}`\n"
+                      except Exception as exc:
+                          print(f"Hinweis: RELEASE_HISTORY konnte nicht ausgewertet werden ({exc}).")
+              return f"Automatisch veröffentlicht aus `{zip_name}`.\n"
+
+          skip_names = {".DS_Store", "Thumbs.db"}
+          protected_top = {".git", ".github", "releases", ".nojekyll", "_site"}
+
+          with tempfile.TemporaryDirectory() as tmp:
+              stage = Path(tmp) / "stage"
+              stage.mkdir()
+
+              with zipfile.ZipFile(target_zip, "r") as zf:
+                  bad = zf.testzip()
+                  if bad is not None:
+                      raise ValueError(f"Beschädigte Datei in ZIP: {bad}")
+
+                  entries = []
+                  for info in zf.infolist():
+                      if stat.S_ISLNK(info.external_attr >> 16):
+                          raise ValueError(f"Symlink in ZIP blockiert: {info.filename}")
+                      if info.is_dir():
+                          continue
+                      parts = safe_rel_parts(info.filename)
+                      if not parts or parts[0] == "__MACOSX" or parts[-1] in skip_names or parts[-1].startswith("._"):
+                          continue
+                      entries.append((info, parts))
+
+                  if not entries:
+                      raise ValueError("ZIP enthält keine verwertbaren Dateien.")
+
+                  top_levels = {p[0] for _, p in entries}
+                  has_root_index = any(p == ["index.html"] for _, p in entries)
+                  strip_prefix = len(top_levels) == 1 and not has_root_index and all(len(p) >= 2 for _, p in entries)
+
+                  for info, parts in entries:
+                      rel_parts = parts[1:] if strip_prefix else parts
+                      if not rel_parts or rel_parts[0] in protected_top:
+                          continue
+                      dest = (stage / Path(*rel_parts)).resolve()
+                      if stage.resolve() not in dest.parents:
+                          raise ValueError(f"Zielpfad außerhalb von stage: {info.filename}")
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info, "r") as src, open(dest, "wb") as out:
+                          shutil.copyfileobj(src, out)
+
+              for req in ("index.html", "sw.js", "manifest.webmanifest"):
+                  if not (stage / req).is_file():
+                      raise ValueError(f"Pflichtdatei fehlt in ZIP: {req}")
+
+              checker = stage / "assets" / "release_check.py"
+              if not checker.is_file():
+                  checker = repo / "assets" / "release_check.py"
+              if checker.is_file():
+                  res = subprocess.run(
+                      [sys.executable, str(checker), "--html", str(stage / "index.html"), "--sw", str(stage / "sw.js"), "--zip", str(target_zip)],
+                      capture_output=True, text=True
+                  )
+                  if res.stdout.strip():
+                      print(res.stdout.strip())
+                  if res.stderr.strip():
+                      print(res.stderr.strip())
+                  if res.returncode != 0:
+                      raise RuntimeError(f"release_check.py fehlgeschlagen (Exit {res.returncode})")
+
+              # Vorhandene Live-TURN-Konfiguration schützen, falls ZIP leere Vorlage liefert
+              repo_ice = repo / "ice-config.js"
+              stage_ice = stage / "ice-config.js"
+              if repo_ice.is_file() and stage_ice.is_file():
+                  repo_txt = repo_ice.read_text(encoding="utf-8", errors="ignore")
+                  stage_txt = stage_ice.read_text(encoding="utf-8", errors="ignore")
+                  if has_live_turn_config(repo_txt) and not has_live_turn_config(stage_txt):
+                      print("Behalte vorhandene ice-config.js (ZIP enthält keine TURN-Konfiguration).")
+                      stage_ice.unlink()
+
+              copied = 0
+              for src in stage.rglob("*"):
+                  if not src.is_file():
+                      continue
+                  rel = src.relative_to(stage)
+                  dst = repo / rel
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+                  copied += 1
+
+              html = (repo / "index.html").read_text(encoding="utf-8", errors="ignore")
+              m_ver = re.search(r'<meta\b[^>]*\bname=["\']application-version["\'][^>]*\bcontent=["\']([^"\']+)["\']', html, flags=re.I)
+              if not m_ver:
+                  m_ver = re.search(r'<meta\b[^>]*\bcontent=["\']([^"\']+)["\'][^>]*\bname=["\']application-version["\']', html, flags=re.I)
+              raw_ver = m_ver.group(1).strip() if m_ver else target_zip.stem
+              version = re.sub(r"[^A-Za-z0-9._-]", "", raw_ver) or "release"
+              tag = version if version.startswith("v") else (f"v{version}" if re.match(r"^\d+\.\d+\.\d+", version) else version)
+              print(f"{copied} Dateien für {tag} übernommen.")
+
+          # ZIP & Release-Notes außerhalb des Repos sichern, damit die ZIP nicht in main committet wird
+          runner_temp = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir()))
+          asset_dir = runner_temp / "pg-release-asset"
+          if asset_dir.exists():
+              shutil.rmtree(asset_dir)
+          asset_dir.mkdir(parents=True, exist_ok=True)
+
+          safe_zip_name = re.sub(r"[^A-Za-z0-9._-]", "_", target_zip.name)
+          zip_asset = asset_dir / safe_zip_name
+          shutil.copy2(target_zip, zip_asset)
+
+          notes_file = asset_dir / "release-notes.md"
+          notes_file.write_text(build_release_notes(repo, version, target_zip.name), encoding="utf-8")
+
+          for zp in zips:
+              zp.unlink()
+              print(f"Verarbeitete ZIP aus releases/ entfernt: {zp.name}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("unpacked=true\n")
+              f.write(f"version={version}\n")
+              f.write(f"tag={tag}\n")
+              f.write(f"zip_asset={zip_asset}\n")
+              f.write(f"notes_file={notes_file}\n")
+
+      - name: Entpacktes Release committen & pushen
+        if: steps.unpack.outputs.unpacked == 'true'
+        env:
+          RELEASE_TAG: ${{ steps.unpack.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Keine Dateiänderungen – kein Commit nötig."
+            exit 0
+          fi
+          git commit -m "Release ${RELEASE_TAG} (automatisch entpackt)"
+          git push
+
+      - name: Git-Tag & GitHub-Release anlegen
+        if: steps.unpack.outputs.unpacked == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.unpack.outputs.tag }}
+          ZIP_ASSET: ${{ steps.unpack.outputs.zip_asset }}
+          NOTES_FILE: ${{ steps.unpack.outputs.notes_file }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Tag ${RELEASE_TAG} existiert bereits auf origin – überspringe Tag und Release."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${RELEASE_TAG}" -m "Release ${RELEASE_TAG}"
+          git push origin "refs/tags/${RELEASE_TAG}"
+
+          if [ -f "${ZIP_ASSET}" ]; then
+            gh release create "${RELEASE_TAG}" "${ZIP_ASSET}" \
+              --verify-tag \
+              --title "Release ${RELEASE_TAG}" \
+              --notes-file "${NOTES_FILE}"
+          else
+            gh release create "${RELEASE_TAG}" \
+              --verify-tag \
+              --title "Release ${RELEASE_TAG}" \
+              --notes-file "${NOTES_FILE}"
+          fi
+
+      - name: Statische Seiten-Dateien für GitHub Pages sammeln
+        shell: python3 {0}
+        run: |
+          import shutil
+          from pathlib import Path
+
+          repo = Path(".").resolve()
+          site = repo / "_site"
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+
+          skip_top = {".git", ".github", "releases", "_site"}
+          skip_files = {"README.md", "Update-Anleitung.txt"}
+
+          for p in repo.rglob("*"):
+              rel = p.relative_to(repo)
+              if rel.parts[0] in skip_top or not p.is_file():
+                  continue
+              if rel.name in skip_files or (rel.parts[0] == "assets" and rel.suffix == ".py"):
+                  continue
+              dst = site / rel
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, dst)
+
+      - name: GitHub Pages konfigurieren
+        uses: actions/configure-pages@v5
+
+      - name: Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: GitHub Pages deployen
+        id: deployment
+        uses: actions/deploy-pages@v4
