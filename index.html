@@ -4,13 +4,14 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.4.11" name="application-version"/>
-<meta name="application-build" content="10.4.11-setup-roster-width-fix"/>
+<meta content="10.4.12" name="application-version"/>
+<meta name="application-build" content="10.4.12-swim-actor-fix-lobby-ui"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.4.11 · Zehn Partyspiele</title>
+<title>Partygames 10.4.12 · Zehn Partyspiele</title>
 <script id="pg-early-diag">(()=>{
  'use strict';
  let level='error';
@@ -238,7 +239,7 @@
         const pd = min === 1 ? 'Tominnst 1 Speler mutt aktiv blieven' : `Tominnst ${min} Spelers mööt aktiv blieven`;
         return L ? L(de, en, pd) : de;
     };
-})();</script><link href="./manifest.webmanifest" rel="manifest"/>
+})();</script>
 <meta content="#073421" name="theme-color"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
@@ -2317,11 +2318,13 @@ html[data-theme="dark"] #bg-app .bg-coach-box.blunder{border-color:#f87171 !impo
 #kn-app .kn-online-box button,#pk-app .pk-online-box button,#ch-app .ch-online-box button,#bg-app .bg-online-box button{font-size:14px !important}
 #kn-app .kn-code-box,#pk-app .pk-code-box,#ch-app .ch-code-box,#bg-app .bg-code-box{font-size:28px !important;letter-spacing:.18em !important}
 /* Unified Online Lobby Layout, Buttons & Spacings (v8.0.4, Pokern reference) */
-.pg-lobby-box{padding:14px;border:1px solid #438261;border-radius:16px;background:#062d1b;margin:10px 0 0}
+.pg-lobby-box{padding:14px;border:1px solid #438261;border-radius:16px;background:#062d1b;margin:10px 0 0;min-width:0;max-width:100%;box-sizing:border-box}
 html[data-theme="dark"] .pg-lobby-box{background:#181818 !important;border-color:#555 !important}
-.pg-lobby-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pg-lobby-action-btn{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:2px !important;text-align:left !important;padding:9px 11px !important;min-height:56px !important;border-radius:11px !important;width:100% !important}
-.pg-lobby-action-title{display:inline-flex !important;align-items:center !important;gap:6px !important;font-weight:900 !important;font-size:14px !important;line-height:1.25 !important;color:inherit !important;white-space:nowrap}
+.pg-lobby-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:100%;box-sizing:border-box}
+.pg-lobby-actions>*{min-width:0}
+@media(max-width:390px){.pg-lobby-actions{grid-template-columns:minmax(0,1fr)}}
+.pg-lobby-action-btn{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:2px !important;text-align:left !important;padding:9px 11px !important;min-height:56px !important;width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important;border-radius:11px !important}
+.pg-lobby-action-title{display:inline-flex !important;align-items:center !important;gap:6px !important;font-weight:900 !important;font-size:14px !important;line-height:1.25 !important;color:inherit !important;white-space:normal !important;overflow-wrap:anywhere;max-width:100%}
 .pg-lobby-action-title svg{color:inherit !important}
 .pg-lobby-action-sub{font-size:11px !important;font-weight:500 !important;opacity:.85 !important;line-height:1.25 !important;color:inherit !important}
 #screen-setup-internet .kn-box,#kn-app .kn-box,#pk-app .pk-box,#ch-app .ch-box,#bg-app .bg-box{padding:14px !important;border-radius:18px !important;margin:8px 0 !important}
@@ -2697,7 +2700,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.11 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.12 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3791,7 +3794,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
         });
         c.on('close', () => { closed = true; clearTimeout(watchTimer); netLog('channel.close', { role, room, ms: Date.now() - started }); });
         c.on('error', e => netLog('channel.error', { role, room, type: netSafeWord(e?.type || e?.name) }));
-        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','NET_STATUS','PLAYER_ACTION','GAME_STATE_UPDATE','ACTION_REJECTED','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','KN_RESUME','KN_RESUMED','KN_ACT','KN_STATE','KN_ROLLING','KN_LEFT','BG_DISCOVER','BG_ROOM_INFO','BG_JOIN','BG_LOBBY','BG_REJECT','BG_RESUME','BG_ACT','BG_STATE','BG_LEFT','CH_DISCOVER','CH_ROOM_INFO','CH_JOIN','CH_LOBBY','CH_REJECT','CH_RESUME','CH_ACT','CH_STATE','CH_LEFT','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR','PK_RESUME','PK_RESUMED','PK_ACT','PK_STATE','PK_LEFT'];
+        const types = ['DISCOVERY_QUERY','DISCOVERY_RESPONSE','DISCOVERY_ACK','DISCOVERY_PROTOCOL_MISMATCH','JOIN_LOBBY','ASSIGN_PLAYER_IDX','LOBBY_ACK','NET_SYNC_BEGIN','NET_SYNC_DONE','PLAYER_ACTION','GAME_STATE_UPDATE','ACTION_REJECTED','ERROR','KN_DISCOVER','KN_ROOM_INFO','KN_JOIN','KN_LOBBY','KN_ERR','KN_RESUME','KN_RESUMED','KN_ACT','KN_STATE','KN_ROLLING','KN_LEFT','BG_DISCOVER','BG_ROOM_INFO','BG_JOIN','BG_LOBBY','BG_REJECT','BG_RESUME','BG_ACT','BG_STATE','BG_LEFT','CH_DISCOVER','CH_ROOM_INFO','CH_JOIN','CH_LOBBY','CH_REJECT','CH_RESUME','CH_ACT','CH_STATE','CH_LEFT','PK_DISCOVER','PK_ROOM_INFO','PK_JOIN','PK_LOBBY','PK_ERR','PK_RESUME','PK_RESUMED','PK_ACT','PK_STATE','PK_LEFT'];
         const record = (direction, d) => {
             if (d && types.includes(d.type)) netLog('message.' + direction, { role, room, type: d.type, protocol: Number.isInteger(d.protocol) ? d.protocol : ONLINE_PROTOCOL });
         };
@@ -4825,7 +4828,7 @@ function mountLobbyBadges() {
         const displayMode = getDisplayMode();
         const standalone = displayMode === 'standalone' || displayMode === 'standalone-ios';
         const browserInfo = detectDiagBrowser();
-        const manifestLink = document.querySelector('link[rel="manifest"]');
+        const manifestLink = document.querySelector('link[rel="manifest" i]');
         const manifestHref = manifestLink ? (manifestLink.getAttribute('href') || '') : '';
         const pwaBtnEl = document.getElementById('pwa-install');
 
@@ -5100,6 +5103,7 @@ function mountLobbyBadges() {
                         sizeBytes: termsCache.sizeBytes,
                         cachesWithEntry: termsCache.cachesWithEntry
                     },
+                    headLinkRels: Array.from(document.querySelectorAll('head link')).map(el => String(el.getAttribute('rel') || '').slice(0, 40)),
                     installabilityHints: {
                         httpsOrLocalhost: location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname),
                         manifestLinked: !!manifestLink,
@@ -6166,59 +6170,71 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
             if (data.type === 'PLAYER_ACTION') {
                 if (data.playerIdx !== currentPlayerIdx) return;
-                if (conn) {
-                    const sender = players[data.playerIdx];
-                    if (!sender || sender.peerId !== conn.peer) return; // nur der eigene Spieler darf seine Züge senden
-                }
+                const actionActor = players[data.playerIdx];
+                if (!actionActor || actionActor.isOut) return;
+                if (conn && actionActor.peerId !== conn.peer) return; // nur der eigene Spieler darf seine Züge senden
+                const actName = typeof data.action === 'string' && /^[A-Z0-9_]{1,24}$/.test(data.action) ? data.action : 'unknown';
 
-                if (data.action === 'SWAP_ONE') {
-                    const p = players[data.playerIdx];
-                    const temp = p.hand[data.handIdx];
-                    p.hand[data.handIdx] = centerCards[data.centerIdx];
-                    centerCards[data.centerIdx] = temp;
-                    lastSwappedCenterIdx = data.centerIdx;
-                    isNewCenterCards = false;
-                    consecutivePasses = 0;
-                    setSwimLastAction(`${p.name}: 1 Karte getauscht`);
-                    advanceTurn(true);
-                } else if (data.action === 'SWAP_ALL') {
-                    const p = players[data.playerIdx];
-                    const temp = [...p.hand];
-                    p.hand = [...centerCards];
-                    centerCards = temp;
-                    lastSwappedCenterIdx = null;
-                    isNewCenterCards = false;
-                    consecutivePasses = 0;
-                    setSwimLastAction(`${p.name}: 3 Karten getauscht`);
-                    advanceTurn(true);
-                } else if (data.action === 'SWAP_789') {
-                    replaceCenterCards();
-                    lastSwappedCenterIdx = null;
-                    isNewCenterCards = true;
-                    consecutivePasses = 0;
-                    setSwimLastAction(`${actor.name}: 7–8–9 neu gezogen`);
-                    netLog('swim.swap-789', { role: conn ? 'host-rx' : 'host-local', room: currentRoomCode, action: 'SWAP_789' });
-                    if (isHost) broadcastGameState(); // 7-8-9 neu: derselbe Spieler bleibt am Zug
-                } else if (data.action === 'PASS') {
-                    lastSwappedCenterIdx = null;
-                    setSwimLastAction(`${actor.name}: geschoben`);
-                    consecutivePasses++;
-                    if (consecutivePasses >= activePlayersCount()) {
-                        consecutivePasses = 0;
-                        replaceCenterCards();
-                        isNewCenterCards = true;
-                    } else {
+                try {
+                    if (data.action === 'SWAP_ONE') {
+                        const temp = actionActor.hand[data.handIdx];
+                        actionActor.hand[data.handIdx] = centerCards[data.centerIdx];
+                        centerCards[data.centerIdx] = temp;
+                        lastSwappedCenterIdx = data.centerIdx;
                         isNewCenterCards = false;
-                    }
-                    advanceTurn();
-                } else if (data.action === 'KNOCK') {
-                    lastSwappedCenterIdx = null;
-                    isNewCenterCards = false;
-                    if (knockerIdx === null) {
-                        knockerIdx = data.playerIdx;
-                        setSwimLastAction(`${actor.name}: geklopft!`);
-                        playKnock();
+                        consecutivePasses = 0;
+                        setSwimLastAction(`${actionActor.name}: 1 Karte getauscht`);
+                        advanceTurn(true);
+                    } else if (data.action === 'SWAP_ALL') {
+                        const temp = [...actionActor.hand];
+                        actionActor.hand = [...centerCards];
+                        centerCards = temp;
+                        lastSwappedCenterIdx = null;
+                        isNewCenterCards = false;
+                        consecutivePasses = 0;
+                        setSwimLastAction(`${actionActor.name}: 3 Karten getauscht`);
+                        advanceTurn(true);
+                    } else if (data.action === 'SWAP_789') {
+                        replaceCenterCards();
+                        lastSwappedCenterIdx = null;
+                        isNewCenterCards = true;
+                        consecutivePasses = 0;
+                        setSwimLastAction(`${actionActor.name}: 7–8–9 neu gezogen`);
+                        netLog('swim.swap-789', { role: conn ? 'host-rx' : 'host-local', room: currentRoomCode, action: 'SWAP_789' });
+                        if (isHost) broadcastGameState(); // 7-8-9 neu: derselbe Spieler bleibt am Zug
+                    } else if (data.action === 'PASS') {
+                        lastSwappedCenterIdx = null;
+                        setSwimLastAction(`${actionActor.name}: geschoben`);
+                        consecutivePasses++;
+                        if (consecutivePasses >= activePlayersCount()) {
+                            consecutivePasses = 0;
+                            replaceCenterCards();
+                            isNewCenterCards = true;
+                        } else {
+                            isNewCenterCards = false;
+                        }
                         advanceTurn();
+                    } else if (data.action === 'KNOCK') {
+                        lastSwappedCenterIdx = null;
+                        isNewCenterCards = false;
+                        if (knockerIdx === null) {
+                            knockerIdx = data.playerIdx;
+                            setSwimLastAction(`${actionActor.name}: geklopft!`);
+                            playKnock();
+                            advanceTurn();
+                        }
+                    }
+                } catch (err) {
+                    netLog('swim.action-error', { role: conn ? 'host-rx' : 'host-local', room: currentRoomCode, action: actName, reason: 'exception' });
+                    console.error('Schwimmen PLAYER_ACTION failed:', err);
+                    if (conn && conn.open) {
+                        const viewer = players.findIndex(pl => pl.peerId === conn.peer);
+                        if (viewer >= 0 && gamePhase === 'playing') {
+                            netSend(conn, { type: 'GAME_STATE_UPDATE', state: swimViewerGameState(viewer) });
+                        }
+                        if (viewer >= 0) netSend(conn, { type: 'ACTION_REJECTED', reason: 'action-error' });
+                    } else {
+                        showSwimTransientHint(swimReasonHint('action-error'));
                     }
                 }
             }
@@ -8089,6 +8105,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             }
             if(d.type==='NET_STATUS'){
                 if(typeof d.paused!=='boolean'||typeof d.reason!=='string'||d.reason.length>300)return true;
+                if(netSession.hostPaused!==d.paused)netLog('swim.net-status-change',{role:'guest',room:currentRoomCode,state:d.paused?'paused':'active'});
                 netSession.hostPaused=d.paused;setNetPause(!netSession.synced||d.paused,d.reason||'Verbindung wird abgeglichen …');return true;
             }
             if(d.type==='NET_SYNC_BEGIN'){
