@@ -836,7 +836,6 @@ function evaluate(pos, detailed) {
    }
    if (a === 1) {
     const ownF = isW ? wPawnFiles : bPawnFiles;
-    const oppF = isW ? bPawnFiles : wPawnFiles;
     if (ownF[c] > 1) { mgV -= 12; egV -= 18; }
     const hasLeft = c > 0 && ownF[c - 1] > 0;
     const hasRight = c < 7 && ownF[c + 1] > 0;
@@ -1646,6 +1645,7 @@ function analyzeAsync(fen, playedUci, cb) {
 
 function cancelAsync() {
  pendingMap.clear();
+ if (worker) { try { worker.terminate(); } catch (_) {} worker = null; }
 }
 
 function chooseMove(stOrFen, level, repKeys = null) {

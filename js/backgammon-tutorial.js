@@ -349,7 +349,7 @@ const ADVANCED_LESSONS = [
   },
   hint: {
    de: 'Wenn von zwei verschiedenen Würfeln nur einer spielbar ist, schreibt die Regel immer die HÖHERE Zahl vor (hier 5 → Punkt 4).',
-   en: 'When only one of two distinct dice can be played, the rules always force the HIGHER die (here 5 → point 2).',
+   en: 'When only one of two distinct dice can be played, the rules always force the HIGHER die (here 5 → point 4).',
    pd: 'Wenn vun twee ünnerscheedliche Wörpels blots een spölbor is, schrifft de Regel ümmer de HÖGERE Tall vör (hier 5 → Punkt 4).'
   },
   success: {

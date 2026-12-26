@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Impressum · Partygames</title>
   <style>
     :root {
@@ -143,7 +144,7 @@
         if (l === "de" || l === "en" || l === "pd") savedLang = l;
       } catch (e) {}
       document.documentElement.setAttribute("data-theme", savedTheme);
-      document.documentElement.lang = savedLang === "en" ? "en" : "de";
+      document.documentElement.lang = savedLang === "en" ? "en" : (savedLang === "pd" ? "nds" : "de");
 
       var copy = {
         de: {

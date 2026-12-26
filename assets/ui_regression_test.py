@@ -34,7 +34,7 @@ def run(url: str, headed: bool) -> list[str]:
                 page.wait_for_selector(f"{app}:not([hidden])", timeout=3000)
                 if not page.locator(f"{app} h2").count():
                     failures.append(f"{app} opened without a setup heading at {width}px")
-                page.evaluate("document.querySelector('.collection-game-exit, #mx-exit, #pr-exit')?.click()")
+                page.evaluate("document.querySelector('.collection-game-exit, #hs-exit, #mx-exit, #pr-exit')?.click()")
                 page.wait_for_timeout(100)
             page.evaluate("window.openBackgammon('tutorial')")
             page.wait_for_selector('#bg-app [data-bg="learn-open-beg"]', timeout=3000)
