@@ -150,7 +150,7 @@ def parse_sw_shell_entries(sw_text: str) -> set[str]:
     return entries
 
 
-def check_html(html_text: str) -> list[str]:
+def check_html(html_text: str, external_js: dict[str, str] | None = None) -> list[str]:
     errors: list[str] = []
     ver = extract_meta_version(html_text)
     if not ver:
@@ -212,7 +212,7 @@ def check_html(html_text: str) -> list[str]:
             errors.append(f'Duplicate static HTML id="{elem_id}" ({cnt} times)')
 
     # 7. Verify HTML inline event handlers resolve to exported/global functions
-    all_js = "\n".join(script_bodies)
+    all_js = "\n".join(script_bodies + list((external_js or {}).values()))
     handlers = re.findall(r'\b(on[a-z]+)=["\']([^"\']+)["\']', stripped, flags=re.I)
     called_fns: set[str] = set()
     for _ev, code_str in handlers:
@@ -277,12 +277,13 @@ def check_html(html_text: str) -> list[str]:
 
     kp_m = re.search(r'\bconst\s+KNOWN_PREFIXES\s*=\s*\[(.*?)\];', net_js, re.S)
     known_prefixes = set(re.findall(r"['\"]([^'\"]+)['\"]", kp_m.group(1))) if kp_m else set()
+    bg_mod_js = find_script_by_id(html_text, "backgammon-game") or (external_js or {}).get("js/backgammon-game.js", "")
     module_specs = [
         ("schwimmen", find_script_by_id(html_text, "schwimmen-game"), "ROOM_PREFIX", "ONLINE_PROTOCOL"),
         ("kniffeln", find_script_by_id(html_text, "kniffeln-game"), "KN_ROOM_PREFIX", "KN_PROTOCOL"),
         ("pokern", find_poker_script(html_text), "PK_ROOM_PREFIX", "PK_PROTOCOL"),
         ("schach", find_script_by_id(html_text, "schach-game"), "CH_ROOM_PREFIX", "CH_PROTOCOL"),
-        ("backgammon", find_script_by_id(html_text, "backgammon-game"), "BG_ROOM_PREFIX", "BG_PROTOCOL"),
+        ("backgammon", bg_mod_js, "BG_ROOM_PREFIX", "BG_PROTOCOL"),
     ]
     diag_proto_m = re.search(r'\bconst\s+diagProtocol\s*=([^;\n]+);', net_js)
     diag_proto_expr = diag_proto_m.group(1) if diag_proto_m else ""
@@ -365,10 +366,10 @@ def check_i18n_pair(en_data: object, pd_data: object) -> list[str]:
     return errors
 
 
-def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | None = None) -> list[str]:
+def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | None = None, external_js: dict[str, str] | None = None) -> list[str]:
     errors: list[str] = []
 
-    bg_body = find_script_by_id(html_text, "backgammon-game")
+    bg_body = find_script_by_id(html_text, "backgammon-game") or (external_js or {}).get("js/backgammon-game.js", "")
     if bg_body:
         if re.search(r'\bisTurn\b', bg_body):
             errors.append("Regression guard: stray 'isTurn' identifier in #backgammon-game")
@@ -383,7 +384,7 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
             errors.append(f"Missing statistics element/module: {req_id}")
 
     wiring_pairs = [
-        ("data-bg", find_script_by_id(html_text, "backgammon-game")),
+        ("data-bg", bg_body),
         ("data-ch", find_script_by_id(html_text, "schach-game")),
         ("data-kn", find_script_by_id(html_text, "kniffeln-game")),
         ("data-pk", find_poker_script(html_text)),
@@ -424,8 +425,13 @@ def main() -> int:
     if not HAS_NODE:
         print("INFO: 'node' not found in PATH; running static syntax & structure checks only.")
 
-    html_text = Path(args.html_path).read_text(encoding="utf-8")
-    errs = check_html(html_text)
+    html_path_obj = Path(args.html_path)
+    html_text = html_path_obj.read_text(encoding="utf-8")
+    ext_js_local: dict[str, str] = {}
+    bg_local = html_path_obj.parent / "js" / "backgammon-game.js"
+    if bg_local.is_file():
+        ext_js_local["js/backgammon-game.js"] = bg_local.read_text(encoding="utf-8")
+    errs = check_html(html_text, ext_js_local)
     try:
         sw_text = Path(args.sw_path).read_text(encoding="utf-8")
         errs.extend(check_sw_sync(html_text, sw_text))
@@ -463,7 +469,8 @@ def main() -> int:
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
-                errs.extend(check_html(zip_html))
+                zip_ext_js = {"js/backgammon-game.js": zf.read("js/backgammon-game.js").decode("utf-8")} if "js/backgammon-game.js" in names else {}
+                errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
                     errs.extend(check_sw_sync(zip_html, zip_sw))
@@ -472,7 +479,7 @@ def main() -> int:
                     if sw_text and zip_sw != sw_text:
                         errs.append("ZIP sw.js differs from the checked --sw file")
 
-    errs.extend(check_extended_quality(html_text, sw_text, zip_name_list))
+    errs.extend(check_extended_quality(html_text, sw_text, zip_name_list, ext_js_local))
 
     if errs:
         for e in errs:
