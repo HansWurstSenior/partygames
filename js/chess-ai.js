@@ -1379,7 +1379,7 @@ function analyzePosition(fen, playedUci) {
  const qMaxDepth = 3;
  const maxDepth = 3;
  const timeLimitMs = 560;
- ttFlag.fill(0); ttGen.fill(0); ttGeneration = 1;
+ advanceTTGeneration();
  const killers = Array.from({ length: 16 }, () => [0, 0]);
  const startMs = Date.now();
  let timedOut = false;
@@ -1456,7 +1456,7 @@ function analyzePosition(fen, playedUci) {
   const ttIdx = pos.keyLo & TT_MASK;
   if (ttFlag[ttIdx] !== 0 && ttKeyHi[ttIdx] === pos.keyHi && ttKeyLo[ttIdx] === pos.keyLo) {
    ttBest = ttMove[ttIdx];
-   if (ttDepth[ttIdx] >= depth) {
+   if (ttGen[ttIdx] === ttGeneration && ttDepth[ttIdx] >= depth) {
     const fl = ttFlag[ttIdx], sc = fromTTScore(ttScore[ttIdx], ply);
     if (fl === 1) return sc;
     if (fl === 2 && sc > alpha) alpha = sc;

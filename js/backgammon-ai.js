@@ -1111,9 +1111,9 @@ function shouldAcceptDouble(state, side, level, matchCtx = null) {
  return score > cutoff;
 }
 
-function evaluateTurn(afterState, side, legalTurns, beforeState = null) {
+function evaluateTurn(afterState, side, legalTurns, beforeState = null, includeHint = false) {
  if (!Array.isArray(legalTurns) || !legalTurns.length) return null;
- const cfg = LEVEL_CFG[6]; // Expert evaluation for Coach
+ const cfg = LEVEL_CFG[6]; // Expert 1-ply evaluation for non-blocking turn review
  const scored = legalTurns.map(t => ({
   moves: t.moves,
   endState: t.endState,
@@ -1126,11 +1126,15 @@ function evaluateTurn(afterState, side, legalTurns, beforeState = null) {
  const idx = scored.findIndex(x => x.sig === targetSig);
  const playedScore = idx >= 0 ? scored[idx].score : evaluateBoard(afterState, side, cfg);
  const loss = Math.max(0, best.score - playedScore);
- const hintMoves = getHintTurn(beforeState || afterState, side, legalTurns);
- const hintSig = stateSig(legalTurns.find(t => t.moves === hintMoves)?.endState || afterState);
- const hintIdx = scored.findIndex(x => x.sig === hintSig);
- const hintScore = hintIdx >= 0 ? scored[hintIdx].score : best.score;
- const hintLoss = Math.max(0, best.score - hintScore);
+ let hintMoves = best.moves;
+ let hintLoss = 0;
+ if (includeHint) {
+  hintMoves = getHintTurn(beforeState || afterState, side, legalTurns);
+  const hintSig = stateSig(legalTurns.find(t => t.moves === hintMoves)?.endState || afterState);
+  const hintIdx = scored.findIndex(x => x.sig === hintSig);
+  const hintScore = hintIdx >= 0 ? scored[hintIdx].score : best.score;
+  hintLoss = Math.max(0, best.score - hintScore);
+ }
  return {
   bestMoves: best.moves,
   hintMoves,
