@@ -33,10 +33,17 @@ for(const [track,list] of [['B',API.BEGINNER_LESSONS],['A',API.ADVANCED_LESSONS]
  const st={points:les.points.slice(),bar:{...les.bar},off:{...les.off}};
  const turns=bgComputeLegalTurns(st,'w',les.dice.slice());
  let good=0;for(const t of turns){const e=t.endState;const g={points:e.points,bar:e.bar,off:e.off,remDice:[]};if(OK(les,g))good++}
- const forced=turns.length?Math.min(...turns.map(t=>t.moves.length)):0;
  const hf=bgAllowedFirstSteps(st,'w',les.dice.slice());const hintOK=hf.some(s=>s.from===les.hintFrom&&s.to===les.hintTo);
  if(!turns.length)issues.push('no legal turn');if(!good)issues.push('NO solving turn');if(!hintOK)issues.push('hint step not legal');
- // full-length play: maxLen
+ if(typeof les.hintTo==='number'){
+  const expPt=les.hintTo+1;
+  for(const lg of ['de','en','pd']){
+   const txt=String((les.hint&&les.hint[lg])||'');
+   for(const m of txt.matchAll(/(?:→|->)\s*(?:Punkt|point)\s*(\d+)/gi)){
+    if(Number(m[1])!==expPt)issues.push('hint-point-mismatch '+lg+' got '+m[1]+' expected '+expPt);
+   }
+  }
+ }
  out.push(track+(i+1)+' '+les.id+' legalTurns='+turns.length+' solving='+good+' :: '+(issues.join('; ')||'ok'));});}
 console.log(out.join('\n'));
 """
@@ -60,8 +67,77 @@ def run_node(code: str, label: str) -> list[str]:
 
 
 def fn(body: str, name: str) -> str:
-    m = re.search(rf"^function {name}\(", body, re.M)
-    return body[m.start():body.index("\n}", m.end()) + 2]
+    """Brace-, string-, template- and comment-aware JS function extractor."""
+    m = re.search(rf"\b(?:async\s+)?function\s+{re.escape(name)}\s*\([^)]*\)\s*\{{", body)
+    if not m:
+        raise AssertionError(f"Function {name} not found")
+    depth = 1
+    idx = m.end()
+    n = len(body)
+    state = "code"
+    while idx < n and depth > 0:
+        ch = body[idx]
+        nxt = body[idx + 1] if idx + 1 < n else ""
+        if state == "code":
+            if ch == "/" and nxt == "/":
+                state = "line"
+                idx += 2
+                continue
+            if ch == "/" and nxt == "*":
+                state = "block"
+                idx += 2
+                continue
+            if ch == "'":
+                state = "sq"
+            elif ch == '"':
+                state = "dq"
+            elif ch == "`":
+                state = "bt"
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+        elif state == "line":
+            if ch == "\n":
+                state = "code"
+        elif state == "block":
+            if ch == "*" and nxt == "/":
+                state = "code"
+                idx += 2
+                continue
+        elif state == "sq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "'":
+                state = "code"
+        elif state == "dq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == '"':
+                state = "code"
+        elif state == "bt":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "`":
+                state = "code"
+        idx += 1
+    if depth != 0:
+        raise AssertionError(f"Unclosed braces while extracting {name}")
+    return body[m.start():idx]
+
+
+def load_backgammon_source(html_path: Path, js_dir: Path) -> str:
+    html = html_path.read_text(encoding="utf-8")
+    m = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html, re.S)
+    if m and m.group(1).strip():
+        return m.group(1)
+    ext = js_dir / "backgammon-game.js"
+    if ext.is_file():
+        return ext.read_text(encoding="utf-8")
+    raise SystemExit("FAIL: backgammon-game script not found in HTML or js/backgammon-game.js")
 
 
 def main() -> int:
@@ -78,9 +154,8 @@ def main() -> int:
     head, tail = ai.rsplit("window.PartygamesChessAI", 1)
     chess += head + "window.__t={parseFEN,generateLegalMoves,makeMove,unmakeMove,searchBestMove,analyzePosition,moveToUci,isAttacked};\nwindow.PartygamesChessAI" + tail
     chess += (js / "chess-tutorial.js").read_text(encoding="utf-8") + CHESS_CHECK
-    html = Path(a.html).read_text(encoding="utf-8")
-    game = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html, re.S)[1]
-    ok = re.search(r"if \(les\.id === 'bg-hit'\).*?(?=\n  if \(ok\))", game[game.index("function bgCheckTutorialProgress"):], re.S)[0]
+    game = load_backgammon_source(Path(a.html), js)
+    ok = re.search(r"if \(les\.id === 'bg-hit'\).*?(?=\n\s*if \(ok\))", game[game.index("function bgCheckTutorialProgress"):], re.S)[0]
     bg = "global.window={};global.localStorage={getItem(){return null},setItem(){}};\n" + "\n".join(fn(game, n) for n in BG_FUNCTIONS)
     bg += "\nconst OK=(les,g)=>{let ok=true;\n" + ok + "\nreturn ok;};\n" + (js / "backgammon-tutorial.js").read_text(encoding="utf-8") + BG_CHECK
     problems = run_node(chess, "chess-tutorial") + run_node(bg, "backgammon-tutorial")

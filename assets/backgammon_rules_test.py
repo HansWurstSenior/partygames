@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backgammon rule regression tests. Runs the real functions from index.html in Node."""
+"""Backgammon rule regression tests. Runs the real functions from index.html (or js/backgammon-game.js) in Node."""
 import argparse, re, shutil, subprocess, sys
 from pathlib import Path
 
@@ -35,10 +35,77 @@ console.log('Backgammon rule tests passed');
 
 
 def extract_function(code: str, name: str) -> str:
-    m = re.search(rf"^(?:async\s+)?function {re.escape(name)}\(", code, re.M)
+    """Brace-, string-, template- and comment-aware JS function extractor."""
+    m = re.search(rf"\b(?:async\s+)?function\s+{re.escape(name)}\s*\([^)]*\)\s*\{{", code)
     if not m:
         raise AssertionError(f"Function {name} not found")
-    return code[m.start():code.index("\n}", m.end()) + 2]
+    depth = 1
+    idx = m.end()
+    n = len(code)
+    state = "code"
+    while idx < n and depth > 0:
+        ch = code[idx]
+        nxt = code[idx + 1] if idx + 1 < n else ""
+        if state == "code":
+            if ch == "/" and nxt == "/":
+                state = "line"
+                idx += 2
+                continue
+            if ch == "/" and nxt == "*":
+                state = "block"
+                idx += 2
+                continue
+            if ch == "'":
+                state = "sq"
+            elif ch == '"':
+                state = "dq"
+            elif ch == "`":
+                state = "bt"
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+        elif state == "line":
+            if ch == "\n":
+                state = "code"
+        elif state == "block":
+            if ch == "*" and nxt == "/":
+                state = "code"
+                idx += 2
+                continue
+        elif state == "sq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "'":
+                state = "code"
+        elif state == "dq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == '"':
+                state = "code"
+        elif state == "bt":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "`":
+                state = "code"
+        idx += 1
+    if depth != 0:
+        raise AssertionError(f"Unclosed braces while extracting {name}")
+    return code[m.start():idx]
+
+
+def load_backgammon_source(html_path: Path) -> str:
+    html = html_path.read_text(encoding="utf-8")
+    m = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html, re.S)
+    if m and m.group(1).strip():
+        return m.group(1)
+    ext = html_path.parent / "js" / "backgammon-game.js"
+    if ext.is_file():
+        return ext.read_text(encoding="utf-8")
+    raise SystemExit("FAIL: backgammon-game script not found in HTML or js/backgammon-game.js")
 
 
 def main() -> int:
@@ -48,14 +115,10 @@ def main() -> int:
     if not shutil.which("node"):
         print("FAIL: node is required", file=sys.stderr)
         return 2
-    html = Path(args.html).read_text(encoding="utf-8")
-    m = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        print("FAIL: backgammon-game script not found", file=sys.stderr)
-        return 1
-    body = m.group(1)
-    code = "\n".join(extract_function(body, n) for n in FUNCTIONS if re.search(rf"^function {n}\(", body, re.M))
-    code = re.sub(r"^function bgRollDie\(.*?^}\n", "", code, flags=re.M | re.S)
+    body = load_backgammon_source(Path(args.html))
+    code = "\n".join(extract_function(body, n) for n in FUNCTIONS if re.search(rf"\bfunction\s+{re.escape(n)}\s*\(", body))
+    if re.search(r"\bfunction\s+bgRollDie\s*\(", body):
+        code = code.replace(extract_function(body, "bgRollDie"), "")
     result = subprocess.run(["node"], input=code + TESTS, text=True, capture_output=True)
     sys.stdout.write(result.stdout)
     if result.returncode:

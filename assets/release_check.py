@@ -8,6 +8,7 @@ import subprocess
 import sys
 import zipfile
 from collections import Counter
+from pathlib import Path
 
 ALLOWED_MULTI_DEFS = {"render": 8}
 HAS_NODE = shutil.which("node") is not None
@@ -36,42 +37,124 @@ JSON_ZIP_FILES = [
     "i18n/en.json",
     "i18n/pd.json",
 ]
+NON_SHELL_FILES = {
+    "index.html",
+    "sw.js",
+    "hochstapler-begriffe.json",
+    "assets/release_check.py",
+    "assets/ui_test.py",
+    "assets/ui_regression_test.py",
+    "assets/backgammon_rules_test.py",
+    "assets/tutorial_test.py",
+    "Update-Anleitung.txt",
+    "README.md",
+}
+
+
+def extract_meta_version(html_text: str) -> str:
+    """Extract application-version meta content regardless of attribute order."""
+    for tag_m in re.finditer(r'<meta\b[^>]*>', html_text, re.I):
+        tag = tag_m.group(0)
+        if re.search(r'\bname\s*=\s*["\']application-version["\']', tag, re.I):
+            cm = re.search(r'\bcontent\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            if cm:
+                return cm.group(1).strip()
+    return ""
 
 
 def extract_function_body(code: str, fn_name: str) -> str:
-    m = re.search(rf'\bfunction\s+{re.escape(fn_name)}\s*\([^)]*\)\s*\{{', code)
+    """Extract a JS function body handling strings, templates, and comments."""
+    m = re.search(rf'\b(?:async\s+)?function\s+{re.escape(fn_name)}\s*\([^)]*\)\s*\{{', code)
     if not m:
         return ""
     depth = 1
     idx = m.end()
-    quote = None
-    while idx < len(code) and depth > 0:
+    n = len(code)
+    state = "code"
+    while idx < n and depth > 0:
         ch = code[idx]
-        if quote:
-            if ch == "\\" and idx + 1 < len(code):
+        nxt = code[idx + 1] if idx + 1 < n else ""
+        if state == "code":
+            if ch == "/" and nxt == "/":
+                state = "line"
                 idx += 2
                 continue
-            if ch == quote:
-                quote = None
-        else:
-            if ch in ("'", '"', "`"):
-                quote = ch
+            if ch == "/" and nxt == "*":
+                state = "block"
+                idx += 2
+                continue
+            if ch == "'":
+                state = "sq"
+            elif ch == '"':
+                state = "dq"
+            elif ch == "`":
+                state = "bt"
             elif ch == "{":
                 depth += 1
             elif ch == "}":
                 depth -= 1
+        elif state == "line":
+            if ch == "\n":
+                state = "code"
+        elif state == "block":
+            if ch == "*" and nxt == "/":
+                state = "code"
+                idx += 2
+                continue
+        elif state == "sq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "'":
+                state = "code"
+        elif state == "dq":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == '"':
+                state = "code"
+        elif state == "bt":
+            if ch == "\\" and idx + 1 < n:
+                idx += 2
+                continue
+            if ch == "`":
+                state = "code"
         idx += 1
     return re.sub(r"\s+", " ", code[m.start():idx]).strip()
 
 
+def find_script_by_id(html_text: str, script_id: str) -> str:
+    m = re.search(rf'<script\b[^>]*\bid="{re.escape(script_id)}"[^>]*>(.*?)</script\s*>', html_text, re.I | re.S)
+    return m.group(1) if m else ""
+
+
+def find_poker_script(html_text: str) -> str:
+    for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S):
+        body = m.group(1)
+        if "window.openPokern" in body and "PK_ROOM_PREFIX" in body:
+            return body
+    return ""
+
+
+def parse_sw_shell_entries(sw_text: str) -> set[str]:
+    m = re.search(r'\bconst\s+SHELL\s*=\s*\[(.*?)\];', sw_text, re.S)
+    if not m:
+        return set()
+    raw = re.sub(r'//[^\n]*', '', m.group(1))
+    entries = set()
+    for s in re.findall(r"['\"]([^'\"]+)['\"]", raw):
+        norm = s.strip()
+        if norm.startswith("./"):
+            norm = norm[2:]
+        entries.add(norm)
+    return entries
+
+
 def check_html(html_text: str) -> list[str]:
     errors: list[str] = []
-    ver_m = re.search(r'<meta\s+content="([^"]+)"\s+name="application-version"', html_text)
-    if not ver_m:
+    ver = extract_meta_version(html_text)
+    if not ver:
         errors.append("Missing application-version meta tag")
-        ver = ""
-    else:
-        ver = ver_m.group(1)
 
     if ver and f"<title>Partygames {ver} " not in html_text:
         errors.append(f"Title does not match version {ver}")
@@ -110,7 +193,7 @@ def check_html(html_text: str) -> list[str]:
         if t_open != t_close:
             errors.append(f"Unbalanced <{tag}> tags: {t_open} open vs {t_close} close")
 
-    # 4. Detect stray truncated '<' right before another tag (e.g. "foo<\n<script" or "foo<\n</body>")
+    # 4. Detect stray truncated '<' right before another tag
     stray = re.search(r'<\s*\n\s*<(?!/!)', no_script_style)
     if stray:
         snippet = no_script_style[max(0, stray.start() - 30):stray.end() + 30].replace("\n", "\\n")
@@ -134,7 +217,6 @@ def check_html(html_text: str) -> list[str]:
     called_fns: set[str] = set()
     for _ev, code_str in handlers:
         clean_h = re.sub(r"'[^']*'|\"[^\"]*\"", "", code_str)
-        # Skip method calls like CollectionNav.back() or this.querySelectorAll()
         clean_h = re.sub(r'[A-Za-z_$][A-Za-z0-9_$]*\s*\.\s*[A-Za-z_$][A-Za-z0-9_$]*\s*\(', '(', clean_h)
         for fm in re.finditer(r'\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(', clean_h):
             fn = fm.group(1)
@@ -160,8 +242,7 @@ def check_html(html_text: str) -> list[str]:
         if cnt > limit:
             errors.append(f"Function {fn} appears {cnt} times (limit {limit})")
 
-
-    # 8. SVG sprite integrity: every <use href="#..."> must match a <symbol id="...">
+    # 8. SVG sprite integrity
     symbols = set(re.findall(r'<symbol\b[^>]*\bid="([^"]+)"', html_text, flags=re.I))
     use_refs = set(re.findall(r'<use\b[^>]*\b(?:xlink:)?href="#([^"]+)"', html_text, flags=re.I))
     for ref in sorted(use_refs):
@@ -170,8 +251,7 @@ def check_html(html_text: str) -> list[str]:
         if ref not in symbols:
             errors.append(f'SVG <use href="#{ref}"> has no matching <symbol id="{ref}">')
 
-    # 9. Tab & Navigation parity: every [data-game-tab] has its aria-controls panel,
-    #    and every <section id="XX-app"> is registered in CollectionHistory & CollectionGameNav
+    # 9. Tab & Navigation parity
     for tm in re.finditer(r'<button\b[^>]*\bdata-game-tab="([^"]+)"[^>]*>', stripped, flags=re.I):
         tab_tag = tm.group(0)
         ctrl_m = re.search(r'\baria-controls="([^"]+)"', tab_tag, flags=re.I)
@@ -187,16 +267,34 @@ def check_html(html_text: str) -> list[str]:
         if f"CollectionGameNav.{prefix}" not in all_js:
             errors.append(f'Game section #{prefix}-app missing CollectionGameNav.{prefix} registration')
 
-    # 10. Diagnostics coverage: all online game snapshots must be wired into PartygamesNet
-    net_m = re.search(r'<script\b[^>]*\bid="partygames-net"[^>]*>(.*?)</script\s*>', html_text, flags=re.I | re.S)
-    net_js = net_m.group(1) if net_m else ""
+    # 10. Diagnostics coverage & online protocol/prefix parity
+    net_js = find_script_by_id(html_text, "partygames-net")
     for snap_fn in ("swimOnlineSnapshot", "knOnlineSnapshot", "pkOnlineSnapshot", "chOnlineSnapshot", "bgOnlineSnapshot"):
         if f"window.{snap_fn}" not in all_js:
             errors.append(f"Missing global export window.{snap_fn}")
         if snap_fn not in net_js:
             errors.append(f"PartygamesNet diagnostics missing reference to {snap_fn}")
 
-    # 11. Called helper functions must be defined in the same script (regression: removed motionControl())
+    kp_m = re.search(r'\bconst\s+KNOWN_PREFIXES\s*=\s*\[(.*?)\];', net_js, re.S)
+    known_prefixes = set(re.findall(r"['\"]([^'\"]+)['\"]", kp_m.group(1))) if kp_m else set()
+    module_specs = [
+        ("schwimmen", find_script_by_id(html_text, "schwimmen-game"), "ROOM_PREFIX", "ONLINE_PROTOCOL"),
+        ("kniffeln", find_script_by_id(html_text, "kniffeln-game"), "KN_ROOM_PREFIX", "KN_PROTOCOL"),
+        ("pokern", find_poker_script(html_text), "PK_ROOM_PREFIX", "PK_PROTOCOL"),
+        ("schach", find_script_by_id(html_text, "schach-game"), "CH_ROOM_PREFIX", "CH_PROTOCOL"),
+        ("backgammon", find_script_by_id(html_text, "backgammon-game"), "BG_ROOM_PREFIX", "BG_PROTOCOL"),
+    ]
+    diag_proto_m = re.search(r'\bconst\s+diagProtocol\s*=([^;\n]+);', net_js)
+    diag_proto_expr = diag_proto_m.group(1) if diag_proto_m else ""
+    for game_name, mod_js, pref_const, proto_const in module_specs:
+        pm = re.search(rf'\bconst\s+{pref_const}\s*=\s*[\'"]([^\'"]+)[\'"]', mod_js)
+        if pm and pm.group(1) not in known_prefixes:
+            errors.append(f"KNOWN_PREFIXES in #partygames-net missing {game_name} prefix '{pm.group(1)}'")
+        pr_m = re.search(rf'\bconst\s+{proto_const}\s*=\s*(\d+)', mod_js)
+        if pr_m and game_name != "schwimmen" and diag_proto_expr and pr_m.group(1) not in diag_proto_expr:
+            errors.append(f"diagProtocol in #partygames-net missing {game_name} protocol {pr_m.group(1)}")
+
+    # 11. Called helper functions must be defined in the same script
     for tag in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, flags=re.I | re.S):
         body = tag.group(1)
         for helper in ("motionControl", "requestMotionPermission"):
@@ -208,12 +306,11 @@ def check_html(html_text: str) -> list[str]:
 
 def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
     errors: list[str] = []
-    ver_m = re.search(r'<meta\s+content="([^"]+)"\s+name="application-version"', html_text)
+    html_ver = extract_meta_version(html_text)
     sw_m = re.search(r'\bconst\s+RELEASE_HISTORY\s*=\s*\[\s*\{\s*"version"\s*:\s*"([^"]+)"', sw_text)
-    if ver_m and sw_m and ver_m.group(1) != sw_m.group(1):
-        errors.append(f"Version mismatch: index.html has {ver_m.group(1)}, sw.js has {sw_m.group(1)}")
+    if html_ver and sw_m and html_ver != sw_m.group(1):
+        errors.append(f"Version mismatch: index.html has {html_ver}, sw.js has {sw_m.group(1)}")
 
-    # Parse RELEASE_HISTORY JSON and validate de/en/pd + unique versions
     hist_m = re.search(r'\bconst\s+RELEASE_HISTORY\s*=\s*(\[.*?\]);', sw_text, flags=re.S)
     if not hist_m:
         errors.append("Missing RELEASE_HISTORY array in sw.js")
@@ -250,17 +347,31 @@ def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
     return errors
 
 
+def check_i18n_pair(en_data: object, pd_data: object) -> list[str]:
+    errors: list[str] = []
+    for label, obj in (("i18n/en.json", en_data), ("i18n/pd.json", pd_data)):
+        if not isinstance(obj, dict):
+            errors.append(f"{label} must be a JSON object")
+            continue
+        for k, v in obj.items():
+            if not isinstance(k, str) or not k or not isinstance(v, str):
+                errors.append(f"{label} has invalid entry: {k!r} -> {type(v).__name__}")
+                break
+    if isinstance(en_data, dict) and isinstance(pd_data, dict):
+        only_en = len(set(en_data) - set(pd_data))
+        only_pd = len(set(pd_data) - set(en_data))
+        if only_en or only_pd:
+            print(f"INFO: i18n key difference (en={len(en_data)}, pd={len(pd_data)}, only_en={only_en}, only_pd={only_pd}).")
+    return errors
+
 
 def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | None = None) -> list[str]:
     errors: list[str] = []
 
-    # A. Regression guards for previously fixed runtime pitfalls
-    bg_m = re.search(r'<script\b[^>]*id="backgammon-game"[^>]*>(.*?)</script>', html_text, re.S)
-    if bg_m:
-        bg_body = bg_m.group(1)
+    bg_body = find_script_by_id(html_text, "backgammon-game")
+    if bg_body:
         if re.search(r'\bisTurn\b', bg_body):
             errors.append("Regression guard: stray 'isTurn' identifier in #backgammon-game")
-        # Guard against using `precomputed` outside `bgEvaluatePracticeTurn` parameter scope
         for m_pre in re.finditer(r'\bprecomputed\b', bg_body):
             fn_start = bg_body.rfind("function ", 0, m_pre.start())
             fn_hdr = bg_body[fn_start:m_pre.start()] if fn_start != -1 else ""
@@ -271,38 +382,37 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
         if f'id="{req_id}"' not in html_text:
             errors.append(f"Missing statistics element/module: {req_id}")
 
-    # B. Button wiring checks (data-bg, data-ch, data-kn, data-pk, data-pr)
     wiring_pairs = [
-        ("data-bg", "backgammon-game"),
-        ("data-ch", "schach-game"),
-        ("data-kn", "kniffeln-game"),
-        ("data-pk", None),
-        ("data-pr", "perudo-game-module"),
+        ("data-bg", find_script_by_id(html_text, "backgammon-game")),
+        ("data-ch", find_script_by_id(html_text, "schach-game")),
+        ("data-kn", find_script_by_id(html_text, "kniffeln-game")),
+        ("data-pk", find_poker_script(html_text)),
+        ("data-pr", find_script_by_id(html_text, "perudo-game-module")),
     ]
-    for attr, sid in wiring_pairs:
+    for attr, scope in wiring_pairs:
         vals = sorted(set(re.findall(rf'\b{re.escape(attr)}="([^"]+)"', html_text)))
         if not vals:
             continue
-        if sid:
-            sm = re.search(rf'<script\b[^>]*id="{re.escape(sid)}"[^>]*>(.*?)</script>', html_text, re.S)
-            scope = sm.group(1) if sm else html_text
-        else:
-            pm = re.search(r'<script>\s*\(\(\)=>\{\s*\'use strict\';\s*const app=document\.getElementById\(\'pk-app\'\);(.*?)</script>', html_text, re.S)
-            scope = pm.group(1) if pm else html_text
+        target_scope = scope or html_text
         for v in vals:
-            if f"'{v}'" not in scope and f'"{v}"' not in scope:
+            if f"'{v}'" not in target_scope and f'"{v}"' not in target_scope:
                 errors.append(f"Unwired button action {attr}=\"{v}\"")
 
-    # C. Service Worker cache coverage for non-HTML local assets
     if sw_text and zip_names:
+        shell_entries = parse_sw_shell_entries(sw_text)
         for name in zip_names:
-            if name in ("index.html", "sw.js", "assets/release_check.py", "assets/ui_test.py", "assets/ui_regression_test.py", "assets/backgammon_rules_test.py", "assets/tutorial_test.py", "Update-Anleitung.txt", "README.md"):
+            if name in NON_SHELL_FILES:
                 continue
-            leaf = name.split("/")[-1]
-            if name not in sw_text and f"./{name}" not in sw_text and leaf not in sw_text:
-                errors.append(f"Asset '{name}' not referenced in sw.js")
+            if shell_entries:
+                if name not in shell_entries:
+                    errors.append(f"Asset '{name}' not listed in sw.js SHELL array")
+            else:
+                leaf = name.split("/")[-1]
+                if name not in sw_text and f"./{name}" not in sw_text and leaf not in sw_text:
+                    errors.append(f"Asset '{name}' not referenced in sw.js")
 
     return errors
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify Partygames release build.")
@@ -314,21 +424,20 @@ def main() -> int:
     if not HAS_NODE:
         print("INFO: 'node' not found in PATH; running static syntax & structure checks only.")
 
-    with open(args.html_path, "r", encoding="utf-8") as f:
-        html_text = f.read()
-
+    html_text = Path(args.html_path).read_text(encoding="utf-8")
     errs = check_html(html_text)
     try:
-        with open(args.sw_path, "r", encoding="utf-8") as f:
-            sw_text = f.read()
+        sw_text = Path(args.sw_path).read_text(encoding="utf-8")
         errs.extend(check_sw_sync(html_text, sw_text))
     except FileNotFoundError:
         sw_text = ""
         errs.append(f"Service worker file not found: {args.sw_path}")
 
+    zip_name_list: list[str] | None = None
     if args.zip_path:
         with zipfile.ZipFile(args.zip_path, "r") as zf:
             names = zf.namelist()
+            zip_name_list = names
             for req in [
                 "index.html", "sw.js", "manifest.webmanifest", "README.md",
                 "assets/sh-fascist.webp", "assets/sh-liberal.webp", "assets/sh-roles.webp",
@@ -336,12 +445,22 @@ def main() -> int:
             ]:
                 if req not in names:
                     errs.append(f"ZIP missing {req}")
+            parsed_json: dict[str, object] = {}
             for jf in JSON_ZIP_FILES:
                 if jf in names:
                     try:
-                        json.loads(zf.read(jf).decode("utf-8"))
+                        parsed_json[jf] = json.loads(zf.read(jf).decode("utf-8"))
                     except Exception as exc:
                         errs.append(f"Invalid JSON in ZIP entry {jf}: {exc}")
+            if "i18n/en.json" in parsed_json and "i18n/pd.json" in parsed_json:
+                errs.extend(check_i18n_pair(parsed_json["i18n/en.json"], parsed_json["i18n/pd.json"]))
+            if HAS_NODE:
+                for js_name in sorted(n for n in names if n.startswith("js/") and n.endswith(".js")):
+                    js_src = zf.read(js_name).decode("utf-8")
+                    chk = subprocess.run(["node", "--check"], input=js_src, text=True, capture_output=True)
+                    if chk.returncode != 0:
+                        last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                        errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
                 errs.extend(check_html(zip_html))
@@ -353,15 +472,7 @@ def main() -> int:
                     if sw_text and zip_sw != sw_text:
                         errs.append("ZIP sw.js differs from the checked --sw file")
 
-    zip_name_list: list[str] | None = None
-    if args.zip_path:
-        with zipfile.ZipFile(args.zip_path, "r") as zf_ext:
-            zip_name_list = zf_ext.namelist()
-    try:
-        sw_for_ext = sw_text
-    except NameError:
-        sw_for_ext = ""
-    errs.extend(check_extended_quality(html_text, sw_for_ext, zip_name_list))
+    errs.extend(check_extended_quality(html_text, sw_text, zip_name_list))
 
     if errs:
         for e in errs:
