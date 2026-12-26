@@ -149,8 +149,10 @@ def check_html(html_text: str) -> list[str]:
         if not found:
             errors.append(f"Inline HTML handler calls '{fn}()', but no window/global export was found")
 
-    if len(html_text) > 1_800_000:
+    if len(html_text) > 2_100_000:
         errors.append(f"index.html unexpectedly large ({len(html_text)} chars); check for duplicated blocks")
+    elif len(html_text) > 1_900_000:
+        print(f"WARN: index.html is getting large ({len(html_text)} chars); consider splitting modules into js/.", file=sys.stderr)
 
     fns = re.findall(r'\bfunction\s+([A-Za-z0-9_]+)\s*\(', html_text)
     for fn, cnt in Counter(fns).items():

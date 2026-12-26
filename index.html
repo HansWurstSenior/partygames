@@ -4,14 +4,14 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.4.13" name="application-version"/>
-<meta name="application-build" content="10.4.13-release-pipeline-test"/>
+<meta content="10.4.15" name="application-version"/>
+<meta name="application-build" content="10.4.15-p1-fixes"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.4.13 · Zehn Partyspiele</title>
+<title>Partygames 10.4.15 · Zehn Partyspiele</title>
 <script id="pg-early-diag">(()=>{
  'use strict';
  let level='error';
@@ -2700,7 +2700,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog()" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.13 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.4.15 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -3042,7 +3042,7 @@ html[data-theme="dark"] #app-diagnostic-text{background:#181818 !important;color
 </div>
 </div>
 <div aria-labelledby="match-stats-title" aria-modal="true" class="hidden fixed inset-0 bg-black/80 p-4" id="modal-match-stats" onkeydown="if(event.key==='Escape'){event.preventDefault();closeMatchStats();}if(event.key==='Tab'){const a=[...this.querySelectorAll('button,summary,[tabindex]')];if(event.shiftKey&amp;&amp;document.activeElement===a[0]){event.preventDefault();a[a.length-1].focus();}else if(!event.shiftKey&amp;&amp;document.activeElement===a[a.length-1]){event.preventDefault();a[0].focus();}}" role="dialog" style="z-index:85"><div style="max-width:680px;max-height:92dvh;margin:auto;display:flex;flex-direction:column;background:#063426;border:2px solid #e5bd62;border-radius:20px;padding:18px;color:white"><h2 id="match-stats-title">Match-Statistik</h2><div id="match-stats-content" style="overflow:auto;min-height:0;flex:1" tabindex="0"></div><button class="py-3 bg-amber-400 text-slate-950 rounded-xl" id="match-stats-close" onclick="closeMatchStats()">Zurück zum Gewinner</button></div></div>
-<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="pwa-install-modal" data-no-translate aria-labelledby="pwa-install-title"><header><h2 id="pwa-install-title">App installieren</h2><button id="pwa-install-close" type="button">Schließen</button></header><div id="pwa-install-content"></div></dialog><dialog id="pg-backup-modal" data-no-translate aria-labelledby="pg-backup-title"><header><h2 id="pg-backup-title">Daten &amp; Backup</h2><button id="pg-backup-close" type="button">Schließen</button></header><div id="pg-backup-content"></div><input type="file" id="pg-backup-file" accept=".json,application/json" hidden/></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><script id="partygames-stats">
+<section id="mx-app" hidden data-no-translate aria-label="Meiern"><div class="mx-wrap"><header><h1 id="mx-title">Meiern</h1><div class="mx-header-actions"><button id="mx-rules-button" type="button">Spielregeln</button><button id="mx-exit" type="button">Zum Menü</button></div></header><main id="mx-content" tabindex="-1"></main></div></section><dialog id="mx-rules" data-no-translate aria-labelledby="mx-rules-title"><header><h2 id="mx-rules-title">Meiern – Spielregeln</h2><button id="mx-rules-close" type="button" autofocus>Schließen</button></header><div id="mx-rules-content"></div></dialog><section id="kn-app" hidden data-no-translate aria-label="Kniffeln"><div class="kn-wrap"><header><h1 id="kn-title">Kniffeln</h1><div class="kn-header-actions"><button id="kn-net-diag-button" onclick="openNetDiagnostics()" type="button">Netzwerkdiagnose</button><button id="kn-rules-button" type="button">Spielregeln</button><button id="kn-exit" type="button">Zum Menü</button></div></header><main id="kn-content" tabindex="-1"></main></div></section><dialog id="kn-rules" data-no-translate aria-labelledby="kn-rules-title"><header><h2 id="kn-rules-title">Kniffeln – Spielregeln</h2><button id="kn-rules-close" type="button" autofocus>Schließen</button></header><div id="kn-rules-content"></div></dialog><section id="pr-app" hidden data-no-translate aria-label="Perudo"><div class="pr-wrap"><header><h1 id="pr-title">Perudo</h1><div class="pr-header-actions"><button id="pr-rules-button" type="button">Spielregeln</button><button id="pr-exit" type="button">Zum Menü</button></div></header><main id="pr-content" tabindex="-1"></main></div></section><dialog id="pr-rules" data-no-translate aria-labelledby="pr-rules-title"><header><h2 id="pr-rules-title">Perudo – Spielregeln</h2><button id="pr-rules-close" type="button" autofocus>Schließen</button></header><div id="pr-rules-content"></div></dialog><section id="pk-app" hidden data-no-translate aria-label="Pokern"><div class="pk-wrap"><header><h1 id="pk-title">Pokern</h1><div class="pk-header-actions"><button id="pk-rules-button" type="button">Spielregeln</button><button id="pk-exit" type="button">Zum Menü</button></div></header><main id="pk-content" tabindex="-1"></main></div></section><dialog id="pk-rules" data-no-translate aria-labelledby="pk-rules-title"><header><h2 id="pk-rules-title">Pokern – Spielregeln</h2><button id="pk-rules-close" type="button" autofocus>Schließen</button></header><div id="pk-rules-content"></div></dialog><section id="ch-app" hidden data-no-translate aria-label="Schach"><div class="ch-wrap"><header><h1 id="ch-title">Schach</h1><div class="ch-header-actions"><button id="ch-rules-button" type="button">Spielregeln</button><button id="ch-exit" type="button">Zum Menü</button></div></header><main id="ch-content" tabindex="-1"></main></div></section><dialog id="ch-rules" data-no-translate aria-labelledby="ch-rules-title"><header><h2 id="ch-rules-title">Schach – Spielregeln</h2><button id="ch-rules-close" type="button" autofocus>Schließen</button></header><div id="ch-rules-content"></div></dialog><section id="bg-app" hidden data-no-translate aria-label="Backgammon"><div class="bg-wrap"><header><h1 id="bg-title">Backgammon</h1><div class="bg-header-actions"><button id="bg-orient-btn" type="button" title="Querformat umschalten">📱 Quer</button><button id="bg-rules-button" type="button">Spielregeln</button><button id="bg-exit" type="button">Zum Menü</button></div></header><main id="bg-content" tabindex="-1"></main></div><dialog id="bg-review-modal" data-no-translate aria-labelledby="bg-review-title"><header><h2 id="bg-review-title">Match-Rückschau</h2><button id="bg-review-close" type="button">Schließen</button></header><div id="bg-review-content"></div></dialog><dialog id="bg-resign-modal" data-no-translate aria-labelledby="bg-resign-title"><header><h2 id="bg-resign-title">Aufgabe anbieten</h2><button id="bg-resign-close" type="button">Abbrechen</button></header><div id="bg-resign-content"></div></dialog></section><dialog id="bg-rules" data-no-translate aria-labelledby="bg-rules-title"><header><h2 id="bg-rules-title">Backgammon – Spielregeln</h2><button id="bg-rules-close" type="button" autofocus>Schließen</button></header><div id="bg-rules-content"></div></dialog><dialog id="bg-stats-modal" data-no-translate aria-labelledby="bg-stats-title"><header><h2 id="bg-stats-title">Backgammon – Match-Statistik</h2><button id="bg-stats-close" type="button">Schließen</button></header><div id="bg-stats-content"></div><input type="file" id="bg-stats-csv-file" accept=".csv,text/csv" hidden/></dialog><dialog id="pg-global-diag-modal" data-no-translate aria-labelledby="pg-global-diag-title"><header><h2 id="pg-global-diag-title">Globale Diagnose</h2><button id="pg-global-diag-close" type="button">Schließen</button></header><div id="pg-global-diag-content"></div></dialog><dialog id="pwa-install-modal" data-no-translate aria-labelledby="pwa-install-title"><header><h2 id="pwa-install-title">App installieren</h2><button id="pwa-install-close" type="button">Schließen</button></header><div id="pwa-install-content"></div></dialog><dialog id="pg-backup-modal" data-no-translate aria-labelledby="pg-backup-title"><header><h2 id="pg-backup-title">Daten &amp; Backup</h2><button id="pg-backup-close" type="button">Schließen</button></header><div id="pg-backup-content"></div><input type="file" id="pg-backup-file" accept=".json,application/json" hidden/></dialog><dialog id="bg-diag-modal" data-no-translate aria-labelledby="bg-diag-title"><header><h2 id="bg-diag-title">BG-Diagnose</h2><button id="bg-diag-close" type="button">Schließen</button></header><div id="bg-diag-content"></div></dialog><dialog id="bg-settings-modal" data-no-translate aria-labelledby="bg-settings-title"><header><h2 id="bg-settings-title">Einstellungen</h2><button id="bg-settings-close" type="button">Schließen</button></header><div id="bg-settings-content"></div></dialog><dialog id="pg-stats-modal" data-no-translate aria-labelledby="pg-stats-title"><header><h2 id="pg-stats-title">Match-Statistik</h2><button id="pg-stats-close" type="button">Schließen</button></header><div id="pg-stats-content"></div><input type="file" id="pg-stats-csv-file" accept=".json,application/json" hidden/></dialog><script id="partygames-stats">
 (() => {
  'use strict';
  const KEY = 'partygames_all_stats_v1';
@@ -3677,7 +3677,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
         { url: 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js', integrity: '' }
     ];
     const ROOM_SLOTS = ['1000', '1001', '1002', '1003'];
-    const KNOWN_PREFIXES = ['SCHW30-422-', 'KNIF66-423-', 'POKR70-423-', 'KNIF66-422-', 'POKR70-422-'];
+    const KNOWN_PREFIXES = ['SCHW30-422-', 'KNIF66-423-', 'POKR70-423-', 'CHESS77-424-', 'BGAM78-425-', 'KNIF66-422-', 'POKR70-422-'];
     const ONLINE_PROTOCOL = 422;
     const NET_DIAG_LIMIT = 2000;
     const NET_DISCONNECT_GRACE = 8000;
@@ -3954,10 +3954,16 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
             : (isPkDiag ? (pkSnap?.inGame ? 'playing' : (pkSnap?.view || 'lobby'))
             : (isKnDiag ? (knSnap?.inGame ? 'playing' : (knSnap?.view || 'lobby'))
             : (swimSnap?.gamePhase || 'lobby'))));
+        const diagProtocol = isBgDiag ? 426 : (isChDiag ? 424 : (isPkDiag || isKnDiag ? 423 : ONLINE_PROTOCOL));
+        const diagRoom = isBgDiag ? (bgSnap?.roomCode || bgSnap?.room || '')
+            : (isChDiag ? (chSnap?.roomCode || chSnap?.room || '')
+            : (isPkDiag ? (pkSnap?.roomCode || pkSnap?.room || '')
+            : (isKnDiag ? (knSnap?.roomCode || knSnap?.room || '')
+            : (swimSnap?.room || ''))));
         const environment = {
             app: diagAppName,
             version: document.querySelector('meta[name="application-version"]')?.content || '',
-            protocol: isPkDiag || isKnDiag ? 423 : ONLINE_PROTOCOL,
+            protocol: diagProtocol,
             namespace: diagNamespace,
             browser,
             scheme: location.protocol,
@@ -3976,7 +3982,7 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
             registered: !!swimSnap?.registered,
             reloadProtection: !!swimSnap?.reloadProtection,
             overscrollProtection: document.documentElement.getAttribute('data-app-screen') !== 'screen-menu' && typeof CSS !== 'undefined' && CSS.supports('overscroll-behavior-y', 'none'),
-            room: netRoom(swimSnap?.room || ''),
+            room: netRoom(diagRoom),
             hidden: document.hidden,
             fileShareAPI: typeof navigator.share === 'function',
             fileShareCheck: typeof navigator.canShare === 'function',
@@ -4393,9 +4399,10 @@ return `<tr><td class="pg-stat-name-cell" title="${nameTip}"><strong>${esc(p.nam
     }
 
     function pickLangText(st) {
+        const gl = window.gameLanguage || '';
         const lang = (document.documentElement.lang || '').toLowerCase();
-        if (lang.startsWith('pd')) return st.textPd;
-        if (lang.startsWith('en')) return st.textEn;
+        if (gl === 'pd' || lang.startsWith('nds') || lang.startsWith('pd')) return st.textPd;
+        if (gl === 'en' || lang.startsWith('en')) return st.textEn;
         return st.textDe;
     }
 
@@ -5198,8 +5205,9 @@ function mountLobbyBadges() {
         const copyBtn = document.getElementById('btn-app-diag-copy');
         const saveBtn = document.getElementById('btn-app-diag-save');
         const refBtn = document.getElementById('btn-app-diag-refresh');
+        const gl = window.gameLanguage || '';
         const lang = (document.documentElement.lang || '').toLowerCase();
-        const tr = (de, en, pd) => lang.startsWith('pd') ? pd : (lang.startsWith('en') ? en : de);
+        const tr = (de, en, pd) => (gl === 'pd' || lang.startsWith('nds') || lang.startsWith('pd')) ? pd : ((gl === 'en' || lang.startsWith('en')) ? en : de);
         if (titleEl) titleEl.textContent = tr('App-Diagnose', 'App Diagnostics', 'App-Diagnose');
         if (closeBtn) closeBtn.textContent = tr('Schließen', 'Close', 'Tomaken');
         if (noteEl) noteEl.textContent = tr(
@@ -7142,7 +7150,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             let reasonText = "";
             let isBlitz = (sc === 33);
 
-            const whoLbl = p.isAI ? `${p.name} (KI)` : p.name;
+            const whoLbl = p.isAI && !/\(KI\)$/i.test(p.name) ? `${p.name} (KI)` : p.name;
             if (isBlitz) {
                 reasonText = `⚡ BLITZ! ${whoLbl} meldet 3 Asse (33 Punkte)! Alle anderen verlieren 1 Leben.`;
             } else {
@@ -9150,7 +9158,7 @@ window.setLanguage = function (language) {
     localize();
     window.dispatchEvent(new CustomEvent('collection-languagechange', { detail: language }));
 };
-const __baseSetLanguage=window.setLanguage;window.setLanguage=function(lang){if(lang!=='en'&&lang!=='de'&&lang!=='pd')return;if((lang==='en'||lang==='pd')&&!loadedLangs.has(lang)){window.ensureLanguageLoaded(lang).then(ok=>{if(ok&&typeof __baseSetLanguage==='function')__baseSetLanguage(lang);});return;}if(typeof __baseSetLanguage==='function')__baseSetLanguage(lang);};if((window.gameLanguage==='en'||window.gameLanguage==='pd')&&!loadedLangs.has(window.gameLanguage)){window.ensureLanguageLoaded(window.gameLanguage).then(ok=>{if(ok&&typeof localize==='function')localize();});}
+const __baseSetLanguage=window.setLanguage;let __langReqSeq=0,__requestedLang=window.gameLanguage||'de';window.setLanguage=function(lang){if(lang!=='en'&&lang!=='de'&&lang!=='pd')return;const reqId=++__langReqSeq;__requestedLang=lang;if((lang==='en'||lang==='pd')&&!loadedLangs.has(lang)){window.ensureLanguageLoaded(lang).then(ok=>{if(reqId!==__langReqSeq)return;if(!ok){const msg=window.collectionL?window.collectionL('Sprachdatei konnte nicht geladen werden (offline oder Datei fehlt).','Language file could not be loaded (offline or missing file).','Spraakdatei kunn nich laden warrn (offline oder Datei fehlt).'):'Sprachdatei konnte nicht geladen werden.';if(typeof window.collectionAlert==='function')window.collectionAlert(msg);return;}if(typeof __baseSetLanguage==='function')__baseSetLanguage(lang);});return;}if(typeof __baseSetLanguage==='function')__baseSetLanguage(lang);};if((window.gameLanguage==='en'||window.gameLanguage==='pd')&&!loadedLangs.has(window.gameLanguage)){const bootLang=window.gameLanguage,bootReqId=__langReqSeq;window.ensureLanguageLoaded(bootLang).then(ok=>{if(ok&&bootReqId===__langReqSeq&&__requestedLang===bootLang&&typeof localize==='function')localize();});}
 window.localizeCollection = localize;
 observer = new MutationObserver(records => {
     for (const record of records) pendingRecords.push(record);
@@ -9718,6 +9726,7 @@ function checkWinCondition(){
 function wwVisibleSlots(){const n=total();if(n<4||n>30)return 0;let act=0,i=0;while(i<30&&act<n){if(activeFlags[i]!==false)act++;i++;}return i;}
 function nameFields(){const vis=wwVisibleSlots();return vis?names.slice(0,vis).map((v,i)=>{const pal=wwPal(i);const isAct=activeFlags[i]!==false;return `<div class="ww-player-setup${isAct?'':' pg-player-inactive'}" style="--ww-p-color:${pal.color}"><span class="ww-swatch" style="background:${pal.color}"></span><select class="pg-roster-pos" data-ww-pos="${i}" data-no-translate aria-label="${esc(wwL('Position von Spieler ','Position of player ','Positschoon vun Speler ')+(i+1))}" title="${esc(wwL('Position ändern','Change position','Positschoon ännern'))}">${Array.from({length:vis},(_,k)=>`<option value="${k}"${k===i?' selected':''}>${k+1}.</option>`).join('')}</select><input id="ww-name-${i}" data-ww-name="${i}" type="text" size="1" maxlength="32" autocomplete="off" aria-label="${esc(wwL('Spieler ','Player ','Speler ')+(i+1))}" value="${esc(v)}"><button type="button" class="pg-roster-toggle${isAct?'':' is-inactive'}" data-ww-toggle="${i}" aria-pressed="${isAct}">${isAct?'Aktiv':'Pause'}</button></div>`;}).join(''):'<p class="ww-note">Wähle insgesamt 4 bis 30 Rollen, um Namen einzutragen.</p>'}
 const wwL=(de,en,pd)=>window.collectionL?window.collectionL(de,en,pd):(window.gameLanguage==='en'?en:de);
+function wwConfirm(msg,onOk){if(typeof window.pgConfirm==='function'){window.pgConfirm(msg,onOk);return;}if(collectionConfirm(msg))onOk();}
 function wwBalanceState(){
  const n=total(),w=amounts[1]||0,v=n-w;
  const bonus=(amounts[2]||0)*0.35+(amounts[3]||0)*0.35+(amounts[4]||0)*0.15+(amounts[6]||0)*0.25;
@@ -10052,12 +10061,13 @@ let wwBeforeRulesHtml='',wwBeforeRulesPhase='setup',wwBeforeRulesRoles=false;
 function toggleWerwolfRules(){
  const btn=document.getElementById('ww-rules-button');
  if(phase==='rules'){
-  if(wwBeforeRulesHtml){phase=wwBeforeRulesPhase;moderatorRoles=wwBeforeRulesRoles;paint(wwBeforeRulesHtml);wwBeforeRulesHtml='';}
+  if(wwBeforeRulesPhase==='setup'){wwBeforeRulesHtml='';setup();}
+  else if(wwBeforeRulesHtml){phase=wwBeforeRulesPhase;moderatorRoles=wwBeforeRulesRoles;paint(wwBeforeRulesHtml);wwBeforeRulesHtml='';}
   else{setup();}
   if(btn)btn.textContent='Spielregeln';
   return;
  }
- wwBeforeRulesHtml=out.innerHTML;wwBeforeRulesPhase=phase;wwBeforeRulesRoles=moderatorRoles;
+ wwBeforeRulesHtml=phase==='setup'?'':out.innerHTML;wwBeforeRulesPhase=phase;wwBeforeRulesRoles=moderatorRoles;
  rulesPage();
  if(btn)btn.textContent='Zurück zum Spiel';
 }
@@ -10077,15 +10087,15 @@ out.addEventListener('click',e=>{const tg=e.target.closest('[data-ww-toggle]');i
  }
  else if(a==='moderatorBack'&&phase==='moderatorGate'){moderatorResume=null;pending=-1;selected=[];board();}
  else if(a==='toggleModeratorRoles'&&['board','vote'].includes(phase)){
-  if(!moderatorRoles&&!collectionConfirm('Nur für die Spielleitung: Alle Rollen in dieser Auswahl anzeigen? Die Mitspieler müssen wegschauen.'))return;
-  moderatorRoles=!moderatorRoles;keepView=true;
-  if(phase==='board')board();else renderVote();
+  const flip=()=>{moderatorRoles=!moderatorRoles;keepView=true;if(phase==='board')board();else renderVote();};
+  if(!moderatorRoles)wwConfirm('Nur für die Spielleitung: Alle Rollen in dieser Auswahl anzeigen? Die Mitspieler müssen wegschauen.',flip);
+  else flip();
  }
  else if(a==='start'&&phase==='setup')start();
  else if(a==='draw'&&phase==='deal'&&!shown)draw();
  else if(a==='next'&&phase==='deal'&&shown){shown=false;if(++deal<people.length)handoff();else introPage()}
  else if(a==='beginNight')beginNight();
- else if(a==='nextNightStep'&&phase==='night'){const now=activeNightSteps()[nightStepIdx];if(now?.id==='amor'&&lovers.length!==2&&!collectionConfirm('Amors Paar wurde noch nicht festgelegt. Trotzdem weiter?'))return;nightStepIdx++;renderNight();}
+ else if(a==='nextNightStep'&&phase==='night'){const now=activeNightSteps()[nightStepIdx];const go=()=>{nightStepIdx++;renderNight();};if(now?.id==='amor'&&lovers.length!==2)wwConfirm('Amors Paar wurde noch nicht festgelegt. Trotzdem weiter?',go);else go();}
  else if(a.startsWith('lovePick-')&&phase==='night'){const idx=Number(a.slice(9));if(Number.isInteger(idx)&&people[idx]&&!people[idx].dead&&!deathHistory.length){if(nightLovePick.includes(idx))nightLovePick=nightLovePick.filter(x=>x!==idx);else{nightLovePick.push(idx);if(nightLovePick.length>2)nightLovePick.shift()}if(nightLovePick.length===2){lovers=nightLovePick.slice();loveLocked=true}else{lovers=[];loveLocked=false}loversTapped=[];keepView=true;renderNight();}}
  else if(a.startsWith('loverTap-')&&phase==='night'){const idx=Number(a.slice(9));if(Number.isInteger(idx)&&lovers.includes(idx)){if(loversTapped.includes(idx))loversTapped=loversTapped.filter(x=>x!==idx);else loversTapped.push(idx);keepView=true;renderNight();}}
  else if(a.startsWith('nightTab-')&&phase==='night'){selectNightTab(Number(a.slice(9)))}
@@ -10163,15 +10173,15 @@ out.addEventListener('click',e=>{const tg=e.target.closest('[data-ww-toggle]');i
  else if(a==='revealShow'&&phase==='confirm'&&people[pending])revealShow();
  else if(a==='confirmBack'&&phase==='revealShow'&&people[pending])confirmDeath(pending);
  else if(a==='cancel'&&['confirm','revealShow'].includes(phase)){pending=-1;board()}
- else if(a==='kill'&&phase==='confirm'&&people[pending]){if(amounts[5]===1&&!loveLocked){if(!collectionConfirm('Amors Paar wurde noch nicht festgelegt. Ohne Paar fortfahren?'))return}kill()}
+ else if(a==='kill'&&phase==='confirm'&&people[pending]){if(amounts[5]===1&&!loveLocked)wwConfirm('Amors Paar wurde noch nicht festgelegt. Ohne Paar fortfahren?',kill);else kill()}
  else if(a==='loveGate')loveGate();
  else if(a==='loveOpen'&&phase==='loveGate'){if(deathHistory.length){phase='loveView';paint(`<div class="ww-box"><h2>Die zwei Verliebten</h2>${lovers.length===2?lovers.map(i=>'<p>'+selectionPerson(i,true)+'</p>').join(''):'<p>Noch kein Paar festgelegt.</p>'}<p>Nach dem ersten Ausscheiden könnt ihr das Paar nur noch ansehen.</p>${btn('Verdecken & zurück','backFromLove')}</div>`)}else loveSelect()}
  else if(a==='loveSave'&&phase==='loveSelect'){if(selected.length!==2||new Set(selected).size!==2||selected.some(i=>!people[i]||people[i].dead)){document.getElementById('ww-love-error').textContent='Bitte genau zwei lebende Personen auswählen.';return}lovers=selected.slice();loversTapped=[];loveLocked=true;selected=[];backFromLove()}
  else if(a==='backFromLove'){selected=[];if(phase==='loveView'||phase==='loveSelect'||phase==='loveGate'){board();}}
  else if(a==='board'&&['intro','night','dawn','discussion','vote','banishResult','confirm','revealShow','loveGate','loveSelect','loveView','hunterResult'].includes(phase)){selected=[];pending=-1;moderatorRoles=false;board()}
- else if(a==='undo'&&phase==='board'&&deathHistory.length){if(collectionConfirm('Letztes Ausscheiden zurücknehmen? Ein mitgestorbener Partner wird ebenfalls wieder als lebend markiert.')){const batch=deathHistory.pop();batch.forEach(i=>people[i].dead=false);if(typeof batch.prevMayor==='number'){mayorIdx=batch.prevMayor;if(mayorIdx>=0&&people[mayorIdx]?.dead)mayorIdx=-1;}if(batch.mayorLost)mayorLostNotice=false;if(batch.some(i=>people[i]?.role===4)){hunterShotDone=false;hunterShotPending=null;}if(batch.potions){if(batch.potions.heal)witchHealUsed=false;if(batch.potions.poison)witchPoisonUsed=false}board()}}
- else if(a==='rematch'&&['board','gameover'].includes(phase)){if(collectionConfirm('Neue Runde starten? Rollen, Verliebte und Markierungen werden gelöscht.')){window.PartygamesCelebration?.stop();phase='setup';start();if(phase==='setup')setup()}}
- else if(a==='configure'&&['board','gameover'].includes(phase)){if(collectionConfirm('Runde beenden und Einstellungen ändern?')){window.PartygamesCelebration?.stop();people=[];setup()}}
+ else if(a==='undo'&&phase==='board'&&deathHistory.length){wwConfirm('Letztes Ausscheiden zurücknehmen? Ein mitgestorbener Partner wird ebenfalls wieder als lebend markiert.',()=>{if(!deathHistory.length)return;const batch=deathHistory.pop();batch.forEach(i=>people[i].dead=false);if(typeof batch.prevMayor==='number'){mayorIdx=batch.prevMayor;if(mayorIdx>=0&&people[mayorIdx]?.dead)mayorIdx=-1;}if(batch.mayorLost)mayorLostNotice=false;if(batch.some(i=>people[i]?.role===4)){hunterShotDone=false;hunterShotPending=null;}if(batch.potions){if(batch.potions.heal)witchHealUsed=false;if(batch.potions.poison)witchPoisonUsed=false}board()})}
+ else if(a==='rematch'&&['board','gameover'].includes(phase)){wwConfirm('Neue Runde starten? Rollen, Verliebte und Markierungen werden gelöscht.',()=>{window.PartygamesCelebration?.stop();phase='setup';start();if(phase==='setup')setup()})}
+ else if(a==='configure'&&['board','gameover'].includes(phase)){wwConfirm('Runde beenden und Einstellungen ändern?',()=>{window.PartygamesCelebration?.stop();people=[];setup()})}
 });
 function backFromLove(){selected=[];board();}
 function cover(){if(app.hidden)return;if(['night','confirm','revealShow'].includes(phase)){moderatorPrivacyGate(phase==='night'?'night':'confirm');return;}if(moderatorRoles){moderatorRoles=false;if(phase==='board')board();else if(phase==='vote')renderVote();}if(phase==='deal'&&shown)handoff();else if(phase==='loveSelect'||phase==='loveView'){selected=[];loveGate()}else if(phase==='revealShow'&&people[pending]){confirmDeath(pending)}}window.addEventListener('collection-languagechange',()=>{if(!app.hidden&&phase==='setup'){syncWWBalance();syncWWMayorSetupLang();}else if(!app.hidden&&phase==='vote'){const vp=document.getElementById('ww-vote-progress');if(vp){const al=aliveIndices();vp.textContent=voteProgressText(voteTotal(al),al.length);}}else if(!app.hidden&&phase==='night'){if(['lovers','wolves'].includes(activeNightSteps()[nightStepIdx]?.id)){keepView=true;renderNight();}}else if(!app.hidden&&phase==='rules'){const rn=document.getElementById('ww-rules-night');if(rn)rn.textContent=wwRulesNightText();const rm=document.getElementById('ww-rules-mayor');if(rm)rm.innerHTML='<strong>'+esc(wwL('Hauptmann (optional):','Mayor (optional):','Hauptmann (optional):'))+'</strong> '+esc(wwL('Wenn in den Einstellungen aktiviert, kann die Spielleitung jederzeit eine lebende Person zum Hauptmann bestimmen. Bei Gleichstand entscheidet der Hauptmann per Stichentscheid; scheidet er aus, bestimmt ihr eine Nachfolge. Das Stimmenlimit bleibt die Anzahl lebender Personen.','When enabled in setup, the moderator can assign a living Mayor at any time. On a tie, the Mayor breaks the tie; if eliminated, name a successor. The vote limit remains equal to the number of living players.','Wenn in’t Setup anstellt, kann de Spölleitung jeder Tied en levenden Hauptmann fastleggen. Bi Gliekstand entscheedt de Hauptmann; scheedt he ut, legt ji eene Nafoleg fast. Dat Stimmenlimit blifft de Tahl vun levende Lüüd.'));}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()});window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
@@ -10237,12 +10247,13 @@ let shBeforeRulesHtml='',shBeforeRulesPhase='setup',shBeforeRulesPrivate=false;
 function toggleSecretHitlerRules(){
  const btn=document.getElementById('sh-rules-button');
  if(phase==='rules'){
-  if(shBeforeRulesHtml){phase=shBeforeRulesPhase;privateActive=shBeforeRulesPrivate;paint(shBeforeRulesHtml);shBeforeRulesHtml='';}
+  if(shBeforeRulesPhase==='setup'){shBeforeRulesHtml='';setup();}
+  else if(shBeforeRulesHtml){phase=shBeforeRulesPhase;privateActive=shBeforeRulesPrivate;paint(shBeforeRulesHtml);shBeforeRulesHtml='';}
   else{setup();}
   if(btn)btn.textContent='Spielregeln';
   return;
  }
- shBeforeRulesHtml=out.innerHTML;shBeforeRulesPhase=phase;shBeforeRulesPrivate=privateActive;
+ shBeforeRulesHtml=phase==='setup'?'':out.innerHTML;shBeforeRulesPhase=phase;shBeforeRulesPrivate=privateActive;
  rules();
  if(btn)btn.textContent='Zurück zum Spiel';
 }
@@ -10678,13 +10689,13 @@ class CollectionHistory {
 function activeGame(){return Object.keys(apps).find(k=>shown(apps[k]))||null}function selectedTab(){return document.querySelector('[data-game-tab][aria-selected="true"]')?.dataset.gameTab||'hochstapler'}
 function read(){if(shown('modal-net-diagnostics'))return {kind:'modal',name:'net-diagnostics'};if(shown('modal-match-stats'))return {kind:'modal',name:'match-stats'};if(shown('modal-hs-rules'))return {kind:'modal',name:'hs-rules'};if(shown('modal-game-rules'))return {kind:'modal',name:'swim-rules'};if(shown('modal-changelog')){const title=get('changelog-title').textContent;const game=get('modal-changelog').dataset.game||'schwimmen';return {kind:'modal',name:'changelog',game}}const game=activeGame();if(game)return {kind:'game',game,view:get(apps[game]).dataset.navPage||'setup'};const screen=document.documentElement.getAttribute('data-app-screen')||'screen-menu';return screen==='screen-menu'?{kind:'menu',tab:selectedTab()}:{kind:'screen',screen}}
 function closePageModals(){if(shown('modal-net-diagnostics'))closeNetDiagnostics();if(shown('modal-match-stats'))closeMatchStats();if(shown('modal-hs-rules'))get('hs-rule-close').click();if(shown('modal-game-rules'))closeGameRules();if(shown('modal-changelog'))closeChangelog()}
-function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['xmas-dice-modal','pg-backup-modal','pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','pg-stats-modal','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
+function within(){if(shown('modal-net-diagnostics')){closeNetDiagnostics();return true}if(shown('modal-match-stats')){closeMatchStats();return true}if(shown('modal-changelog')){closeChangelog();return true}if(shown('modal-hs-rules')){get('hs-rule-close').click();return true}if(shown('modal-game-rules')){closeGameRules();return true}for(const id of ['xmas-dice-modal','pg-backup-modal','pwa-install-modal','update-dialog','app-exit-result','mx-rules','kn-rules','pr-rules','pk-rules','ch-rules','bg-rules','bg-stats-modal','bg-diag-modal','bg-review-modal','bg-resign-modal','bg-settings-modal','pg-stats-modal','pg-global-diag-modal','pg-confirm-dialog','kn-start-error']){const d=get(id);if(d?.open){d.close();return true}}const notice=document.querySelector('[data-game-notice] [data-notice-ok]');if(notice){notice.click();return true}if(shown('modal-first-turn-knock')){closeFirstTurnKnockInfo();return true}const art=get('sh-art-dialog');if(art?.open){art.close();return true}const game=activeGame();if(game&&window.CollectionGameNav?.[game]?.within())return true;if(shown('modal-lives-overview')){toggleLivesModal();return true}if(shown('modal-confirm-swap')){get('modal-confirm-swap').classList.add('hidden');return true}return false}
 function selectTab(tab){document.querySelector('[data-game-tab="'+tab+'"]')?.click()}
-function render(route){closePageModals();const active=activeGame();if(active){if(route.kind==='game'&&route.game===active&&route.view===get(apps[active]).dataset.navPage)return true;const destination=route.kind==='game'&&route.game===active&&route.view==='setup'?'setup':'hide';if(!window.CollectionGameNav[active].leave(destination))return false;if(destination==='setup')return true}const screen=document.documentElement.getAttribute('data-app-screen');if(screen==='screen-game'&&!(route.kind==='screen'&&route.screen==='screen-game')){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen-Partie verlassen? Der laufende Spielstand geht verloren.'))return false;leaveLobby();['screen-pass','modal-confirm-swap','modal-round-end','modal-game-over'].forEach(id=>get(id)?.classList.add('hidden'))}if(route.kind==='menu'){showScreen('screen-menu');selectTab(route.tab);return true}if(route.kind==='screen'){let target=route.screen;if(target==='screen-game'&&document.documentElement.getAttribute('data-app-screen')!=='screen-game')target='screen-setup-local';showScreen(target);return true}if(route.kind==='game'){if(!shown('screen-menu'))showScreen('screen-menu');selectTab(route.game==='hs'?'hochstapler':route.game==='ww'?'werwolf':route.game==='mx'?'meiern':route.game==='kn'?'kniffeln':route.game==='pr'?'perudo':route.game==='pk'?'pokern':'secret-hitler');window.CollectionGameNav[route.game].open(route.view==='rules'?'rules':'setup');return true}if(route.kind==='modal'){if(route.name==='net-diagnostics')openNetDiagnostics();else if(route.name==='match-stats')openMatchStats();else if(route.name==='hs-rules')window.openHochstaplerRules();else if(route.name==='swim-rules')openGameRules();else openChangelog(route.game)}return true}
+function render(route){closePageModals();const active=activeGame();if(active){if(route.kind==='game'&&route.game===active&&route.view===get(apps[active]).dataset.navPage)return true;const destination=route.kind==='game'&&route.game===active&&route.view==='setup'?'setup':'hide';if(!window.CollectionGameNav[active].leave(destination))return false;if(destination==='setup')return true}const screen=document.documentElement.getAttribute('data-app-screen');if(screen==='screen-game'&&!(route.kind==='screen'&&route.screen==='screen-game')){if(typeof shouldProtectReload==='function'&&shouldProtectReload()&&!collectionConfirm('Schwimmen-Partie verlassen? Der laufende Spielstand geht verloren.'))return false;leaveLobby();['screen-pass','modal-confirm-swap','modal-round-end','modal-game-over'].forEach(id=>get(id)?.classList.add('hidden'))}if(route.kind==='menu'){showScreen('screen-menu');selectTab(route.tab);return true}if(route.kind==='screen'){let target=route.screen;if(target==='screen-game'&&document.documentElement.getAttribute('data-app-screen')!=='screen-game')target='screen-setup-local';showScreen(target);return true}if(route.kind==='game'){if(!shown('screen-menu'))showScreen('screen-menu');selectTab(route.game==='hs'?'hochstapler':route.game==='ww'?'werwolf':route.game==='mx'?'meiern':route.game==='kn'?'kniffeln':route.game==='pr'?'perudo':route.game==='pk'?'pokern':route.game==='ch'?'schach':route.game==='bg'?'backgammon':'secret-hitler');window.CollectionGameNav[route.game].open(route.view==='rules'?'rules':'setup');return true}if(route.kind==='modal'){if(route.name==='net-diagnostics')openNetDiagnostics();else if(route.name==='match-stats')openMatchStats();else if(route.name==='hs-rules')window.openHochstaplerRules();else if(route.name==='swim-rules')openGameRules();else openChangelog(route.game)}return true}
 function reconcileMenuLocks(){
  if(activeGame()||(document.documentElement.getAttribute('data-app-screen')||'screen-menu')!=='screen-menu'||!shown('screen-menu'))return;
  if(document.querySelector('dialog[open]')||document.querySelector('[data-game-notice]'))return;
- const blockers=['modal-hs-rules','modal-game-rules','modal-changelog','modal-net-diagnostics','modal-match-stats','screen-pass','modal-first-turn-knock','modal-confirm-swap','modal-round-end','modal-lives-overview','modal-pin','modal-game-over'];
+ const blockers=['modal-hs-rules','modal-game-rules','modal-changelog','modal-app-diagnostics','modal-net-diagnostics','modal-match-stats','screen-pass','modal-first-turn-knock','modal-confirm-swap','modal-round-end','modal-lives-overview','modal-pin','modal-game-over'];
  if(blockers.some(shown))return;
  for(const id of ['app','screen-menu']){const element=get(id);if(!element)continue;if(element.inert===true)element.inert=false;if(element.hasAttribute('inert'))element.removeAttribute('inert')}
 }
@@ -10936,10 +10947,25 @@ function fallback(){
 }
 window.exitPartygames=function(){
  if(requesting)return false;
+ const runExit=()=>{
+  if(requesting)return;
+  requesting=true;window.partygamesExitApproved=true;
+  const prevConfirm=window.collectionConfirm,prevPgConfirm=window.pgConfirm;
+  try{
+   window.collectionConfirm=()=>true;
+   window.pgConfirm=(_msg,onOk)=>{if(typeof onOk==='function')onOk();};
+   for(const key of ['hs','ww','sh','mx','kn','pr','pk','ch','bg']){const app=document.getElementById(key+'-app');if(app&&!app.hidden)window.CollectionGameNav?.[key]?.leave('hide')}
+   if(typeof leaveLobby==='function')leaveLobby();
+   if(typeof stopWinnerCelebration==='function')stopWinnerCelebration();
+   for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  }catch(e){console.warn('Exit cleanup',e)}
+  finally{window.collectionConfirm=prevConfirm;window.pgConfirm=prevPgConfirm;}
+  try{window.close()}catch(e){console.warn('Window close unavailable',e)}
+  setTimeout(()=>{if(!window.closed)fallback()},400);
+ };
+ if(typeof window.pgConfirm==='function'){window.pgConfirm('Partygames wirklich beenden? Laufende Partien und nicht gespeicherte Spielstände gehen verloren.',runExit);return true;}
  if(!window.collectionConfirm('Partygames wirklich beenden? Laufende Partien und nicht gespeicherte Spielstände gehen verloren.'))return false;
- requesting=true;window.partygamesExitApproved=true;const previous=window.collectionConfirm;
- try{window.collectionConfirm=()=>true;for(const key of ['hs','ww','sh','mx','kn','pr','pk']){const app=document.getElementById(key+'-app');if(app&&!app.hidden)window.CollectionGameNav?.[key]?.leave('hide')}if(typeof leaveLobby==='function')leaveLobby();if(typeof stopWinnerCelebration==='function')stopWinnerCelebration();for(const d of document.querySelectorAll('dialog[open]'))d.close()}catch(e){console.warn('Exit cleanup',e)}finally{window.collectionConfirm=previous}
- try{window.close()}catch(e){console.warn('Window close unavailable',e)}setTimeout(()=>{if(!window.closed)fallback()},400);return true;
+ runExit();return true;
 };document.getElementById('app-exit-ack').onclick=()=>document.getElementById('app-exit-result').close();
 })();</script><script  id="kniffeln-game">
 (()=>{'use strict';
@@ -12113,7 +12139,7 @@ async function knCreateRoom(){
  knOnline.isHost=true;
  knOnline.myIdx=0;
  knOnline.hostName=hostName;
- knOnline.pin=rawPin||String(1000+randDie()*900+randDie()*90+randDie()*9+randDie()-1111).slice(0,4);
+ knOnline.pin=rawPin||String(1000+(()=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/9000)*9000;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%9000;})());
  if(!/^\d{4}$/.test(knOnline.pin))knOnline.pin='1111';
  knOnline.players=[{name:hostName,ready:true,peerId:'host'}];
  knOnline.view='host-wait';
@@ -14280,6 +14306,7 @@ function createPokerMatch(playerNames,opts){
   minRaise:baseSb*2,
   lastAggressorIdx:-1,
   logText:'',
+  biggestPot:0,
   showdownInfo:null,
   winnerName:'',
   players:playerNames.map((name,i)=>{
@@ -14484,6 +14511,7 @@ function awardUncontestedWinner(game,winner){
  game.stage='showdown';
  game.currentIdx=-1;
  game.turnId++;
+ game.biggestPot=Math.max(game.biggestPot||0,totalPot);
  game.showdownInfo={
   uncontested:true,
   totalPot,
@@ -14562,6 +14590,7 @@ function resolveShowdown(game){
   handLabel:payoutReasons.get(idx)||''
  }));
 
+ game.biggestPot=Math.max(game.biggestPot||0,totalPot);
  game.showdownInfo={
   uncontested:false,
   totalPot,
@@ -15066,6 +15095,7 @@ async function pkCreateRoom(){
        }
       }
       pkBroadcastState();
+     if(g?.stage==='gameover'&&window.PartygamesCelebration)window.PartygamesCelebration.celebrate(app,['♠','♥','♦','♣']);
      }
      for(const rem of pkOnline.conns){
       if(rem&&rem.open){try{rem.send({type:'PK_LEFT',protocol:PK_PROTOCOL,name:leftName,msg:note});}catch(_){}}
@@ -15220,10 +15250,7 @@ async function pkJoinRoom(slot,pin,resume=null){
   const conn=p.connect(PK_ROOM_PREFIX+pkOnline.roomCode,{reliable:true});
   pkOnline.conns=[conn];
   if(window.PartygamesNet?.watchTransportFailure){
-   window.PartygamesNet.watchTransportFailure(conn,()=>{
-    if(pkOnline!==session||session.peer!==p||conn.intentionalClose)return;
-    if(!joined&&session.resumeToken)pkRetryGuest(session);
-   });
+   window.PartygamesNet.watchTransportFailure(conn,()=>{if(pkOnline!==session||session.peer!==p||conn.intentionalClose)return;try{conn.close();}catch(_){}if(session.resumeToken)pkRetryGuest(session);});
   }
   conn.on('open',()=>{
    if(pkOnline!==session||session.peer!==p)return;
@@ -15551,7 +15578,7 @@ function renderTable(){
   const wIdx=g.players.findIndex(p=>p.name===g.winnerName);
   if(!g.statsRecorded&&window.PartygamesStats){
    g.statsRecorded=true;
-   const maxPot=g.players.reduce((s,p)=>s+(Number(p.chips)||0),0);
+   const maxPot=Math.max(Number(g.biggestPot)||0,g.players.reduce((m,p)=>Math.max(m,Number(p.chips)||0),0));
    window.PartygamesStats.recordMultiGame('pokern',{
     winner:g.winnerName,
     hands:Number(g.handNum)||0,
@@ -15838,7 +15865,7 @@ window.CollectionGameNav.pk={
  open(view){if(view==='rules')window.openPokernRules();else window.openPokern();}
 };
 
-document.getElementById('pk-exit').onclick=()=>{const active=(g&&!g.over)||(typeof pkOnline!=='undefined'&&pkOnline&&(pkOnline.view==='host-wait'||pkOnline.view==='guest-wait'||pkOnline.inGame));if(active&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Pokern-Lobby/Partie verlassen?','Leave Poker lobby/game?','Pokern-Lobby/Partie verlaten?'),()=>leave('hide'));return;}leave('hide');};
+document.getElementById('pk-exit').onclick=()=>{const active=(g&&g.stage!=='gameover')||(typeof pkOnline!=='undefined'&&pkOnline&&(pkOnline.view==='host-wait'||pkOnline.view==='guest-wait'));if(active&&typeof window.pgConfirm==='function'){window.pgConfirm(L('Pokern-Lobby/Partie verlassen?','Leave Poker lobby/game?','Pokern-Lobby/Partie verlaten?'),()=>leave('hide',true));return;}leave('hide',true);};
 document.getElementById('pk-rules-button').onclick=window.openPokernRules;
 document.getElementById('pk-rules-close').onclick=()=>rules.close();
 rules.addEventListener('close',()=>{
@@ -16066,6 +16093,7 @@ out.addEventListener('click',e=>{
   }
   if(pkOnline.isHost){
    if(applyPokerAction(g,myIdx,payload)){
+    if(g.stage==='gameover'&&window.PartygamesCelebration)window.PartygamesCelebration.celebrate(app,['♠','♥','♦','♣']);
     pkBroadcastState();
     render();
    }
@@ -17228,7 +17256,10 @@ function chApplyRemoteAction(msg, guestColor) {
  if (!chOnline?.isHost || !g) return;
  if (msg.action === 'move') {
   if (g.status !== 'playing' || g.turn !== guestColor) return;
-  executeMove({ fr: Number(msg.fr), fc: Number(msg.fc), tr: Number(msg.tr), tc: Number(msg.tc), promo: msg.promo || '' });
+  const fr = Number(msg.fr), fc = Number(msg.fc), tr = Number(msg.tr), tc = Number(msg.tc);
+  if (![fr,fc,tr,tc].every(n => Number.isInteger(n) && n >= 0 && n <= 7)) return;
+  const promo = ['Q','R','B','N'].includes(String(msg.promo || '').toUpperCase()) ? String(msg.promo).toUpperCase() : '';
+  executeMove({ fr, fc, tr, tc, promo });
   return;
  }
  if (msg.action === 'offerDraw' && g.status === 'playing' && !g.drawOffer && !(g.drawDeclinedBy === guestColor && g.drawDeclinedTurnId === g.turnId)) {
@@ -18656,6 +18687,9 @@ rules.addEventListener('close', () => {
 window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) chRender();
  if (rules.open) chRenderRules();
+});
+window.addEventListener('beforeunload', e => {
+ if (g && g.mode !== 'tutorial' && g.status === 'playing' && !window.partygamesExitApproved && !window.partygamesUpdateApproved) { e.preventDefault(); e.returnValue = ''; }
 });
 
 })();
@@ -21383,6 +21417,12 @@ function importBackgammonCSVText(text) {
   }
  }
  if (!points) throw Error(L('Brettstellung fehlt in der CSV.', 'Board state missing in CSV.', 'Brettstellung fehlt in de CSV.'));
+ const wSum = (bar.w || 0) + (off.w || 0) + points.reduce((s, v) => s + (v > 0 ? v : 0), 0);
+ const bSum = (bar.b || 0) + (off.b || 0) + points.reduce((s, v) => s + (v < 0 ? -v : 0), 0);
+ if (bar.w < 0 || bar.b < 0 || off.w < 0 || off.b < 0 || wSum !== 15 || bSum !== 15 || points.some(v => v < -15 || v > 15)) {
+  throw Error(L('Ungültige Brettstellung in der CSV.', 'Invalid board state in CSV.', 'Ungültige Brettstellung in de CSV.'));
+ }
+ const validCube = [1,2,4,8,16,32,64].includes(cubeVal) ? cubeVal : 1;
 
  const isActiveOnlineHost = !!(bgMode === 'online' && bgOnline && bgOnline.isHost && bgOnline.players.length === 2 && bgOnline.peer && !bgOnline.peer.destroyed);
  const targetMode = isActiveOnlineHost ? 'online' : 'local';
@@ -21413,7 +21453,7 @@ function importBackgammonCSVText(text) {
  g.points = points; g.bar = bar; g.off = off;
  g.phase = (phase === 'move' && remDice.length) ? 'move' : (phase === 'game-over' || phase === 'match-over' ? phase : 'roll');
  g.dice = dice; g.remDice = g.phase === 'move' ? remDice : []; g.usedDice = usedDice;
- g.cubeVal = cubeVal; g.cubeOwner = cubeOwner; g.timeLimitSec = tlSec; g.clocks = clocks;
+ g.cubeVal = validCube; g.cubeOwner = cubeOwner; g.timeLimitSec = tlSec; g.clocks = clocks;
  selectedFrom = null; pendingSteps = []; g.noMoves = g.phase === 'move' && bgComputeLegalTurns(g, g.turn, g.remDice).length === 0;
  turnBackup = (g.phase === 'move' && !g.noMoves) ? bgCloneBoardState(g) : null;
  csvFeedback = L('CSV importiert ✓', 'CSV imported ✓', 'CSV importeert ✓');
@@ -23420,6 +23460,10 @@ window.addEventListener('collection-languagechange', () => {
 });
 
 })();
+
+window.addEventListener('beforeunload', e => {
+ if (g && g.mode !== 'tutorial' && (g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer' || g.phase === 'resign-offer') && !window.partygamesExitApproved && !window.partygamesUpdateApproved) { e.preventDefault(); e.returnValue = ''; }
+});
 </script>
 <dialog id="pg-confirm-dialog" data-no-translate aria-labelledby="pg-cfm-title"><h2 id="pg-cfm-title">Partie verlassen?</h2><p id="pg-cfm-msg">Möchtest du die laufende Partie wirklich verlassen?</p><div class="pg-cfm-actions"><button type="button" id="pg-cfm-cancel">Abbrechen</button><button type="button" id="pg-cfm-ok" class="pg-cfm-ok">Verlassen</button></div></dialog>
 <div id="pg-portrait-guard" data-no-translate role="alert" aria-live="polite"><div class="pg-pg-card"><div class="pg-pg-icon" aria-hidden="true">📱</div><h2 id="pg-pg-title">Bitte hochkant halten</h2><p id="pg-pg-desc">Partygames ist für das Hochformat optimiert. Nur in Backgammon lässt sich das Querformat gezielt einschalten.</p><button type="button" id="pg-pg-btn">Hochformat sperren</button></div></div>

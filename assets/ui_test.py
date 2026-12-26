@@ -50,7 +50,11 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             "panel-kniffeln", "panel-pokern", "panel-schach", "panel-backgammon"
         ]
         for pid in game_panels:
-            card_btn = page.locator(f"#{pid} button, #{pid} [role='button']").first
+            tab = page.locator(f"button[aria-controls='{pid}']").first
+            if tab.count():
+                tab.click()
+                page.wait_for_timeout(80)
+            card_btn = page.locator(f"#{pid} button.pg-action-primary").first
             if card_btn.count():
                 card_btn.click()
                 page.wait_for_timeout(150)
@@ -61,16 +65,19 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
                     exit_btn.click()
                     page.wait_for_timeout(150)
 
-        # 3. Backgammon: Setup Stats button, Timed game + 10s delay, Dice swap, Confirm turn, Undo, Resign, Crown & Stats
-        page.locator("#panel-backgammon button, #panel-backgammon [role='button']").first.click()
-        page.wait_for_timeout(150)
+        # 3. Backgammon: Menu Stats button, Timed game + 10s delay, Dice swap, Confirm turn, Undo, Resign, Crown & Stats
+        page.locator("button[aria-controls='panel-backgammon']").first.click()
+        page.wait_for_timeout(80)
 
-        # Top-right stats button in setup
-        page.click('#bg-app button.pg-stats-trigger')
+        # Stats button on Backgammon panel header
+        page.click('#panel-backgammon button.pg-stats-trigger')
         page.wait_for_timeout(120)
         assert page.locator("#bg-stats-modal[open]").count() == 1, "Backgammon stats modal did not open"
         page.click("#bg-stats-close")
         page.wait_for_timeout(100)
+
+        page.locator("#panel-backgammon button.pg-action-primary").first.click()
+        page.wait_for_timeout(150)
 
         # Start timed game with AI
         page.click('#bg-app button[data-bg="local-start"]')
@@ -117,9 +124,9 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             if exit_btn.is_visible():
                 exit_btn.click()
                 page.wait_for_timeout(120)
-            page.locator(f"#{panel_id} button, #{panel_id} [role='button']").first.click()
-            page.wait_for_timeout(150)
-            trig = page.locator("button.pg-stats-trigger").first
+            page.locator(f"button[aria-controls='{panel_id}']").first.click()
+            page.wait_for_timeout(80)
+            trig = page.locator(f"#{panel_id} button.pg-stats-trigger").first
             assert trig.count() == 1, f"Missing top-right stats button in {game_key}"
             trig.click()
             page.wait_for_timeout(120)
