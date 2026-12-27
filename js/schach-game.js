@@ -3095,11 +3095,8 @@ function chClashSVG(pType) {
   + '</svg>';
 }
 
-const chWordCounters = Object.create(null);
-function chPickRotatingWord(key, list) {
- const idx = (chWordCounters[key] || 0) % list.length;
- chWordCounters[key] = idx + 1;
- return list[idx];
+function chBattleWord(de, en) {
+ return window.gameLanguage === 'en' ? en : de;
 }
 function chBattleMeta(attType, capType, isEp, isPlus = false) {
  const aT = attType || 'P';
@@ -3110,34 +3107,20 @@ function chBattleMeta(attType, capType, isEp, isPlus = false) {
  const isUpset = aT !== 'K' && capVal >= 5 && (capVal - attVal) >= 4;
  const tier = isUpset ? 'upset' : (cT === 'Q' ? 'queen' : (cT === 'R' ? 'rook' : ((cT === 'N' || cT === 'B') ? 'minor' : 'pawn')));
 
- let pool;
+ let word;
  if (isEp) {
-  pool = isPlus
-   ? [L('FLINK!', 'SLICK!', 'FLINK!'), L('MEISTERSWIPE!', 'MEGA SWIPE!', 'MEISTERSWIPE!')]
-   : [L('FLUPP!', 'SWIPE!', 'FLUPP!'), L('ZISCH!', 'WHOOSH!', 'ZISCH!')];
+  word = isPlus ? chBattleWord('RAFFINIERT', 'SHARP') : chBattleWord('EN PASSANT', 'EN PASSANT');
  } else if (tier === 'upset') {
-  pool = isPlus
-   ? [L('RIESENTÖTER!!', 'GIANT SLAYER!!', 'REESENSLÄGER!!'), L('MEGA-COUP!!', 'MEGA UPSET!!', 'MEGA-COUP!!'), L('UNGLAUBLICH!!', 'UNREAL!!', 'UNGLÖÖVLICH!!')]
-   : [L('COUP!', 'UPSET!', 'COUP!'), L('HAMMER!', 'HUGE COUP!', 'HAMMER!'), L('RIESEN-COUP!', 'GIANT SLAY!', 'REESEN-COUP!')];
+  word = isPlus ? chBattleWord('ÜBERRAGEND', 'BRILLIANT') : chBattleWord('COUP', 'UPSET');
  } else if (tier === 'queen') {
-  pool = isPlus
-   ? [L('KRAWUMM!!', 'KABOOM!!', 'KRAWUMM!!'), L('MEGASCHLAG!!', 'MEGA STRIKE!!', 'MEGASLAG!!'), L('SCHACH-SCHOCK!!', 'ROYAL SHATTER!!', 'SCHACH-SCHOCK!!')]
-   : [L('VOLLTREFFER!', 'BOOM!', 'VULLTREFFER!'), L('KRAWUMM!', 'KABOOM!', 'KRAWUMM!'), L('MEGA-TREFFER!', 'HUGE HIT!', 'MEGA-DRAPEN!')];
+  word = isPlus ? chBattleWord('DAME GEFALLEN', 'QUEEN FALLS') : chBattleWord('DAME WEG', 'QUEEN DOWN');
  } else if (tier === 'rook') {
-  pool = isPlus
-   ? [L('ERDBEBEN!!', 'QUAKE!!', 'EERDBEVEN!!'), L('FESTUNGSBRUCH!', 'BREACH!', 'BORG-BRÖÖK!'), L('RUMMS!!', 'SMASH!!', 'RUMMS!!')]
-   : [L('RUMMS!', 'SMASH!', 'RUMMS!'), L('KAWUMM!', 'BOOM!', 'KAWUMM!'), L('KRACH!', 'BASH!', 'KRACH!')];
+  word = isPlus ? chBattleWord('ENTSCHEIDEND', 'DECISIVE') : chBattleWord('WUCHTIG', 'HEAVY');
  } else if (tier === 'minor') {
-  pool = isPlus
-   ? [L('VOLLTREFFER!', 'CRITICAL!', 'VULLTREFFER!'), L('DONNERZAP!!', 'THUNDER!!', 'DUNNERZAP!!'), L('KRACH-WUMMS!!', 'CRUSH!!', 'KRACH-WUMMS!!')]
-   : [L('WUMMS!', 'CLANG!', 'WUMMS!'), L('ZAP!', 'ZAP!', 'ZAP!'), L('KNALL!', 'CRACK!', 'KNALL!')];
+  word = isPlus ? chBattleWord('AUSGEKONTERT', 'OUTPLAYED') : chBattleWord('STARK', 'STRONG');
  } else {
-  pool = isPlus
-   ? [L('TREFFER!', 'NICE HIT!', 'DRAPEN!'), L('SAUBER!', 'CRISP!', 'SAUBER!'), L('ZACK!!', 'SMACK!', 'ZACK!!')]
-   : [L('ZACK!', 'POW!', 'ZACK!'), L('KLACK!', 'BONK!', 'KLACK!'), L('PÄNG!', 'POP!', 'PANG!')];
+  word = isPlus ? chBattleWord('PRÄZISE', 'PRECISE') : chBattleWord('TREFFER', 'STRIKE');
  }
- const wordKey = (isPlus ? 'p:' : 'b:') + (isEp ? 'ep' : tier);
- const word = chPickRotatingWord(wordKey, pool);
  const isEpic = tier === 'queen' || tier === 'upset';
  const isHeavy = tier === 'rook';
  const isMid = tier === 'minor';
@@ -3643,7 +3626,7 @@ function chMountPendingAnim() {
    const checkDelay = isBattlePlusCapture ? 1680 : (isBattleCapture ? 1120 : 320);
    chFxLater(() => {
     chSpawnRing(layer, kCx, kCy, isPlus ? 'is-shock is-check' : 'is-check');
-    chSpawnBadge(layer, kCx, kCy - 6, anim.isMate ? L('MATT!', 'MATE!', 'MATT!') : L('SCHACH!', 'CHECK!', 'SCHACH!'), anim.isMate ? 'is-mate' : 'is-check');
+    chSpawnBadge(layer, kCx, kCy - 6, anim.isMate ? chBattleWord('MATT!', 'MATE!') : chBattleWord('SCHACH!', 'CHECK!'), anim.isMate ? 'is-mate' : 'is-check');
    }, checkDelay);
   }
  }
@@ -3862,9 +3845,9 @@ function chRenderStyleModal() {
   + `<button type="button" class="${animMode === 'battleplus' ? 'is-active' : ''}" data-ch-style="anim" data-val="battleplus">💥 Battle+</button>`
   + `</div>`
   + `<p class="ch-style-note">${esc(animMode === 'battleplus'
-   ? L('Battle+ (~2,1 s): Aufladung, Spotlight, Doppel-Schockwelle & kräftiger Sound – skaliert nach Figurenwert (inkl. Riesentöter).', 'Battle+ (~2.1s): charge, spotlight, double shockwave & punchy sound — scaled by piece value (incl. giant-slayer).', 'Battle+ (~2,1 s): Opladen, Spotlight, Dubbel-Schockwell & starker Sound – na Figurenweert.')
+   ? L('Battle+ (~2,1 s): Aufladung, Spotlight, Doppel-Schockwelle & kräftiger Sound – skaliert nach Figurenwert (inkl. Coup).', 'Battle+ (~2.1s): charge, spotlight, double shockwave & punchy sound — scaled by piece value (incl. upset).', 'Battle+ (~2,1 s): Opladen, Spotlight, Dubbel-Schockwell & starker Sound – na Figurenweert.')
    : (animMode === 'battle'
-    ? L('Battle (~1,4 s): Mini-Kämpfe beim Schlagen mit Sprüchen, Wackeln & Sound – skaliert nach Figurenwert.', 'Battle (~1.4s): capture clashes with callouts, shake & sound — scaled by piece value.', 'Battle (~1,4 s): Mini-Kämpf bi’t Slahn mit Spröök, Wackeln & Sound – na Figurenweert.')
+    ? L('Battle (~1,4 s): Mini-Kämpfe beim Schlagen mit Wertung, Wackeln & Sound – skaliert nach Figurenwert.', 'Battle (~1.4s): capture clashes with labels, shake & sound — scaled by piece value.', 'Battle (~1,4 s): Mini-Kämpf bi’t Slahn mit Wertung, Wackeln & Sound – na Figurenweert.')
     : L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer & dezentem Sound.', 'Smooth (default): calm glide with a knight hop & subtle sound.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer & sachtem Sound.')))}</p>`
   + reducedNote
   + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Sofort gespeichert', 'Saved automatically', 'Foorts spiekert'))}</span>`
