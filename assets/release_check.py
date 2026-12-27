@@ -151,6 +151,17 @@ def parse_sw_shell_entries(sw_text: str) -> set[str]:
     return entries
 
 
+def format_node_error(stderr: str) -> str:
+    lines = [ln.strip() for ln in stderr.strip().splitlines() if ln.strip()]
+    if not lines:
+        return "unknown"
+    for ln in lines:
+        if any(tok in ln for tok in ("SyntaxError:", "ReferenceError:", "TypeError:", "Error:")):
+            loc = next((x for x in lines if "[stdin]:" in x or ".js:" in x), "")
+            return f"{ln} ({loc})" if loc and loc not in ln else ln
+    return lines[0]
+
+
 def check_html(html_text: str, external_js: dict[str, str] | None = None) -> list[str]:
     errors: list[str] = []
     ver = extract_meta_version(html_text)
@@ -178,7 +189,7 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
             if body.strip() and HAS_NODE:
                 chk = subprocess.run(["node", "--check"], input=body, text=True, capture_output=True)
                 if chk.returncode != 0:
-                    last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                    last_line = format_node_error(chk.stderr)
                     errors.append(f"JS syntax error in script #{i}: {last_line}")
 
     # 2. Required script IDs present
@@ -357,7 +368,7 @@ def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
     if HAS_NODE:
         chk = subprocess.run(["node", "--check"], input=sw_text, text=True, capture_output=True)
         if chk.returncode != 0:
-            last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+            last_line = format_node_error(chk.stderr)
             errors.append(f"JS syntax error in sw.js: {last_line}")
 
     return errors
@@ -486,7 +497,7 @@ def main() -> int:
                     js_src = zf.read(js_name).decode("utf-8")
                     chk = subprocess.run(["node", "--check"], input=js_src, text=True, capture_output=True)
                     if chk.returncode != 0:
-                        last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                        last_line = format_node_error(chk.stderr)
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
@@ -511,7 +522,7 @@ def main() -> int:
         for js_file in local_js_targets:
             chk = subprocess.run(["node", "--check", str(js_file)], text=True, capture_output=True)
             if chk.returncode != 0:
-                last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                last_line = format_node_error(chk.stderr)
                 rel_js = f"js/{js_file.name}" if js_file.parent == js_dir else js_file.name
                 errs.append(f"JS syntax error in {rel_js}: {last_line}")
 

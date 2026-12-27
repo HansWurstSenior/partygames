@@ -3751,7 +3751,7 @@ function chRenderStyleModal() {
  const titleEl = document.getElementById('ch-style-title');
  const closeBtn = document.getElementById('ch-style-close');
  if (titleEl) titleEl.textContent = '🎨 ' + L('Optik & Battle-Modus', 'Look & Battle Mode', 'Optik & Battle-Modus');
- if (closeBtn) closeBtn.textContent = L('Schließen', 'Close', 'Tomaken');
+ if (closeBtn) closeBtn.textContent = '✕';
  if (!box) return;
 
  const previewPieces = ['bK', 'bQ', 'bR', 'bN', 'wP', 'wB', 'wN', 'wK'];
@@ -3773,7 +3773,7 @@ function chRenderStyleModal() {
  ).join('');
 
  const reducedNote = chReducedMotion()
-  ? `<p class="ch-style-note" style="color:#fde68a">ℹ️ ${esc(L('Dein Gerät hat „Bewegungen reduzieren“ aktiviert – Animationen bleiben daher automatisch aus.', 'Your device has Reduced Motion enabled — animations stay off automatically.', 'Dien Gerät hett „Bewegen minnern“ an – Animationen blievt dorüm ut.'))}</p>`
+  ? `<p class="ch-style-note" style="color:#fde68a">ℹ️ ${esc(L('Bewegungen reduzieren aktiv – Effekte aus.', 'Reduced motion active — effects off.', 'Bewegen minnern an – Effekten ut.'))}</p>`
   : '';
 
  box.innerHTML = `<div id="ch-style-preview" class="ch-style-preview" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-style-preview-grid">${previewCells}</div></div>`
@@ -3787,16 +3787,19 @@ function chRenderStyleModal() {
   + `<button type="button" class="${viewMode === 'flat' ? 'is-active' : ''}" data-ch-style="view" data-val="flat">${esc(L('2D', '2D', '2D'))}</button>`
   + `<button type="button" class="${viewMode === 'tilt' ? 'is-active' : ''}" data-ch-style="view" data-val="tilt">${esc(L('3D-Tisch', '3D Table', '3D-Disch'))}</button>`
   + `</div>`
-  + `<p class="ch-style-note">${esc(L('3D-Tisch kippt das Brett nach hinten mit aufrechten Figuren, Bodenschatten und 3D-Kante – Linien bleiben klar und gut tippbar.', '3D Table tilts the board back with upright pieces, ground shadows, and a 3D edge — lines stay crisp and easy to tap.', '3D-Disch kippt dat Brett na achteren mit uprechte Figuren, Schadden un 3D-Kant – Lienen blievt klor.'))}</p>`
   + `<h3>${esc(L('Animationen & Battle-Modus', 'Animations & Battle Mode', 'Animationen & Battle-Modus'))}</h3>`
   + `<div class="ch-anim-grid">`
   + `<button type="button" class="${animMode === 'smooth' ? 'is-active' : ''}" data-ch-style="anim" data-val="smooth">${esc(L('Flüssig', 'Smooth', 'Fletend'))}</button>`
   + `<button type="button" class="${animMode === 'battle' ? 'is-active' : ''}" data-ch-style="anim" data-val="battle">⚔️ Battle</button>`
   + `<button type="button" class="${animMode === 'battleplus' ? 'is-active' : ''}" data-ch-style="anim" data-val="battleplus">💥 Battle+</button>`
   + `</div>`
-  + `<p class="ch-style-note">${esc(L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer. Battle (~1,4 s): kurze Mini-Kämpfe beim Schlagen. Battle+ (~2,1 s): Aufladung, Spotlight, Doppel-Schockwelle und stärkere Sounds. Sprüche und Wucht richten sich nach dem Wert der geschlagenen Figur (Bauer dezent, Turm/Dame heftig, inkl. Riesentöter-Bonus) (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Smooth (default): calm glide with a knight hop. Battle (~1.4s): short capture clashes. Battle+ (~2.1s): power-up, spotlight, double shockwaves, and punchier sound. Callouts and impact scale with the captured piece value (mild for pawns, huge for rooks/queens & upsets) (follows the global sound toggle). Stored locally per device.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer. Battle (~1,4 s): korte Mini-Kämpf. Battle+ (~2,1 s): Opladen, Arena-Spotlight, Dubbel-Schockwell un starkere Sounds. Spröök un Wucht richt sik na den Weert vun de slagen Figur (Buer licht, Toorn/Dame stark, mit Reesensläger-Bonus) (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
+  + `<p class="ch-style-note">${esc(animMode === 'battleplus'
+   ? L('Battle+ (~2,1 s): Aufladung, Spotlight, Doppel-Schockwelle & kräftiger Sound – skaliert nach Figurenwert (inkl. Riesentöter).', 'Battle+ (~2.1s): charge, spotlight, double shockwave & punchy sound — scaled by piece value (incl. giant-slayer).', 'Battle+ (~2,1 s): Opladen, Spotlight, Dubbel-Schockwell & starker Sound – na Figurenweert.')
+   : (animMode === 'battle'
+    ? L('Battle (~1,4 s): Mini-Kämpfe beim Schlagen mit Sprüchen, Wackeln & Sound – skaliert nach Figurenwert.', 'Battle (~1.4s): capture clashes with callouts, shake & sound — scaled by piece value.', 'Battle (~1,4 s): Mini-Kämpf bi’t Slahn mit Spröök, Wackeln & Sound – na Figurenweert.')
+    : L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer & dezentem Sound.', 'Smooth (default): calm glide with a knight hop & subtle sound.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer & sachtem Sound.')))}</p>`
   + reducedNote
-  + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Änderungen werden sofort gespeichert', 'Changes are saved automatically', 'Ännern warrt foorts spiekert'))}</span>`
+  + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Sofort gespeichert', 'Saved automatically', 'Foorts spiekert'))}</span>`
   + `<button type="button" class="ch-primary" data-ch-style="done">✓ ${esc(L('Fertig', 'Done', 'Klaar'))}</button></div>`;
 }
 
