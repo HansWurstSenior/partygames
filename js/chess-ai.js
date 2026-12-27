@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.3.2 (10 modular levels: 1..10, ~450 to ~1,900 Elo, Online Rapid scale)
+// Partygames Chess AI v3.4 (10 modular levels: 1..10, ~450 to ~1,900 Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -603,20 +603,23 @@ function generateLegalMoves(pos, capturesOnly = false) {
 }
 
 function isInsufficient(b) {
- let minors = 0, bSqCol = -1;
+ let knights = 0, bishops = 0, bSqCol = -1;
  for (let i = 0; i < 64; i++) {
   const p = b[i];
   if (!p) continue;
   const a = p < 0 ? -p : p;
   if (a === 6) continue;
   if (a === 1 || a === 4 || a === 5) return false;
-  minors++;
-  if (minors > 2) return false;
-  if (a === 3) {
+  if (a === 2) {
+   knights++;
+   if (knights > 1 || bishops > 0) return false;
+  } else if (a === 3) {
+   bishops++;
+   if (knights > 0 || bishops > 2) return false;
    const col = ((i >>> 3) + (i & 7)) & 1;
    if (bSqCol === -1) bSqCol = col;
    else if (bSqCol !== col) return false;
-  } else if (minors === 2) return false;
+  }
  }
  return true;
 }
@@ -797,6 +800,7 @@ function evaluate(pos, detailed) {
  const b = pos.b;
  let mgScore = 0, egScore = 0;
  let wB = 0, bB = 0, phase = 0;
+ let wNonP = 0, bNonP = 0;
  let wKingSq = -1, bKingSq = -1;
  const wPawnFiles = EVAL_W_PAWN_FILES;
  const bPawnFiles = EVAL_B_PAWN_FILES;
@@ -809,6 +813,7 @@ function evaluate(pos, detailed) {
   phase += MG_PHASE_VAL[a];
   if (a === 1) { if (p > 0) wPawnFiles[sq & 7]++; else bPawnFiles[sq & 7]++; }
   else if (a === 6) { if (p > 0) wKingSq = sq; else bKingSq = sq; }
+  else { if (p > 0) wNonP += VAL[a]; else bNonP += VAL[a]; }
  }
  if (phase > TOTAL_MG_PHASE) phase = TOTAL_MG_PHASE;
  const egWeight = (TOTAL_MG_PHASE - phase) / TOTAL_MG_PHASE;
@@ -920,6 +925,24 @@ function evaluate(pos, detailed) {
    }
   }
   mgScore += shield;
+ }
+
+ // Endgame Mop-Up: drive the lone/outmatched king toward the edge and close in with own king.
+ if (detailed && wKingSq >= 0 && bKingSq >= 0) {
+  const wMop = (wNonP >= 450 && bNonP === 0 && egScore >= 400)
+   || (wNonP - bNonP >= 500 && bNonP <= 330 && egScore >= 450);
+  const bMop = !wMop && ((bNonP >= 450 && wNonP === 0 && egScore <= -400)
+   || (bNonP - wNonP >= 500 && wNonP <= 330 && egScore <= -450));
+  if (wMop || bMop) {
+   const lSq = wMop ? bKingSq : wKingSq;
+   const lr = lSq >>> 3, lc = lSq & 7;
+   const dR = lr < 3 ? (3 - lr) : (lr > 4 ? (lr - 4) : 0);
+   const dC = lc < 3 ? (3 - lc) : (lc > 4 ? (lc - 4) : 0);
+   const cmd = dR + dC;
+   const kDist = Math.abs((wKingSq >>> 3) - (bKingSq >>> 3)) + Math.abs((wKingSq & 7) - (bKingSq & 7));
+   const mopBonus = cmd * 12 + (14 - kDist) * 5;
+   egScore += wMop ? mopBonus : -mopBonus;
+  }
  }
 
  const score = Math.round(mgScore * mgWeight + egScore * egWeight);

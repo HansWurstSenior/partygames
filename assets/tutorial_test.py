@@ -24,6 +24,23 @@ for(const [track,list] of [['B',P.BEGINNER_LESSONS],['A',P.ADVANCED_LESSONS]]){
   rows.push(track+(i+1)+' '+l.id+' '+note+' :: '+(issues.join('; ')||'ok'));
  });
 }
+// Engine sanity checks: isInsufficient scan-order bug + endgame Mop-Up gradient
+const eqAssert = require('node:assert/strict');
+const ins = f => T.isInsufficient(T.parseFEN(f).b);
+eqAssert.equal(ins('4k3/8/8/8/8/8/8/4K3 w - - 0 1'), true, 'K vs K must be insufficient');
+eqAssert.equal(ins('4k3/8/8/8/8/8/8/4KN2 w - - 0 1'), true, 'K+N vs K must be insufficient');
+eqAssert.equal(ins('4k3/8/8/8/8/8/8/4KB2 w - - 0 1'), true, 'K+B vs K must be insufficient');
+eqAssert.equal(ins('4kb2/8/8/8/8/8/8/4KB2 w - - 0 1'), false, 'Opposite-colored bishops K+B vs K+B must NOT be insufficient');
+eqAssert.equal(ins('4k1b1/8/8/8/8/8/8/4KB2 w - - 0 1'), true, 'Same-colored bishops K+B vs K+B must be insufficient');
+eqAssert.equal(ins('1N2k3/8/2B5/8/8/8/8/4K3 w - - 0 1'), false, 'K+N+B vs K (N before B) must NOT be insufficient');
+eqAssert.equal(ins('2B1k3/8/1N6/8/8/8/8/4K3 w - - 0 1'), false, 'K+B+N vs K (B before N) must NOT be insufficient');
+eqAssert.equal(ins('4kn2/8/8/8/8/8/8/4KB2 w - - 0 1'), false, 'K+B vs K+N must NOT be insufficient');
+eqAssert.equal(ins('4k3/8/8/8/8/8/4P3/4K3 w - - 0 1'), false, 'K+P vs K must NOT be insufficient');
+// Mop-Up evaluation (White Q/R vs lone Black king): edge+close king strictly beats center+far king
+const ev = f => T.evaluate(T.parseFEN(f), true);
+eqAssert.ok(ev('k7/8/1K6/8/8/8/8/7Q w - - 0 1') > ev('8/8/8/4k3/8/8/8/K6Q w - - 0 1') + 40, 'KQ vs K mop-up must reward cornering + closing king');
+eqAssert.ok(ev('k7/8/1K6/8/8/8/8/7R w - - 0 1') > ev('8/8/8/4k3/8/8/8/K6R w - - 0 1') + 50, 'KR vs K mop-up must reward cornering + closing king');
+rows.push('E1 engine-insufficient-mopup :: ok');
 console.log(rows.join('\n'));
 """
 BG_CHECK = r"""const API=window.PartygamesBackgammonTutorial;const out=[];
@@ -152,7 +169,7 @@ def main() -> int:
     chess = "global.window={};global.localStorage={getItem(){return null},setItem(){}};\n"
     ai = (js / "chess-ai.js").read_text(encoding="utf-8")
     head, tail = ai.rsplit("window.PartygamesChessAI", 1)
-    chess += head + "window.__t={parseFEN,generateLegalMoves,makeMove,unmakeMove,searchBestMove,analyzePosition,moveToUci,isAttacked};\nwindow.PartygamesChessAI" + tail
+    chess += head + "window.__t={parseFEN,generateLegalMoves,makeMove,unmakeMove,searchBestMove,analyzePosition,moveToUci,isAttacked,isInsufficient,evaluate};\nwindow.PartygamesChessAI" + tail
     chess += (js / "chess-tutorial.js").read_text(encoding="utf-8") + CHESS_CHECK
     game = load_backgammon_source(Path(a.html), js)
     ok = re.search(r"if \(les\.id === 'bg-hit'\).*?(?=\n\s*if \(ok\))", game[game.index("function bgCheckTutorialProgress"):], re.S)[0]
