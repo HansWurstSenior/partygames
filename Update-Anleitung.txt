@@ -4,7 +4,7 @@ Diese Datei beschreibt die Veröffentlichung. Die README enthält die allgemeine
 
 Veröffentlichen:
 - index.html und sw.js gemeinsam ersetzen, möglichst in einem GitHub-Commit.
-- Geänderte oder neue Module in den Ordnern js/ (KI- und Tutorial-Module), i18n/ (en.json, pd.json) und assets/ mit hochladen.
+- Geänderte oder neue Module in den Ordnern js/ (ausgelagerte Spiel-, KI- und Tutorial-Module sowie peerjs.min.js), i18n/ (en.json, pd.json) und assets/ mit hochladen.
 - README.md bei Bedarf aktualisieren.
 - Vorhandenes Manifest (manifest.webmanifest) und den Ordner icons/ beibehalten, sofern das Update dafür keine neuen Dateien enthält.
 - Das Prüfskript release_check.py dient zur lokalen Qualitätsprüfung vor dem Release und muss nicht auf GitHub Pages hochgeladen werden.

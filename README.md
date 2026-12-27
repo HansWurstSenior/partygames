@@ -71,4 +71,6 @@ Laufende Partien sind grundsätzlich nicht als dauerhaft gespeicherte Spielstän
 
 Partygames wird schrittweise erweitert und verbessert. Diese README beschreibt Idee und Nutzung des Projekts, unabhängig von einer bestimmten Veröffentlichung. Versionsnummern, technische Änderungen und neue Funktionen gehören in den Versionsverlauf der Anwendung, nicht in diese Projektübersicht.
 
+Die Anwendung bündelt alle benötigten Laufzeitmodule lokal im Ordner `js/` (inkl. PeerJS, KI-, Tutorial- und ausgelagerter Spielmodule) und funktioniert nach dem ersten Laden auch offline.
+
 Hinweise zu eingebundenen Materialien und deren Herkunft stehen in der Anwendung.

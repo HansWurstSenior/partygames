@@ -3432,7 +3432,7 @@ setInterval(() => {
 
 window.bgOnlineSnapshot = () => bgOnline ? {
  view: bgOnline.view, isHost: bgOnline.isHost, myColor: bgOnline.myColor,
- roomCode: bgOnline.roomCode, playersCount: bgOnline.players.length,
+ roomCode: bgOnline.roomCode, registered: !!bgOnline.peer?.open, playersCount: bgOnline.players.length,
  scanning: bgOnline.scanning, probeState: bgOnline.probeState,
  inGame: !!g && g.mode === 'online', status: bgOnline.status
 } : null;

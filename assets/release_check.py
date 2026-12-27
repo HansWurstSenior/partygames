@@ -260,6 +260,16 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
         elif f'id="{ctrl_m.group(1)}"' not in stripped:
             errors.append(f'Tab data-game-tab="{tm.group(1)}" references missing panel id="{ctrl_m.group(1)}"')
 
+    nav_js = ""
+    for sb in script_bodies:
+        if "class CollectionHistory" in sb:
+            nav_js = sb
+            break
+    if nav_js:
+        for dlg_id in sorted(set(re.findall(r'<dialog\b[^>]*\bid="([^"]+)"', stripped, flags=re.I))):
+            if f"'{dlg_id}'" not in nav_js and f'"{dlg_id}"' not in nav_js:
+                errors.append(f'Dialog #{dlg_id} missing from CollectionNav.within()')
+
     app_sections = re.findall(r'<section\b[^>]*\bid="([a-z0-9]+)-app"', stripped, flags=re.I)
     for prefix in sorted(set(app_sections)):
         if f"{prefix}:'{prefix}-app'" not in all_js and f'{prefix}:"{prefix}-app"' not in all_js:
@@ -279,9 +289,10 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
     known_prefixes = set(re.findall(r"['\"]([^'\"]+)['\"]", kp_m.group(1))) if kp_m else set()
     bg_mod_js = find_script_by_id(html_text, "backgammon-game") or (external_js or {}).get("js/backgammon-game.js", "")
     swim_mod_js = find_script_by_id(html_text, "schwimmen-game") or (external_js or {}).get("js/schwimmen-game.js", "")
+    kn_mod_js = find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")
     module_specs = [
         ("schwimmen", swim_mod_js, "ROOM_PREFIX", "ONLINE_PROTOCOL"),
-        ("kniffeln", find_script_by_id(html_text, "kniffeln-game"), "KN_ROOM_PREFIX", "KN_PROTOCOL"),
+        ("kniffeln", kn_mod_js, "KN_ROOM_PREFIX", "KN_PROTOCOL"),
         ("pokern", find_poker_script(html_text), "PK_ROOM_PREFIX", "PK_PROTOCOL"),
         ("schach", find_script_by_id(html_text, "schach-game"), "CH_ROOM_PREFIX", "CH_PROTOCOL"),
         ("backgammon", bg_mod_js, "BG_ROOM_PREFIX", "BG_PROTOCOL"),
@@ -384,15 +395,20 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
         if f'id="{req_id}"' not in html_text:
             errors.append(f"Missing statistics element/module: {req_id}")
 
+    hs_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "EXTRA_URL=" in m.group(1) and "window.openHochstapler" in m.group(1)), "")
+    ww_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "toggleWerwolfRules" in m.group(1) and "window.openWerwolf" in m.group(1)), "")
     wiring_pairs = [
         ("data-bg", bg_body),
         ("data-ch", find_script_by_id(html_text, "schach-game")),
-        ("data-kn", find_script_by_id(html_text, "kniffeln-game")),
+        ("data-kn", find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")),
         ("data-pk", find_poker_script(html_text)),
         ("data-pr", find_script_by_id(html_text, "perudo-game-module")),
+        ("data-mx", find_script_by_id(html_text, "mia-ui")),
+        ("data-hs", hs_scope),
+        ("data-ww", ww_scope),
     ]
     for attr, scope in wiring_pairs:
-        vals = sorted(set(re.findall(rf'\b{re.escape(attr)}="([^"]+)"', html_text)))
+        vals = sorted(set(v for v in re.findall(rf'\b{re.escape(attr)}="([^"]+)"', html_text) if "${" not in v and "'+" not in v and '"+' not in v))
         if not vals:
             continue
         target_scope = scope or html_text
@@ -429,7 +445,7 @@ def main() -> int:
     html_path_obj = Path(args.html_path)
     html_text = html_path_obj.read_text(encoding="utf-8")
     ext_js_local: dict[str, str] = {}
-    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js"):
+    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js"):
         ext_local = html_path_obj.parent / ext_rel
         if ext_local.is_file():
             ext_js_local[ext_rel] = ext_local.read_text(encoding="utf-8")
@@ -471,7 +487,7 @@ def main() -> int:
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
-                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js") if r in names}
+                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js") if r in names}
                 errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
@@ -480,6 +496,15 @@ def main() -> int:
                         errs.append("ZIP index.html differs from the checked --html file")
                     if sw_text and zip_sw != sw_text:
                         errs.append("ZIP sw.js differs from the checked --sw file")
+
+    if HAS_NODE and not args.zip_path:
+        js_dir = html_path_obj.parent / "js"
+        if js_dir.is_dir():
+            for js_file in sorted(js_dir.glob("*.js")):
+                chk = subprocess.run(["node", "--check", str(js_file)], text=True, capture_output=True)
+                if chk.returncode != 0:
+                    last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                    errs.append(f"JS syntax error in js/{js_file.name}: {last_line}")
 
     errs.extend(check_extended_quality(html_text, sw_text, zip_name_list, ext_js_local))
 
