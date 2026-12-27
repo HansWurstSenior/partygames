@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.5 (10 modular levels: 1..10, ~450 to ~2,000+ Elo, Online Rapid scale)
+// Partygames Chess AI v3.6 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -959,6 +959,10 @@ function evaluate(pos, detailed) {
     }
    }
   }
+  const wRingAtk = countRingAttacks(b, bKingSq, 1);
+  const bRingAtk = countRingAttacks(b, wKingSq, -1);
+  if (wRingAtk >= 2) mgScore += (wRingAtk - 1) * (wRingAtk - 1) * 9;
+  if (bRingAtk >= 2) mgScore -= (bRingAtk - 1) * (bRingAtk - 1) * 9;
  }
  if (detailed) {
   if (wRooksOpen >= 2) { mgScore += 14; egScore += 10; }
@@ -1071,6 +1075,30 @@ function buildRepHistory(repKeys) {
  return { hi: Uint32Array.from(hiArr), lo: Uint32Array.from(loArr), len: hiArr.length };
 }
 
+function countRingAttacks(b, kingSq, bySign) {
+ if (kingSq < 0) return 0;
+ const kr = kingSq >>> 3, kc = kingSq & 7;
+ let attackers = 0;
+ for (let sq = 0; sq < 64; sq++) {
+  const p = b[sq];
+  if (!p || (p > 0 ? 1 : -1) !== bySign) continue;
+  const a = p < 0 ? -p : p;
+  if (a < 2 || a > 5) continue;
+  const r = sq >>> 3, c = sq & 7;
+  if (Math.abs(r - kr) <= 2 && Math.abs(c - kc) <= 2) {
+   attackers++;
+   continue;
+  }
+  if (a === 4 || a === 5) {
+   if (r === kr || c === kc) attackers++;
+  }
+  if (a === 3 || a === 5) {
+   if (Math.abs(r - kr) === Math.abs(c - kc)) attackers++;
+  }
+ }
+ return attackers;
+}
+
 const LMR_TABLE = Array.from({ length: 64 }, (_, d) => {
  const row = new Int8Array(64);
  for (let m = 0; m < 64; m++) {
@@ -1111,6 +1139,7 @@ function searchBestMove(fen, level, repKeys = null) {
  if (useTT) advanceTTGeneration();
  const killers = Array.from({ length: 64 }, () => [0, 0]);
  const historyTbl = new Int32Array(64 * 64);
+ const counterMoves = new Int32Array(64 * 64);
 
  const repHist = buildRepHistory(repKeys);
  const pathHi = new Uint32Array(128);
@@ -1152,6 +1181,12 @@ function searchBestMove(fen, level, repKeys = null) {
    if (ply < 64) {
     if (killers[ply][0] === mv) return 50000;
     if (killers[ply][1] === mv) return 45000;
+   }
+   if (ply > 0 && pathLen >= 2) {
+    const prevSq = mvTo(0);
+    const cmKey = ((pathHi[pathLen - 1] ^ pathLo[pathLen - 1]) & 63) << 6;
+    if (counterMoves[cmKey | (mvTo(mv) & 63)] === mv) s += 32000;
+    void prevSq;
    }
    if (flags === 4 || flags === 5) s += 5000;
    s += historyTbl[(mvFrom(mv) << 6) | mvTo(mv)];
@@ -1347,6 +1382,10 @@ function searchBestMove(fen, level, repKeys = null) {
    if (alpha >= beta) {
     if (isQuiet && ply < 64) {
      if (killers[ply][0] !== mv) { killers[ply][1] = killers[ply][0]; killers[ply][0] = mv; }
+    if (ply > 0 && pathLen >= 2) {
+     const cmKey = ((pathHi[pathLen - 1] ^ pathLo[pathLen - 1]) & 63) << 6;
+     counterMoves[cmKey | (mvTo(mv) & 63)] = mv;
+    }
      const bonus = searchDepth * searchDepth;
      const hIdx = (mvFrom(mv) << 6) | mvTo(mv);
      const curH = historyTbl[hIdx] + bonus;
