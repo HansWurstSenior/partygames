@@ -100,6 +100,11 @@ const postCrRes = AI.evaluateCubeDecision(eqRace, -1, 6, postCrCtx);
 a.equal(postCrRes.action, 'double', 'Post-Crawford 2a trailer should double even race');
 a.equal(postCrRes.takeAction, 'drop', 'Post-Crawford 1a leader gets free drop at 50%');
 a.ok(Math.abs(postCrRes.tp - 0.5) < 1e-4, `Free drop TP must be 0.5, got ${postCrRes.tp}`);
+// 7. Cube-review edge calculations (missed double, wrong double, wrong take, wrong drop)
+a.ok(midOffer.action === 'double' && (Math.min(midOffer.eqDoubleTake, midOffer.eqDrop) - midOffer.eqNoDouble) >= 0.04, 'midLead must produce measurable missed-double edge');
+a.ok(eqRes.action === 'no-double' && (eqRes.eqNoDouble - Math.min(eqRes.eqDoubleTake, eqRes.eqDrop)) >= 0.04, 'eqRace premature double must produce measurable wrong-double loss');
+a.ok(leadRes.takeAction === 'drop' && (leadRes.eqDoubleTake - leadRes.eqDrop) >= 0.04, 'bigLeadRace take must produce measurable wrong-take loss');
+a.ok(midOffer.takeAction === 'take' && (midOffer.eqDrop - midOffer.eqDoubleTake) >= 0.04, 'midLead drop must produce measurable wrong-drop loss');
 console.log('Backgammon MET/Cube tests passed');
 """
 
@@ -109,7 +114,7 @@ var selectedFrom, pendingSteps, turnBackup, coachHintStep, coachHintUsed, diceRo
 var bgOnline = null;
 const bgMakeToken = () => '0123456789abcdef01234567';
 const L = x => x, buzz = () => {}, bgRender = () => {}, bgIsAiTurn = () => false, bgMaybeAutoBearOff = () => {}, bgMaybeAutoRoll = () => {};
-const bgScheduleRollLuck = () => {}, bgRecordTurnSteps = () => {}, bgRecordMatEvent = () => {}, bgPlaySfx = () => {};
+const bgScheduleRollLuck = () => {}, bgMaybeRecordMissedDouble = () => {}, bgRecordTurnSteps = () => {}, bgRecordMatEvent = () => {}, bgPlaySfx = () => {};
 const bgBroadcastState = () => {}, bgScheduleAiTurn = () => {}, bgMaybeAutoSkipNoMoves = () => {};
 const rolls = [4, 4, 2, 5]; var bgRollDie = () => rolls.shift();
 const empty = () => ({ points: Array(24).fill(0), bar: { w: 0, b: 0 }, off: { w: 0, b: 0 } });

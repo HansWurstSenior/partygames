@@ -306,7 +306,7 @@ let previousFocus = null;
 let rulesFocus = null;
 let settingsFocus = null;
 let reviewFocus = null;
-let reviewTab = 'mistakes'; // 'mistakes' | 'luck'
+let reviewTab = 'mistakes'; // 'mistakes' | 'luck' | 'cube'
 let reviewIdx = 0;
 let reviewViewMode = 'best'; // 'best' | 'played'
 let reviewFeedback = '';
@@ -346,7 +346,7 @@ function bgEnsureMatchData(game) {
   game.matchGames = [{ gameNum: 1, scoresBefore: { w: Number(game.scores?.w) || 0, b: Number(game.scores?.b) || 0 }, events: [], winner: null, winPts: 0, resigned: false, resignedBy: null }];
  }
  if (!game.reviewLog || typeof game.reviewLog !== 'object') {
-  game.reviewLog = { luckTotals: { w: 0, b: 0 }, luckCount: { w: 0, b: 0 }, topLucky: [], topUnlucky: [], mistakes: [] };
+  game.reviewLog = { luckTotals: { w: 0, b: 0 }, luckCount: { w: 0, b: 0 }, topLucky: [], topUnlucky: [], mistakes: [], cubeMistakes: [] };
  }
  const r = game.reviewLog;
  if (!r.luckTotals) r.luckTotals = { w: 0, b: 0 };
@@ -354,6 +354,7 @@ function bgEnsureMatchData(game) {
  if (!Array.isArray(r.topLucky)) r.topLucky = [];
  if (!Array.isArray(r.topUnlucky)) r.topUnlucky = [];
  if (!Array.isArray(r.mistakes)) r.mistakes = [];
+ if (!Array.isArray(r.cubeMistakes)) r.cubeMistakes = [];
  return game.matchGames[game.matchGames.length - 1];
 }
 
@@ -403,6 +404,151 @@ function bgRecordReviewMistake(col, diceArr, playedSteps, bestSteps, evalRes, be
  r.mistakes.sort((a, b) => b.loss - a.loss);
  if (r.mistakes.length > 30) r.mistakes.length = 30;
 }
+
+function bgMakeCubeCtx(game) {
+ if (!game) return null;
+ return {
+  scores: { w: Number(game.scores?.w) || 0, b: Number(game.scores?.b) || 0 },
+  matchTarget: Number(game.matchTarget) || 1,
+  cubeVal: Math.max(1, Number(game.cubeVal) || 1),
+  cubeOwner: game.cubeOwner || null,
+  crawfordGame: !!game.crawfordGame,
+  crawfordPlayed: !!game.crawfordPlayed,
+  useJacoby: !!game.useJacoby,
+  useCube: !!game.useCube
+ };
+}
+
+function bgFormatCubeLoss(val, isMoney) {
+ const n = Math.max(0, Number(val) || 0);
+ if (isMoney) return n.toFixed(2) + ' ' + L('Pkt', 'pts', 'Pkt');
+ return (n * 100).toFixed(1) + '% MW';
+}
+
+function bgFormatCubeEquity(val, isMoney) {
+ const n = Number(val) || 0;
+ if (isMoney) return (n > 0 ? '+' : (n < 0 ? '−' : '±')) + Math.abs(n).toFixed(2);
+ return (n * 100).toFixed(1) + '%';
+}
+
+function bgCubeKindLabel(kind) {
+ if (kind === 'missed-double') return L('Doppel verpasst', 'Missed double', 'Verdubbeln verpasst');
+ if (kind === 'wrong-double') return L('Zu früh verdoppelt', 'Wrong double', 'To froh verdubbelt');
+ if (kind === 'too-good') return L('Zu gut (kein Doppel)', 'Too good to double', 'To good (keen Doppel)');
+ if (kind === 'wrong-take') return L('Falsch angenommen', 'Wrong take', 'Verkehrt annahmen');
+ if (kind === 'wrong-drop') return L('Falsch abgelehnt', 'Wrong drop', 'Verkehrt aflehnt');
+ if (kind === 'wrong-beaver') return L('Falscher Beaver', 'Wrong beaver', 'Verkehrt Beaver');
+ return 'Cube';
+}
+
+function bgCubeActionLabel(act) {
+ if (act === 'no-double') return L('Kein Doppel', 'No double', 'Keen Doppel');
+ if (act === 'double') return L('Verdoppeln', 'Double', 'Verdubbeln');
+ if (act === 'too-good') return L('Weiterspielen (zu gut)', 'Play on (too good)', 'Wieder spölen (to good)');
+ if (act === 'take') return L('Annehmen', 'Take', 'Annehmen');
+ if (act === 'drop') return L('Ablehnen', 'Drop', 'Aflehnen');
+ if (act === 'beaver') return L('Beaver', 'Beaver', 'Beaver');
+ return String(act || '');
+}
+
+function bgRecordCubeMistakeEntry(kind, actorCol, playedAct, recAct, loss, res, snap, ctx, meta = null) {
+ const cur = bgEnsureMatchData(g);
+ if (!cur || !res || !snap || !ctx) return;
+ const threshold = res.isMoney ? 0.04 : 0.015;
+ const cleanLoss = Math.round(Math.max(0, Number(loss) || 0) * 10000) / 10000;
+ if (cleanLoss < threshold) return;
+ const r = g.reviewLog;
+ const tid = g.turnId || 1;
+ const key = cur.gameNum + ':' + tid + ':' + kind;
+ if (r.cubeMistakes.some(m => m.key === key)) return;
+ r.cubeMistakes.push({
+  key,
+  kind,
+  gameNum: cur.gameNum,
+  turnId: tid,
+  col: actorCol,
+  who: actorCol === 'w' ? g.names.w : g.names.b,
+  cubeVal: ctx.cubeVal,
+  nextCubeVal: meta?.nextCubeVal || ctx.cubeVal * 2,
+  isBeaver: !!meta?.isBeaver,
+  playedAct,
+  recAct,
+  isMoney: !!res.isMoney,
+  matchTarget: ctx.matchTarget,
+  scores: { w: ctx.scores.w, b: ctx.scores.b },
+  loss: cleanLoss,
+  eqNoDouble: Math.round((Number(res.eqNoDouble) || 0) * 10000) / 10000,
+  eqDoubleTake: Math.round((Number(res.eqDoubleTake) || 0) * 10000) / 10000,
+  eqDrop: Math.round((Number(res.eqDrop) || 0) * 10000) / 10000,
+  tp: Math.round((Number(res.tp) || 0) * 1000) / 1000,
+  winProb: Math.round((Number(res.winProb) || 0) * 1000) / 1000,
+  gammonWin: Math.round((Number(res.gammonWin) || 0) * 1000) / 1000,
+  snap: bgCloneBoardState(snap)
+ });
+ r.cubeMistakes.sort((a, b) => b.loss - a.loss);
+ if (r.cubeMistakes.length > 30) r.cubeMistakes.length = 30;
+}
+
+function bgMaybeRecordMissedDouble() {
+ if (!g || g.mode === 'tutorial' || g.openingPending || !bgCanOfferDoubleNow()) return;
+ if (!window.PartygamesBackgammonAI?.evaluateCubeDecision) return;
+ try {
+  const ctx = bgMakeCubeCtx(g);
+  const snap = bgCloneBoardState(g);
+  const res = window.PartygamesBackgammonAI.evaluateCubeDecision(snap, bgSideNum(g.turn), 6, ctx);
+  if (res && res.canDouble && res.action === 'double') {
+   const eqAfter = Math.min(res.eqDoubleTake, res.eqDrop);
+   const loss = eqAfter - res.eqNoDouble;
+   bgRecordCubeMistakeEntry('missed-double', g.turn, 'no-double', 'double', loss, res, snap, ctx);
+  }
+ } catch (_) {}
+}
+
+function bgMaybeRecordOfferDouble(offererCol, snap, ctx) {
+ if (!g || g.mode === 'tutorial' || !window.PartygamesBackgammonAI?.evaluateCubeDecision) return;
+ try {
+  const res = window.PartygamesBackgammonAI.evaluateCubeDecision(snap, bgSideNum(offererCol), 6, ctx);
+  if (!res || !res.canDouble) return;
+  if (res.action === 'no-double') {
+   const loss = res.eqNoDouble - Math.min(res.eqDoubleTake, res.eqDrop);
+   bgRecordCubeMistakeEntry('wrong-double', offererCol, 'double', 'no-double', loss, res, snap, ctx);
+  } else if (res.action === 'too-good') {
+   const loss = res.eqNoDouble - res.eqDrop;
+   bgRecordCubeMistakeEntry('too-good', offererCol, 'double', 'too-good', loss, res, snap, ctx);
+  }
+ } catch (_) {}
+}
+
+function bgMaybeRecordBeaver(origOfferer, responder, snap, ctx) {
+ if (!g || g.mode === 'tutorial' || !window.PartygamesBackgammonAI?.evaluateCubeDecision) return;
+ try {
+  const res = window.PartygamesBackgammonAI.evaluateCubeDecision(snap, bgSideNum(origOfferer), 6, ctx);
+  if (!res) return;
+  if (res.takeAction === 'drop') {
+   const loss = res.eqDoubleTake - res.eqDrop;
+   bgRecordCubeMistakeEntry('wrong-beaver', responder, 'beaver', 'drop', loss, res, snap, ctx, { nextCubeVal: ctx.cubeVal * 4, isBeaver: true });
+  } else if (res.action === 'double' && res.winProb > 0.52) {
+   const loss = Math.min(res.eqDoubleTake, res.eqDrop) - res.eqNoDouble;
+   bgRecordCubeMistakeEntry('wrong-beaver', responder, 'beaver', 'take', loss, res, snap, ctx, { nextCubeVal: ctx.cubeVal * 4, isBeaver: true });
+  }
+ } catch (_) {}
+}
+
+function bgMaybeRecordRespondDouble(offerer, responder, accept, wasBeaver, snap, ctx) {
+ if (!g || g.mode === 'tutorial' || !window.PartygamesBackgammonAI?.evaluateCubeDecision) return;
+ try {
+  const res = window.PartygamesBackgammonAI.evaluateCubeDecision(snap, bgSideNum(offerer), 6, ctx);
+  if (!res) return;
+  if (accept && res.takeAction === 'drop') {
+   const loss = res.eqDoubleTake - res.eqDrop;
+   bgRecordCubeMistakeEntry('wrong-take', responder, 'take', 'drop', loss, res, snap, ctx, { isBeaver: wasBeaver });
+  } else if (!accept && res.takeAction === 'take') {
+   const loss = res.eqDrop - res.eqDoubleTake;
+   bgRecordCubeMistakeEntry('wrong-drop', responder, 'drop', 'take', loss, res, snap, ctx, { isBeaver: wasBeaver });
+  }
+ } catch (_) {}
+}
+
 
 function bgApplyLateLuckToStats(game) {
  if (!game || !game.statsRecorded || game.mode === 'tutorial' || game.mode === 'practice' || !game.statsMyCol) return;
@@ -727,7 +873,8 @@ function bgRenderReviewModal() {
 
  const mistakes = r.mistakes || [];
  const luckItems = bgGetLuckDisplayList();
- const activeList = reviewTab === 'luck' ? luckItems : mistakes;
+ const cubeMistakes = r.cubeMistakes || [];
+ const activeList = reviewTab === 'luck' ? luckItems : (reviewTab === 'cube' ? cubeMistakes : mistakes);
  if (reviewIdx >= activeList.length) reviewIdx = Math.max(0, activeList.length - 1);
  const sel = activeList[reviewIdx] || null;
  const flipForBlack = g.mode === 'online' ? (bgOnline?.myColor === 'b') : (g.aiColor === 'w');
@@ -745,6 +892,23 @@ function bgRenderReviewModal() {
     + `</div>`
     + bgRenderReviewBoardMarkup(sel.snap, sel.col, [sel.d1, sel.d2], hlSteps, reviewViewMode, flipForBlack)
     + `<p class="bg-review-note"><strong>${esc(sel.who)}</strong> (${sel.d1}–${sel.d2}, ${esc(L('Spiel', 'Game', 'Spöl'))} ${sel.gameNum}) · <span class="bg-review-loss">Loss −${esc(bgFormatReviewLoss(sel.loss))}</span> (${esc(L('Rang', 'Rank', 'Rang'))} ${sel.rank}/${sel.total})<br>${esc(stepLabel)}</p>`;
+  } else if (reviewTab === 'cube') {
+   const kLbl = bgCubeKindLabel(sel.kind);
+   const scoreLbl = sel.isMoney
+    ? L('Geldspiel', 'Money game', 'Geldspöl')
+    : `${sel.scores?.w ?? 0}–${sel.scores?.b ?? 0} / ${sel.matchTarget}`;
+   const winPct = Math.round((Number(sel.winProb) || 0) * 100);
+   const gamPct = Math.round((Number(sel.gammonWin) || 0) * 100);
+   const tpPct = Math.round((Number(sel.tp) || 0) * 100);
+   const stakeLbl = `×${sel.cubeVal || 1} → ×${sel.nextCubeVal || (sel.cubeVal || 1) * 2}`;
+   detailHtml = `<div class="bg-review-bar">`
+    + `<span style="font-size:12px;font-weight:800;min-width:0;overflow-wrap:anywhere">${esc(kLbl)} · ${esc(sel.who)} (${esc(stakeLbl)})</span>`
+    + `<div style="display:flex;gap:5px"><button type="button" data-bg-rev="prev"${reviewIdx <= 0 ? ' disabled' : ''}>←</button><span style="font-size:12px;font-weight:700">${reviewIdx + 1}/${activeList.length}</span><button type="button" data-bg-rev="next"${reviewIdx >= activeList.length - 1 ? ' disabled' : ''}>→</button></div>`
+    + `</div>`
+    + bgRenderReviewBoardMarkup(sel.snap, sel.col, [], [], 'best', flipForBlack)
+    + `<p class="bg-review-note"><strong>${esc(sel.who)}</strong> (${esc(L('Spiel', 'Game', 'Spöl'))} ${sel.gameNum}, ${esc(scoreLbl)}) · <span class="bg-review-loss">Loss −${esc(bgFormatCubeLoss(sel.loss, sel.isMoney))}</span><br>`
+    + `${esc(L('Gespielt: ', 'Played: ', 'Spölt: ') + bgCubeActionLabel(sel.playedAct))} · ${esc(L('Empfohlen: ', 'Best: ', 'Best: ') + bgCubeActionLabel(sel.recAct))}<br>`
+    + `ND ${esc(bgFormatCubeEquity(sel.eqNoDouble, sel.isMoney))} · DT ${esc(bgFormatCubeEquity(sel.eqDoubleTake, sel.isMoney))} · Drop ${esc(bgFormatCubeEquity(sel.eqDrop, sel.isMoney))} · TP ${tpPct}% · Win ${winPct}%${gamPct > 0 ? ` (G ${gamPct}%)` : ''}</p>`;
   } else {
    const lCls = sel.luck > 0 ? 'bg-review-luck-pos' : 'bg-review-luck-neg';
    detailHtml = `<div class="bg-review-bar">`
@@ -755,9 +919,14 @@ function bgRenderReviewModal() {
     + `<p class="bg-review-note">${esc(L('Spiel', 'Game', 'Spöl'))} ${sel.gameNum}${sel.isOpening ? ' · ' + esc(L('Eröffnung', 'Opening', 'Anfang')) : ''} · ${esc(L('Würfelglück: ', 'Roll luck: ', 'Wörpelglück: '))}<strong class="${lCls}">${esc(bgFormatLuck(sel.luck))}</strong></p>`;
   }
  } else {
-  detailHtml = `<p class="bg-review-note" style="padding:10px 0">${esc(reviewTab === 'luck'
+  const emptyMsg = reviewTab === 'luck'
    ? L('Noch keine auffälligen Glücks- oder Pechwürfe (|Luck| > 0,04) berechnet.', 'No notable lucky or unlucky rolls (|Luck| > 0.04) computed yet.', 'Noch keene upfälligen Glücks- oder Pechwörp rekent.')
-   : L('Noch keine größeren Fehler (Loss ≥ 0,04) aufgezeichnet.', 'No notable mistakes (loss ≥ 0.04) recorded yet.', 'Noch keene gröteren Fehler (Loss ≥ 0,04) dor.'))}</p>`;
+   : (reviewTab === 'cube'
+    ? (g.useCube
+     ? L('Noch keine größeren Cube-Fehler aufgezeichnet (Schwelle: ≥ 0,04 Pkt bzw. ≥ 1,5 % MW).', 'No notable cube mistakes recorded yet (threshold: ≥ 0.04 pts or ≥ 1.5% MW).', 'Noch keene gröteren Cube-Fehler dor (≥ 0,04 Pkt oder ≥ 1,5 % MW).')
+     : L('Der Verdopplungswürfel ist in dieser Partie ausgeschaltet.', 'The doubling cube is disabled for this game.', 'De Verdubbel-Wörpel is in dit Spöl utschalt.'))
+    : L('Noch keine größeren Fehler (Loss ≥ 0,04) aufgezeichnet.', 'No notable mistakes (loss ≥ 0.04) recorded yet.', 'Noch keene gröteren Fehler (Loss ≥ 0,04) dor.'));
+  detailHtml = `<p class="bg-review-note" style="padding:10px 0">${esc(emptyMsg)}</p>`;
  }
 
  const listHtml = activeList.length
@@ -767,6 +936,12 @@ function bgRenderReviewModal() {
       return `<button type="button" class="bg-review-item${selCls}" data-bg-rev="pick" data-idx="${idx}">`
        + `<span class="bg-review-item-head"><span style="min-width:0;overflow-wrap:anywhere">${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${it.d1}–${it.d2}</span><span class="bg-review-loss">−${esc(bgFormatReviewLoss(it.loss))}</span></span>`
        + `<span style="opacity:.88;overflow-wrap:anywhere">${esc(L('Gesp.: ', 'Played: ', 'Spölt: ') + it.playedText)} → ${esc(L('Best: ', 'Best: ', 'Best: ') + it.bestText)}</span>`
+       + `</button>`;
+     }
+     if (reviewTab === 'cube') {
+      return `<button type="button" class="bg-review-item${selCls}" data-bg-rev="pick" data-idx="${idx}">`
+       + `<span class="bg-review-item-head"><span style="min-width:0;overflow-wrap:anywhere">${it.col === 'b' ? '⚫' : '⚪'} ${esc(it.who)} · ${esc(bgCubeKindLabel(it.kind))} (×${it.cubeVal || 1}→×${it.nextCubeVal || (it.cubeVal || 1) * 2})</span><span class="bg-review-loss">−${esc(bgFormatCubeLoss(it.loss, it.isMoney))}</span></span>`
+       + `<span style="opacity:.88;overflow-wrap:anywhere">${esc(L('Gesp.: ', 'Played: ', 'Spölt: ') + bgCubeActionLabel(it.playedAct))} → ${esc(L('Best: ', 'Best: ', 'Best: ') + bgCubeActionLabel(it.recAct))} · ${esc(L('Spiel', 'Game', 'Spöl'))} ${it.gameNum}</span>`
        + `</button>`;
      }
      const lCls = it.luck > 0 ? 'bg-review-luck-pos' : 'bg-review-luck-neg';
@@ -783,10 +958,13 @@ function bgRenderReviewModal() {
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">⚪ ${esc(g.names.w)} · Luck</div><div class="bg-stat-val ${wCls}">${esc(bgFormatLuck(wLuck))}</div><div class="bg-stat-sub">${wCnt} ${esc(L('Würfe bewertet', 'rolls rated', 'Wörp bewertet'))}</div></div>`
   + `<div class="bg-stat-card"><div class="bg-stat-lbl">⚫ ${esc(g.names.b)} · Luck</div><div class="bg-stat-val ${bCls}">${esc(bgFormatLuck(bLuck))}</div><div class="bg-stat-sub">${bCnt} ${esc(L('Würfe bewertet', 'rolls rated', 'Wörp bewertet'))}</div></div>`
   + `</div>`
-  + `<p class="bg-review-note">${esc(L('1-Ply-Näherung (Loss auf gleicher Skala wie Glück, ÷100): positiv = Glück über Schnitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.', '1-ply estimate (loss uses the same ÷100 scale as luck): positive = luck above average, negative = unlucky. Mistake threshold: loss ≥ 0.04.', '1-Ply-Näherung (Loss op desülve Skala as Glück, ÷100): positiv = Glück över’n Snitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.'))}</p>`
+  + `<p class="bg-review-note">${esc(reviewTab === 'cube'
+   ? L('Analytische MET-/Janowski-Näherung (1-Ply Kontakt, Keith/Endspiel im Rennen). Angaben in Punkten (Geldspiel) bzw. % Matchgewinn (Match).', 'Analytical MET/Janowski approximation (1-ply contact, Keith/endgame in races). Values in points (money) or % match equity (match).', 'Analytische MET-/Janowski-Näherung (1-Ply Kontakt, Keith/Endspöl in’t Rennen). In Punkten (Geldspöl) oder % Matchgewinn (Match).')
+   : L('1-Ply-Näherung (Loss auf gleicher Skala wie Glück, ÷100): positiv = Glück über Schnitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.', '1-ply estimate (loss uses the same ÷100 scale as luck): positive = luck above average, negative = unlucky. Mistake threshold: loss ≥ 0.04.', '1-Ply-Näherung (Loss op desülve Skala as Glück, ÷100): positiv = Glück över’n Snitt, negativ = Pech. Fehler-Schwelle: Loss ≥ 0,04.'))}</p>`
   + `<div class="bg-review-tabs">`
-  + `<button type="button" data-bg-rev="tab-mistakes" class="${reviewTab === 'mistakes' ? 'is-active' : ''}">⚠️ ${esc(L('Top-Fehler', 'Top Mistakes', 'Top-Fehler'))} (${mistakes.length})</button>`
-  + `<button type="button" data-bg-rev="tab-luck" class="${reviewTab === 'luck' ? 'is-active' : ''}">🎲 ${esc(L('Glück / Pech', 'Luck / Unluck', 'Glück / Pech'))} (${luckItems.length})</button>`
+  + `<button type="button" data-bg-rev="tab-mistakes" class="${reviewTab === 'mistakes' ? 'is-active' : ''}">⚠️ ${esc(L('Fehler', 'Moves', 'Fehler'))} (${mistakes.length})</button>`
+  + `<button type="button" data-bg-rev="tab-luck" class="${reviewTab === 'luck' ? 'is-active' : ''}">🎲 ${esc(L('Glück', 'Luck', 'Glück'))} (${luckItems.length})</button>`
+  + `<button type="button" data-bg-rev="tab-cube" class="${reviewTab === 'cube' ? 'is-active' : ''}">✖️ Cube (${cubeMistakes.length})</button>`
   + `</div>`
   + detailHtml
   + listHtml
@@ -799,7 +977,7 @@ function bgRenderReviewModal() {
 function bgOpenReviewModal(tab = 'mistakes') {
  if (!g || g.mode === 'tutorial') return;
  reviewFocus = document.activeElement;
- reviewTab = tab === 'luck' ? 'luck' : 'mistakes';
+ reviewTab = tab === 'luck' ? 'luck' : (tab === 'cube' ? 'cube' : 'mistakes');
  reviewIdx = 0;
  reviewViewMode = 'best';
  reviewFeedback = '';
@@ -836,6 +1014,9 @@ function bgBuildDiagnosticsText() {
   lines.push(`Würfe gesamt: ${rolls.length} | Pasche: ${doubles.length} (${pct} %, Erwartungswert 16,7 %)`);
  if (g.reviewLog?.luckTotals) {
   lines.push(`Luck (1-Ply): ${g.names.w} ${bgFormatLuck(g.reviewLog.luckTotals.w)} (${g.reviewLog.luckCount?.w || 0} W.) · ${g.names.b} ${bgFormatLuck(g.reviewLog.luckTotals.b)} (${g.reviewLog.luckCount?.b || 0} W.)`);
+ }
+ if (g.reviewLog?.cubeMistakes?.length) {
+  lines.push(`Cube-Fehler (MET/Janowski): ${g.reviewLog.cubeMistakes.length}`);
  }
   lines.push(`  - ${g.names.w}: ${wDbl.length}/${wRolls.length} Pasche (${wRolls.length ? ((wDbl.length/wRolls.length)*100).toFixed(1) : '0.0'} %)`);
   lines.push(`  - ${g.names.b}: ${bDbl.length}/${bRolls.length} Pasche (${bRolls.length ? ((bDbl.length/bRolls.length)*100).toFixed(1) : '0.0'} %)`);
@@ -1894,7 +2075,7 @@ function bgMakeNewGame({ mode, names, aiColor = null, aiLevel = 3, matchTarget =
   lastStatsSummary: '',
   matchUid: Date.now().toString(36) + '-' + bgMakeToken().slice(0, 8),
   matchGames: mode === 'tutorial' ? [] : [{ gameNum: 1, scoresBefore: { w: Number(scores?.w) || 0, b: Number(scores?.b) || 0 }, events: [], winner: null, winPts: 0, resigned: false, resignedBy: null }],
-  reviewLog: { luckTotals: { w: 0, b: 0 }, luckCount: { w: 0, b: 0 }, topLucky: [], topUnlucky: [], mistakes: [] },
+  reviewLog: { luckTotals: { w: 0, b: 0 }, luckCount: { w: 0, b: 0 }, topLucky: [], topUnlucky: [], mistakes: [], cubeMistakes: [] },
   turnId
  };
 }
@@ -1937,6 +2118,7 @@ function bgCanOfferDoubleNow() {
 // ============================================================================
 function bgDoRoll(skipBroadcast = false) {
  if (!g || g.phase !== 'roll') return;
+ if (!skipBroadcast && !g.openingPending) bgMaybeRecordMissedDouble();
  let d1 = bgRollDie(), d2 = bgRollDie();
  const opening = g.openingPending;
  if (opening) {
@@ -2419,6 +2601,7 @@ function bgScheduleAiTurn() {
 
 function bgOfferDouble(skipBroadcast = false) {
  if (!g || !bgCanOfferDoubleNow()) return;
+ if (!skipBroadcast) bgMaybeRecordOfferDouble(g.turn, bgCloneBoardState(g), bgMakeCubeCtx(g));
  g.phase = 'double-offer';
  g.doubleOfferBy = g.turn;
  g.turnId++; if (g.timeLimitSec > 0) { g.delaySec = 10; g.clockKey = g.turnId + ':' + g.turn; }
@@ -2453,6 +2636,7 @@ function bgBeaverDouble(skipBroadcast = false) {
  if (!bgCanBeaverNow()) return;
  const origOfferer = g.doubleOfferBy;
  const responder = bgOppCol(origOfferer);
+ if (!skipBroadcast) bgMaybeRecordBeaver(origOfferer, responder, bgCloneBoardState(g), bgMakeCubeCtx(g));
  g.cubeVal *= 2;
  g.cubeOwner = responder;
  g.beavered = true;
@@ -2472,6 +2656,7 @@ function bgRespondDouble(accept, skipBroadcast = false) {
  const offerer = g.doubleOfferBy;
  const responder = bgOppCol(offerer);
  const wasBeaver = !!g.beavered;
+ if (!skipBroadcast) bgMaybeRecordRespondDouble(offerer, responder, !!accept, wasBeaver, bgCloneBoardState(g), bgMakeCubeCtx(g));
  if (accept) {
   g.cubeVal *= 2;
   if (!wasBeaver) g.cubeOwner = responder;
@@ -2949,7 +3134,8 @@ function bgApplyStateFromHost(state, myColor) {
    luckCount: state.luckCount || g?.reviewLog?.luckCount || { w: 0, b: 0 },
    topLucky: (state.matchUid && g?.matchUid === state.matchUid ? g?.reviewLog?.topLucky : []) || [],
    topUnlucky: (state.matchUid && g?.matchUid === state.matchUid ? g?.reviewLog?.topUnlucky : []) || [],
-   mistakes: (state.matchUid && g?.matchUid === state.matchUid ? g?.reviewLog?.mistakes : []) || []
+   mistakes: (state.matchUid && g?.matchUid === state.matchUid ? g?.reviewLog?.mistakes : []) || [],
+   cubeMistakes: (state.matchUid && g?.matchUid === state.matchUid ? g?.reviewLog?.cubeMistakes : []) || []
   },
   turnId: state.turnId || 1
  };
@@ -4084,7 +4270,8 @@ function renderGameView() {
   const wL = bgFormatLuck(g.reviewLog?.luckTotals?.w || 0);
   const bL = bgFormatLuck(g.reviewLog?.luckTotals?.b || 0);
   const luckCnt = (g.reviewLog?.luckCount?.w || 0) + (g.reviewLog?.luckCount?.b || 0);
-  const luckBadge = luckCnt ? `<span>🎲 Luck: ⚪ ${esc(wL)} · ⚫ ${esc(bL)}</span>` : '';
+  const cubeCnt = g.reviewLog?.cubeMistakes?.length || 0;
+  const luckBadge = (luckCnt ? `<span>🎲 Luck: ⚪ ${esc(wL)} · ⚫ ${esc(bL)}</span>` : '') + (cubeCnt ? `<span>✖️ Cube: ${cubeCnt}</span>` : '');
   bannerHtml = `<div class="bg-banner">🏆 ${esc(g.lastNotice)}`
    + `<div class="bg-banner-stats">${g.lastStatsSummary ? `<span>${esc(g.lastStatsSummary)}</span>` : ''}${luckBadge}<button type="button" data-bg="open-review" style="min-height:30px;padding:3px 10px;font-size:12px">📊 ${esc(L('Rückschau', 'Review', 'Trüggkiek'))}</button><button type="button" data-bg="mat-export" style="min-height:30px;padding:3px 10px;font-size:12px">⤓ .mat</button><button type="button" data-bg="open-stats" style="min-height:30px;padding:3px 10px;font-size:12px">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button></div>`
    + `</div>`;
@@ -4693,6 +4880,7 @@ bgReviewDlg?.addEventListener('click', async e => {
  if (!act) return;
  if (act === 'tab-mistakes') { reviewTab = 'mistakes'; reviewIdx = 0; reviewViewMode = 'best'; bgRenderReviewModal(); }
  else if (act === 'tab-luck') { reviewTab = 'luck'; reviewIdx = 0; bgRenderReviewModal(); }
+ else if (act === 'tab-cube') { reviewTab = 'cube'; reviewIdx = 0; bgRenderReviewModal(); }
  else if (act === 'mode-played') { reviewViewMode = 'played'; bgRenderReviewModal(); }
  else if (act === 'mode-best') { reviewViewMode = 'best'; bgRenderReviewModal(); }
  else if (act === 'prev') { if (reviewIdx > 0) { reviewIdx--; bgRenderReviewModal(); } }
