@@ -25,11 +25,16 @@ let g = bgMakeNewGame({ mode: 'local', matchTarget: 5, useCube: true, scores: { 
 a.equal(g.crawfordGame, true); g.openingPending = false; g.turn = 'b'; a.equal(bgCanOfferDoubleNow(), false);
 g = bgMakeNewGame({ mode: 'local', matchTarget: 5, useCube: true, scores: { w: 4, b: 0 }, crawfordPlayed: true });
 g.openingPending = false; g.turn = 'b'; a.equal(bgCanOfferDoubleNow(), true); g.turn = 'w'; a.equal(bgCanOfferDoubleNow(), false);
-var selectedFrom, pendingSteps, turnBackup, coachHintStep, diceRollAnim, diceRollAnimTimer;
+var selectedFrom, pendingSteps, turnBackup, coachHintStep, coachHintUsed, diceRollAnim, diceRollAnimTimer;
+var bgOnline = null;
+const bgMakeToken = () => '0123456789abcdef01234567';
 const L = x => x, buzz = () => {}, bgRender = () => {}, bgIsAiTurn = () => false, bgMaybeAutoBearOff = () => {}, bgMaybeAutoRoll = () => {};
+const bgScheduleRollLuck = () => {}, bgRecordTurnSteps = () => {}, bgRecordMatEvent = () => {}, bgPlaySfx = () => {};
+const bgBroadcastState = () => {}, bgScheduleAiTurn = () => {}, bgMaybeAutoSkipNoMoves = () => {};
 const rolls = [4, 4, 2, 5]; var bgRollDie = () => rolls.shift();
 g = bgMakeNewGame({ mode: 'local' }); a.equal(bgCanOfferDoubleNow(), false); bgDoRoll();
 a.equal(g.turn, 'b'); a.deepEqual(g.remDice, [2, 5]); a.equal(g.phase, 'move'); a.equal(g.openingPending, false);
+clearTimeout(diceRollAnimTimer);
 console.log('Backgammon rule tests passed');
 """
 

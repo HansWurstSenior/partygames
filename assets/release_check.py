@@ -482,7 +482,7 @@ def main() -> int:
             if "i18n/en.json" in parsed_json and "i18n/pd.json" in parsed_json:
                 errs.extend(check_i18n_pair(parsed_json["i18n/en.json"], parsed_json["i18n/pd.json"]))
             if HAS_NODE:
-                for js_name in sorted(n for n in names if n.startswith("js/") and n.endswith(".js")):
+                for js_name in sorted(n for n in names if (n.startswith("js/") and n.endswith(".js")) or n == "ice-config.js"):
                     js_src = zf.read(js_name).decode("utf-8")
                     chk = subprocess.run(["node", "--check"], input=js_src, text=True, capture_output=True)
                     if chk.returncode != 0:
@@ -501,13 +501,19 @@ def main() -> int:
                         errs.append("ZIP sw.js differs from the checked --sw file")
 
     if HAS_NODE and not args.zip_path:
+        local_js_targets = []
         js_dir = html_path_obj.parent / "js"
         if js_dir.is_dir():
-            for js_file in sorted(js_dir.glob("*.js")):
-                chk = subprocess.run(["node", "--check", str(js_file)], text=True, capture_output=True)
-                if chk.returncode != 0:
-                    last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
-                    errs.append(f"JS syntax error in js/{js_file.name}: {last_line}")
+            local_js_targets.extend(sorted(js_dir.glob("*.js")))
+        ice_local = html_path_obj.parent / "ice-config.js"
+        if ice_local.is_file():
+            local_js_targets.append(ice_local)
+        for js_file in local_js_targets:
+            chk = subprocess.run(["node", "--check", str(js_file)], text=True, capture_output=True)
+            if chk.returncode != 0:
+                last_line = chk.stderr.strip().splitlines()[-1] if chk.stderr.strip() else "unknown"
+                rel_js = f"js/{js_file.name}" if js_file.parent == js_dir else js_file.name
+                errs.append(f"JS syntax error in {rel_js}: {last_line}")
 
     errs.extend(check_extended_quality(html_text, sw_text, zip_name_list, ext_js_local))
 
