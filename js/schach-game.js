@@ -47,9 +47,11 @@ const CH_PIECE_SETS = [
  { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
 ];
 const CH_ANIM_MODES = ['smooth', 'battle', 'battleplus'];
+const CH_VIEW_MODES = ['flat', 'tilt', 'iso'];
 let boardTheme = 'classic';
 let pieceSet = 'staunton';
 let animMode = 'smooth';
+let viewMode = 'flat';
 
 // Modern geometric silhouettes (zero <defs> IDs for crisp reuse)
 const MODERN_PATHS = {
@@ -786,6 +788,7 @@ function loadCfg() {
    if (CH_PIECE_SETS.some(p => p.id === raw.pieceSet)) pieceSet = raw.pieceSet;
    if (CH_ANIM_MODES.includes(raw.animMode)) animMode = raw.animMode;
    else if (raw.animMode === 'off') animMode = 'smooth';
+   if (CH_VIEW_MODES.includes(raw.viewMode)) viewMode = raw.viewMode;
   }
  } catch (_) {}
 }
@@ -806,7 +809,7 @@ function chFormatClock(sec) {
  return m + ':' + String(r).padStart(2, '0');
 }
 function saveCfg() {
- try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref, timePreset: localTimePreset, showEvalBar, boardTheme, pieceSet, animMode })); } catch (_) {}
+ try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref, timePreset: localTimePreset, showEvalBar, boardTheme, pieceSet, animMode, viewMode })); } catch (_) {}
 }
 loadCfg();
 
@@ -2231,7 +2234,7 @@ function renderGameBoard() {
   + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
   + (showEvalBar ? `<div class="ch-eval-wrap" aria-label="${esc(L('Stellungsbewertung', 'Evaluation bar', 'Stellungsbewertung'))}"><div class="ch-eval-bar"><div class="ch-eval-fill" id="ch-eval-fill" style="width:${chEvalState.whitePct}%"></div></div><span class="ch-eval-txt" id="ch-eval-txt">${esc(chEvalState.text)}</span></div>` : '')
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
   + renderPlayerBar(botColor, false)
   + `<div class="ch-actions-row">`
   + (isPractice ? `<button type="button" data-ch="learn-back">← ${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</button>` : '')
@@ -2413,7 +2416,7 @@ function renderChessIntro() {
   + `<span class="ch-tut-prog">${doneCount} / ${lessons.length} ${esc(L('gelöst', 'done', 'löst'))}</span></div>`
   + `<div class="ch-tut-dots">${dotsHtml}</div>`
   + `<div class="ch-tut-card">${cardHtml}</div>`
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div></div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div></div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
   + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
@@ -2490,7 +2493,7 @@ function renderTutorial() {
   + (tutShowHint && !tutSolved ? `<p class="ch-note" style="margin:6px 0 0;color:#fde68a">💡 ${esc(L(les.hint.de, les.hint.en, les.hint.pd))}</p>` : '')
   + (tutFeedback ? `<p style="margin:6px 0 0;font-weight:800;font-size:13.5px">${tutFeedbackType === 'ok' ? '✅ ' : '⚠️ '}${esc(tutFeedback)}</p>` : '')
   + `</div>`
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
   + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
@@ -2868,19 +2871,21 @@ function chGetAudioCtx() {
   return chAudioCtx;
  } catch (_) { return null; }
 }
-function chPlaySfx(kind, pType = 'P') {
+function chPlaySfx(kind, pType = 'P', sfxTier = 'mid') {
  const ctx = chGetAudioCtx();
  if (!ctx) return;
  try {
   const now = ctx.currentTime;
+  const vScale = sfxTier === 'light' ? 0.65 : (sfxTier === 'heavy' ? 1.12 : (sfxTier === 'epic' ? 1.25 : 0.92));
   const tone = (type, f0, f1, t0, dur, vol) => {
    const osc = ctx.createOscillator();
    const gain = ctx.createGain();
    osc.type = type;
    osc.frequency.setValueAtTime(f0, t0);
    if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+   const scaledVol = Math.min(0.2, vol * ((kind === 'battle' || kind === 'battleplus') ? vScale : 1));
    gain.gain.setValueAtTime(0.001, t0);
-   gain.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+   gain.gain.linearRampToValueAtTime(scaledVol, t0 + 0.006);
    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
    osc.connect(gain); gain.connect(ctx.destination);
    osc.start(t0); osc.stop(t0 + dur + 0.02);
@@ -2894,8 +2899,8 @@ function chPlaySfx(kind, pType = 'P') {
    tone('square', 190, 75, now, 0.08, 0.06);
    tone('triangle', 420, 150, now + 0.02, 0.07, 0.05);
   } else if (kind === 'battleplus') {
-   // Layered power-up + heavy impact synth for Battle+
-   tone('sine', 160, 420, now, 0.22, 0.045);
+   // Layered power-up + impact synth scaled by captured piece value
+   if (sfxTier !== 'light') tone('sine', 160, sfxTier === 'epic' ? 520 : 420, now, 0.22, 0.045);
    if (pType === 'Q') {
     tone('sawtooth', 880, 170, now + 0.22, 0.34, 0.065);
     tone('triangle', 1320, 260, now + 0.26, 0.32, 0.055);
@@ -2943,6 +2948,10 @@ function chPlaySfx(kind, pType = 'P') {
    } else {
     tone('square', 340, 130, now, 0.09, 0.05);
     tone('triangle', 180, 80, now + 0.04, 0.1, 0.07);
+   }
+   if (sfxTier === 'epic') {
+    tone('triangle', 587.33, 880, now + 0.08, 0.22, 0.048);
+    tone('sine', 110, 34, now + 0.02, 0.34, 0.12);
    }
   } else if (kind === 'check') {
    tone('triangle', 660, 660, now, 0.09, 0.065);
@@ -3017,23 +3026,83 @@ function chClashSVG(pType) {
   + '</svg>';
 }
 
-function chBattleWord(pType, isEp, isPlus = false) {
- if (isPlus) {
-  if (isEp) return L('MEISTERSWIPE!', 'MEGA SWIPE!', 'MEISTERSWIPE!');
-  if (pType === 'Q') return L('KRAWUMM!!', 'KABOOM!!', 'KRAWUMM!!');
-  if (pType === 'R') return L('ERDBEBEN!!', 'QUAKE!!', 'EERDBEVEN!!');
-  if (pType === 'B') return L('DONNERZAP!!', 'THUNDER!!', 'DUNNERZAP!!');
-  if (pType === 'N') return L('KRACH-WUMMS!!', 'CRUSH!!', 'KRACH-WUMMS!!');
-  if (pType === 'K') return L('MAJESTÄTISCH!', 'ROYAL K.O.!', 'MAJESTÄTISCH!');
-  return L('VOLLETREFFER!', 'CRITICAL!', 'VULLTREFFER!');
+const chWordCounters = Object.create(null);
+function chPickRotatingWord(key, list) {
+ const idx = (chWordCounters[key] || 0) % list.length;
+ chWordCounters[key] = idx + 1;
+ return list[idx];
+}
+function chBattleMeta(attType, capType, isEp, isPlus = false) {
+ const aT = attType || 'P';
+ const cT = capType || 'P';
+ const capVal = PIECE_VAL[cT] || 1;
+ // Exclude King from David-vs-Goliath upset (KxQ stays 'queen', KxR stays 'rook')
+ const attVal = PIECE_VAL[aT] || 1;
+ const isUpset = aT !== 'K' && capVal >= 5 && (capVal - attVal) >= 4;
+ const tier = isUpset ? 'upset' : (cT === 'Q' ? 'queen' : (cT === 'R' ? 'rook' : ((cT === 'N' || cT === 'B') ? 'minor' : 'pawn')));
+
+ let pool;
+ if (isEp) {
+  pool = isPlus
+   ? [L('FLINK!', 'SLICK!', 'FLINK!'), L('MEISTERSWIPE!', 'MEGA SWIPE!', 'MEISTERSWIPE!')]
+   : [L('FLUPP!', 'SWIPE!', 'FLUPP!'), L('ZISCH!', 'WHOOSH!', 'ZISCH!')];
+ } else if (tier === 'upset') {
+  pool = isPlus
+   ? [L('RIESENTÖTER!!', 'GIANT SLAYER!!', 'REESENSLÄGER!!'), L('MEGA-COUP!!', 'MEGA UPSET!!', 'MEGA-COUP!!'), L('UNGLAUBLICH!!', 'UNREAL!!', 'UNGLÖÖVLICH!!')]
+   : [L('COUP!', 'UPSET!', 'COUP!'), L('HAMMER!', 'HUGE COUP!', 'HAMMER!'), L('RIESEN-COUP!', 'GIANT SLAY!', 'REESEN-COUP!')];
+ } else if (tier === 'queen') {
+  pool = isPlus
+   ? [L('KRAWUMM!!', 'KABOOM!!', 'KRAWUMM!!'), L('MEGASCHLAG!!', 'MEGA STRIKE!!', 'MEGASLAG!!'), L('SCHACH-SCHOCK!!', 'ROYAL SHATTER!!', 'SCHACH-SCHOCK!!')]
+   : [L('VOLLTREFFER!', 'BOOM!', 'VULLTREFFER!'), L('KRAWUMM!', 'KABOOM!', 'KRAWUMM!'), L('MEGA-TREFFER!', 'HUGE HIT!', 'MEGA-DRAPEN!')];
+ } else if (tier === 'rook') {
+  pool = isPlus
+   ? [L('ERDBEBEN!!', 'QUAKE!!', 'EERDBEVEN!!'), L('FESTUNGSBRUCH!', 'BREACH!', 'BORG-BRÖÖK!'), L('RUMMS!!', 'SMASH!!', 'RUMMS!!')]
+   : [L('RUMMS!', 'SMASH!', 'RUMMS!'), L('KAWUMM!', 'BOOM!', 'KAWUMM!'), L('KRACH!', 'BASH!', 'KRACH!')];
+ } else if (tier === 'minor') {
+  pool = isPlus
+   ? [L('VOLLTREFFER!', 'CRITICAL!', 'VULLTREFFER!'), L('DONNERZAP!!', 'THUNDER!!', 'DUNNERZAP!!'), L('KRACH-WUMMS!!', 'CRUSH!!', 'KRACH-WUMMS!!')]
+   : [L('WUMMS!', 'CLANG!', 'WUMMS!'), L('ZAP!', 'ZAP!', 'ZAP!'), L('KNALL!', 'CRACK!', 'KNALL!')];
+ } else {
+  pool = isPlus
+   ? [L('TREFFER!', 'NICE HIT!', 'DRAPEN!'), L('SAUBER!', 'CRISP!', 'SAUBER!'), L('ZACK!!', 'SMACK!', 'ZACK!!')]
+   : [L('ZACK!', 'POW!', 'ZACK!'), L('KLACK!', 'BONK!', 'KLACK!'), L('PÄNG!', 'POP!', 'PANG!')];
  }
- if (isEp) return L('FLUPP!', 'SWIPE!', 'FLUPP!');
- if (pType === 'Q') return L('KRAWUMM!', 'KABOOM!', 'KRAWUMM!');
- if (pType === 'R') return L('RUMMS!', 'SMASH!', 'RUMMS!');
- if (pType === 'B') return L('ZAP!', 'ZAP!', 'ZAP!');
- if (pType === 'N') return L('WUMMS!', 'CLANG!', 'WUMMS!');
- if (pType === 'K') return L('PENG!', 'SLASH!', 'PENG!');
- return L('ZACK!', 'POW!', 'ZACK!');
+ const wordKey = (isPlus ? 'p:' : 'b:') + (isEp ? 'ep' : tier);
+ const word = chPickRotatingWord(wordKey, pool);
+ const isEpic = tier === 'queen' || tier === 'upset';
+ const isHeavy = tier === 'rook';
+ const isMid = tier === 'minor';
+
+ if (!isPlus) {
+  return {
+   tier, word,
+   sfxTier: isEpic ? 'epic' : (isHeavy ? 'heavy' : (isMid ? 'mid' : 'light')),
+   shake: isEpic ? 'ch-shake-xl' : (isHeavy ? 'ch-shake-lg' : (isMid ? 'ch-shake-sm' : '')),
+   particles: isEpic ? 17 : (isHeavy ? 13 : (isMid ? 9 : 6)),
+   partDist: isEpic ? 52 : (isHeavy ? 46 : (isMid ? 40 : 28)),
+   partLg: isEpic,
+   clashCls: isEpic ? 'ch-fx-clash is-mega' : (isMid || isHeavy ? 'ch-fx-clash' : 'ch-fx-clash is-sm'),
+   badgeCls: isEpic ? 'is-mega' : (isMid || isHeavy ? '' : 'is-sm'),
+   flash: isEpic,
+   dim: false,
+   comboRing: isEpic,
+   ghosts: 0
+  };
+ }
+ return {
+  tier, word,
+  sfxTier: isEpic ? 'epic' : (isHeavy ? 'heavy' : (isMid ? 'mid' : 'light')),
+  shake: (isEpic || isHeavy) ? 'ch-shake-xl' : (isMid ? 'ch-shake-lg' : 'ch-shake-sm'),
+  particles: isEpic ? 22 : (isHeavy ? 17 : (isMid ? 13 : 9)),
+  partDist: isEpic ? 60 : (isHeavy ? 54 : (isMid ? 46 : 34)),
+  partLg: isEpic || isHeavy,
+  clashCls: (isEpic || isHeavy) ? 'ch-fx-clash is-mega' : 'ch-fx-clash',
+  badgeCls: (isEpic || isHeavy) ? 'is-mega' : (isMid ? '' : 'is-sm'),
+  flash: tier !== 'pawn',
+  dim: tier !== 'pawn',
+  comboRing: isEpic || isHeavy,
+  ghosts: isEpic || isHeavy || isMid ? 2 : 1
+ };
 }
 function chSpawnParticleBurst(layer, cxPct, cyPct, colors, count = 10, distPx = 38, isLg = false) {
  for (let i = 0; i < count; i++) {
@@ -3114,7 +3183,10 @@ function chSpawnBadge(layer, cxPct, cyPct, text, extraCls = '') {
  b.className = 'ch-fx-badge' + (extraCls ? ' ' + extraCls : '');
  b.style.left = Math.max(14, Math.min(86, cxPct)) + '%';
  b.style.top = Math.max(12, Math.min(88, cyPct)) + '%';
- b.textContent = text;
+ const inner = document.createElement('span');
+ inner.className = 'ch-fx-badge-in';
+ inner.textContent = text;
+ b.appendChild(inner);
  layer.appendChild(b);
 }
 
@@ -3144,9 +3216,11 @@ function chMountPendingAnim() {
  const isPlus = mode === 'battleplus';
  const isAnyBattle = mode === 'battle' || isPlus;
  const pType = anim.piece?.[1] || 'P';
+ const capType = anim.captured?.[1] || null;
+ const capMeta = (anim.captured && isAnyBattle) ? chBattleMeta(pType, capType, !!anim.enPassant, isPlus) : null;
  if (anim.isMate) chPlaySfx('mate', pType);
  else if (anim.promo) chPlaySfx('promo', pType);
- else if (anim.captured) chPlaySfx(isPlus ? 'battleplus' : (mode === 'battle' ? 'battle' : 'capture-smooth'), pType);
+ else if (anim.captured) chPlaySfx(isPlus ? 'battleplus' : (mode === 'battle' ? 'battle' : 'capture-smooth'), pType, capMeta?.sfxTier || 'mid');
  else if (anim.castleRook) chPlaySfx('castle', pType);
  else chPlaySfx('move', pType);
  if (anim.isCheck && !anim.isMate) chFxLater(() => chPlaySfx('check', pType), isAnyBattle && anim.captured ? (isPlus ? 480 : 300) : 140);
@@ -3282,16 +3356,26 @@ function chMountPendingAnim() {
      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.1)` }
     ], { duration: 340, easing: 'ease-out', fill: 'forwards' });
    }
+   const bm = capMeta || chBattleMeta(pType, capType, !!anim.enPassant, false);
+   if (bm.flash) {
+    const fVar = pType === 'B' ? 'is-cyan' : (bm.tier === 'queen' || bm.tier === 'upset' ? 'is-gold' : 'is-fire');
+    chSpawnFlash(layer, cCx, cCy, fVar);
+   }
+   if (bm.comboRing) {
+    chSpawnRing(layer, cCx, cCy, bm.tier === 'upset' ? 'is-shock is-gold' : 'is-shock');
+   }
    const clash = document.createElement('div');
-   clash.className = 'ch-fx-clash';
+   clash.className = bm.clashCls;
    clash.style.left = cCx + '%';
    clash.style.top = cCy + '%';
    clash.innerHTML = chClashSVG(pType);
    layer.appendChild(clash);
 
    frame.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl');
-   void frame.offsetWidth;
-   frame.classList.add(['Q', 'R', 'K'].includes(pType) ? 'ch-shake-lg' : 'ch-shake-sm');
+   if (bm.shake) {
+    void frame.offsetWidth;
+    frame.classList.add(bm.shake);
+   }
 
    if (typeof defEl.animate === 'function') {
     defEl.animate([
@@ -3300,9 +3384,11 @@ function chMountPendingAnim() {
      { transform: `translate3d(${cP.x - 6}px,${cP.y + 4}px,0) scale(.95) rotate(-14deg)`, filter: 'brightness(1.35)' }
     ], { duration: 360, easing: 'linear', fill: 'forwards' });
    }
-   const pal = pType === 'B' ? ['#38bdf8', '#bae6fd', '#fff'] : (pType === 'Q' ? ['#fde047', '#f59e0b', '#fff'] : ['#fb923c', '#fde047', '#ef4444', '#fff']);
-   chSpawnParticleBurst(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 12 : 9, 42, false);
-   chSpawnBadge(layer, cCx, cCy - 5, chBattleWord(pType, !!anim.enPassant, false));
+   const pal = bm.tier === 'upset'
+    ? ['#fde047', '#fb7185', '#38bdf8', '#fff']
+    : (pType === 'B' ? ['#38bdf8', '#bae6fd', '#fff'] : (bm.tier === 'queen' ? ['#fde047', '#f59e0b', '#fb7185', '#fff'] : ['#fb923c', '#fde047', '#ef4444', '#fff']));
+   chSpawnParticleBurst(layer, cCx, cCy, pal, bm.particles, bm.partDist, bm.partLg);
+   chSpawnBadge(layer, cCx, cCy - 5, bm.word, bm.badgeCls);
   }, 380);
 
   // Phase 3: K.O. spin-out + Phase 4: Victor claims square (760..1220ms)
@@ -3336,12 +3422,15 @@ function chMountPendingAnim() {
   }
  } else {
   // ===== BATTLE+ (5 Cinematic Phases, ~2.15s — dramatic yet snappy!) =====
-  const dimEl = document.createElement('div');
-  dimEl.className = 'ch-fx-dim';
-  dimEl.style.setProperty('--cx', cCx + '%');
-  dimEl.style.setProperty('--cy', cCy + '%');
-  dimEl.style.setProperty('--dur', '1.95s');
-  layer.appendChild(dimEl);
+  const bpMeta = capMeta || chBattleMeta(pType, capType, !!anim.enPassant, true);
+  if (bpMeta.dim) {
+   const dimEl = document.createElement('div');
+   dimEl.className = 'ch-fx-dim';
+   dimEl.style.setProperty('--cx', cCx + '%');
+   dimEl.style.setProperty('--cy', cCy + '%');
+   dimEl.style.setProperty('--dur', '1.95s');
+   layer.appendChild(dimEl);
+  }
 
   const defEl = document.createElement('div');
   defEl.className = 'ch-fx-piece';
@@ -3375,9 +3464,9 @@ function chMountPendingAnim() {
 
   // Phase 1: Charge with ghost afterimages (300..660ms)
   chFxLater(() => {
-   if (!isRanged) {
+   if (!isRanged && bpMeta.ghosts > 0) {
     chSpawnGhost(layer, anim.piece, rotA, fP.x, fP.y);
-    chFxLater(() => chSpawnGhost(layer, anim.piece, rotA, (fP.x + approachX) / 2, (fP.y + approachY) / 2 - 12), 110);
+    if (bpMeta.ghosts >= 2) chFxLater(() => chSpawnGhost(layer, anim.piece, rotA, (fP.x + approachX) / 2, (fP.y + approachY) / 2 - 12), 110);
    }
    if (typeof attEl.animate === 'function') {
     attEl.animate([
@@ -3390,15 +3479,15 @@ function chMountPendingAnim() {
    }
   }, 300);
 
-  // Phase 2: Impact Hit-Stop, Screen Flash, Mega Beam/Clash, Shockwave & Combo (660..1200ms)
+  // Phase 2: Impact Hit-Stop, scaled Flash, Beam/Clash, Shockwave & Combo (660..1200ms)
   chFxLater(() => {
-   chSpawnFlash(layer, cCx, cCy, flashVar);
-   chSpawnRing(layer, cCx, cCy, ringVar);
+   if (bpMeta.flash) chSpawnFlash(layer, cCx, cCy, bpMeta.tier === 'upset' ? 'is-gold' : flashVar);
+   chSpawnRing(layer, cCx, cCy, bpMeta.comboRing ? ringVar : '');
    if (isRanged) {
     const beamCol = pType === 'Q' ? '#fde047' : '#38bdf8';
-    chSpawnBeamEx(layer, fCx, fCy, cCx, cCy, beamCol, true);
-    if (pType === 'B') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy + 2, cCx, cCy - 2, '#c084fc', false), 140);
-    if (pType === 'Q') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy - 2, cCx, cCy + 2, '#fb7185', false), 150);
+    chSpawnBeamEx(layer, fCx, fCy, cCx, cCy, beamCol, bpMeta.tier !== 'pawn');
+    if (bpMeta.comboRing && pType === 'B') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy + 2, cCx, cCy - 2, '#c084fc', false), 140);
+    if (bpMeta.comboRing && pType === 'Q') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy - 2, cCx, cCy + 2, '#fb7185', false), 150);
    } else if (typeof attEl.animate === 'function') {
     attEl.animate([
      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.24)` },
@@ -3407,15 +3496,17 @@ function chMountPendingAnim() {
     ], { duration: 280, easing: 'ease-out', fill: 'forwards' });
    }
    const clash = document.createElement('div');
-   clash.className = 'ch-fx-clash is-mega';
+   clash.className = bpMeta.clashCls;
    clash.style.left = cCx + '%';
    clash.style.top = cCy + '%';
    clash.innerHTML = chClashSVG(pType);
    layer.appendChild(clash);
 
    frame.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl');
-   void frame.offsetWidth;
-   frame.classList.add('ch-shake-xl');
+   if (bpMeta.shake) {
+    void frame.offsetWidth;
+    frame.classList.add(bpMeta.shake);
+   }
 
    if (typeof defEl.animate === 'function') {
     defEl.animate([
@@ -3425,14 +3516,17 @@ function chMountPendingAnim() {
      { transform: `translate3d(${cP.x + 6}px,${cP.y - 3}px,0) scale(1.04) rotate(8deg)`, filter: 'brightness(2.1)' }
     ], { duration: 500, easing: 'linear', fill: 'forwards' });
    }
-   chSpawnParticleBurst(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 18 : 14, 54, true);
-   chSpawnBadge(layer, cCx, cCy - 6, chBattleWord(pType, !!anim.enPassant, true), 'is-mega');
+   const bpPal = bpMeta.tier === 'upset' ? ['#fde047', '#fb7185', '#38bdf8', '#fff'] : pal;
+   chSpawnParticleBurst(layer, cCx, cCy, bpPal, bpMeta.particles, bpMeta.partDist, bpMeta.partLg);
+   chSpawnBadge(layer, cCx, cCy - 6, bpMeta.word, bpMeta.badgeCls);
 
-   // Secondary combo shockwave beat
-   chFxLater(() => {
-    chSpawnRing(layer, cCx, cCy, 'is-shock');
-    chSpawnParticleBurst(layer, cCx, cCy, pal, 8, 36, false);
-   }, 220);
+   // Secondary combo shockwave beat only for heavy / epic captures
+   if (bpMeta.comboRing) {
+    chFxLater(() => {
+     chSpawnRing(layer, cCx, cCy, 'is-shock');
+     chSpawnParticleBurst(layer, cCx, cCy, bpPal, 8, 36, false);
+    }, 220);
+   }
   }, 660);
 
   // Phase 3: Dramatic K.O. spin-out + Phase 4: Victor claims square (1200..1950ms)
@@ -3492,8 +3586,9 @@ function chMountPendingAnim() {
 function chStyleSummaryText() {
  const bName = (CH_BOARD_THEMES.find(t => t.id === boardTheme) || CH_BOARD_THEMES[0]).name();
  const pName = (CH_PIECE_SETS.find(p => p.id === pieceSet) || CH_PIECE_SETS[0]).name();
+ const vName = viewMode === 'iso' ? L('Iso', 'Iso', 'Iso') : (viewMode === 'tilt' ? L('3D', '3D', '3D') : '');
  const aName = animMode === 'battleplus' ? '💥 Battle+' : (animMode === 'battle' ? '⚔️ Battle' : L('Flüssig', 'Smooth', 'Fletend'));
- return `${bName} · ${pName} · ${aName}`;
+ return `${bName} · ${pName}${vName ? ' · ' + vName : ''} · ${aName}`;
 }
 
 function chRunStyleDemoBattle(demoMode = null) {
@@ -3504,20 +3599,22 @@ function chRunStyleDemoBattle(demoMode = null) {
  chClearDemoFX();
  const isPlus = (demoMode || (animMode === 'battleplus' ? 'battleplus' : 'battle')) === 'battleplus';
  const fighters = [
-  { p: 'wN', d: 'bP', word: chBattleWord('N', false, isPlus), ranged: false, pal: ['#fb923c', '#fde047', '#fff'] },
-  { p: 'wQ', d: 'bR', word: chBattleWord('Q', false, isPlus), ranged: true,  pal: ['#fde047', '#f59e0b', '#fb7185', '#fff'] },
-  { p: 'wB', d: 'bN', word: chBattleWord('B', false, isPlus), ranged: true,  pal: ['#38bdf8', '#bae6fd', '#c084fc', '#fff'] },
-  { p: 'wR', d: 'bB', word: chBattleWord('R', false, isPlus), ranged: false, pal: ['#fb923c', '#ef4444', '#fef08a'] }
+  { p: 'wN', d: 'bP', ranged: false, pal: ['#fb923c', '#fde047', '#fff'] },
+  { p: 'wB', d: 'bN', ranged: true,  pal: ['#38bdf8', '#bae6fd', '#c084fc', '#fff'] },
+  { p: 'wQ', d: 'bR', ranged: true,  pal: ['#fde047', '#f59e0b', '#fb7185', '#fff'] },
+  { p: 'wP', d: 'bQ', ranged: false, pal: ['#fde047', '#fb7185', '#38bdf8', '#fff'] }
  ];
  const pick = fighters[chDemoCycle % fighters.length];
  chDemoCycle++;
  const pType = pick.p[1];
- chPlaySfx(isPlus ? 'battleplus' : 'battle', pType);
+ const dType = pick.d[1];
+ const dm = chBattleMeta(pType, dType, false, isPlus);
+ chPlaySfx(isPlus ? 'battleplus' : 'battle', pType, dm.sfxTier);
 
  const layer = document.createElement('div');
  layer.className = 'ch-fx-layer';
  prev.appendChild(layer);
- if (isPlus) {
+ if (isPlus && dm.dim) {
   const dim = document.createElement('div');
   dim.className = 'ch-fx-dim';
   dim.style.setProperty('--cx', '87.5%');
@@ -3554,13 +3651,15 @@ function chRunStyleDemoBattle(demoMode = null) {
    if (!layer.isConnected) return;
    if (pick.ranged) chSpawnBeamEx(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8', false);
    const clash = document.createElement('div');
-   clash.className = 'ch-fx-clash';
+   if (dm.flash) chSpawnFlash(layer, 87.5, 75, dm.tier === 'upset' ? 'is-gold' : 'is-fire');
+   if (dm.comboRing) chSpawnRing(layer, 87.5, 75, 'is-shock is-gold');
+   clash.className = dm.clashCls;
    clash.style.left = '87.5%'; clash.style.top = '75%';
    clash.innerHTML = chClashSVG(pType);
    layer.appendChild(clash);
-   prev.classList.add('ch-shake-lg');
-   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, 11, 36, false);
-   chSpawnBadge(layer, 76, 36, pick.word);
+   if (dm.shake) prev.classList.add(dm.shake);
+   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, dm.particles, Math.round(dm.partDist * 0.8), dm.partLg);
+   chSpawnBadge(layer, 74, 34, dm.word, dm.badgeCls);
    if (typeof def.animate === 'function') {
     def.animate([
      { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, opacity: 1 },
@@ -3589,7 +3688,7 @@ function chRunStyleDemoBattle(demoMode = null) {
   }
   chDemoLater(() => {
    if (!layer.isConnected) return;
-   if (!pick.ranged) chSpawnGhost(layer, pick.p, false, fX, fY);
+   if (!pick.ranged && dm.ghosts > 0) chSpawnGhost(layer, pick.p, false, fX, fY);
    if (typeof att.animate === 'function') {
     att.animate([
      { transform: `translate3d(${fX}px,${fY - 6}px,0) scale(1.26)` },
@@ -3601,20 +3700,20 @@ function chRunStyleDemoBattle(demoMode = null) {
    if (!layer.isConnected) return;
    const flashVar = pType === 'B' ? 'is-cyan' : (pType === 'Q' ? 'is-gold' : 'is-fire');
    const ringVar = pType === 'B' ? 'is-shock is-cyan' : (pType === 'Q' ? 'is-shock is-gold' : 'is-shock');
-   chSpawnFlash(layer, 87.5, 75, flashVar);
-   chSpawnRing(layer, 87.5, 75, ringVar);
+   if (dm.flash) chSpawnFlash(layer, 87.5, 75, dm.tier === 'upset' ? 'is-gold' : flashVar);
+   chSpawnRing(layer, 87.5, 75, dm.comboRing ? ringVar : '');
    if (pick.ranged) {
-    chSpawnBeamEx(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8', true);
-    chDemoLater(() => { if (layer.isConnected) chSpawnBeamEx(layer, 12.5, 72, 87.5, 78, pType === 'Q' ? '#fb7185' : '#c084fc', false); }, 140);
+    chSpawnBeamEx(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8', dm.tier !== 'pawn');
+    if (dm.comboRing) chDemoLater(() => { if (layer.isConnected) chSpawnBeamEx(layer, 12.5, 72, 87.5, 78, pType === 'Q' ? '#fb7185' : '#c084fc', false); }, 140);
    }
    const clash = document.createElement('div');
-   clash.className = 'ch-fx-clash is-mega';
+   clash.className = dm.clashCls;
    clash.style.left = '87.5%'; clash.style.top = '75%';
    clash.innerHTML = chClashSVG(pType);
    layer.appendChild(clash);
-   prev.classList.add('ch-shake-xl');
-   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, 16, 48, true);
-   chSpawnBadge(layer, 72, 28, pick.word, 'is-mega');
+   if (dm.shake) prev.classList.add(dm.shake);
+   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, dm.particles, Math.round(dm.partDist * 0.8), dm.partLg);
+   chSpawnBadge(layer, 72, 28, dm.word, dm.badgeCls);
    if (typeof def.animate === 'function') {
     def.animate([
      { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, filter: 'brightness(1)' },
@@ -3622,7 +3721,7 @@ function chRunStyleDemoBattle(demoMode = null) {
      { transform: `translate3d(${tX - 6}px,${tY + 4}px,0) scale(.94) rotate(-14deg)`, filter: 'brightness(1.8)' }
     ], { duration: 480, easing: 'linear', fill: 'forwards' });
    }
-   chDemoLater(() => { if (layer.isConnected) chSpawnRing(layer, 87.5, 75, 'is-shock'); }, 220);
+   if (dm.comboRing) chDemoLater(() => { if (layer.isConnected) chSpawnRing(layer, 87.5, 75, 'is-shock'); }, 220);
   }, 620);
   chDemoLater(() => {
    if (!layer.isConnected) return;
@@ -3676,19 +3775,26 @@ function chRenderStyleModal() {
   ? `<p class="ch-style-note" style="color:#fde68a">ℹ️ ${esc(L('Dein Gerät hat „Bewegungen reduzieren“ aktiviert – Animationen bleiben daher automatisch aus.', 'Your device has Reduced Motion enabled — animations stay off automatically.', 'Dien Gerät hett „Bewegen minnern“ an – Animationen blievt dorüm ut.'))}</p>`
   : '';
 
- box.innerHTML = `<div id="ch-style-preview" class="ch-style-preview" data-ch-board="${boardTheme}"><div class="ch-style-preview-grid">${previewCells}</div></div>`
+ box.innerHTML = `<div id="ch-style-preview" class="ch-style-preview" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-style-preview-grid">${previewCells}</div></div>`
   + `<div class="ch-demo-row"><button type="button" class="ch-primary" data-ch-style="demo-battle" style="min-height:36px;padding:5px 14px;font-size:12.5px">${animMode === 'battleplus' ? '💥 ' + esc(L('Battle+-Vorschau abspielen', 'Play Battle+ preview', 'Battle+-Vörschau afspölen')) : '⚔️ ' + esc(L('Kampf-Vorschau abspielen', 'Play battle preview', 'Kampf-Vörschau afspölen'))}</button></div>`
   + `<h3>${esc(L('Brett-Optik', 'Board style', 'Brett-Optik'))}</h3>`
   + `<div class="ch-theme-grid">${boardBtns}</div>`
   + `<h3>${esc(L('Figuren-Stil', 'Piece set', 'Figuren-Stil'))}</h3>`
   + `<div class="ch-piece-grid">${pieceBtns}</div>`
+  + `<h3>${esc(L('Perspektive', 'Perspective', 'Perspektiv'))}</h3>`
+  + `<div class="ch-view-grid">`
+  + `<button type="button" class="${viewMode === 'flat' ? 'is-active' : ''}" data-ch-style="view" data-val="flat">${esc(L('2D', '2D', '2D'))}</button>`
+  + `<button type="button" class="${viewMode === 'tilt' ? 'is-active' : ''}" data-ch-style="view" data-val="tilt">${esc(L('3D-Tisch', '3D Table', '3D-Disch'))}</button>`
+  + `<button type="button" class="${viewMode === 'iso' ? 'is-active' : ''}" data-ch-style="view" data-val="iso">${esc(L('Isometrisch', 'Isometric', 'Isometrisch'))}</button>`
+  + `</div>`
+  + `<p class="ch-style-note">${esc(L('3D-Tisch kippt das Brett nach hinten und stellt die Figuren aufrecht auf (nutzt die volle Handy-Breite). Isometrisch dreht es zusätzlich um 45° (ideal auf breiteren Displays).', '3D Table tilts the board back with upright pieces (uses full phone width). Isometric also rotates it 45° diagonally (best on wider screens).', '3D-Disch kippt dat Brett na achteren un stellt de Figuren uprecht hen (bruukt de vull Handy-Breedte). Isometrisch dreiht dat dorto üm 45° (ideal up breedere Displays).'))}</p>`
   + `<h3>${esc(L('Animationen & Battle-Modus', 'Animations & Battle Mode', 'Animationen & Battle-Modus'))}</h3>`
   + `<div class="ch-anim-grid">`
   + `<button type="button" class="${animMode === 'smooth' ? 'is-active' : ''}" data-ch-style="anim" data-val="smooth">${esc(L('Flüssig', 'Smooth', 'Fletend'))}</button>`
   + `<button type="button" class="${animMode === 'battle' ? 'is-active' : ''}" data-ch-style="anim" data-val="battle">⚔️ Battle</button>`
   + `<button type="button" class="${animMode === 'battleplus' ? 'is-active' : ''}" data-ch-style="anim" data-val="battleplus">💥 Battle+</button>`
   + `</div>`
-  + `<p class="ch-style-note">${esc(L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer. Battle (~1,4 s): kurze Mini-Kämpfe beim Schlagen. Battle+ (~2,1 s): Aufladung, Nachzieheffekt, Arena-Spotlight, Doppel-Schockwelle und stärkere Sounds (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Smooth (default): calm glide with a knight hop. Battle (~1.4s): short capture clashes. Battle+ (~2.1s): power-up, afterimages, arena spotlight, double shockwaves, and punchier sound (follows the global sound toggle). Stored locally per device.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer. Battle (~1,4 s): korte Mini-Kämpf. Battle+ (~2,1 s): Opladen, Arena-Spotlight, Dubbel-Schockwell un starkere Sounds (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
+  + `<p class="ch-style-note">${esc(L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer. Battle (~1,4 s): kurze Mini-Kämpfe beim Schlagen. Battle+ (~2,1 s): Aufladung, Spotlight, Doppel-Schockwelle und stärkere Sounds. Sprüche und Wucht richten sich nach dem Wert der geschlagenen Figur (Bauer dezent, Turm/Dame heftig, inkl. Riesentöter-Bonus) (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Smooth (default): calm glide with a knight hop. Battle (~1.4s): short capture clashes. Battle+ (~2.1s): power-up, spotlight, double shockwaves, and punchier sound. Callouts and impact scale with the captured piece value (mild for pawns, huge for rooks/queens & upsets) (follows the global sound toggle). Stored locally per device.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer. Battle (~1,4 s): korte Mini-Kämpf. Battle+ (~2,1 s): Opladen, Arena-Spotlight, Dubbel-Schockwell un starkere Sounds. Spröök un Wucht richt sik na den Weert vun de slagen Figur (Buer licht, Toorn/Dame stark, mit Reesensläger-Bonus) (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
   + reducedNote
   + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Änderungen werden sofort gespeichert', 'Changes are saved automatically', 'Ännern warrt foorts spiekert'))}</span>`
   + `<button type="button" class="ch-primary" data-ch-style="done">✓ ${esc(L('Fertig', 'Done', 'Klaar'))}</button></div>`;
@@ -3778,6 +3884,8 @@ styleDlg?.addEventListener('click', e => {
   boardTheme = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
  } else if (kind === 'pieces' && CH_PIECE_SETS.some(p => p.id === val)) {
   pieceSet = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
+ } else if (kind === 'view' && CH_VIEW_MODES.includes(val)) {
+  viewMode = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
  } else if (kind === 'anim' && CH_ANIM_MODES.includes(val)) {
   animMode = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
   if (val === 'battle' || val === 'battleplus') chRunStyleDemoBattle(val);
