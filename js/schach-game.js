@@ -33,7 +33,7 @@ const PIECE_PATHS = {
 };
 
 const CH_BOARD_THEMES = [
- { id: 'classic',    swL: '#e7dfc8', swD: '#5d8b6f', name: () => L('Waldgrün', 'Forest', 'Wooldgröön') },
+ { id: 'classic',    swL: '#e7dfc8', swD: '#5d8b6f', name: () => L('Klassisch', 'Classic', 'Klassisch') },
  { id: 'wood',       swL: '#ebd3a9', swD: '#9b633c', name: () => L('Holz', 'Wood', 'Holt') },
  { id: 'tournament', swL: '#e2e8f0', swD: '#48698c', name: () => L('Turnier', 'Tournament', 'Turnier') },
  { id: 'marble',     swL: '#f1f5f0', swD: '#4a6e5e', name: () => L('Marmor', 'Marble', 'Marmor') },
@@ -42,7 +42,7 @@ const CH_BOARD_THEMES = [
 ];
 const CH_PIECE_SETS = [
  { id: 'staunton', name: () => L('Klassisch', 'Classic', 'Klassisch'), desc: () => L('Turnier-Standard', 'Tournament look', 'Turnier-Standard') },
- { id: 'royal',    name: () => L('Royal Gold', 'Royal Gold', 'Royal Gold'), desc: () => L('Elfenbein & Gold', 'Ivory & gold', 'Elfenbeen & Gold') },
+ { id: 'pixel',    name: () => L('16-Bit Pixel', '16-Bit Pixel', '16-Bit Pixel'), desc: () => L('Retro-Sprites', 'Retro sprites', 'Retro-Sprites') },
  { id: 'modern',   name: () => L('Modern', 'Modern', 'Modern'), desc: () => L('Schlicht & kantig', 'Bold geometric', 'Schlicht & kantig') },
  { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
 ];
@@ -119,6 +119,145 @@ function fantasyPieceMarkup(type, isW) {
   + `<path d="M10.5 39h24" stroke="${rim}" stroke-width="2" stroke-linecap="round"/>`;
 }
 
+// 16-Bit Retro Pixel-Art chess sprites (16x16 grid, cached RLE SVG paths, zero <defs>/IDs)
+const PIXEL_SPRITES = {
+ K: [
+  '......oooo......',
+  '......oggo......',
+  '....oooggooo....',
+  '....oggggggo....',
+  '....oooggooo....',
+  '..oooohhhhoooo..',
+  '.ohgmmgmmgmmgso.',
+  '.ohmmmmmmmmmmso.',
+  '..ohmmmmmmmmso..',
+  '...oaaaaaaaao...',
+  '...ohmmmmmmso...',
+  '...ohmaaaamso...',
+  '..ohmmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ],
+ Q: [
+  '.oo...oooo...oo.',
+  'oggo..oggo..oggo',
+  'ohmo.ohggmo.omso',
+  'ohmmohmmmmsohmso',
+  '.ohmmmmmmmmmmso.',
+  '..ohgmmggmmgso..',
+  '...ohmmmmmmso...',
+  '...ohmmmmmmso...',
+  '...oaaaaaaaao...',
+  '...ohmmmmmmso...',
+  '...ohmaaaamso...',
+  '..ohmmmmmmmmso..',
+  '..ohmmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ],
+ R: [
+  '..ooo.oooo.ooo..',
+  '..oho.ohho.oso..',
+  '..ohooooooohso..',
+  '..ohmmmmmmmmso..',
+  '..oohsssssssoo..',
+  '...oaaaaaaaao...',
+  '...ohmmmmmmso...',
+  '...ohmmssmmso...',
+  '...ohmmssmmso...',
+  '...ohmmmmmmso...',
+  '...ohmmmmmmso...',
+  '..ohmmmmmmmmso..',
+  '..ohmmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ],
+ B: [
+  '......oooo......',
+  '......oggo......',
+  '.....ohhhso.....',
+  '....ohmmgmso....',
+  '...ohmmgsomso...',
+  '...ohmmogmmso...',
+  '...ohmmmmmmso...',
+  '....ohmmmmso....',
+  '...oaaaaaaaao...',
+  '....ohmmmmso....',
+  '...ohmmmmmmso...',
+  '...ohmaaaamso...',
+  '..ohmmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ],
+ N: [
+  '......oo..oo....',
+  '.....ohmmooho...',
+  '....ohmmmmmaao..',
+  '...ohmmhmmmaao..',
+  '..ohmommmmmaao..',
+  '.ohmmmmmmmmaao..',
+  '.ohommmmmmmaao..',
+  '.oohooooohmaao..',
+  '..ooo..ohmmmao..',
+  '......ohmmmaao..',
+  '.....ohmmmmmao..',
+  '....ohmmmmmmso..',
+  '...ohmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ],
+ P: [
+  '................',
+  '................',
+  '......oooo......',
+  '.....ohhhso.....',
+  '....ohmmmmso....',
+  '....ohmmmmso....',
+  '.....ohmmso.....',
+  '...oaaaaaaaao...',
+  '....ohmmmmso....',
+  '....ohmmmmso....',
+  '...ohmmmmmmso...',
+  '...ohmmmmmmso...',
+  '..ohmmmmmmmmso..',
+  '..ohssssssssso..',
+  '..oaaaaaaaaaao..',
+  '..oooooooooooo..'
+ ]
+};
+const PIXEL_CACHE = Object.create(null);
+function pixelPieceMarkup(type, isW) {
+ const key = (isW ? 'w' : 'b') + type;
+ if (PIXEL_CACHE[key]) return PIXEL_CACHE[key];
+ const rows = PIXEL_SPRITES[type] || PIXEL_SPRITES.P;
+ const pal = isW
+  ? { o: '#1b1f32', s: '#9aa8be', m: '#e5eaf2', h: '#ffffff', a: '#3b82f6', g: '#fbbf24' }
+  : { o: '#e2e8f0', s: '#1b1726', m: '#332d45', h: '#6b6380', a: '#dc2626', g: '#fbbf24' };
+ const byCol = { o: '', s: '', m: '', h: '', a: '', g: '' };
+ for (let y = 0; y < 16; y++) {
+  const row = rows[y];
+  let x = 0;
+  while (x < 16) {
+   const ch = row[x];
+   if (!byCol.hasOwnProperty(ch)) { x++; continue; }
+   let x0 = x;
+   while (x < 16 && row[x] === ch) x++;
+   byCol[ch] += `M${x0} ${y}h${x - x0}v1h-${x - x0}z`;
+  }
+ }
+ let outSvg = '';
+ for (const k of ['o', 's', 'm', 'h', 'a', 'g']) {
+  if (byCol[k]) outSvg += `<path fill="${pal[k]}" d="${byCol[k]}"/>`;
+ }
+ PIXEL_CACHE[key] = outSvg;
+ return outSvg;
+}
+
 function pieceSVG(code, rot180 = false, cls = 'ch-piece', forceSet = null) {
  if (!code) return '';
  const col = code[0], type = code[1];
@@ -129,12 +268,8 @@ function pieceSVG(code, rot180 = false, cls = 'ch-piece', forceSet = null) {
  if (useSet === 'fantasy') {
   return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true">${fantasyPieceMarkup(type, isW)}</svg>`;
  }
- if (useSet === 'royal') {
-  const fill = isW ? '#fff7dc' : '#1f1b24';
-  const stroke = isW ? '#5b3b12' : '#fbbf24';
-  const innerRim = isW ? '#f59e0b' : '#b45309';
-  const gemDot = (isW && type !== 'P') ? `<circle cx="22.5" cy="${type === 'R' ? '37.2' : (type === 'N' ? '37.2' : '8')}" r="1.7" fill="#38bdf8" stroke="none"/>` : '';
-  return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true" style="fill:${fill};stroke:${stroke};stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:${innerRim}">${PIECE_PATHS[type] || ''}<path d="M12 37.2h21" fill="none" stroke="${innerRim}" stroke-width="1.4"/>${gemDot}</svg>`;
+ if (useSet === 'pixel') {
+  return `<svg${clsAttr} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixelPieceMarkup(type, isW)}</svg>`;
  }
  if (useSet === 'modern') {
   const fill = isW ? '#f8fafc' : '#18181b';
@@ -786,6 +921,7 @@ function loadCfg() {
    if (typeof raw.showEvalBar === 'boolean') showEvalBar = raw.showEvalBar;
    if (CH_BOARD_THEMES.some(t => t.id === raw.boardTheme)) boardTheme = raw.boardTheme;
    if (CH_PIECE_SETS.some(p => p.id === raw.pieceSet)) pieceSet = raw.pieceSet;
+   else if (raw.pieceSet === 'royal') pieceSet = 'pixel';
    if (CH_ANIM_MODES.includes(raw.animMode)) animMode = raw.animMode;
    else if (raw.animMode === 'off') animMode = 'smooth';
    if (CH_VIEW_MODES.includes(raw.viewMode)) viewMode = raw.viewMode;
@@ -3851,7 +3987,7 @@ function chRenderStyleModal() {
 
  const boardBtns = CH_BOARD_THEMES.map(bt =>
   `<button type="button" class="ch-style-card${boardTheme === bt.id ? ' is-active' : ''}" data-ch-style="board" data-val="${bt.id}">`
-  + `<span class="ch-swatch"><span style="background:${bt.swL}"></span><span style="background:${bt.swD}"></span></span>`
+  + `<span class="ch-swatch"><span class="ch-sw-l" style="background:${bt.swL}"></span><span class="ch-sw-d" style="background:${bt.swD}"></span></span>`
   + `<span>${esc(bt.name())}</span></button>`
  ).join('');
 
