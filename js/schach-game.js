@@ -3042,7 +3042,7 @@ function chClearFX() {
   clearTimeout(chFxTimers.pop());
  }
  chActiveAnim = null;
- out.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
+ out.querySelectorAll('.ch-fx-layer,.ch-fx-hud').forEach(el => el.remove());
  out.querySelectorAll('.ch-anim-hide').forEach(el => el.classList.remove('ch-anim-hide'));
  out.querySelectorAll('.ch-board-frame.ch-shake-sm,.ch-board-frame.ch-shake-lg,.ch-board-frame.ch-shake-xl').forEach(el => el.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl'));
 }
@@ -3230,11 +3230,34 @@ function chSpawnRing(layer, cxPct, cyPct, extraCls = '') {
  layer.appendChild(ring);
 }
 
+function chProjectTiltToFrame(frame, wrap, cxPct, cyPct, zL = 4) {
+ const board = wrap?.querySelector('.ch-board');
+ const fW = frame?.clientWidth || 320;
+ const fH = frame?.clientHeight || 320;
+ const bW = board?.offsetWidth || (fW - 10);
+ const bH = board?.offsetHeight || (fH - 10);
+ const xL = (cxPct / 100 - 0.5) * bW;
+ const yL = (cyPct / 100 - 0.5) * bH;
+ const x1 = xL * CH_TILT_S;
+ const y1 = yL * CH_TILT_S;
+ const z1 = zL * CH_TILT_S;
+ const cosR = Math.cos(CH_TILT_RX);
+ const sinR = Math.sin(CH_TILT_RX);
+ const y2 = y1 * cosR - z1 * sinR;
+ const z2 = y1 * sinR + z1 * cosR;
+ const z3 = z2 + CH_TILT_TZ;
+ const k = CH_TILT_P / Math.max(1, CH_TILT_P - z3);
+ return {
+  x: ((fW / 2 + x1 * k) / fW) * 100,
+  y: ((fH / 2 + y2 * k) / fH) * 100
+ };
+}
+
 function chSpawnBadge(layer, cxPct, cyPct, text, extraCls = '') {
  const b = document.createElement('span');
  b.className = 'ch-fx-badge' + (extraCls ? ' ' + extraCls : '');
- b.style.left = Math.max(14, Math.min(86, cxPct)) + '%';
- b.style.top = Math.max(12, Math.min(88, cyPct)) + '%';
+ b.style.left = Math.max(17, Math.min(83, cxPct)) + '%';
+ b.style.top = Math.max(10, Math.min(88, cyPct)) + '%';
  const inner = document.createElement('span');
  inner.className = 'ch-fx-badge-in';
  inner.textContent = text;
@@ -3310,6 +3333,21 @@ function chMountPendingAnim() {
  const layer = document.createElement('div');
  layer.className = 'ch-fx-layer';
  wrap.appendChild(layer);
+
+ const isTiltView = frame.dataset.chView === 'tilt';
+ const badgeHost = isTiltView ? document.createElement('div') : layer;
+ if (isTiltView) {
+  badgeHost.className = 'ch-fx-hud';
+  frame.appendChild(badgeHost);
+ }
+ const spawnHudBadge = (cxPct, cyPct, text, extraCls = '') => {
+  if (isTiltView) {
+   const pt = chProjectTiltToFrame(frame, wrap, cxPct, cyPct, 4);
+   chSpawnBadge(badgeHost, pt.x, pt.y, text, extraCls);
+  } else {
+   chSpawnBadge(layer, cxPct, cyPct, text, extraCls);
+  }
+ };
 
  const attEl = document.createElement('div');
  attEl.className = 'ch-fx-piece is-lifted';
@@ -3440,7 +3478,7 @@ function chMountPendingAnim() {
     ? ['#fde047', '#fb7185', '#38bdf8', '#fff']
     : (pType === 'B' ? ['#38bdf8', '#bae6fd', '#fff'] : (bm.tier === 'queen' ? ['#fde047', '#f59e0b', '#fb7185', '#fff'] : ['#fb923c', '#fde047', '#ef4444', '#fff']));
    chSpawnParticleBurst(layer, cCx, cCy, pal, bm.particles, bm.partDist, bm.partLg);
-   chSpawnBadge(layer, cCx, cCy - 5, bm.word, bm.badgeCls);
+   spawnHudBadge(cCx, cCy - 5, bm.word, bm.badgeCls);
   }, 380);
 
   // Phase 3: K.O. spin-out + Phase 4: Victor claims square (760..1220ms)
@@ -3469,7 +3507,7 @@ function chMountPendingAnim() {
    chFxLater(() => {
     attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
     chSpawnRing(layer, tCx, tCy, 'is-promo');
-    chSpawnBadge(layer, tCx, tCy - 7, '👑', 'is-promo');
+    spawnHudBadge(tCx, tCy - 7, '👑', 'is-promo');
    }, 1080);
   }
  } else {
@@ -3570,7 +3608,7 @@ function chMountPendingAnim() {
    }
    const bpPal = bpMeta.tier === 'upset' ? ['#fde047', '#fb7185', '#38bdf8', '#fff'] : pal;
    chSpawnParticleBurst(layer, cCx, cCy, bpPal, bpMeta.particles, bpMeta.partDist, bpMeta.partLg);
-   chSpawnBadge(layer, cCx, cCy - 6, bpMeta.word, bpMeta.badgeCls);
+   spawnHudBadge(cCx, cCy - 6, bpMeta.word, bpMeta.badgeCls);
 
    // Secondary combo shockwave beat only for heavy / epic captures
    if (bpMeta.comboRing) {
@@ -3611,7 +3649,7 @@ function chMountPendingAnim() {
     attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
     chSpawnRing(layer, tCx, tCy, 'is-shock is-gold');
     chSpawnParticleBurst(layer, tCx, tCy, ['#fde047', '#fbbf24', '#fff'], 14, 46, true);
-    chSpawnBadge(layer, tCx, tCy - 8, '👑', 'is-promo');
+    spawnHudBadge(tCx, tCy - 8, '👑', 'is-promo');
    } else {
     chSpawnRing(layer, tCx, tCy, 'is-gold');
    }
@@ -3626,7 +3664,7 @@ function chMountPendingAnim() {
    const checkDelay = isBattlePlusCapture ? 1680 : (isBattleCapture ? 1120 : 320);
    chFxLater(() => {
     chSpawnRing(layer, kCx, kCy, isPlus ? 'is-shock is-check' : 'is-check');
-    chSpawnBadge(layer, kCx, kCy - 6, anim.isMate ? chBattleWord('MATT!', 'MATE!') : chBattleWord('SCHACH!', 'CHECK!'), anim.isMate ? 'is-mate' : 'is-check');
+    spawnHudBadge(kCx, kCy - 6, anim.isMate ? chBattleWord('MATT!', 'MATE!') : chBattleWord('SCHACH!', 'CHECK!'), anim.isMate ? 'is-mate' : 'is-check');
    }, checkDelay);
   }
  }
