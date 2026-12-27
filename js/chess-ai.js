@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.7 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
+// Partygames Chess AI v3.8 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -226,7 +226,66 @@ const OPENING_BOOK = {
  'rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq d3': ['g8f6'],
  'rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq -': ['c2c4'],
  'rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq c3': ['e7e6'],
- 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq -': ['f8e7']
+ 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq -': ['f8e7'],
+ 'rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3': ['c5d4'],
+ 'rnbqkbnr/pp1ppppp/8/8/3QP3/8/PPP2PPP/RNB1KBNR b KQkq -': ['b8c6'],
+ 'r1bqkbnr/pp1ppppp/2n5/8/4P3/4Q3/PPP2PPP/RNB1KBNR b KQkq -': ['g8f6'],
+ 'r1bqkbnr/pp1ppppp/2n5/8/Q3P3/8/PPP2PPP/RNB1KBNR b KQkq -': ['g8f6'],
+ 'rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq -': ['d4c3'],
+ 'rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq -': ['b8c6','d7d6'],
+ 'rnbqkbnr/pp1ppppp/8/8/3pP3/5N2/PPP2PPP/RNBQKB1R b KQkq -': ['b8c6','d7d6','e7e6'],
+ 'rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq -': ['e7e6','b8c6'],
+ 'rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -': ['b8c6','d7d6'],
+ 'r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq -': ['e7e6','d7d6','g7g6'],
+ 'r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N3P1/PPPP1P1P/R1BQKBNR b KQkq -': ['g7g6'],
+ 'rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3': ['d7d5','e7e5'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/5P2/8/PPPPP1PP/RNBQKBNR w KQkq d6': ['g1f3','e2e3'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/5P2/8/PPPPP1PP/RNBQKBNR w KQkq e6': ['f4e5','e2e4'],
+ 'rnbqkbnr/pppp1ppp/8/4P3/8/8/PPPPP1PP/RNBQKBNR b KQkq -': ['d7d6'],
+ 'rnbqkbnr/ppp2ppp/3P4/8/8/8/PPPPP1PP/RNBQKBNR b KQkq -': ['f8d6'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6': ['e4d5'],
+ 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -': ['b1c3'],
+ 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq -': ['d5a5','d5d6'],
+ 'rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq -': ['d2d4','c2c4'],
+ 'rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq -': ['b8c6'],
+ 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq -': ['g7g6'],
+ 'r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq -': ['g8f6'],
+ 'r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/5N2/PPPP1PPP/RNB1KB1R b KQkq -': ['g8f6'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq -': ['g8f6','f8c5'],
+ 'rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -': ['d2d3','b1c3','g1f3'],
+ 'rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -': ['g1f3','c2c3','d2d3'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -': ['g8f6','b8c6'],
+ 'rnbqkb1r/pppp1ppp/5n2/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq -': ['f2f4','f1c4','g1f3'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3': ['e5f4','d7d5'],
+ 'rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq -': ['g1f3','f1c4'],
+ 'rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3': ['e5d4'],
+ 'rnbqkbnr/pppp1ppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq -': ['d1d4','g1f3'],
+ 'rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['d2d4'],
+ 'rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -': ['b1c3'],
+ 'rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -': ['g7g6','e7e5'],
+ 'rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['d2d4'],
+ 'rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -': ['b1c3','g1f3'],
+ 'rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['d2d4'],
+ 'rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3': ['e5d4','b8d7'],
+ 'rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq -': ['d7d5','e7e5'],
+ 'rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPP1P/RNBQKBNR b KQkq -': ['d7d5','e7e5'],
+ 'rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq -': ['e7e5','d7d5'],
+ 'rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq -': ['d7d5','e7e5'],
+ 'rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6': ['c2c4','g1f3','g2g3'],
+ 'rnbqkbnr/pppppp1p/6p1/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -': ['c2c4','e2e4'],
+ 'rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq c6': ['d4d5'],
+ 'rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR b KQkq -': ['e7e6','g7g6'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/3P4/4P3/PPP2PPP/RNBQKBNR b KQkq -': ['g8f6','c7c5'],
+ 'rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq -': ['g8f6','c7c6'],
+ 'rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R b KQkq -': ['c7c5','e7e6'],
+ 'rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq -': ['g1f3','f2f3'],
+ 'rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -': ['e8g8'],
+ 'rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq -': ['e2e3'],
+ 'rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -': ['a2a4'],
+ 'rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -': ['c1g5','c1f4'],
+ 'rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ -': ['f1d3','g1f3'],
+ 'rnbqkbnr/ppp2ppp/4p3/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq -': ['e6d5'],
+ 'rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['d7d5']
 };
 
 // ============================================================================
@@ -1026,8 +1085,8 @@ const AI_LEVELS = [
  { maxDepth: 2, qDepth: 1, bookProb: 0.45, detailedEval: false, useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 320,  noiseCp: 45,  blunderChance: 0.02 },
  // 5: Solide (~1.125 Elo)
  { maxDepth: 3, qDepth: 2, bookProb: 0.65, detailedEval: true,  useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 480,  noiseCp: 12,  blunderChance: 0.00 },
- // 6: Fortgeschritten (~1.350 Elo)
- { maxDepth: 3, qDepth: 3, bookProb: 0.80, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 900,  noiseCp: 6,   blunderChance: 0.00 },
+ // 6: Fortgeschritten (~1.425 Elo)
+ { maxDepth: 4, qDepth: 3, bookProb: 0.85, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 950,  noiseCp: 0,   blunderChance: 0.00 },
  // 7: Verein (~1.575 Elo)
  { maxDepth: 4, qDepth: 4, bookProb: 0.90, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1050, noiseCp: 0,   blunderChance: 0.00 },
  // 8: Stark (~1.750 Elo)
