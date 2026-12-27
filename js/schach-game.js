@@ -2235,7 +2235,7 @@ function renderGameBoard() {
   + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
   + (showEvalBar ? `<div class="ch-eval-wrap" aria-label="${esc(L('Stellungsbewertung', 'Evaluation bar', 'Stellungsbewertung'))}"><div class="ch-eval-bar"><div class="ch-eval-fill" id="ch-eval-fill" style="width:${chEvalState.whitePct}%"></div></div><span class="ch-eval-txt" id="ch-eval-txt">${esc(chEvalState.text)}</span></div>` : '')
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board" data-board-kind="play" data-flip="${flipBoard ? 1 : 0}">${sqHtml}</div></div>${promoHtml}</div>`
   + renderPlayerBar(botColor, false)
   + `<div class="ch-actions-row">`
   + (isPractice ? `<button type="button" data-ch="learn-back">← ${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</button>` : '')
@@ -2376,7 +2376,7 @@ function renderChessIntro() {
    const clickAttr = (isPiecePage && piece && piece[0] === 'w')
     ? ` data-ch="intro-piece" data-piece="${piece[1]}" style="cursor:pointer"`
     : '';
-   sqHtml += `<div class="ch-sq ${cls.join(' ')}"${clickAttr}>`
+   sqHtml += `<div class="ch-sq ${cls.join(' ')}" data-r="${r}" data-c="${c}"${clickAttr}>`
     + (c === 0 ? `<span class="ch-coord ch-coord-rank">${8 - r}</span>` : '')
     + (r === 7 ? `<span class="ch-coord ch-coord-file">${FILES[c]}</span>` : '')
     + (piece ? pieceSVG(piece, false) : '')
@@ -2417,7 +2417,7 @@ function renderChessIntro() {
   + `<span class="ch-tut-prog">${doneCount} / ${lessons.length} ${esc(L('gelöst', 'done', 'löst'))}</span></div>`
   + `<div class="ch-tut-dots">${dotsHtml}</div>`
   + `<div class="ch-tut-card">${cardHtml}</div>`
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div></div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board" data-board-kind="intro" data-flip="0" aria-label="${esc(p.title)}">${sqHtml}</div></div></div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
   + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
@@ -2494,7 +2494,7 @@ function renderTutorial() {
   + (tutShowHint && !tutSolved ? `<p class="ch-note" style="margin:6px 0 0;color:#fde68a">💡 ${esc(L(les.hint.de, les.hint.en, les.hint.pd))}</p>` : '')
   + (tutFeedback ? `<p style="margin:6px 0 0;font-weight:800;font-size:13.5px">${tutFeedbackType === 'ok' ? '✅ ' : '⚠️ '}${esc(tutFeedback)}</p>` : '')
   + `</div>`
-  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}" data-ch-view="${viewMode}"><div class="ch-board-wrap"><div class="ch-board" data-board-kind="tut" data-flip="0">${sqHtml}</div></div>${promoHtml}</div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
   + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
@@ -2567,6 +2567,74 @@ function chRenderRules() {
 // ============================================================================
 // Events & Navigation Integration
 // ============================================================================
+
+// ============================================================================
+// Exact inverse-perspective hit-testing for 3D-Tisch view (10.9.5)
+// Prevents Blink/WebKit CSS 3D preserve-3d hit-test misses & negative-Z drops.
+// Constants MUST match CSS on .ch-board-frame[data-ch-view="tilt"] .ch-board-wrap.
+// ============================================================================
+const CH_TILT_P = 980;
+const CH_TILT_TZ = 120;
+const CH_TILT_RX = 30 * Math.PI / 180;
+const CH_TILT_S = 0.7986;
+
+function chHitTestTiltSquare(clientX, clientY, frame) {
+ const wrap = frame?.querySelector('.ch-board-wrap');
+ const board = wrap?.querySelector('.ch-board');
+ if (!wrap || !board) return null;
+ const fRect = frame.getBoundingClientRect();
+ if (!fRect.width || !fRect.height) return null;
+ const cx = fRect.left + fRect.width / 2;
+ const cy = fRect.top + fRect.height / 2;
+ const bW = board.offsetWidth;
+ const bH = board.offsetHeight;
+ if (!bW || !bH) return null;
+ const dx = clientX - cx;
+ const dy = clientY - cy;
+ const cosR = Math.cos(CH_TILT_RX);
+ const sinR = Math.sin(CH_TILT_RX);
+ const Pd = CH_TILT_P - CH_TILT_TZ;
+ const denom = CH_TILT_P * cosR + dy * sinR;
+ if (denom <= 1e-6) return null;
+ const y1 = dy * Pd / denom;
+ const z3 = CH_TILT_TZ + y1 * sinR;
+ if (z3 >= CH_TILT_P - 1) return null;
+ const x1 = dx * (CH_TILT_P - z3) / CH_TILT_P;
+ const xL = x1 / CH_TILT_S;
+ const yL = y1 / CH_TILT_S;
+ const u = (xL / bW + 0.5) * 8;
+ const v = (yL / bH + 0.5) * 8;
+ const pad = 0.28;
+ if (u < -pad || u > 8 + pad || v < -pad || v > 8 + pad) return null;
+ const vc = Math.max(0, Math.min(7, Math.floor(u)));
+ const vr = Math.max(0, Math.min(7, Math.floor(v)));
+ const flip = board.dataset.flip === '1';
+ return { r: flip ? 7 - vr : vr, c: flip ? 7 - vc : vc, vr, vc, board };
+}
+
+app.addEventListener('click', e => {
+ if (app.hidden || viewMode !== 'tilt' || pendingPromo) return;
+ if (e.detail === 0) return; // Keyboard activation uses native <button> handler
+ if (rules?.open || styleDlg?.open || document.querySelector('dialog[open]')) return;
+ const t = e.target;
+ if (t && t.closest?.('button:not([data-ch="sq"]), a, input, select, summary, details, dialog, .ch-promo-overlay')) return;
+ const frame = out.querySelector('.ch-board-frame[data-ch-view="tilt"]');
+ if (!frame) return;
+ const hit = chHitTestTiltSquare(e.clientX, e.clientY, frame);
+ if (!hit) return;
+ e.stopPropagation();
+ e.preventDefault();
+ if (hit.board.dataset.boardKind === 'intro') {
+  const introEl = hit.board.querySelector(`[data-r="${hit.r}"][data-c="${hit.c}"][data-ch="intro-piece"]`);
+  if (introEl && introEl.dataset.piece) {
+   chIntroPieceType = introEl.dataset.piece;
+   chRender();
+  }
+  return;
+ }
+ handleSquareClick(hit.r, hit.c);
+}, true);
+
 out.addEventListener('click', e => {
  const btn = e.target.closest?.('[data-ch]');
  if (!btn) return;
