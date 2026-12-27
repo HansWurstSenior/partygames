@@ -2,14 +2,14 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3.5 (7 Levels: 1..7 + MET/Janowski Cube + Luck Engine + Worker)
+// Partygames Backgammon AI v3.6 (7 Levels: 1..7 + MET/Janowski Cube + Luck Engine + Worker)
 // Level 6 (Experte / Expert) & Level 7 (Meister / Master):
 // - Tournament Opening Book (all 15 non-double opening rolls)
-// - Keith Count & EPC-6 effective pip evaluation in pure races & cube decisions
+// - Keith Count & symmetric EPC-7 effective pip evaluation in pure races & cube decisions
 // - Exact 36-combination hit probability (direct, combined, doubles, bar)
-// - Builder/flexibility, exact prime/containment, blitz vs. holding-game awareness
-// - Deep 2-Ply Expectiminimax across all 21 opponent rolls (up to 18 candidates,
-//   900 ms budget, offloaded to Web Worker for zero UI lag)
+// - Builder/flexibility, exact prime/containment, blitz/holding/backgame awareness
+// - In-place 2-Ply Expectiminimax across all 21 opponent rolls (up to 26 candidates,
+//   1100 ms budget on Level 7, offloaded to Web Worker for zero UI lag)
 // ============================================================================
 
 const LEVEL_CFG = [
@@ -22,12 +22,12 @@ const LEVEL_CFG = [
  { noise: 6,  wPip: 0.46, wMade: 10, wHome: 13, wPrime: 13, wBlot: 64,  wBarOpp: 27, wOff: 22, wAnchor: 11, twoPly: false, topN: 1,  budgetMs: 50,  dblCap: 5,  useBook: false, useKeith: false, useEpc6: false },
  // 4: Stark
  { noise: 1.5,wPip: 0.56, wMade: 12, wHome: 16, wPrime: 19, wBlot: 82,  wBarOpp: 34, wOff: 26, wAnchor: 14, twoPly: false, topN: 1,  budgetMs: 60,  dblCap: 5,  useBook: true,  useKeith: true,  useEpc6: false },
- // 5: Turnier (expanded 2-Ply candidate search for doubles & containment)
- { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 12, budgetMs: 450, dblCap: 14, useBook: true,  useKeith: true,  useEpc6: true  },
- // 6: Experte (Deep 2-Ply Expectiminimax, Opening Book, Keith/EPC-6, 900ms Worker)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true,  useEpc6: true  },
- // 7: Meister — level 6 search plus exact bear-offs (<=4 exact 2-sided, <=6 1-sided PDF/EPC)
- { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 18, budgetMs: 900, dblCap: 16, useBook: true,  useKeith: true,  useEpc6: true  }
+ // 5: Turnier (in-place 2-Ply candidate search for doubles & containment)
+ { noise: 0,  wPip: 0.65, wMade: 14.5, wHome: 21, wPrime: 26, wBlot: 102, wBarOpp: 42, wOff: 32, wAnchor: 18, twoPly: true,  topN: 14, budgetMs: 550, dblCap: 16, useBook: true,  useKeith: true,  useEpc6: true  },
+ // 6: Experte (Deep in-place 2-Ply Expectiminimax, Opening Book, Keith/EPC-7, 950ms Worker)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 22, budgetMs: 950, dblCap: 18, useBook: true,  useKeith: true,  useEpc6: true  },
+ // 7: Meister — expanded 2-Ply search plus exact bear-offs (<=4 exact 2-sided, <=7 1-sided PDF/EPC, gammon-aware race)
+ { noise: 0,  wPip: 0.68, wMade: 15, wHome: 22, wPrime: 28, wBlot: 108, wBarOpp: 44, wOff: 33, wAnchor: 19, twoPly: true,  topN: 26, budgetMs: 1100, dblCap: 20, useBook: true,  useKeith: true,  useEpc6: true  }
 ];
 
 // All 21 distinct Backgammon dice rolls with exact probability weights (out of 36)
@@ -249,15 +249,20 @@ function evaluateBoard(state, side, cfg) {
  if (oppOff >= 15) return -terminalWinScore(state, opp);
 
  const race = isPureRace(state);
- const myPip = race
-  ? ((cfg.useEpc6 && myOff >= 9 && canBearOffFast(state, side)) ? getEpc6(state, side) : (cfg.useKeith ? keithCount(state, side) : pipCount(state, side)))
-  : pipCount(state, side);
- const oppPip = race
-  ? ((cfg.useEpc6 && oppOff >= 9 && canBearOffFast(state, opp)) ? getEpc6(state, opp) : (cfg.useKeith ? keithCount(state, opp) : pipCount(state, opp)))
-  : pipCount(state, opp);
+ const bothEpc = race && cfg.useEpc6 && myOff >= 8 && oppOff >= 8 &&
+  canBearOffFast(state, side) && canBearOffFast(state, opp);
+ const myPip = bothEpc ? getEpc6(state, side) : (race && cfg.useKeith ? keithCount(state, side) : pipCount(state, side));
+ const oppPip = bothEpc ? getEpc6(state, opp) : (race && cfg.useKeith ? keithCount(state, opp) : pipCount(state, opp));
 
  let score = (oppPip - myPip) * (race ? cfg.wPip * 2.35 : cfg.wPip);
- score += (myOff - oppOff) * (race ? cfg.wOff * 1.4 : cfg.wOff);
+ if (race) {
+  // Only add mild bear-off bonus when a gammon is still live (never distort EPC-based bear-off selection)
+  if (!bothEpc && (myOff === 0 || oppOff === 0)) {
+   score += (myOff - oppOff) * (cfg.wOff * 0.25);
+  }
+ } else {
+  score += (myOff - oppOff) * cfg.wOff;
+ }
  score += oppBar * cfg.wBarOpp;
  score -= myBar * (cfg.wBarOpp * 1.2);
 
@@ -306,6 +311,16 @@ function evaluateBoard(state, side, cfg) {
  let myCheckersInHome = 0;
  let blotCount = 0;
  let builderBonus = 0;
+ let myAnchors = 0;
+ // Furthest opponent checker index in side's coordinate sense (to detect guaranteed-safe blots)
+ let oppBackIdx = -1;
+ if (!race && oppBar === 0) {
+  if (side === 1) {
+   for (let i = 0; i < 24; i++) if (pts[i] < 0) { oppBackIdx = i; break; }
+  } else {
+   for (let i = 23; i >= 0; i--) if (pts[i] > 0) { oppBackIdx = i; break; }
+  }
+ }
 
  // Check which key home/bar points are still open (useful for builder evaluation)
  const openKeyPts = [];
@@ -332,6 +347,7 @@ function evaluateBoard(state, side, cfg) {
    } else if (dist === 8) {
     score += 5.5;
    } else if (dist >= 19 && dist <= 23) {
+    myAnchors++;
     // Anchor value increases when behind in race (holding game / backgame)
     const holdBoost = (myPip > oppPip + 15) ? 1.35 : 1.0;
     score += (cfg.wAnchor + (dist === 20 ? 7 : (dist === 21 ? 4 : 0))) * holdBoost;
@@ -339,6 +355,7 @@ function evaluateBoard(state, side, cfg) {
    // Penalize burying checkers on 1/2 points early or over-stacking candlesticks (>4)
    if (!race && v > 4) score -= (v - 4) * 5.5;
    if (!race && dist === 1 && v >= 3 && oppBar === 0) score -= (v - 2) * 7;
+   if (!race && dist === 2 && v >= 4 && oppBar === 0) score -= (v - 3) * 4;
    // Spare checkers (v >= 3) on points 6..13 act as builders for open key points
    if (!race && v >= 3 && dist >= 6 && dist <= 13) {
     for (let k = 0; k < openKeyPts.length; k++) {
@@ -351,10 +368,13 @@ function evaluateBoard(state, side, cfg) {
     blotCount++;
     if (dist <= 6) myCheckersInHome += 1;
     if (!race) {
-     const hitP = exactHitProb(state, i, side);
-     const oppBoardDanger = 1 + oppHomeMade * 0.30;
-     const pipLossWeight = 0.55 + (dist / 24) * 0.88;
-     score -= (hitP * cfg.wBlot + (hitP === 0 ? 3.5 : 0)) * oppBoardDanger * pipLossWeight;
+     const hasOppBehind = oppBar > 0 || (oppBackIdx >= 0 && (side === 1 ? oppBackIdx < i : oppBackIdx > i));
+     const hitP = hasOppBehind ? exactHitProb(state, i, side) : 0;
+     if (hasOppBehind) {
+      const oppBoardDanger = 1 + oppHomeMade * 0.30;
+      const pipLossWeight = 0.55 + (dist / 24) * 0.88;
+      score -= (hitP * cfg.wBlot + (hitP === 0 ? 3.0 : 0)) * oppBoardDanger * pipLossWeight;
+     }
      // Direct builder bonus for safe outfield/midfield slots aimed at key points
      if (dist >= 6 && dist <= 13 && hitP < 0.28) {
       for (let k = 0; k < openKeyPts.length; k++) {
@@ -370,6 +390,10 @@ function evaluateBoard(state, side, cfg) {
  }
 
  score += Math.min(24, builderBonus);
+ // Backgame bonus: holding 2+ deep anchors when far behind in the race keeps winning chances alive
+ if (!race && myAnchors >= 2 && myPip > oppPip + 30) {
+  score += 12 + Math.min(8, (myAnchors - 2) * 6);
+ }
 
  // Multiple blots in contact compound danger
  if (!race && blotCount >= 3) {
@@ -427,27 +451,40 @@ function evaluateBoard(state, side, cfg) {
   score += (myHomeMade - 3) * 14;
  }
 
- // Bear-off readiness, wastage & clean high-point clearing
+ // Bear-off readiness, wastage & clean high-point clearing (skip double-counting under exact EPC-7 or pure race Keith)
  if (myBar === 0 && myCheckersInHome + myOff === 15) {
-  score += 34;
-  let highest = 0;
-  let highCheckers = 0;
-  for (let d = 6; d >= 1; d--) {
-   const idx = side === 1 ? (d - 1) : (24 - d);
-   const cnt = pts[idx] * side;
-   if (cnt > 0) {
-    if (!highest) highest = d;
-    if (d >= 4) highCheckers += cnt;
+  if (!race) {
+   score += 34;
+  } else if (!bothEpc) {
+   score += 18;
+   if (!cfg.useKeith) {
+    let highest = 0;
+    let highCheckers = 0;
+    for (let d = 6; d >= 1; d--) {
+     const idx = side === 1 ? (d - 1) : (24 - d);
+     const cnt = pts[idx] * side;
+     if (cnt > 0) {
+      if (!highest) highest = d;
+      if (d >= 4) highCheckers += cnt;
+     }
+    }
+    for (let d = 1; d < highest; d++) {
+     const idx = side === 1 ? (d - 1) : (24 - d);
+     if (pts[idx] * side === 0) score -= 4.8;
+    }
+    if (highCheckers > 0 && myOff < 13) score -= highCheckers * 2.4;
+   } else {
+    // Keith already counts gaps on 4/5/6 and stacks on 1/2/3; add only a mild penalty for empty 1..3 points
+    let highest = 0;
+    for (let d = 6; d >= 1; d--) {
+     const idx = side === 1 ? (d - 1) : (24 - d);
+     if (pts[idx] * side > 0) { highest = d; break; }
+    }
+    for (let d = 1; d < Math.min(4, highest); d++) {
+     const idx = side === 1 ? (d - 1) : (24 - d);
+     if (pts[idx] * side === 0) score -= 1.8;
+    }
    }
-  }
-  // Penalize empty points below highest occupied home point (wastage on non-exact bear-offs)
-  for (let d = 1; d < highest; d++) {
-   const idx = side === 1 ? (d - 1) : (24 - d);
-   if (pts[idx] * side === 0) score -= 4.8;
-  }
-  // Encourage moving high-point checkers down or off cleanly rather than leaving stragglers
-  if (highCheckers > 0 && myOff < 13) {
-   score -= highCheckers * 2.4;
   }
  }
 
@@ -532,7 +569,7 @@ function fastStateSig(st, rem) {
 
 function stepPriority(cur, side, step) {
  if (step.from === -2) return 10 + (step.to >= 0 && cur.points[step.to] * side === -1 ? 4 : 0);
- if (step.to === -1) return 6.5;
+ if (step.to === -1) return 6.5 + (side === 1 ? (step.from + 1) : (24 - step.from)) * 0.15;
  const pts = cur.points;
  const fromCnt = pts[step.from] * side;
  const toVal = pts[step.to] * side;
@@ -545,6 +582,10 @@ function stepPriority(cur, side, step) {
   if (distTo === 5 || distTo === 4) p += 1.2;
   else if (distTo === 7 || distTo === 8) p += 1.0;
   else if (distTo === 20 || distTo === 21) p += 1.1;
+  const nL = side === 1 ? (step.to - 1) : (step.to + 1);
+  const nR = side === 1 ? (step.to + 1) : (step.to - 1);
+  if (nL >= 0 && nL < 24 && pts[nL] * side >= 2) p += 1.3;
+  if (nR >= 0 && nR < 24 && pts[nR] * side >= 2) p += 1.3;
  } else if (toVal >= 2) {
   if (fromCnt === 1) p += 2.2;                              // Save loose blot
   if (distTo <= 2 && toVal >= 2) p -= 0.7;                  // Avoid burying on 1/2-point
@@ -562,8 +603,53 @@ function bestReplyScore1Ply(st, side, diceArr, cfg) {
  const isDouble = diceArr.length === 4;
  const dblCap = cfg.dblCap || 6;
  const seen = new Set();
+ // Single mutable working copy for in-place make/unmake (avoids per-step array/object allocations)
+ const cur = {
+  points: st.points.slice(),
+  bar: { w: st.bar.w, b: st.bar.b },
+  off: { w: st.off.w, b: st.off.b }
+ };
+ const pts = cur.points;
+ const opp = -side;
 
- function considerLeaf(cur, depth, firstDie) {
+ function makeStepInPlace(step) {
+  let hit = false;
+  if (step.from === -2) {
+   if (side === 1) cur.bar.w--; else cur.bar.b--;
+  } else {
+   pts[step.from] -= side;
+  }
+  if (step.to === -1) {
+   if (side === 1) cur.off.w++; else cur.off.b++;
+  } else {
+   if (pts[step.to] * side === -1) {
+    hit = true;
+    pts[step.to] = 0;
+    if (side === 1) cur.bar.b++; else cur.bar.w++;
+   }
+   pts[step.to] += side;
+  }
+  return hit;
+ }
+
+ function unmakeStepInPlace(step, hit) {
+  if (step.to === -1) {
+   if (side === 1) cur.off.w--; else cur.off.b--;
+  } else {
+   pts[step.to] -= side;
+   if (hit) {
+    pts[step.to] = opp;
+    if (side === 1) cur.bar.b--; else cur.bar.w--;
+   }
+  }
+  if (step.from === -2) {
+   if (side === 1) cur.bar.w++; else cur.bar.b++;
+  } else {
+   pts[step.from] += side;
+  }
+ }
+
+ function considerLeaf(depth, firstDie) {
   if (depth < maxLen) return;
   if (depth === 1 && maxLen === 1 && firstDie < bestFirstDie) return;
   const sc = evaluateBoard(cur, side, cfg);
@@ -576,25 +662,26 @@ function bestReplyScore1Ply(st, side, diceArr, cfg) {
   }
  }
 
- function dfs(cur, rem, depth, firstDie) {
-  const sig = fastStateSig(cur, rem);
+ function dfs(usedMask, depth, firstDie) {
+  let sig = '';
+  for (let i = 0; i < 24; i++) sig += String.fromCharCode(pts[i] + 64);
+  sig += String.fromCharCode(cur.bar.w + 64, cur.bar.b + 64, cur.off.w + 64, cur.off.b + 64, usedMask + 32);
   if (seen.has(sig)) return;
   seen.add(sig);
-  if (!rem.length) {
-   considerLeaf(cur, depth, firstDie);
+  if (depth === diceArr.length) {
+   considerLeaf(depth, firstDie);
    return;
   }
   let any = false;
   let lastDie = -1;
-  for (let i = 0; i < rem.length; i++) {
-   const d = rem[i];
+  for (let i = 0; i < diceArr.length; i++) {
+   if (usedMask & (1 << i)) continue;
+   const d = diceArr[i];
    if (d === lastDie) continue;
    lastDie = d;
    const steps = legalStepsFast(cur, side, d);
    if (!steps.length) continue;
    any = true;
-   const nextRem = rem.slice();
-   nextRem.splice(i, 1);
    let ordered = steps;
    if (isDouble && steps.length > dblCap) {
     ordered = steps.map(step => ({ step, prio: stepPriority(cur, side, step) }))
@@ -602,15 +689,19 @@ function bestReplyScore1Ply(st, side, diceArr, cfg) {
      .slice(0, dblCap)
      .map(x => x.step);
    }
+   const nextMask = usedMask | (1 << i);
    const nextFirst = depth === 0 ? d : firstDie;
    for (let k = 0; k < ordered.length; k++) {
-    dfs(applyStepFast(cur, side, ordered[k]), nextRem, depth + 1, nextFirst);
+    const step = ordered[k];
+    const hit = makeStepInPlace(step);
+    dfs(nextMask, depth + 1, nextFirst);
+    unmakeStepInPlace(step, hit);
    }
   }
-  if (!any) considerLeaf(cur, depth, firstDie);
+  if (!any) considerLeaf(depth, firstDie);
  }
 
- dfs(st, diceArr, 0, 0);
+ dfs(0, 0, 0);
  return bestScore === -Infinity ? evaluateBoard(st, side, cfg) : bestScore;
 }
 
@@ -630,7 +721,7 @@ function stateSig(st) {
 }
 
 const BEAROFF_MAX_CHECKERS = 4;
-const LEVEL_7_ENDGAME_BUDGET_MS = 300;
+const LEVEL_7_ENDGAME_BUDGET_MS = 400;
 const BEAROFF_CACHE_LIMIT = 50000;
 const bearoffCache = new Map();
 const BEAROFF_TIMEOUT = Symbol('bearoff timeout');
@@ -748,8 +839,13 @@ function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
  const candidates = [...unique.values()].sort((a, b) => b.rank - a.rank).slice(0, 8);
  if (candidates.length < 2) return candidates[0]?.moves || null;
  const rolloutCache = new Map();
- function advance(code, roll) {
-  const key = code * 21 + roll;
+ function countMenCode(code) {
+  let men = 0;
+  for (let i = 0; i < 6; i++, code >>>= 4) men += code & 15;
+  return men;
+ }
+ function advance(code, roll, saveGammon) {
+  const key = (code * 21 + roll) * 2 + (saveGammon ? 1 : 0);
   if (rolloutCache.has(key)) return rolloutCache.get(key);
   let bestCode = 0, bestScore = Infinity;
   for (const next of bearoffChildren(code, ALL_21_ROLLS[roll].dice, 16)) {
@@ -758,7 +854,9 @@ function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
     const n = x & 15;
     men += n; pips += n * i; shape += n * i * i;
    }
-   const score = men * 2 + pips + shape * 0.06;
+   // When facing a serious gammon threat with 0 checkers off, strongly value bearing off the first checker
+   const saveBonus = (saveGammon && men < 15) ? 4.0 : 0;
+   const score = men * 2 + pips + shape * 0.06 - saveBonus;
    if (score < bestScore) { bestScore = score; bestCode = next; }
   }
   rolloutCache.set(key, bestCode);
@@ -771,23 +869,24 @@ function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
   return rolls[(seed >>> 0) % 36];
  }
  function hasBorneOff(code) {
-  let men = 0;
-  for (let i = 0; i < 6; i++, code >>>= 4) men += code & 15;
-  return men < 15;
+  return countMenCode(code) < 15;
  }
  function sample(code, sequence) {
   let opponent = waiting;
   if (!code) return hasBorneOff(opponent) ? 1 : 2;
   for (let i = 0; i < sequence.length; ) {
    if (performance.now() >= deadline) return NaN;
-   opponent = advance(opponent, sequence[i++]);
+   const myMen = countMenCode(code);
+   const oppMen = countMenCode(opponent);
+   opponent = advance(opponent, sequence[i++], oppMen === 15 && myMen <= 10);
    if (!opponent) return hasBorneOff(code) ? -1 : -2;
-   code = advance(code, sequence[i++]);
+   const oppMenAfter = countMenCode(opponent);
+   code = advance(code, sequence[i++], myMen === 15 && oppMenAfter <= 10);
    if (!code) return hasBorneOff(opponent) ? 1 : 2;
   }
   return NaN;
  }
- for (; completed < 256 && performance.now() < deadline; completed++) {
+ for (; completed < 512 && performance.now() < deadline; completed++) {
   // At most 90 pips per player; every legal turn consumes at least one.
   const sequence = Array.from({ length: 180 }, roll);
   const values = candidates.map(c => sample(c.code, sequence));
@@ -800,8 +899,9 @@ function chooseGammonRace(state, side, legalTurns, cfg, deadline) {
 }
 
 
-const BEAROFF6_MAX_CHECKERS = 6;
-const BEAROFF6_MAX_K = 16;
+const BEAROFF6_MAX_CHECKERS = 7;
+const BEAROFF6_BASE = 8;
+const BEAROFF6_MAX_K = 19;
 const BEAROFF6_STRIDE = BEAROFF6_MAX_K + 1;
 let bearoff6Table = null;
 
@@ -811,20 +911,23 @@ function encodeHome7(st, side) {
  for (let i = 0; i < 6; i++) {
   const n = Math.max(0, pts[side === 1 ? i : (23 - i)] * side);
   code += n * factor;
-  factor *= 7;
+  factor *= BEAROFF6_BASE;
  }
  return code;
 }
 
 function ensureBearoff6() {
  if (bearoff6Table) return bearoff6Table;
+ const M = BEAROFF6_MAX_CHECKERS;
+ const B = BEAROFF6_BASE;
+ const powers = [1, B, B*B, B*B*B, B*B*B*B, B*B*B*B*B];
  const states = [];
- for (let c0 = 0; c0 <= 6; c0++) {
-  for (let c1 = 0; c1 <= 6 - c0; c1++) {
-   for (let c2 = 0; c2 <= 6 - c0 - c1; c2++) {
-    for (let c3 = 0; c3 <= 6 - c0 - c1 - c2; c3++) {
-     for (let c4 = 0; c4 <= 6 - c0 - c1 - c2 - c3; c4++) {
-      for (let c5 = 0; c5 <= 6 - c0 - c1 - c2 - c3 - c4; c5++) {
+ for (let c0 = 0; c0 <= M; c0++) {
+  for (let c1 = 0; c1 <= M - c0; c1++) {
+   for (let c2 = 0; c2 <= M - c0 - c1; c2++) {
+    for (let c3 = 0; c3 <= M - c0 - c1 - c2; c3++) {
+     for (let c4 = 0; c4 <= M - c0 - c1 - c2 - c3; c4++) {
+      for (let c5 = 0; c5 <= M - c0 - c1 - c2 - c3 - c4; c5++) {
        const men = c0 + c1 + c2 + c3 + c4 + c5;
        const pips = c0 + 2*c1 + 3*c2 + 4*c3 + 5*c4 + 6*c5;
        states.push({ c0, c1, c2, c3, c4, c5, men, pips });
@@ -839,13 +942,12 @@ function ensureBearoff6() {
  const idxOf = new Map();
  for (let i = 0; i < nStates; i++) {
   const s = states[i];
-  const code = s.c0 + s.c1*7 + s.c2*49 + s.c3*343 + s.c4*2401 + s.c5*16807;
+  const code = s.c0 + s.c1*powers[1] + s.c2*powers[2] + s.c3*powers[3] + s.c4*powers[4] + s.c5*powers[5];
   idxOf.set(code, i);
  }
  const expRolls = new Float64Array(nStates);
  const pdf = new Float64Array(nStates * BEAROFF6_STRIDE);
  pdf[0] = 1; // 0 checkers bears off in 0 rolls
- const powers = [1, 7, 49, 343, 2401, 16807];
  const counts = new Int8Array(6);
 
  function walkChildren(code, dice, outSet) {
@@ -893,7 +995,7 @@ function ensureBearoff6() {
  const childBuf = [];
  for (let si = 1; si < nStates; si++) {
   const s = states[si];
-  const code = s.c0 + s.c1*7 + s.c2*49 + s.c3*343 + s.c4*2401 + s.c5*16807;
+  const code = s.c0 + s.c1*powers[1] + s.c2*powers[2] + s.c3*powers[3] + s.c4*powers[4] + s.c5*powers[5];
   counts[0] = s.c0; counts[1] = s.c1; counts[2] = s.c2;
   counts[3] = s.c3; counts[4] = s.c4; counts[5] = s.c5;
   let ev = 1;
@@ -1163,7 +1265,7 @@ function normalizeMatchCtx(state, side, matchCtx) {
 function raceCountsForCube(state, side, cfg) {
  const myOff = side === 1 ? state.off.w : state.off.b;
  const oppOff = side === 1 ? state.off.b : state.off.w;
- const useEpc = !!(cfg.useEpc6 && myOff >= 9 && oppOff >= 9 &&
+ const useEpc = !!(cfg.useEpc6 && myOff >= 8 && oppOff >= 8 &&
   canBearOffFast(state, side) && canBearOffFast(state, -side));
  if (useEpc) return { myK: getEpc6(state, side), oppK: getEpc6(state, -side) };
  return { myK: keithCount(state, side), oppK: keithCount(state, -side) };
@@ -1217,7 +1319,7 @@ function estimateOutcomeProbs(state, offererSide, cfg) {
  const race = isPureRace(state);
  if (race) {
   let winProb;
-  const bothBear6 = myOff >= 9 && oppOff >= 9 && canBearOffFast(state, offererSide) && canBearOffFast(state, opp);
+  const bothBear6 = myOff >= 8 && oppOff >= 8 && canBearOffFast(state, offererSide) && canBearOffFast(state, opp);
   if (bothBear6) {
    const t = ensureBearoff6();
    const onIdx = t.idxOf.get(encodeHome7(state, offererSide));
@@ -1541,9 +1643,10 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.
     const moves = chooseTurn(state, side, legalTurns, level, true);
     self.postMessage({ id, cmd: 'move', moves });
    }
-  } catch (_) {
-   if (cmd === 'luck') self.postMessage({ id, cmd: 'luck', result: null });
-   else self.postMessage({ id, cmd: 'move', moves: (legalTurns && legalTurns[0]?.moves) || [] });
+  } catch (err) {
+   const error = String(err && err.message || err);
+   if (cmd === 'luck') self.postMessage({ id, cmd: 'luck', result: null, error });
+   else self.postMessage({ id, cmd: 'move', moves: (legalTurns && legalTurns[0]?.moves) || [], error });
   }
  };
  return;
@@ -1573,9 +1676,10 @@ function ensureWorker() {
  try {
   worker = new Worker('./js/backgammon-ai.js');
   worker.onmessage = e => {
-   const { id, cmd, moves, result } = e.data || {};
+   const { id, cmd, moves, result, error } = e.data || {};
    const req = pendingMap.get(id);
    if (!req) return;
+   if (error) { try { window.PartygamesAppDiagLog?.log('bg-ai-error', { src: 'worker', cmd, msg: String(error) }); } catch (_) {} }
    pendingMap.delete(id);
    req.cb(cmd === 'luck' ? result : moves);
   };
