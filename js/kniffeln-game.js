@@ -185,10 +185,62 @@ function sheetTotals(s){
 }
 
 
-/* KI-Gegner: Bewertung = erzielte Punkte minus durchschnittlicher Endwert der Kategorie (+ Bonus-Gewichtung oben). */
+/* KI-Gegner: Exakte 2-Wurf-DP für alle Varianten (Classic 5×D6, Pro 6×D6, Extreme 5×D6+D10)
+ * plus glatter Upper-Bonus-Erwartungswert (Normal-CDF) und EV-basierte Extra-Chips. */
 const AI_AVG={ones:2.1,twos:5.3,threes:8.6,fours:12.2,fives:15.7,sixes:19.2,threeKind:21.7,fourKind:13.1,twoPairs:21.0,threePairs:24.0,fullHouse:22.9,twoTriples:26.0,bigFullHouse:24.0,smallStraight:29.5,largeStraight:32.7,highway:28.0,extremeKniffel:12.0,yahtzee:16.9,tenOrLess:22.0,thirtyThreeOrMore:24.0,chance:22,superChance:58.0};
+const AI_AVG_EXT={...AI_AVG,chance:29.0,superChance:64.0,tenOrLess:18.0,thirtyThreeOrMore:23.0,highway:26.0,threePairs:22.0,twoTriples:22.0};
 const AI_MADE=['threePairs','twoTriples','fullHouse','bigFullHouse','smallStraight','largeStraight','highway','extremeKniffel','yahtzee','tenOrLess','thirtyThreeOrMore'];
+const AI_MADE_SET=new Set(AI_MADE);
 const AI_FACT=[1,1,2,6,24,120,720];
+function aiAvgFor(cat,sheet){return isD10Kniffel(sheet)?(AI_AVG_EXT[cat]??20):(AI_AVG[cat]??20);}
+function aiNormCdf(z){
+ const sign=z<0?-1:1;
+ const x=Math.abs(z)/Math.SQRT2;
+ const t=1/(1+0.3275911*x);
+ const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+ return 0.5*(1+sign*y);
+}
+function aiBonusStats(sheet){
+ const ext=isExtremeKniffel(sheet);
+ const d10=isD10Kniffel(sheet);
+ const maxDie=ext?6:5;
+ const target=ext?73:63;
+ const bonusVal=ext?45:35;
+ const expCnt=d10?3.05:(ext?3.25:2.85);
+ const stdCnt=ext?1.15:1.05;
+ let upSum=0,upOpenMax=0,remExp=0,remVar=0;
+ for(let i=0;i<6;i++){
+  const c=UPPER[i];
+  if(typeof sheet[c]==='number')upSum+=sheet[c];
+  else{
+   const f=i+1;
+   upOpenMax+=maxDie*f;
+   remExp+=expCnt*f;
+   const sd=stdCnt*f;
+   remVar+=sd*sd;
+  }
+ }
+ const live=upSum<target&&upSum+upOpenMax>=target;
+ const baseEv=live?bonusVal*aiNormCdf((upSum+remExp-target)/Math.sqrt(Math.max(1,remVar))):0;
+ return {ext,d10,maxDie,target,bonusVal,expCnt,stdCnt,upSum,upOpenMax,live,baseEv};
+}
+function aiUpperBonusDelta(sheet,bs,ui,pts){
+ if(!bs.live)return 0;
+ const f=ui+1;
+ const ns=bs.upSum+pts;
+ const om=bs.upOpenMax-bs.maxDie*f;
+ if(ns>=bs.target)return bs.bonusVal-bs.baseEv;
+ if(ns+om<bs.target)return -bs.baseEv;
+ let remExp=0,remVar=0;
+ for(let j=0;j<6;j++){
+  if(j===ui||typeof sheet[UPPER[j]]==='number')continue;
+  const jf=j+1;
+  remExp+=bs.expCnt*jf;
+  const sd=bs.stdCnt*jf;
+  remVar+=sd*sd;
+ }
+ return bs.bonusVal*aiNormCdf((ns+remExp-bs.target)/Math.sqrt(Math.max(1,remVar)))-bs.baseEv;
+}
 function aiMultisets(k){
  const out=[];
  (function rec(face,left,counts){
@@ -202,130 +254,393 @@ const AI_OUT=[0,1,2,3,4,5,6].map(aiMultisets),AI_ALL=AI_OUT[5],AI_ALL6=AI_OUT[6]
 const aiKey=c=>c[0]+6*c[1]+36*c[2]+216*c[3]+1296*c[4]+7776*c[5];
 const aiKey6=c=>c[0]+7*c[1]+49*c[2]+343*c[3]+2401*c[4]+16807*c[5];
 function aiDiceFromCounts(c){const d=[];c.forEach((n,f)=>{for(let i=0;i<n;i++)d.push(f+1)});return d}
+
+// Lazy-built dense DP tables (zero GC churn across Classic 5×D6, Pro 6×D6, Extreme 5×D6+D10)
+let aiTablesCache=null;
+function aiEnsureTables(){
+ if(aiTablesCache)return aiTablesCache;
+ const buildIndex=(all,keyFn)=>{
+  const map=new Int16Array(keyFn===aiKey?46656:117649);
+  map.fill(-1);
+  for(let i=0;i<all.length;i++)map[keyFn(all[i].counts)]=i;
+  return map;
+ };
+ const idx5=buildIndex(AI_ALL,aiKey);
+ const idx6=buildIndex(AI_ALL6,aiKey6);
+ // Kept multisets of size 0..5 (462 states: size 0..4 are the first 210 entries; size 5 are 210..461)
+ const keptAll=[];
+ for(let k=0;k<=5;k++)for(const m of AI_OUT[k])keptAll.push(m.counts);
+ const keptMap=new Int16Array(46656);keptMap.fill(-1);
+ for(let i=0;i<keptAll.length;i++)keptMap[aiKey(keptAll[i])]=i;
+ const keptSum=new Int8Array(keptAll.length);
+ for(let i=0;i<keptAll.length;i++){const c=keptAll[i];keptSum[i]=c[0]+c[1]+c[2]+c[3]+c[4]+c[5];}
+ // Flat CSR transition tables for 5×D6 (from kept size 0..5 -> full size 5) & 6×D6 (from kept size 0..5 -> full size 6)
+ const buildTrans=(fullMap,fullKeyFn,totalDice)=>{
+  const offs=new Int32Array(keptAll.length+1);
+  const dstArr=[],probArr=[];
+  for(let i=0;i<keptAll.length;i++){
+   offs[i]=dstArr.length;
+   const kc=keptAll[i],rem=totalDice-keptSum[i];
+   if(rem===0){
+    dstArr.push(fullMap[fullKeyFn(kc)]);probArr.push(1);
+   }else{
+    const c=[0,0,0,0,0,0];
+    for(const o of AI_OUT[rem]){
+     for(let f=0;f<6;f++)c[f]=kc[f]+o.counts[f];
+     dstArr.push(fullMap[fullKeyFn(c)]);probArr.push(o.prob);
+    }
+   }
+  }
+  offs[keptAll.length]=dstArr.length;
+  return {offs,dst:Int16Array.from(dstArr),prob:Float64Array.from(probArr)};
+ };
+ const trans5=buildTrans(idx5,aiKey,5);
+ const trans6=buildTrans(idx6,aiKey6,6);
+ const buildSubs=(all,includeFull)=>{
+  const res=[];
+  for(let si=0;si<all.length;si++){
+   const c=all[si].counts,tot=c[0]+c[1]+c[2]+c[3]+c[4]+c[5],list=[],cur=[0,0,0,0,0,0];
+   (function rec(f,sum){
+    if(f===6){if(includeFull?sum<=tot:sum<tot)list.push(keptMap[aiKey(cur)]);return;}
+    for(let n=0;n<=c[f];n++){cur[f]=n;rec(f+1,sum+n);}
+    cur[f]=0;
+   })(0,0);
+   res.push(Int16Array.from(list));
+  }
+  return res;
+ };
+ const subs5Proper=buildSubs(AI_ALL,false);
+ const subs5Incl=buildSubs(AI_ALL,true);
+ const subs6Proper=buildSubs(AI_ALL6,false);
+ // Static raw-score helper for one state
+ const rawScore=(cat,c,d10Val)=>{
+  const c10=[0,c[0],c[1],c[2],c[3],c[4],c[5],0,0,0];
+  let sum=c[0]+2*c[1]+3*c[2]+4*c[3]+5*c[4]+6*c[5];
+  if(d10Val>=0){c10[d10Val]++;sum+=d10Val;}
+  const ui=UPPER.indexOf(cat);
+  if(ui>=0)return c10[ui+1]*(ui+1);
+  if(cat==='chance')return sum;
+  if(cat==='superChance')return sum*2;
+  if(cat==='threeKind')return c10.some(n=>n>=3)?sum:0;
+  if(cat==='fourKind')return c10.some(n=>n>=4)?sum:0;
+  if(cat==='twoPairs'){let p=0;for(let v=0;v<10;v++)if(c10[v]>=2)p++;return p>=2?sum:0;}
+  if(cat==='threePairs'){let p=0;for(let v=0;v<10;v++)if(c10[v]>=2)p++;return p>=3?35:0;}
+  if(cat==='twoTriples'){let t=0;for(let v=0;v<10;v++)if(c10[v]>=3)t++;return t>=2?45:0;}
+  if(cat==='fullHouse'){let h3=false,p=0;for(let v=0;v<10;v++){if(c10[v]>=3)h3=true;if(c10[v]>=2)p++;}return h3&&p>=2?25:0;}
+  if(cat==='bigFullHouse')return c10.includes(4)&&c10.includes(2)?45:0;
+  const hasRun=len=>{for(let s=0;s<=10-len;s++){let ok=true;for(let k=0;k<len;k++)if(c10[s+k]<=0){ok=false;break;}if(ok)return true;}return false;};
+  if(cat==='smallStraight')return hasRun(4)?30:0;
+  if(cat==='largeStraight')return hasRun(5)?40:0;
+  if(cat==='highway')return hasRun(6)?50:0;
+  if(cat==='extremeKniffel')return c10.includes(6)?75:0;
+  if(cat==='yahtzee')return c10.some(n=>n>=5)?50:0;
+  if(cat==='tenOrLess')return sum<=10?40:0;
+  if(cat==='thirtyThreeOrMore')return sum>=33?40:0;
+  return sum;
+ };
+ // Precompute compact score tables (Int8Array) & 5/6-of-a-kind flags
+ const buildScoreTables=(cats,all,hasD10)=>{
+  const n=hasD10?all.length*10:all.length;
+  const sc={};
+  for(const cat of cats){
+   const arr=new Int8Array(n);
+   if(hasD10){
+    for(let i=0;i<all.length;i++)for(let dv=0;dv<10;dv++)arr[i*10+dv]=rawScore(cat,all[i].counts,dv);
+   }else{
+    for(let i=0;i<all.length;i++)arr[i]=rawScore(cat,all[i].counts,-1);
+   }
+   sc[cat]=arr;
+  }
+  const face5=new Int8Array(n);
+  const is6=new Uint8Array(n);
+  if(hasD10){
+   for(let i=0;i<all.length;i++){
+    const c=all[i].counts;
+    for(let dv=0;dv<10;dv++){
+     let f5=0,s6=0;
+     for(let f=0;f<6;f++){const cnt=c[f]+(dv===f+1?1:0);if(cnt>=5)f5=f+1;if(cnt===6)s6=1;}
+     face5[i*10+dv]=f5;is6[i*10+dv]=s6;
+    }
+   }
+  }else{
+   for(let i=0;i<all.length;i++){
+    const c=all[i].counts;
+    let f5=0,s6=0;
+    for(let f=0;f<6;f++){if(c[f]>=5)f5=f+1;if(c[f]===6)s6=1;}
+    face5[i]=f5;is6[i]=s6;
+   }
+  }
+  return {sc,face5,is6};
+ };
+ const t5=buildScoreTables([...UPPER,...LOWER_CLASSIC],AI_ALL,false);
+ const t6=buildScoreTables([...UPPER,...LOWER_PRO],AI_ALL6,false);
+ const tD10=buildScoreTables([...UPPER,...LOWER_EXTREME],AI_ALL,true);
+ aiTablesCache={idx5,idx6,keptAll,keptMap,keptSum,trans5,trans6,subs5Proper,subs5Incl,subs6Proper,t5,t6,tD10};
+ return aiTablesCache;
+}
+
+function aiFillV(sheet,tbl,nStates,ext,d10,outV){
+ const topDown=isTopDown(sheet);
+ const rule=activeMultiRule(sheet);
+ const extra5=extraYahtzeePoints(sheet);
+ const extra6=extremeBonusPoints(sheet);
+ const allActive=activeCatsForSheet(sheet);
+ const openAll=allActive.filter(c=>sheet[c]===null);
+ const openLower=lowerCatsForSheet(sheet).filter(c=>sheet[c]===null);
+ const openUpper=UPPER.filter(c=>sheet[c]===null);
+ const tdCat=topDown?nextTopDownCat(sheet):null;
+ const nOpen=openAll.length;
+ const bs=aiBonusStats(sheet);
+ const maxDie=bs.maxDie;
+ // Precompute per-category static terms & upper bonus delta lookup tables
+ const upBonus=Array(6).fill(null);
+ if(!topDown&&bs.live){
+  for(let ui=0;ui<6;ui++){
+   if(sheet[UPPER[ui]]!==null)continue;
+   const arr=new Float64Array(maxDie+1);
+   for(let cnt=0;cnt<=maxDie;cnt++)arr[cnt]=aiUpperBonusDelta(sheet,bs,ui,cnt*(ui+1));
+   upBonus[ui]=arr;
+  }
+ }
+ const catIdxMap={};
+ for(let i=0;i<openAll.length;i++){
+  const cat=openAll[i];
+  const ui=UPPER.indexOf(cat);
+  const basePen=topDown?0:(
+   -aiAvgFor(cat,sheet)
+   -(cat==='chance'?0.4*(nOpen-1):0)
+   -(cat==='superChance'?0.6*(nOpen-1):0)
+   -(cat==='threeKind'?0.3*(nOpen-1):0)
+  );
+  catIdxMap[cat]={ui,basePen,made:AI_MADE_SET.has(cat),scArr:tbl.sc[cat],bArr:ui>=0?upBonus[ui]:null};
+ }
+ const chanceArr=tbl.sc.chance;
+ const superChanceArr=d10?tbl.sc.superChance:null;
+ const fixedMax={threePairs:35,fullHouse:25,twoTriples:45,bigFullHouse:45,tenOrLess:40,thirtyThreeOrMore:40,smallStraight:30,largeStraight:40,highway:50,extremeKniffel:75,yahtzee:50};
+ for(let si=0;si<nStates;si++){
+  const f5=tbl.face5[si];
+  const is5=f5>0;
+  const is6=tbl.is6[si]===1;
+  const extFollow=is6&&sheet.extremeKniffel===75&&extra6>0;
+  const extOpen=is6&&sheet.extremeKniffel===null;
+  const fiveFollow=!extFollow&&!extOpen&&!d10&&is5&&sheet.yahtzee===50&&extra5>0;
+  const extra=extFollow?extra6:(fiveFollow?extra5:0);
+  let joker=false;
+  if(is5&&rule!=='none'){
+   if(rule==='scratch-100'||rule==='bonus-50-free')joker=extFollow||fiveFollow;
+   else if(d10)joker=extFollow;
+   else joker=extFollow||fiveFollow||(!extOpen&&sheet.yahtzee===0);
+  }
+  let cats;
+  if(topDown)cats=tdCat?[tdCat]:[];
+  else if(joker&&rule==='joker-100'){
+   const mUp=(f5>=1&&f5<=6)?UPPER[f5-1]:null;
+   if(mUp&&sheet[mUp]===null)cats=[mUp];
+   else cats=openLower.length?openLower:openUpper;
+  }else cats=openAll;
+  let bestG=-1e9;
+  for(let ci=0;ci<cats.length;ci++){
+   const cat=cats[ci];
+   const info=catIdxMap[cat];
+   if(!info)continue;
+   let pts;
+   if(joker&&rule==='scratch-100')pts=0;
+   else if(joker&&rule==='bonus-50-free'){
+    if(cat==='yahtzee')pts=sheet.yahtzee===null?50:0;
+    else if(info.ui>=0)pts=maxDie*(info.ui+1);
+    else if(cat==='superChance')pts=superChanceArr[si];
+    else if(fixedMax[cat]!==undefined)pts=fixedMax[cat];
+    else pts=chanceArr[si];
+   }else if(joker&&rule==='joker-100'){
+    if(cat==='extremeKniffel')pts=is6?75:0;
+    else if(cat==='yahtzee')pts=is5?50:0;
+    else if(info.ui>=0)pts=info.scArr[si];
+    else if(cat==='superChance')pts=superChanceArr[si];
+    else if(fixedMax[cat]!==undefined)pts=fixedMax[cat];
+    else pts=chanceArr[si];
+   }else pts=info.scArr[si];
+   let g=topDown?(pts+extra):(pts+info.basePen+extra);
+   if(!topDown){
+    if(info.made&&pts>0)g+=2;
+    if(info.bArr)g+=info.bArr[Math.round(pts/(info.ui+1))];
+   }
+   if(g>bestG)bestG=g;
+  }
+  outV[si]=bestG>-1e8?bestG:-999;
+ }
+}
+
 function aiBest(dice,sheet,level='strong'){
  const cats=scoringCategories(dice,sheet);
- const ext=isExtremeKniffel(sheet);
- const maxDie=ext?6:5,bonusTarget=ext?73:63;
- let sum=0,open=0;UPPER.forEach((c,i)=>{if(typeof sheet[c]==='number')sum+=sheet[c];else open+=maxDie*(i+1)});
- const bonusLive=sum<bonusTarget&&sum+open>=bonusTarget;
+ const topDown=isTopDown(sheet);
+ const bs=aiBonusStats(sheet);
  const isSix=isExtremeKniffel(sheet)&&dice.length===6&&dice.every(d=>d===dice[0]);
  const extra=isSix&&sheet.extremeKniffel===75?extremeBonusPoints(sheet):(!(isSix&&sheet.extremeKniffel===null)&&isFiveOfAKind(dice)&&sheet.yahtzee===50?extraYahtzeePoints(sheet):0);
+ const nOpen=topDown?0:activeCatsForSheet(sheet).filter(c=>sheet[c]===null).length;
  const scored=[];
  for(const cat of cats){
   const pts=calcScore(cat,dice,sheet);
-  const avgVal=typeof AI_AVG[cat]==='number'?AI_AVG[cat]:20;
-  let gain=isTopDown(sheet)?pts:(pts-avgVal+extra);
-  if(!isTopDown(sheet)){const nOpen=activeCatsForSheet(sheet).filter(c=>sheet[c]===null).length;if(AI_MADE.includes(cat)&&pts>0)gain+=2;if(cat==='chance')gain-=0.4*(nOpen-1);if(cat==='superChance')gain-=0.6*(nOpen-1);if(cat==='threeKind')gain-=0.3*(nOpen-1);}
-  const ui=UPPER.indexOf(cat);
-  if(ui>=0&&bonusLive&&!isTopDown(sheet))gain+=(pts-3*(ui+1))*0.55;
+  let gain=topDown?(pts+extra):(pts-aiAvgFor(cat,sheet)+extra);
+  if(!topDown){
+   if(AI_MADE_SET.has(cat)&&pts>0)gain+=2;
+   if(cat==='chance')gain-=0.4*(nOpen-1);
+   if(cat==='superChance')gain-=0.6*(nOpen-1);
+   if(cat==='threeKind')gain-=0.3*(nOpen-1);
+   const ui=UPPER.indexOf(cat);
+   if(ui>=0&&bs.live)gain+=aiUpperBonusDelta(sheet,bs,ui,pts);
+  }
   scored.push({cat,gain,pts});
  }
  if(!scored.length)return {cat:null,gain:-999,pts:0};
  scored.sort((a,b)=>b.gain-a.gain);
  if(level==='normal'&&scored.length>1){
   const top=scored[0],second=scored[1];
-  if(!(AI_MADE.includes(top.cat)&&top.pts>0)&&top.pts<50&&second.gain>=top.gain-3&&(second.pts>0||top.pts===0)&&Math.random()<0.42){
+  if(!(AI_MADE_SET.has(top.cat)&&top.pts>0)&&top.pts<50&&second.gain>=top.gain-3&&(second.pts>0||top.pts===0)&&Math.random()<0.42){
    return second;
   }
  }
  return scored[0];
 }
-function aiDecide(dice,sheet,rollsLeft,level='strong'){
- if(dice.length===6&&isD10Kniffel(sheet)){
-  const counts=Array(10).fill(0);dice.forEach(d=>counts[d]++);
-  let bestVal=1,bestCnt=0;
-  for(let v=1;v<=6;v++)if(counts[v]>bestCnt||(counts[v]===bestCnt&&v>bestVal)){bestCnt=counts[v];bestVal=v;}
-  if(bestCnt===5&&(sheet.extremeKniffel===null||(sheet.extremeKniffel===75&&extremeBonusPoints(sheet)>0))){
-   return {hold:dice.map(d=>d===bestVal)};
-  }
-  const bestNow=aiBest(dice,sheet,'strong');
-  if(AI_MADE.includes(bestNow.cat)&&bestNow.pts>=45)return {stop:true};
-  if(bestNow.cat==='superChance'&&bestNow.pts>=66&&dice.every(d=>d>=4))return {stop:true};
-  const hold=[false,false,false,false,false,false];
-  if(bestCnt>=2){dice.forEach((d,i)=>{if(d===bestVal)hold[i]=true;});}
-  else{dice.forEach((d,i)=>{if(d>=5)hold[i]=true;});}
-  if(hold.every(Boolean))return {stop:true};
-  return {hold};
+
+function aiHoldFromKept(dice,nD6,keptCounts,keepD10){
+ const rem=[keptCounts[0],keptCounts[1],keptCounts[2],keptCounts[3],keptCounts[4],keptCounts[5]];
+ const hold=Array(dice.length).fill(false);
+ for(let i=0;i<nD6;i++){
+  const f=dice[i]-1;
+  if(rem[f]>0){hold[i]=true;rem[f]--;}
  }
- if(dice.length===6){
-  const V6=new Float64Array(117649);
-  for(const m of AI_ALL6)V6[aiKey6(m.counts)]=aiBest(aiDiceFromCounts(m.counts),sheet,'strong').gain;
-  const evMemo=new Map();
-  const sumOf=c=>c[0]+c[1]+c[2]+c[3]+c[4]+c[5];
-  const ev1=kept=>{
-   const key=aiKey6(kept);if(evMemo.has(key))return evMemo.get(key);
-   const k=6-sumOf(kept),c=[0,0,0,0,0,0];let t=0;
-   for(const o of AI_OUT[k]){for(let f=0;f<6;f++)c[f]=kept[f]+o.counts[f];t+=o.prob*V6[aiKey6(c)]}
-   evMemo.set(key,t);return t;
-  };
-  const keptFromMask=(d,mask)=>{const c=[0,0,0,0,0,0];for(let i=0;i<6;i++)if(mask&(1<<i))c[d[i]-1]++;return c};
-  const cur=[0,0,0,0,0,0];dice.forEach(d=>cur[d-1]++);
-  const stopValue=V6[aiKey6(cur)];
-  const candidates=[];
-  for(let mask=0;mask<63;mask++){
-   const kept=keptFromMask(dice,mask),v=ev1(kept),n=sumOf(kept);
-   candidates.push({mask,v,n});
-  }
-  candidates.sort((a,b)=>(b.v-a.v)||(b.n-a.n));
-  const best=candidates[0];
-  if(!best||best.v<=stopValue+1e-9)return {stop:true};
-  let chosen=best;
-  if(level==='normal'){
-   const curPts=aiBest(dice,sheet,'strong').pts;
-   if(curPts>=30&&stopValue>=best.v-4.0&&Math.random()<0.35)return {stop:true};
-   const near=candidates.filter(c=>c.v>stopValue+1e-9&&c.v>=best.v-2.6);
-   if(near.length>1&&Math.random()<0.48)chosen=near[1];
-  }
-  return {hold:[0,1,2,3,4,5].map(i=>!!(chosen.mask&(1<<i)))};
- }
- const V=new Float64Array(46656);
- for(const m of AI_ALL)V[aiKey(m.counts)]=aiBest(aiDiceFromCounts(m.counts),sheet,'strong').gain;
- const evMemo=new Map(),ev2Memo=new Map();
- const sumOf=c=>c[0]+c[1]+c[2]+c[3]+c[4]+c[5];
- const ev1=kept=>{
-  const key=aiKey(kept);if(evMemo.has(key))return evMemo.get(key);
-  const k=5-sumOf(kept),c=[0,0,0,0,0,0];let t=0;
-  for(const o of AI_OUT[k]){for(let f=0;f<6;f++)c[f]=kept[f]+o.counts[f];t+=o.prob*V[aiKey(c)]}
-  evMemo.set(key,t);return t;
- };
- const keptFromMask=(d,mask)=>{const c=[0,0,0,0,0,0];for(let i=0;i<5;i++)if(mask&(1<<i))c[d[i]-1]++;return c};
- let W1=null;
- if(rollsLeft>=2){
-  W1=new Float64Array(46656);
-  for(const m of AI_ALL){
-   const d=aiDiceFromCounts(m.counts),key=aiKey(m.counts);let best=V[key];
-   for(let mask=0;mask<31;mask++){const v=ev1(keptFromMask(d,mask));if(v>best)best=v}
-   W1[key]=best;
-  }
- }
- const ev2=kept=>{
-  const key=aiKey(kept);if(ev2Memo.has(key))return ev2Memo.get(key);
-  const k=5-sumOf(kept),c=[0,0,0,0,0,0];let t=0;
-  for(const o of AI_OUT[k]){for(let f=0;f<6;f++)c[f]=kept[f]+o.counts[f];t+=o.prob*W1[aiKey(c)]}
-  ev2Memo.set(key,t);return t;
- };
- const cur=[0,0,0,0,0,0];dice.forEach(d=>cur[d-1]++);
- const stopValue=V[aiKey(cur)];
- const candidates=[];
- for(let mask=0;mask<31;mask++){
-  const kept=keptFromMask(dice,mask),v=rollsLeft>=2?ev2(kept):ev1(kept),n=sumOf(kept);
-  candidates.push({mask,v,n});
- }
+ if(dice.length===6&&nD6===5)hold[5]=!!keepD10;
+ return hold;
+}
+
+function aiPickFromCandidates(candidates,stopValue,dice,sheet,level,curThr){
  candidates.sort((a,b)=>(b.v-a.v)||(b.n-a.n));
  const best=candidates[0];
- if(!best||best.v<=stopValue+1e-9)return {stop:true};
+ if(!best||best.v<=stopValue+1e-9)return {stop:true,evGain:0};
  let chosen=best;
  if(level==='normal'){
   const curPts=aiBest(dice,sheet,'strong').pts;
-  if(curPts>=25&&stopValue>=best.v-4.0&&Math.random()<0.35){
-   return {stop:true};
+  if(curPts>=curThr&&stopValue>=best.v-4.0&&Math.random()<0.35){
+   return {stop:true,evGain:0};
   }
   const near=candidates.filter(c=>c.v>stopValue+1e-9&&c.v>=best.v-2.6);
-  if(near.length>1&&Math.random()<0.48){
-   chosen=near[1];
+  if(near.length>1&&Math.random()<0.48)chosen=near[1];
+ }
+ return {hold:chosen.hold,evGain:Math.max(0,best.v-stopValue)};
+}
+
+function aiDecide(dice,sheet,rollsLeft,level='strong'){
+ const T=aiEnsureTables();
+ // 1. Extreme D10 (5×D6 + 1×D10): exact 2-roll DP with independent D10 marginalization
+ if(dice.length===6&&isD10Kniffel(sheet)){
+  const V=new Float64Array(2520);
+  aiFillV(sheet,T.tD10,2520,true,true,V);
+  const Vm=new Float64Array(252);
+  for(let m5=0;m5<252;m5++){
+   const off=m5*10;
+   Vm[m5]=0.1*(V[off]+V[off+1]+V[off+2]+V[off+3]+V[off+4]+V[off+5]+V[off+6]+V[off+7]+V[off+8]+V[off+9]);
+  }
+  const t5=T.trans5,offs=t5.offs,dst=t5.dst,prob=t5.prob;
+  const ev1Keep=new Float64Array(2100);
+  for(let k5=0;k5<210;k5++){
+   const s=offs[k5],e=offs[k5+1],base=k5*10;
+   for(let dv=0;dv<10;dv++){
+    let sum=0;
+    for(let p=s;p<e;p++)sum+=prob[p]*V[dst[p]*10+dv];
+    ev1Keep[base+dv]=sum;
+   }
+  }
+  const ev1Roll=new Float64Array(462);
+  for(let k5=0;k5<462;k5++){
+   const s=offs[k5],e=offs[k5+1];
+   let sum=0;
+   for(let p=s;p<e;p++)sum+=prob[p]*Vm[dst[p]];
+   ev1Roll[k5]=sum;
+  }
+  let W1=null,W1m=null;
+  if(rollsLeft>=2){
+   W1=new Float64Array(2520);
+   W1m=new Float64Array(252);
+   for(let m5=0;m5<252;m5++){
+    const pSubs=T.subs5Proper[m5],iSubs=T.subs5Incl[m5];
+    let bestRoll=-1e9;
+    for(let i=0;i<iSubs.length;i++){const rv=ev1Roll[iSubs[i]];if(rv>bestRoll)bestRoll=rv;}
+    const off=m5*10;
+    let msum=0;
+    for(let dv=0;dv<10;dv++){
+     let bv=V[off+dv];
+     if(bestRoll>bv)bv=bestRoll;
+     for(let i=0;i<pSubs.length;i++){const kv=ev1Keep[pSubs[i]*10+dv];if(kv>bv)bv=kv;}
+     W1[off+dv]=bv;msum+=bv;
+    }
+    W1m[m5]=0.1*msum;
+   }
+  }
+  const cur=[0,0,0,0,0,0];for(let i=0;i<5;i++)cur[dice[i]-1]++;
+  const m5Cur=T.idx5[aiKey(cur)],dvCur=dice[5];
+  const stopValue=V[m5Cur*10+dvCur];
+  const candidates=[];
+  const pSubsCur=T.subs5Proper[m5Cur],iSubsCur=T.subs5Incl[m5Cur];
+  for(let i=0;i<pSubsCur.length;i++){
+   const k5=pSubsCur[i];
+   let v;
+   if(rollsLeft>=2){
+    const s=offs[k5],e=offs[k5+1];v=0;
+    for(let p=s;p<e;p++)v+=prob[p]*W1[dst[p]*10+dvCur];
+   }else v=ev1Keep[k5*10+dvCur];
+   candidates.push({hold:aiHoldFromKept(dice,5,T.keptAll[k5],true),v,n:T.keptSum[k5]+1});
+  }
+  for(let i=0;i<iSubsCur.length;i++){
+   const k5=iSubsCur[i];
+   let v;
+   if(rollsLeft>=2){
+    const s=offs[k5],e=offs[k5+1];v=0;
+    for(let p=s;p<e;p++)v+=prob[p]*W1m[dst[p]];
+   }else v=ev1Roll[k5];
+   candidates.push({hold:aiHoldFromKept(dice,5,T.keptAll[k5],false),v,n:T.keptSum[k5]});
+  }
+  return aiPickFromCandidates(candidates,stopValue,dice,sheet,level,32);
+ }
+ // 2. Pro (6×D6) & Classic (5×D6): exact 2-roll DP via flat CSR tables
+ const isSix=dice.length===6;
+ const nFull=isSix?462:252;
+ const nKept=isSix?462:210;
+ const tr=isSix?T.trans6:T.trans5;
+ const offs=tr.offs,dst=tr.dst,prob=tr.prob;
+ const subs=isSix?T.subs6Proper:T.subs5Proper;
+ const V=new Float64Array(nFull);
+ aiFillV(sheet,isSix?T.t6:T.t5,nFull,isSix,false,V);
+ const ev1Arr=new Float64Array(nKept);
+ for(let ki=0;ki<nKept;ki++){
+  const s=offs[ki],e=offs[ki+1];let sum=0;
+  for(let p=s;p<e;p++)sum+=prob[p]*V[dst[p]];
+  ev1Arr[ki]=sum;
+ }
+ let W1=null;
+ if(rollsLeft>=2){
+  W1=new Float64Array(nFull);
+  for(let si=0;si<nFull;si++){
+   let bv=V[si];
+   const sl=subs[si];
+   for(let i=0;i<sl.length;i++){const v=ev1Arr[sl[i]];if(v>bv)bv=v;}
+   W1[si]=bv;
   }
  }
- return {hold:[0,1,2,3,4].map(i=>!!(chosen.mask&(1<<i)))};
+ const cur=[0,0,0,0,0,0];for(let i=0;i<dice.length;i++)cur[dice[i]-1]++;
+ const siCur=isSix?T.idx6[aiKey6(cur)]:T.idx5[aiKey(cur)];
+ const stopValue=V[siCur];
+ const slCur=subs[siCur];
+ const candidates=[];
+ for(let i=0;i<slCur.length;i++){
+  const ki=slCur[i];
+  let v;
+  if(rollsLeft>=2){
+   const s=offs[ki],e=offs[ki+1];v=0;
+   for(let p=s;p<e;p++)v+=prob[p]*W1[dst[p]];
+  }else v=ev1Arr[ki];
+  candidates.push({hold:aiHoldFromKept(dice,dice.length,T.keptAll[ki],false),v,n:T.keptSum[ki]});
+ }
+ return aiPickFromCandidates(candidates,stopValue,dice,sheet,level,isSix?30:25);
 }
 let names=Array.from({length:8},(_,i)=>'Spieler '+(i+1)),edited=Array(8).fill(false),activeFlags=Array(8).fill(true),count=2,gameMode='digital',multiYahtzeeRule='scratch-100',aiTypes=Array(8).fill('human');
 let entryOrder='free',knVariant='classic';
@@ -789,7 +1104,12 @@ function aiStep(){
   const decision=aiDecide(g.dice,sheet,1,level);
   const bestNow=aiBest(g.dice,sheet,level);
   const openLeft=activeCatsForSheet(sheet).filter(c=>sheet[c]===null).length;
-  if(decision.hold&&(bestNow.pts===0||(bestNow.gain<-4&&openLeft<=14)||(sheet.extraChips||0)>=openLeft)){
+  const evGain=decision.evGain||0;
+  const chipNow=sheet.extraChips||0;
+  const useChip=level==='strong'
+   ?(evGain>=10.5||(bestNow.pts===0&&evGain>=4.0)||(bestNow.gain<-6&&evGain>=5.0)||chipNow>=openLeft)
+   :(bestNow.pts===0||(bestNow.gain<-4&&evGain>=3.0)||chipNow>=openLeft);
+  if(decision.hold&&useChip){
    sheet.extraChips=Math.max(0,(sheet.extraChips||0)-1);
    g.extraRollUsed=true;
    g.rollsLeft=1;
