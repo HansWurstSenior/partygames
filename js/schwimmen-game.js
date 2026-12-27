@@ -1,7 +1,10 @@
 (() => {
 'use strict';
 
-        var localAITypes=new Map(),localActiveFlags=Array(6).fill(true),swimAITimer=null,swimAIObserver=0,swimAIPublic=[];
+        var localAITypes=new Map(),localActiveFlags=Array(6).fill(true),swimAITimer=null,swimAIObserver=0,swimAIPublic=[],swimAIMem=null;
+function normSwimAIType(v){return v==='strong'?'strong':(v==='normal'||v==='ai'?'normal':'human');}
+function isSwimAIType(v){return v==='ai'||v==='normal'||v==='strong';}
+function swimAILevelOf(p){return p?.isAI?(p.aiLevel==='strong'?'strong':'normal'):null;}
 function loadSwimLocalSetup(){
  try{
   const raw=JSON.parse(localStorage.getItem('schwimmen_local_setup')||'null');
@@ -11,7 +14,7 @@ function loadSwimLocalSetup(){
    if(raw.aiTypes&&typeof raw.aiTypes==='object'){
     for(const [k,v] of Object.entries(raw.aiTypes)){
      const idx=Number(k);
-     if(Number.isInteger(idx)&&idx>=2&&idx<=6&&(v==='human'||v==='ai'))localAITypes.set(idx,v);
+     if(Number.isInteger(idx)&&idx>=2&&idx<=6&&(v==='human'||isSwimAIType(v)))localAITypes.set(idx,normSwimAIType(v));
     }
    }
   }
@@ -21,7 +24,7 @@ function saveSwimLocalSetup(){
  try{
   const aiObj={};
   for(const [idx,val] of localAITypes.entries()){
-   if(Number.isInteger(idx)&&idx>=2&&idx<=6&&(val==='human'||val==='ai'))aiObj[idx]=val;
+   if(Number.isInteger(idx)&&idx>=2&&idx<=6&&(val==='human'||isSwimAIType(val)))aiObj[idx]=normSwimAIType(val);
   }
   localStorage.setItem('schwimmen_local_setup',JSON.stringify({playerCount,aiTypes:aiObj,activeFlags:localActiveFlags}));
  }catch(_){}
@@ -165,7 +168,7 @@ function escapeHTML(str) {
             const posDef = window.collectionL ? window.collectionL('Position ändern', 'Change position', 'Positschoon ännern') : 'Position ändern';
             const blkMsg = window.collectionL ? window.collectionL('Platz 1 muss ein Mensch bleiben', 'Slot 1 must remain human', 'Platz 1 mutt en Minsch blieven') : 'Platz 1 muss ein Mensch bleiben';
             const posLbl = window.collectionL ? window.collectionL('Position von Spieler ', 'Position of player ', 'Positschoon vun Speler ') : 'Position von Spieler ';
-            const blk = localAITypes.get(2) === 'ai';
+            const blk = isSwimAIType(localAITypes.get(2));
             const s1 = list.querySelector('[data-sw-pos="1"]');
             if (s1) {
                 s1.disabled = playerCount <= 1 || blk;
@@ -176,15 +179,15 @@ function escapeHTML(str) {
                 const sk = list.querySelector(`[data-sw-pos="${k}"]`);
                 if (!sk) continue;
                 const opt1 = sk.querySelector('option[value="1"]');
-                if (opt1) opt1.disabled = localAITypes.get(k) === 'ai';
+                if (opt1) opt1.disabled = isSwimAIType(localAITypes.get(k));
             }
         }
         function handleLocalPlayerTypeChange(event) {
             const select = event.currentTarget;
             const index = Number(select.dataset.playerIndex);
             if (!Number.isInteger(index) || index < 2 || index > 6) return;
-            if (select.value !== 'human' && select.value !== 'ai') return;
-            localAITypes.set(index, select.value);
+            if (select.value !== 'human' && !isSwimAIType(select.value)) return;
+            localAITypes.set(index, normSwimAIType(select.value));
             saveSwimLocalSetup();
             syncSwimSlot1PosSelects();
         }
@@ -215,7 +218,7 @@ function escapeHTML(str) {
                 });
             }
             window.pgMoveItem(items, from - 1, target - 1);
-            if (items[0].ai === 'ai') {
+            if (isSwimAIType(items[0].ai)) {
                 const sel = document.querySelector(`#player-inputs-list [data-sw-pos="${from}"]`);
                 if (sel) sel.value = String(from);
                 return;
@@ -289,7 +292,7 @@ function escapeHTML(str) {
                 for (let k = 1; k <= playerCount; k++) {
                     const opt = new Option(k + '.', String(k));
                     if (k === index) opt.selected = true;
-                    if (k === 1 && index > 1 && localAITypes.get(index) === 'ai') opt.disabled = true;
+                    if (k === 1 && index > 1 && isSwimAIType(localAITypes.get(index))) opt.disabled = true;
                     posSel.add(opt);
                 }
                 posSel.addEventListener('change', () => moveSwimPlayerTo(index, Number(posSel.value)));
@@ -321,8 +324,9 @@ function escapeHTML(str) {
                 type.dataset.playerIndex = String(index);
                 type.setAttribute('aria-label', 'Spielertyp');
                 type.add(new Option('Mensch', 'human'));
-                type.add(new Option('KI', 'ai'));
-                type.value = index === 1 ? 'human' : (localAITypes.get(index) || 'human');
+                type.add(new Option('KI (normal)', 'normal'));
+                type.add(new Option('KI (stark)', 'strong'));
+                type.value = index === 1 ? 'human' : normSwimAIType(localAITypes.get(index));
                 type.disabled = index === 1;
                 type.addEventListener('change', handleLocalPlayerTypeChange);
 
@@ -358,12 +362,277 @@ function swimQueueAI(){
  const round=roundId,actor=currentPlayerIdx;
  swimAITimer=setTimeout(()=>{swimAITimer=null;if(!swimIsAITurn())return;if(round!==roundId||actor!==currentPlayerIdx){swimQueueAI();return;}swimAITick();if(swimIsAITurn())swimQueueAI();},1700);
 }
+const SWIM_ALL_CARD_KEYS=(()=>{
+ const a=[];
+ for(const s of ['H','D','C','S']){
+  for(const [r,v,ro] of [['7',7,7],['8',8,8],['9',9,9],['10',10,10],['B',10,11],['D',10,12],['K',10,13],['A',11,14]]){
+   a.push({suit:s,rank:r,value:v,rankOrder:ro,key:s+':'+r});
+  }
+ }
+ return a;
+})();
+function swimCardKey(c){return c?(c.suit+':'+c.rank):'';}
+function swimResetAIMem(){
+ const n=Array.isArray(players)?players.length:0;
+ swimAIMem={
+  known:Array.from({length:n},()=>({})),
+  suitBias:Array.from({length:n},()=>({H:0,D:0,C:0,S:0})),
+  dead:{},
+  passes:Array(n).fill(0)
+ };
+}
+function swimEnsureAIMem(){
+ const n=Array.isArray(players)?players.length:0;
+ if(!swimAIMem||!Array.isArray(swimAIMem.known)||swimAIMem.known.length!==n){swimResetAIMem();}
+ return swimAIMem;
+}
+function swimMemOnSwapOne(pIdx,taken,put){
+ if(mode!=='local')return;
+ const mem=swimEnsureAIMem();
+ if(pIdx<0||pIdx>=mem.known.length||!taken||!put)return;
+ const tk=swimCardKey(taken),pk=swimCardKey(put);
+ mem.known[pIdx][tk]={suit:taken.suit,rank:taken.rank,value:taken.value,rankOrder:taken.rankOrder};
+ delete mem.known[pIdx][pk];
+ delete mem.dead[tk];
+ mem.suitBias[pIdx][taken.suit]=Math.min(6,mem.suitBias[pIdx][taken.suit]+1.4);
+ mem.suitBias[pIdx][put.suit]=Math.max(-4,mem.suitBias[pIdx][put.suit]-0.9);
+ mem.passes[pIdx]=0;
+}
+function swimMemOnSwapAll(pIdx,taken3){
+ if(mode!=='local')return;
+ const mem=swimEnsureAIMem();
+ if(pIdx<0||pIdx>=mem.known.length||!Array.isArray(taken3))return;
+ const kn={};
+ const sc={H:0,D:0,C:0,S:0};
+ for(const c of taken3){
+  if(!c)continue;
+  const ck=swimCardKey(c);
+  kn[ck]={suit:c.suit,rank:c.rank,value:c.value,rankOrder:c.rankOrder};
+  delete mem.dead[ck];
+  sc[c.suit]=(sc[c.suit]||0)+1;
+ }
+ mem.known[pIdx]=kn;
+ for(const s of ['H','D','C','S'])mem.suitBias[pIdx][s]=sc[s]*1.25-(sc[s]===0?1.0:0);
+ mem.passes[pIdx]=0;
+}
+function swimMemOnPass(pIdx){
+ if(mode!=='local')return;
+ const mem=swimEnsureAIMem();
+ if(pIdx>=0&&pIdx<mem.passes.length)mem.passes[pIdx]=(mem.passes[pIdx]||0)+1;
+}
+function swimMemOnDiscard(cards){
+ if(mode!=='local'||!Array.isArray(cards))return;
+ const mem=swimEnsureAIMem();
+ for(const c of cards){
+  if(!c)continue;
+  const ck=swimCardKey(c);
+  mem.dead[ck]=true;
+  for(const km of mem.known)delete km[ck];
+ }
+}
+function swimMemOnRefill(){
+ if(mode!=='local'||!swimAIMem)return;
+ swimAIMem.dead={};
+}
 function swimAIValue(hand){const score=calculateScore(hand);return score+(score===30.5?getTripleRankOrder(hand)/1000:0);}
-function swimAISelectMove(hand,middle){
- let best={kind:'pass',value:swimAIValue(hand)};
- if(swimAIValue(middle)>best.value)best={kind:'all',value:swimAIValue(middle)};
- for(let h=0;h<3;h++)for(let c=0;c<3;c++){const test=hand.slice();test[h]=middle[c];const value=swimAIValue(test);if(value>best.value)best={kind:'one',h,c,value};}
- return best;
+function swimAISelectMove(hand,middle,level='normal',myIdx=currentPlayerIdx){
+ const isFinal=knockerIdx!==null;
+ const curVal=swimAIValue(hand);
+ const cands=[{kind:'pass',h:-1,c:-1,nh:hand,nc:middle,iv:curVal}];
+ cands.push({kind:'all',h:-1,c:-1,nh:middle.slice(),nc:hand.slice(),iv:swimAIValue(middle)});
+ for(let h=0;h<3;h++){
+  for(let c=0;c<3;c++){
+   const nh=hand.slice();nh[h]=middle[c];
+   const nc=middle.slice();nc[c]=hand[h];
+   cands.push({kind:'one',h,c,nh,nc,iv:swimAIValue(nh)});
+  }
+ }
+ if(level!=='strong'){
+  // Normal: smart basic evaluation + slight aversion to feeding 28+/two Aces
+  const scoreN=cd=>{
+   let s=cd.iv;
+   if(cd.iv>=33)return 1000;
+   if(cd.iv>=31)return 500;
+   if(!isFinal){
+    const cv=calculateScore(cd.nc);
+    if(cv>=28)s-=1.25;
+    else if(cv>=24)s-=0.35;
+    if(cd.nc.filter(x=>x.rank==='A').length>=2)s-=0.9;
+    if(cd.kind==='pass'&&cv<20)s+=0.05;
+   }
+   return s;
+  };
+  cands.sort((a,b)=>scoreN(b)-scoreN(a));
+  if(cands.length>1&&cands[0].iv<31&&scoreN(cands[1])>=scoreN(cands[0])-0.15&&Math.random()<0.18)return {kind:cands[1].kind,h:cands[1].h,c:cands[1].c,value:cands[1].iv};
+  const b=cands[0];
+  return {kind:b.kind,h:b.h,c:b.c,value:b.iv};
+ }
+ // Strong: fair card counting + 1-turn outs + active blocking + tactical center reset
+ const mem=swimEnsureAIMem();
+ const activeIdxs=[];
+ for(let off=1;off<players.length;off++){
+  const idx=(myIdx+off)%players.length;
+  if(players[idx]&&!players[idx].isOut)activeIdxs.push(idx);
+ }
+ const deadKeys=mem.dead||{};
+ const knownOppKeys=new Set();
+ for(const oi of activeIdxs){
+  for(const k of Object.keys(mem.known[oi]||{}))knownOppKeys.add(k);
+ }
+ const evalPotential=(nh,nc)=>{
+  const base=swimAIValue(nh);
+  if(base>=31||isFinal)return base;
+  const used=new Set();
+  for(const c of nh)used.add(swimCardKey(c));
+  for(const c of nc)used.add(swimCardKey(c));
+  for(const k of Object.keys(deadKeys))used.add(k);
+  for(const k of knownOppKeys)used.add(k);
+  const remS10={H:0,D:0,C:0,S:0},remSA={H:0,D:0,C:0,S:0},remR={};
+  let totalRem=0;
+  for(const c of SWIM_ALL_CARD_KEYS){
+   if(used.has(c.key))continue;
+   totalRem++;
+   remR[c.rank]=(remR[c.rank]||0)+1;
+   if(c.value===10)remS10[c.suit]++;
+   if(c.rank==='A')remSA[c.suit]++;
+  }
+  if(!totalRem)return base;
+  let bonus=0;
+  const rc={};let ac=0;
+  for(const c of nh){rc[c.rank]=(rc[c.rank]||0)+1;if(c.rank==='A')ac++;}
+  if(ac===2)bonus+=0.98*(remR.A||0);
+  for(const [r,cnt] of Object.entries(rc)){
+   if(cnt===2&&r!=='A')bonus+=0.55*(remR[r]||0);
+  }
+  const byS={H:[],D:[],C:[],S:[]};
+  for(const c of nh)byS[c.suit].push(c.value);
+  for(const s of ['H','D','C','S']){
+   if(byS[s].length===2){
+    const s2=byS[s][0]+byS[s][1];
+    if(s2===20)bonus+=0.78*remSA[s];
+    else if(s2===21)bonus+=0.58*remS10[s];
+    else if(s2>=18)bonus+=0.26*(remS10[s]+remSA[s]);
+    else if(s2>=15)bonus+=0.12*(remS10[s]+remSA[s]);
+   }
+  }
+  return base+Math.min(3.4,bonus*0.56);
+ };
+ const centerDanger=nc=>{
+  if(isFinal)return 0;
+  let pen=0;
+  const cv=calculateScore(nc);
+  if(cv>=28)pen+=2.7+(cv-28)*0.9;
+  else if(cv>=24)pen+=1.05+(cv-24)*0.4;
+  else if(cv>=21)pen+=0.35;
+  if(nc.filter(x=>x.rank==='A').length>=2)pen+=1.35;
+  for(let pos=0;pos<activeIdxs.length;pos++){
+   const oidx=activeIdxs[pos];
+   const w=pos===0?1.0:(pos===1?0.58:0.35);
+   const kn=Object.values(mem.known[oidx]||{});
+   if(kn.length===3){
+    let bo=swimAIValue(kn);
+    if(swimAIValue(nc)>bo)bo=swimAIValue(nc);
+    for(let hh=0;hh<3;hh++)for(let cc=0;cc<3;cc++){
+     const t=kn.slice();t[hh]=nc[cc];const tv=swimAIValue(t);if(tv>bo)bo=tv;
+    }
+    if(bo>=31)pen+=5.2*w;
+    else if(bo>=27)pen+=1.65*w;
+   }else if(kn.length===2){
+    for(const c of nc){
+     const sc=calculateScore([kn[0],kn[1],c]);
+     if(sc>=31)pen+=4.0*w;
+     else if(sc>=28)pen+=1.25*w;
+    }
+   }
+   const sb=mem.suitBias[oidx]||{};
+   for(const c of nc){
+    if((sb[c.suit]||0)>=1.2&&c.value>=10){
+     pen+=(c.rank==='A'?0.58:0.36)*Math.min(2.0,sb[c.suit]/1.5)*w;
+    }
+   }
+  }
+  return pen;
+ };
+ const actCnt=activePlayersCount();
+ const scoreS=cd=>{
+  if(cd.iv>=33)return 1000;
+  if(cd.iv>=31)return 500;
+  if(isFinal)return cd.iv;
+  const ev=evalPotential(cd.nh,cd.nc);
+  const pen=centerDanger(cd.nc);
+  let hate=0;
+  if(cd.kind==='one'){
+   const tk=middle[cd.c];
+   for(let pos=0;pos<activeIdxs.length;pos++){
+    const sb=mem.suitBias[activeIdxs[pos]]||{};
+    if((sb[tk.suit]||0)>=1.4&&tk.value>=10)hate+=(pos===0?0.48:0.22);
+   }
+  }
+  let resetB=0;
+  if(cd.kind==='pass'&&consecutivePasses===actCnt-1){
+   if(calculateScore(hand)>=24)resetB=0.85+centerDanger(middle)*0.55;
+   else if(calculateScore(middle)<19)resetB=0.35;
+  }
+  return ev-pen*0.58+hate+resetB;
+ };
+ cands.sort((a,b)=>scoreS(b)-scoreS(a));
+ const b=cands[0];
+ return {kind:b.kind,h:b.h,c:b.c,value:b.iv};
+}
+function swimAIKnockSurvival(hand,middle,myIdx,trials=130){
+ const mySc=calculateScore(hand),myTr=getTripleRankOrder(hand);
+ if(mySc>=31)return 1;
+ const opps=[];
+ for(let i=0;i<players.length;i++)if(i!==myIdx&&players[i]&&!players[i].isOut)opps.push(i);
+ if(!opps.length)return 1;
+ const mem=swimEnsureAIMem();
+ const used=new Set();
+ for(const c of hand)used.add(swimCardKey(c));
+ for(const c of middle)used.add(swimCardKey(c));
+ for(const k of Object.keys(mem.dead||{}))used.add(k);
+ const oppKnown=[];
+ for(const oi of opps){
+  const kl=[];
+  for(const [k,c] of Object.entries(mem.known[oi]||{})){
+   if(!used.has(k)){kl.push(c);used.add(k);}
+  }
+  oppKnown.push(kl);
+ }
+ const pool=SWIM_ALL_CARD_KEYS.filter(c=>!used.has(c.key));
+ // Fast local PRNG (Mulberry32)
+ let seed=(Date.now()^((myIdx+1)*2654435761))>>>0;
+ const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+ let safe=0;
+ const nPool=pool.length;
+ for(let tr=0;tr<trials;tr++){
+  for(let i=nPool-1;i>0;i--){const j=(rnd()*(i+1))|0;const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
+  let pos=0,simC=middle.slice(),minOpp=999,minOppTr=999;
+  for(let oi=0;oi<opps.length;oi++){
+   const kl=oppKnown[oi];
+   const need=3-kl.length;
+   const oh=kl.slice();
+   for(let k=0;k<need&&pos<nPool;k++)oh.push(pool[pos++]);
+   if(oh.length<3){minOpp=0;continue;}
+   let bestH=oh,bestV=swimAIValue(oh),bestKind='pass',bestHi=-1,bestCi=-1;
+   const cv=swimAIValue(simC);
+   if(cv>bestV){bestV=cv;bestH=simC;bestKind='all';}
+   for(let h=0;h<3;h++){
+    for(let c=0;c<3;c++){
+     const nh=oh.slice();nh[h]=simC[c];
+     const tv=swimAIValue(nh);
+     if(tv>bestV){bestV=tv;bestH=nh;bestKind='one';bestHi=h;bestCi=c;}
+    }
+   }
+   if(bestKind==='all')simC=oh.slice();
+   else if(bestKind==='one'){simC=simC.slice();simC[bestCi]=oh[bestHi];}
+   const osc=calculateScore(bestH),otr=getTripleRankOrder(bestH);
+   if(osc<minOpp){minOpp=osc;minOppTr=otr;}
+   else if(osc===minOpp&&osc===30.5&&otr<minOppTr){minOppTr=otr;}
+  }
+  const lost=(mySc<minOpp)||(mySc===minOpp&&(mySc!==30.5||myTr<=minOppTr));
+  if(!lost)safe++;
+ }
+ return safe/trials;
 }
 function swimL(de,en,pd){return typeof L==='function'?L(de,en,pd):(window.gameLanguage==='en'?en:de);}
 function swimAILog(text,take=[],put=[]){
@@ -372,25 +641,70 @@ function swimAILog(text,take=[],put=[]){
  const sumLbl=swimL('Letzte KI-Aktionen','Recent AI actions','Leste KI-Akschoonen');
  const takeLbl=swimL('Nimmt','Takes','Nimmt');
  const putLbl=swimL('Legt ab','Discards','Leggt af');
- document.getElementById('swim-ai-events').innerHTML='<summary>'+escapeHTML(sumLbl)+'</summary>'+swimAIPublic.slice().reverse().map(e=>'<div class="ai-event"><p>'+swimColoredName(e.name,e.idx)+': <span>'+escapeHTML(e.text)+'</span></p>'+[[takeLbl,e.take],[putLbl,e.put]].filter(g=>g[1].length).map(g=>'<div class="ai-event-cards"><span>'+escapeHTML(g[0])+'</span>'+g[1].map(c=>'<span class="ai-event-card" aria-hidden="true">'+cardSvg400(c)+'</span>').join('')+'</div>').join('')+'</div>').join('');
+ document.getElementById('swim-ai-events').innerHTML='<summary>'+escapeHTML(sumLbl)+'</summary>'+swimAIPublic.slice().reverse().map(e=>'<div class="ai-event"><p>'+swimColoredName(e.name,e.idx)+': <span>'+escapeHTML(e.text)+'</span></p>'+(e.take.length||e.put.length?'<div class="ai-cards">'+(e.take.length?'<span>'+escapeHTML(takeLbl)+':</span>'+e.take.map(c=>createCardHTML(c,'hand')).join(''):'')+(e.put.length?'<span>'+escapeHTML(putLbl)+':</span>'+e.put.map(c=>createCardHTML(c,'hand')).join(''):'')+'</div>':'')+'</div>').join('');
  document.getElementById('swim-ai-events').hidden=false;
 }
 function swimAITick(){
  if(!swimIsAITurn())return;
  const p=players[currentPlayerIdx];
+ const lvl=swimAILevelOf(p)||'normal';
+ const myTurns=playerTurnCounts[currentPlayerIdx]||0;
  swimSuppressUndoSave=true;
  try{
-  if(starterPending){const swap=calculateScore(p.hand)<23;swimAILog(swap?swimL('Tauscht die Starthand blind.','Swaps starting hand blind.','Tuscht de Starthand blinn.'):swimL('Behält die Starthand.','Keeps starting hand.','Behöllt de Starthand.'));chooseStarter(swap);return;}
-  if(hand789Decision!==null){swimAILog(swimL('Zieht wegen 7-8-9 neue verdeckte Handkarten.','Draws new hidden cards due to 7-8-9.','Treckt wegen 7-8-9 niege verdeckte Handkorten.'));chooseHand789(true);return;}
+  if(starterPending){
+   const sc=calculateScore(p.hand);
+   const ac=p.hand.filter(c=>c.rank==='A').length;
+   const swap=(lvl==='strong'?(sc<18&&ac<2):(sc<17&&ac<2));
+   swimAILog(swap?swimL('Tauscht die Starthand blind.','Swaps starting hand blind.','Tuscht de Starthand blinn.'):swimL('Behält die Starthand.','Keeps starting hand.','Behöllt de Starthand.'));
+   chooseStarter(swap);return;
+  }
+  if(hand789Decision!==null){
+   const sc=calculateScore(p.hand);
+   const keep=(sc>=24)||(lvl==='strong'&&sc>=17&&swimAISelectMove(p.hand,centerCards,'strong').value>=24);
+   if(keep){
+    swimAILog(swimL('Behält die 7-8-9-Hand.','Keeps the 7-8-9 hand.','Behöllt de 7-8-9-Hand.'));
+    chooseHand789(false);
+   }else{
+    swimAILog(swimL('Zieht wegen 7-8-9 neue verdeckte Handkarten.','Draws new hidden cards due to 7-8-9.','Treckt wegen 7-8-9 niege verdeckte Handkorten.'));
+    chooseHand789(true);
+   }
+   return;
+  }
   if(hasMovedLocal){finishLocalTurnAndPass();return;}
-  const move=swimAISelectMove(p.hand,centerCards);
-  if(checkCenterHas789()&&move.value<25){swimAILog(swimL('Ersetzt die offene 7-8-9-Mitte.','Replaces the open 7-8-9 center.','Wesselt de apene 7-8-9-Midd ut.'));actionSwap789();return;}
+  const move=swimAISelectMove(p.hand,centerCards,lvl);
+  if(checkCenterHas789()){
+   const rep=(lvl==='strong')?(move.value<22&&calculateScore(p.hand)<24):(move.value<21);
+   if(rep){swimAILog(swimL('Ersetzt die offene 7-8-9-Mitte.','Replaces the open 7-8-9 center.','Wesselt de apene 7-8-9-Midd ut.'));actionSwap789();return;}
+  }
+  if(move.value>=31){
+   if(move.kind==='one'){selectedHandIdx=move.h;selectedCenterIdx=move.c;swimAILog(swimL('Tauscht eine Karte.','Swaps one card.','Tuscht een Kort.'),[centerCards[move.c]],[p.hand[move.h]]);actionSwapOne();return;}
+   if(move.kind==='all'){swimAILog(swimL('Tauscht alle drei Karten.','Swaps all three cards.','Tuscht all dree Korten.'),centerCards,p.hand);actionSwapAll();return;}
+  }
+  // Strong AI checks Monte-Carlo knock survival before making marginal swaps or passing
+  if(lvl==='strong'&&knockerIdx===null&&myTurns>=1){
+   const curSc=calculateScore(p.hand);
+   const nAct=activePlayersCount();
+   if((move.kind==='pass'&&curSc>=20)||(curSc>=22&&(move.value-swimAIValue(p.hand))<2.8)){
+    const kp=swimAIKnockSurvival(p.hand,centerCards,currentPlayerIdx,130);
+    let req=nAct<=2?0.81:(nAct<=4?0.87:0.90);
+    if(p.lives===1)req+=0.03; // Slightly more careful when swimming/on last life
+    if(myTurns>=7)req-=0.09;
+    else if(myTurns>=5)req-=0.04;
+    if(kp>=req||(move.kind==='pass'&&myTurns>=11)){
+     swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;
+    }
+   }
+  }
   if(move.kind==='one'){
    selectedHandIdx=move.h;selectedCenterIdx=move.c;
    swimAILog(swimL('Tauscht eine Karte.','Swaps one card.','Tuscht een Kort.'),[centerCards[move.c]],[p.hand[move.h]]);actionSwapOne();return;
   }
   if(move.kind==='all'){swimAILog(swimL('Tauscht alle drei Karten.','Swaps all three cards.','Tuscht all dree Korten.'),centerCards,p.hand);actionSwapAll();return;}
-  if(knockerIdx===null&&(playerTurnCounts[currentPlayerIdx]||0)>=1&&(calculateScore(p.hand)>=26||(playerTurnCounts[currentPlayerIdx]||0)>=8)){swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;}
+  if(knockerIdx===null&&myTurns>=1){
+   const curSc=calculateScore(p.hand);
+   const thr=myTurns<=2?27:(myTurns<=5?25:23);
+   if(curSc>=thr||myTurns>=10){swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;}
+  }
   swimAILog(swimL('Schiebt.','Passes.','Schufft.'));actionPass();
  }finally{swimSuppressUndoSave=false;}
 }
@@ -403,15 +717,17 @@ function startLocalGame() {
                 if (localActiveFlags[i - 1] === false) continue;
                 const input = document.getElementById(`input-p-${i}`);
                 const rawName = input && input.value.trim() ? input.value.trim() : `Spieler ${i}`;
-                const isAI = i > 1 && localAITypes.get(i) === 'ai';
-                const fullName = rawName.slice(0, isAI ? 35 : 40) + (isAI ? ' (KI)' : '');
+                const aiType = i > 1 ? normSwimAIType(localAITypes.get(i)) : 'human';
+                const isAI = aiType !== 'human';
+                const aiSfx = aiType === 'strong' ? ' (KI stark)' : (aiType === 'normal' ? ' (KI normal)' : '');
+                const fullName = rawName.slice(0, isAI ? (40 - aiSfx.length) : 40) + aiSfx;
                 const normName = fullName.trim().toLocaleLowerCase();
                 if (seenNames.has(normName)) {
                     showNotice('Doppelter Name', 'Bitte für jeden Spieler einen eindeutigen Namen eingeben.');
                     return;
                 }
                 seenNames.add(normName);
-                nextPlayers.push({id:i,slotIdx:i-1,name:fullName,isAI,lives:3,hand:[],isSwimming:false,isOut:false});
+                nextPlayers.push({id:i,slotIdx:i-1,name:fullName,isAI,aiLevel:isAI?aiType:null,lives:3,hand:[],isSwimming:false,isOut:false});
             }
             if (nextPlayers.length < 2) {
                 showNotice('Zu wenig Spieler', 'Bitte mindestens 2 aktive Spieler auswählen.');
@@ -1069,7 +1385,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         let starterPreviewPending = false;
 
-        function initRound() {clearTimeout(swimAITimer);swimAITimer=null;swimAIPublic=[];document.getElementById('swim-ai-events')?.replaceChildren();
+        function initRound() {clearTimeout(swimAITimer);swimAITimer=null;swimAIPublic=[];swimResetAIMem();document.getElementById('swim-ai-events')?.replaceChildren();
             starterPreviewPending = false;
             starterPending = true;
             hand789Decision = null;
@@ -1129,7 +1445,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
         }
         function resolveStarterChoice(swap) {
             if(!starterPending || currentPlayerIdx!==roundStartPlayerIdx || centerCards.length!==3)return;
-            if(swap) [players[currentPlayerIdx].hand,centerCards]=[centerCards,players[currentPlayerIdx].hand];
+            if(swap) { [players[currentPlayerIdx].hand,centerCards]=[centerCards,players[currentPlayerIdx].hand]; swimMemOnSwapAll(currentPlayerIdx, players[currentPlayerIdx].hand); }
             starterPending=false;resetSelections();
             document.getElementById('starter-choice').classList.add('hidden');
             playerTurnCounts[currentPlayerIdx] = (playerTurnCounts[currentPlayerIdx] || 0) + 1;
@@ -1375,8 +1691,10 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 saveSwimUndoSnap();
                 const p = players[currentPlayerIdx];
                 const temp = p.hand[selectedHandIdx];
-                p.hand[selectedHandIdx] = centerCards[selectedCenterIdx];
+                const takenCard = centerCards[selectedCenterIdx];
+                p.hand[selectedHandIdx] = takenCard;
                 centerCards[selectedCenterIdx] = temp;
+                swimMemOnSwapOne(currentPlayerIdx, takenCard, temp);
                 lastSwappedCenterIdx = selectedCenterIdx;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
@@ -1416,6 +1734,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 const temp = [...p.hand];
                 p.hand = [...centerCards];
                 centerCards = temp;
+                swimMemOnSwapAll(currentPlayerIdx, p.hand);
                 lastSwappedCenterIdx = null;
                 isNewCenterCards = false;
                 consecutivePasses = 0;
@@ -1439,6 +1758,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
             if (mode === 'local') {
                 saveSwimUndoSnap();
+                swimMemOnPass(currentPlayerIdx);
                 lastSwappedCenterIdx = null;
                 setSwimLastAction(`${players[currentPlayerIdx].name}: geschoben`);
                 consecutivePasses++;
@@ -1804,7 +2124,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             let reasonText = "";
             let isBlitz = (sc === 33);
 
-            const whoLbl = p.isAI && !/\(KI\)$/i.test(p.name) ? `${p.name} (KI)` : p.name;
+            const whoLbl = p.isAI && !/\(KI(?:\s+(?:normal|stark))?\)$/i.test(p.name) ? `${p.name} (KI)` : p.name;
             if (isBlitz) {
                 reasonText = `⚡ BLITZ! ${whoLbl} meldet 3 Asse (33 Punkte)! Alle anderen verlieren 1 Leben.`;
             } else {
@@ -2280,11 +2600,12 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
         }
         function refillDeck() {
             if (deck.length >= 3) return;
-            deck.push(...discardPile); discardPile = [];
+            deck.push(...discardPile); discardPile = []; swimMemOnRefill();
             for (let i=deck.length-1;i>0;i--) { const j=secureRandomInt(i+1); [deck[i],deck[j]]=[deck[j],deck[i]]; }
             if (deck.length < 3) throw new Error('Nicht genug Karten im Stapel.');
         }
         function replaceCenterCards() {
+            swimMemOnDiscard(centerCards);
             discardPile.push(...centerCards);
             refillDeck();
             centerCards = [deck.pop(),deck.pop(),deck.pop()];
@@ -2325,6 +2646,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                     centerCards: JSON.parse(JSON.stringify(centerCards)),
                     deck: JSON.parse(JSON.stringify(deck)),
                     discardPile: JSON.parse(JSON.stringify(discardPile)),
+                    aiMem: swimAIMem ? JSON.parse(JSON.stringify(swimAIMem)) : null,
                     playerTurnCounts: playerTurnCounts.slice(),
                     currentPlayerIdx, knockerIdx, consecutivePasses,
                     roundNumber, roundStartPlayerIdx, lastSwappedCenterIdx,
@@ -2351,6 +2673,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             centerCards = snap.centerCards;
             deck = snap.deck;
             discardPile = snap.discardPile;
+            swimAIMem = snap.aiMem ? snap.aiMem : null;
             playerTurnCounts = snap.playerTurnCounts;
             currentPlayerIdx = snap.currentPlayerIdx;
             knockerIdx = snap.knockerIdx;
@@ -2487,6 +2810,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 // Refill before discarding the hand: no immediate redraw of those exact cards.
                 refillDeck();
                 const replacement = [deck.pop(),deck.pop(),deck.pop()];
+                swimMemOnDiscard(p.hand);
                 discardPile.push(...p.hand);
                 p.hand = replacement;
                 p.hand789Declined = false;

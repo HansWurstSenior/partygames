@@ -194,6 +194,8 @@ let raiseDraft=0;
 let previousFocus=null,rulesFocus=null;
 let pkAITimer=null;
 let pkAILog=[];
+let pkOppStats=[];
+let pkHandCtx={handNum:0,preflopRaiserIdx:-1,lastAggressorIdx:-1,streetBetCount:0,streetStage:'',vpipSet:new Set(),pfrSet:new Set(),sawFlopSet:new Set()};
 
 function pkDefaultOnlineName(){return window.PartygamesNet.getOnlineName(24);}
 function pkPersistOnlineName(raw){return window.PartygamesNet.setOnlineName(raw,24);}
@@ -443,6 +445,7 @@ function createPokerMatch(playerNames,opts){
   })
  };
  startNewHand(game,true);
+ if(pkMode==='local')pkResetOppStats(game.players.length);
  return game;
 }
 
@@ -475,6 +478,11 @@ function startNewHand(game,isFirst=false){
  game.stage='preflop';
  game.showdownInfo=null;
  game.turnId++;
+ if(pkMode==='local'){
+  pkHandCtx={handNum:game.handNum,preflopRaiserIdx:-1,lastAggressorIdx:-1,streetBetCount:0,streetStage:'preflop',vpipSet:new Set(),pfrSet:new Set(),sawFlopSet:new Set()};
+  if(!pkOppStats.length||pkOppStats.length!==game.players.length)pkResetOppStats(game.players.length);
+  for(const pl of game.players)if(!pl.departed&&pl.chips>0&&pkOppStats[pl.idx])pkOppStats[pl.idx].hands++;
+ }
 
  for(const p of game.players){
   p.bet=0;
@@ -579,9 +587,14 @@ function advanceStreet(game){
  }
  game.currentBet=0;
  game.minRaise=game.bb;
+ if(pkMode==='local'&&pkHandCtx){
+  pkHandCtx.streetBetCount=0;
+  pkHandCtx.lastAggressorIdx=-1;
+ }
 
  if(game.stage==='preflop'){
   game.stage='flop';
+  if(pkMode==='local'&&pkHandCtx){pkHandCtx.streetStage='flop';for(const pl of game.players)if(!pl.folded&&!pl.eliminated&&pkOppStats[pl.idx]){pkOppStats[pl.idx].sawFlop++;pkHandCtx.sawFlopSet.add(pl.idx);}}
   game.deck.pop(); // Burn card
   game.board.push(game.deck.pop(),game.deck.pop(),game.deck.pop());
  }else if(game.stage==='flop'){
@@ -731,6 +744,7 @@ function applyPokerAction(game,fromIdx,msg){
  const act=String(msg.action||'');
 
  if(act==='fold'){
+  if(pkMode==='local')pkTrackAction(game,fromIdx,'fold',toCall);
   p.folded=true;
   p.acted=true;
   p.lastAction=L('Fold','Fold','Fold');
@@ -740,6 +754,7 @@ function applyPokerAction(game,fromIdx,msg){
  }
  if(act==='check'){
   if(toCall!==0)return false;
+  if(pkMode==='local')pkTrackAction(game,fromIdx,'check',0);
   p.acted=true;
   p.lastAction=L('Check','Check','Check');
   game.logText=p.name+': Check';
@@ -748,6 +763,7 @@ function applyPokerAction(game,fromIdx,msg){
  }
  if(act==='call'){
   if(toCall<=0)return false;
+  if(pkMode==='local')pkTrackAction(game,fromIdx,'call',toCall);
   const pay=Math.min(p.chips,toCall);
   p.chips-=pay;
   p.bet+=pay;
@@ -791,6 +807,7 @@ function applyPokerAction(game,fromIdx,msg){
   if(p.chips===0)p.allIn=true;
   if(target>game.currentBet)game.currentBet=target;
   p.acted=true;
+  if(pkMode==='local')pkTrackAction(game,fromIdx,'raise',toCall);
   const verb=toCall===0?L('Bet','Bet','Bet'):L('Raise auf','Raise to','Raise up');
   p.lastAction=p.allIn?('All-in ('+target+')'):(verb+' '+target);
   game.logText=p.name+': '+p.lastAction;
@@ -850,103 +867,634 @@ function pkRecordAI(text){
  pkAILog.push(text);
  if(pkAILog.length>6)pkAILog.shift();
 }
-function pkEstimateHandStrength(hole,board){
- if(!Array.isArray(hole)||hole.length<2)return 0.35;
- const v0=hole[0].val,v1=hole[1].val;
- const hi=Math.max(v0,v1),lo=Math.min(v0,v1);
- const paired=v0===v1;
- const suited=hole[0].suit===hole[1].suit;
- const gap=hi-lo;
- let score=0.22;
- if(paired){
-  score=0.55+(hi-2)/12*0.4;
- }else{
-  score=((hi-2)/12)*0.45+((lo-2)/12)*0.18+(suited?0.07:0)+(gap===1?0.05:(gap===2?0.02:0));
+// =========================================================
+// Fast Allocation-Free 7-Card Evaluator + Monte Carlo Equity +
+// Range Modeling + EV / Push-Fold Engine (10.10.0)
+// =========================================================
+const PK_SUIT_ID={S:0,H:1,D:2,C:3};
+const PK_RANK_CNT=new Int8Array(13);
+const PK_STRAIGHT_HIGH=(()=>{
+ const tbl=new Int8Array(8192);
+ tbl.fill(-1);
+ for(let m=0;m<8192;m++){
+  let best=-1;
+  for(let hi=12;hi>=4;hi--){
+   const pat=0x1F<<(hi-4);
+   if((m&pat)===pat){best=hi;break;}
+  }
+  if(best===-1&&(m&0x100F)===0x100F)best=3; // A-2-3-4-5 wheel
+  tbl[m]=best;
  }
- if(Array.isArray(board)&&board.length>=3){
-  const ev=evaluateBestHand([...hole,...board]);
-  if(ev){
-   const catBoost={0:0,1:0.22,2:0.42,3:0.62,4:0.74,5:0.82,6:0.9,7:0.96,8:1.0};
-   score=Math.max(score*0.65,catBoost[ev.cat]??0.2);
+ return tbl;
+})();
+
+function pkEncodeCard(c){return ((c.val-2)<<2)|(PK_SUIT_ID[c.suit]??0);}
+
+// Encodes best 5 of N (5..7) cards as monotonic 24-bit integer: (cat<<20)|(t0<<16)|(t1<<12)|(t2<<8)|(t3<<4)|t4
+function pkFastEval(cards,len){
+ let s0=0,s1=0,s2=0,s3=0,c0=0,c1=0,c2=0,c3=0,allM=0;
+ PK_RANK_CNT.fill(0);
+ for(let i=0;i<len;i++){
+  const cd=cards[i];
+  const r=cd>>2;
+  const s=cd&3;
+  const bit=1<<r;
+  allM|=bit;
+  PK_RANK_CNT[r]++;
+  if(s===0){s0|=bit;c0++;}
+  else if(s===1){s1|=bit;c1++;}
+  else if(s===2){s2|=bit;c2++;}
+  else{s3|=bit;c3++;}
+ }
+ let flM=0;
+ if(c0>=5)flM=s0;else if(c1>=5)flM=s1;else if(c2>=5)flM=s2;else if(c3>=5)flM=s3;
+ if(flM){
+  const sf=PK_STRAIGHT_HIGH[flM];
+  if(sf>=0)return (8<<20)|(sf<<16);
+  let sc=5<<20,sh=16;
+  for(let r=12;r>=0;r--){
+   if(flM&(1<<r)){sc|=(r<<sh);sh-=4;if(sh<0)break;}
+  }
+  return sc;
+ }
+ let quad=-1,t1=-1,t2=-1,p1=-1,p2=-1;
+ for(let r=12;r>=0;r--){
+  const cnt=PK_RANK_CNT[r];
+  if(cnt===4)quad=r;
+  else if(cnt===3){if(t1<0)t1=r;else if(t2<0)t2=r;}
+  else if(cnt===2){if(p1<0)p1=r;else if(p2<0)p2=r;}
+ }
+ if(quad>=0){
+  let kick=0;
+  for(let r=12;r>=0;r--)if(r!==quad&&PK_RANK_CNT[r]>0){kick=r;break;}
+  return (7<<20)|(quad<<16)|(kick<<12);
+ }
+ if(t1>=0&&(t2>=0||p1>=0)){
+  const pair=t2>=p1?t2:p1;
+  return (6<<20)|(t1<<16)|(pair<<12);
+ }
+ const st=PK_STRAIGHT_HIGH[allM];
+ if(st>=0)return (4<<20)|(st<<16);
+ if(t1>=0){
+  let sc=(3<<20)|(t1<<16),sh=12;
+  for(let r=12;r>=0;r--)if(r!==t1&&PK_RANK_CNT[r]>0){sc|=(r<<sh);sh-=4;if(sh<8)break;}
+  return sc;
+ }
+ if(p1>=0&&p2>=0){
+  let kick=0;
+  for(let r=12;r>=0;r--)if(r!==p1&&r!==p2&&PK_RANK_CNT[r]>0){kick=r;break;}
+  return (2<<20)|(p1<<16)|(p2<<12)|(kick<<8);
+ }
+ if(p1>=0){
+  let sc=(1<<20)|(p1<<16),sh=12;
+  for(let r=12;r>=0;r--)if(r!==p1&&PK_RANK_CNT[r]>0){sc|=(r<<sh);sh-=4;if(sh<4)break;}
+  return sc;
+ }
+ let sc=0,sh=16;
+ for(let r=12;r>=0;r--)if(PK_RANK_CNT[r]>0){sc|=(r<<sh);sh-=4;if(sh<0)break;}
+ return sc;
+}
+
+// Precomputed Chen/Sklansky-inspired preflop strength [0..1] for any 2 cards (encoded 0..12)
+function pkPfScorePair(rA,rB,suited){
+ const hi=rA>=rB?rA:rB,lo=rA>=rB?rB:rA;
+ const gap=hi-lo;
+ if(hi===lo){
+  return Math.min(1.0,0.49+hi*0.036+(hi>=7?0.04:0)+(hi===12?0.04:0));
+ }
+ const hv=hi+2,lv=lo+2;
+ let s=((hv-2)/12)*0.44+((lv-2)/12)*0.24;
+ if(suited)s+=0.075;
+ if(gap===1)s+=0.06;
+ else if(gap===2)s+=0.035;
+ else if(gap===3)s+=0.01;
+ else if(gap>=5)s-=0.06;
+ if(hi===12&&lo>=8)s+=0.05;
+ if(hi===12&&lo===11)s+=0.03;
+ if(hi<=5&&!suited&&gap>=2)s-=0.07;
+ return Math.max(0.05,Math.min(0.86,s));
+}
+const PK_PF_TBL=(()=>{
+ const t=new Float32Array(52*52);
+ for(let a=0;a<52;a++){
+  for(let b=0;b<52;b++){
+   t[a*52+b]=pkPfScorePair(a>>2,b>>2,(a&3)===(b&3));
   }
  }
- return Math.max(0.05,Math.min(0.99,score));
+ return t;
+})();
+
+function pkResetOppStats(n){
+ pkOppStats=Array.from({length:n},()=>({
+  hands:0,vpip:0,pfr:0,sawFlop:0,postBets:0,postCalls:0,facedBet:0,foldedToBet:0
+ }));
+ pkHandCtx={handNum:0,preflopRaiserIdx:-1,lastAggressorIdx:-1,streetBetCount:0,streetStage:'preflop',vpipSet:new Set(),pfrSet:new Set(),sawFlopSet:new Set()};
 }
-function pkHasDrawPotential(hole,board){
- if(!Array.isArray(hole)||hole.length<2||!Array.isArray(board)||board.length<3||board.length>=5)return false;
- const all=[...hole,...board];
- const bySuit=new Map();
- for(const c of all)bySuit.set(c.suit,(bySuit.get(c.suit)||0)+1);
- const flushDraw=[...bySuit.values()].some(cnt=>cnt===4);
- const vals=[...new Set(all.map(c=>c.val===14?1:c.val).concat(all.map(c=>c.val)))].sort((a,b)=>a-b);
- let openEnded=false;
- for(let i=0;i<=vals.length-4;i++){
-  if(vals[i+3]-vals[i]===3)openEnded=true;
+function pkTrackAction(game,seatIdx,act,toCall){
+ if(!pkOppStats||!pkOppStats[seatIdx])return;
+ const st=pkOppStats[seatIdx];
+ if(game.stage==='preflop'){
+  if((act==='call'||act==='raise')&&!pkHandCtx.vpipSet.has(seatIdx)){
+   pkHandCtx.vpipSet.add(seatIdx);st.vpip++;
+  }
+  if(act==='raise'){
+   if(!pkHandCtx.pfrSet.has(seatIdx)){pkHandCtx.pfrSet.add(seatIdx);st.pfr++;}
+   pkHandCtx.preflopRaiserIdx=seatIdx;
+   pkHandCtx.lastAggressorIdx=seatIdx;
+   pkHandCtx.streetBetCount++;
+  }
+ }else{
+  if(toCall>0){
+   st.facedBet++;
+   if(act==='fold')st.foldedToBet++;
+  }
+  if(act==='raise'){
+   st.postBets++;
+   pkHandCtx.lastAggressorIdx=seatIdx;
+   pkHandCtx.streetBetCount++;
+  }else if(act==='call'){
+   st.postCalls++;
+  }
  }
- return flushDraw||openEnded;
 }
-function pkEffectiveAILevel(game,actor){
- const lv=normAILevel(actor?.aiStrength||cfgAIStrength);
- if(lv==='pro'&&Array.isArray(game?.board)&&game.board.length>=3){
-  // In late streets, Pro blends in occasional positional/semi-bluff pressure
-  return 'pro';
+function pkGetOppProfile(seatIdx){
+ const st=pkOppStats?.[seatIdx];
+ if(!st||st.hands<5)return {known:false,vpip:0.28,pfr:0.17,af:1.6,foldToBet:0.42};
+ const vpip=Math.max(0.08,Math.min(0.88,(st.vpip+2.2)/(st.hands+8)));
+ const pfr=Math.max(0.04,Math.min(0.65,(st.pfr+1.3)/(st.hands+8)));
+ const af=(st.postBets+1.6)/(st.postCalls+1.0);
+ const ftb=(st.foldedToBet+2.1)/(st.facedBet+5.0);
+ return {known:true,vpip,pfr,af,foldToBet:Math.max(0.18,Math.min(0.75,ftb))};
+}
+
+function pkGetPositionInfo(game,seatIdx){
+ const live=game.players.filter(p=>!p.departed&&!p.eliminated);
+ const n=live.length;
+ const isSB=seatIdx===game.sbIdx;
+ const isBB=seatIdx===game.bbIdx;
+ const isBTN=seatIdx===game.dealerIdx;
+ // Count seats clockwise from dealer to seatIdx
+ let distFromBTN=0,s=game.dealerIdx,guard=0;
+ while(s!==seatIdx&&guard<game.players.length){
+  s=(s+1)%game.players.length;
+  if(!game.players[s].departed&&!game.players[s].eliminated)distFromBTN++;
+  guard++;
  }
- return lv;
+ const isCO=n>=4&&distFromBTN===n-1;
+ const isLate=isBTN||isCO;
+ const isEarly=n>=5&&distFromBTN>=3&&distFromBTN<=Math.floor(n/2)+1&&!isLate&&!isSB&&!isBB;
+ // Check IP postflop: no non-folded player behind seatIdx before/including button
+ let actingBehind=0;
+ if(game.stage!=='preflop'){
+  let cur=seatIdx,g2=0;
+  while(cur!==game.dealerIdx&&g2<game.players.length){
+   cur=(cur+1)%game.players.length;
+   const pl=game.players[cur];
+   if(pl&&!pl.folded&&!pl.eliminated&&!pl.allIn)actingBehind++;
+   g2++;
+  }
+ }
+ const oppSeats=game.players.filter(p=>p.idx!==seatIdx&&!p.folded&&!p.eliminated).map(p=>p.idx);
+ const behindPreflop=game.stage==='preflop'?game.players.filter(p=>p.idx!==seatIdx&&!p.folded&&!p.eliminated&&!p.acted).length:actingBehind;
+ return {n,isBTN,isCO,isSB,isBB,isLate,isEarly,isIP:actingBehind===0,oppSeats,behindPreflop};
 }
+
+function pkAnalyzeBoard(hole,board){
+ const res={
+  boardFlush:0,boardPaired:false,boardTrips:false,boardConnected:0,boardHigh:0,
+  heroCat:0,hasTopPair:false,hasOverPair:false,hasSecondPair:false,hasStrongKicker:false,
+  hasFlushDraw:false,hasNutFlushDraw:false,hasOESD:false,hasGutshot:false,
+  hasBackdoorFlush:false,hasNutFlushBlocker:false,outs:0
+ };
+ if(!Array.isArray(hole)||hole.length<2||!Array.isArray(board)||board.length<3)return res;
+ const h0=hole[0],h1=hole[1];
+ const all=[h0,h1,...board];
+ const bSuitCnt=[0,0,0,0],allSuitCnt=[0,0,0,0];
+ const bRankCnt=new Int8Array(13);
+ let bMask=0,allMask=0;
+ for(const c of board){
+  const r=c.val-2,s=PK_SUIT_ID[c.suit]??0;
+  bSuitCnt[s]++;bRankCnt[r]++;bMask|=1<<r;
+  if(c.val>res.boardHigh)res.boardHigh=c.val;
+ }
+ for(const c of all){
+  const r=c.val-2,s=PK_SUIT_ID[c.suit]??0;
+  allSuitCnt[s]++;allMask|=1<<r;
+ }
+ res.boardFlush=Math.max(bSuitCnt[0],bSuitCnt[1],bSuitCnt[2],bSuitCnt[3]);
+ let maxBR=0;
+ for(let r=0;r<13;r++)if(bRankCnt[r]>maxBR)maxBR=bRankCnt[r];
+ res.boardPaired=maxBR>=2;
+ res.boardTrips=maxBR>=3;
+ // Board connectedness (count close rank spans within 4)
+ let conn=0;
+ for(let i=0;i<=8;i++){
+  let cIn=0;for(let k=0;k<5;k++)if(bMask&(1<<(i+k)))cIn++;
+  if(cIn>conn)conn=cIn;
+ }
+ if((bMask&0x100F)){let wc=0;for(const b of [12,0,1,2,3])if(bMask&(1<<b))wc++;if(wc>conn)conn=wc;}
+ res.boardConnected=conn>=4?3:(conn===3?2:(conn===2?1:0));
+
+ const encAll=all.map(pkEncodeCard);
+ const ev=pkFastEval(encAll,encAll.length);
+ res.heroCat=ev>>20;
+
+ const hiH=Math.max(h0.val,h1.val),loH=Math.min(h0.val,h1.val);
+ const pairedHole=h0.val===h1.val;
+ if(res.heroCat===1){
+  const pRank=((ev>>16)&0xF)+2;
+  if(pairedHole&&h0.val>res.boardHigh)res.hasOverPair=true;
+  if(pRank>=res.boardHigh){res.hasTopPair=true;res.hasStrongKicker=(loH>=11||hiH===14);}
+  else if(pRank>=Math.max(2,board.map(c=>c.val).sort((a,b)=>b-a)[1]||2)){res.hasSecondPair=true;}
+ }
+ // Draws (only before river)
+ if(board.length<5){
+  for(let s=0;s<4;s++){
+   if(allSuitCnt[s]===4&&bSuitCnt[s]<4){
+    res.hasFlushDraw=true;
+    const heroHasAce=(PK_SUIT_ID[h0.suit]===s&&h0.val===14)||(PK_SUIT_ID[h1.suit]===s&&h1.val===14);
+    if(heroHasAce)res.hasNutFlushDraw=true;
+   }else if(board.length===3&&allSuitCnt[s]===3&&bSuitCnt[s]<3){
+    res.hasBackdoorFlush=true;
+   }
+  }
+  // Exact straight-draw out counting (distinguishes true 8-out OESD/double-gutter from 4-out gutshot incl. AKQJ & wheel)
+  if(res.heroCat<4){
+   let stOuts=0;
+   for(let r=0;r<13;r++){
+    if((allMask&(1<<r))===0&&PK_STRAIGHT_HIGH[allMask|(1<<r)]>=0)stOuts++;
+   }
+   res.hasOESD=stOuts>=2;
+   res.hasGutshot=stOuts===1;
+  }
+  res.outs=(res.hasFlushDraw?9:0)+(res.hasOESD?8:(res.hasGutshot?4:0))-(res.hasFlushDraw&&res.hasOESD?2:0);
+ }
+ // Flush blocker on 3+ flush boards
+ if(res.boardFlush>=3){
+  const flSuit=[0,1,2,3].find(s=>bSuitCnt[s]>=3);
+  if(flSuit!==undefined&&res.heroCat<5){
+   if((PK_SUIT_ID[h0.suit]===flSuit&&h0.val===14)||(PK_SUIT_ID[h1.suit]===flSuit&&h1.val===14)){
+    res.hasNutFlushBlocker=true;
+   }
+  }
+ }
+ return res;
+}
+
+function pkEstimateEquityMC(game,hole,board,oppSeats,level,maxMs){
+ const nOpp=oppSeats.length;
+ if(nOpp<=0)return 1.0;
+ const encH0=pkEncodeCard(hole[0]),encH1=pkEncodeCard(hole[1]);
+ const encBoard=board.map(pkEncodeCard);
+ const dead=new Uint8Array(52);
+ dead[encH0]=1;dead[encH1]=1;
+ for(const bc of encBoard)dead[bc]=1;
+ const deck=[];
+ for(let c=0;c<52;c++)if(!dead[c])deck.push(c);
+ const nDeck=deck.length;
+
+ // Range minimum preflop percentile per opponent based on level & observed action
+ const oppMinScore=oppSeats.map(oidx=>{
+  if(level==='normal')return (pkHandCtx.preflopRaiserIdx===oidx?0.36:0.0);
+  const prof=pkGetOppProfile(oidx);
+  const isPFR=pkHandCtx.preflopRaiserIdx===oidx;
+  const isAgg=pkHandCtx.lastAggressorIdx===oidx;
+  const bc=pkHandCtx.streetBetCount||0;
+  let thr=0.0;
+  if(isPFR||isAgg){
+   thr=bc>=3?0.78:(bc===2?0.64:0.46);
+  }else if(game.stage!=='preflop'){
+   thr=bc>=2?0.50:0.25;
+  }
+  if(level==='pro'&&prof.known){
+   if(prof.vpip>0.45)thr=Math.max(0,thr-0.16);
+   else thr+=(0.28-prof.vpip)*0.55;
+   if(isAgg&&prof.af>2.8)thr-=0.10;
+  }
+  return Math.max(0.0,Math.min(0.84,thr));
+ });
+
+ const targetTrials=level==='pro'?750:(level==='strong'?380:160);
+ const needBoard=5-encBoard.length;
+ let seed=(secureInt(0x7fffffff)^(game.turnId*2654435761))>>>0;
+ const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+
+ const hero7=new Int8Array(7);
+ const opp7=new Int8Array(7);
+ hero7[0]=encH0;hero7[1]=encH1;
+ for(let i=0;i<encBoard.length;i++){hero7[2+i]=encBoard[i];opp7[2+i]=encBoard[i];}
+
+ const t0=performance.now();
+ let eqSum=0,done=0;
+ for(let tr=0;tr<targetTrials;tr++){
+  if(tr>=64&&(tr&31)===0&&performance.now()-t0>maxMs)break;
+  // Rejection-sample opponent hole cards with light range weighting (capped tries)
+  let pos=0;
+  const swapPick=i=>{const j=i+((rnd()*(nDeck-i))|0);const tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;return deck[i];};
+  // Draw opponent hands first using quick range acceptance
+  let ok=true;
+  const oh0=new Int8Array(nOpp),oh1=new Int8Array(nOpp);
+  for(let oi=0;oi<nOpp;oi++){
+   const thr=oppMinScore[oi];
+   let cA=0,cB=0;
+   if(thr<=0.01){
+    cA=swapPick(pos++);cB=swapPick(pos++);
+   }else{
+    let accepted=false;
+    for(let tries=0;tries<4;tries++){
+     const jA=pos+((rnd()*(nDeck-pos))|0);
+     let jB=pos+((rnd()*(nDeck-pos-1))|0);
+     if(jB>=jA)jB++;
+     const candA=deck[jA],candB=deck[jB];
+     if(PK_PF_TBL[candA*52+candB]>=thr||tries===3){
+      let tmp=deck[pos];deck[pos]=deck[jA];deck[jA]=tmp;
+      const newJB=jB===pos?jA:jB;
+      tmp=deck[pos+1];deck[pos+1]=deck[newJB];deck[newJB]=tmp;
+      cA=deck[pos];cB=deck[pos+1];pos+=2;accepted=true;break;
+     }
+    }
+    if(!accepted){ok=false;break;}
+   }
+   oh0[oi]=cA;oh1[oi]=cB;
+  }
+  if(!ok||pos+needBoard>nDeck)continue;
+  for(let k=0;k<needBoard;k++){
+   const bc=swapPick(pos++);
+   hero7[2+encBoard.length+k]=bc;
+   opp7[2+encBoard.length+k]=bc;
+  }
+  const hScore=pkFastEval(hero7,7);
+  let ties=0,lost=false;
+  for(let oi=0;oi<nOpp;oi++){
+   opp7[0]=oh0[oi];opp7[1]=oh1[oi];
+   const os=pkFastEval(opp7,7);
+   if(os>hScore){lost=true;break;}
+   if(os===hScore)ties++;
+  }
+  if(!lost)eqSum+=(ties>0?(1/(ties+1)):1);
+  done++;
+ }
+ return done>0?eqSum/done:0.5;
+}
+
+function pkPreflopDecision(game,p,lv,pos,toCall,potTotal,maxTotal,minTarget,canRaise){
+ const rA=p.hole[0].val-2,rB=p.hole[1].val-2,rHi=rA>=rB?rA:rB,rLo=rA>=rB?rB:rA,suited=p.hole[0].suit===p.hole[1].suit;
+ const pf=PK_PF_TBL[pkEncodeCard(p.hole[0])*52+pkEncodeCard(p.hole[1])];
+ const bb=Math.max(1,game.bb);
+ const effBB=(p.bet+p.chips)/bb;
+ const betCount=pkHandCtx.streetBetCount||0;
+ const roll=secureInt(100)/100;
+ const raiseTo=mult=>{
+  return Math.min(maxTotal,Math.max(minTarget,Math.round(game.currentBet+bb*mult)));
+ };
+ const potOdds=toCall/Math.max(1,potTotal+toCall);
+
+ // Short-stack Push/Fold (Strong <= 10 BB, Pro <= 12 BB)
+ const pushLimit=lv==='pro'?12:(lv==='strong'?10:0);
+ if(pushLimit>0&&effBB<=pushLimit&&canRaise){
+  const nBehind=Math.max(1,pos.behindPreflop);
+  let pushThr=0.40+(nBehind-1)*0.055+(betCount>=1?0.12:0);
+  if(effBB<=6)pushThr-=0.08;
+  if(lv==='pro'&&betCount>=1&&pkHandCtx.lastAggressorIdx>=0){
+   const pr=pkGetOppProfile(pkHandCtx.lastAggressorIdx);
+   if(pr.known)pushThr+=(0.26-pr.vpip)*0.22;
+  }
+  if(pf>=pushThr){
+   return {turnId:game.turnId,action:'raise',targetBet:maxTotal};
+  }
+  if(toCall===0)return {turnId:game.turnId,action:'check'};
+  if(toCall>=p.chips&&pf>=0.52)return {turnId:game.turnId,action:'call'};
+  if(toCall<=bb*1.5&&pf>=0.42)return {turnId:game.turnId,action:'call'};
+  return {turnId:game.turnId,action:'fold'};
+ }
+
+ // Normal preflop: solid, avoids trash OOP & never folds monsters
+ if(lv==='normal'){
+  if(toCall===0){
+   if(canRaise&&pf>=0.56&&roll<0.82)return {turnId:game.turnId,action:'raise',targetBet:raiseTo(2.5)};
+   return {turnId:game.turnId,action:'check'};
+  }
+  if(pf>=0.74&&canRaise&&roll<0.78)return {turnId:game.turnId,action:'raise',targetBet:raiseTo(betCount>=1?3.5:2.5)};
+  if(betCount<=1){
+   if(pf>=0.45)return {turnId:game.turnId,action:'call'};
+   if(pf>=0.36&&(toCall<=bb*2.5||pos.isLate||pos.isBB)&&potOdds<=0.34)return {turnId:game.turnId,action:'call'};
+  }else{
+   if(pf>=0.60)return {turnId:game.turnId,action:'call'};
+   if(pf>=0.52&&potOdds<=0.28)return {turnId:game.turnId,action:'call'};
+  }
+  return toCall<=bb*0.5&&pf>=0.30?{turnId:game.turnId,action:'call'}:{turnId:game.turnId,action:'fold'};
+ }
+
+ // Strong & Pro position-aware preflop ranges
+ const isStealPos=pos.isBTN||pos.isCO||pos.isSB;
+ const openThr=pos.isEarly?0.52:(isStealPos?0.36:0.46);
+ const openSize=pos.isEarly?2.6:(pos.isBTN?2.2:(pos.isSB?3.0:2.5));
+ if(betCount===0){
+  // Unopened or limped pot
+  if(toCall===0){
+   if(canRaise&&(pf>=openThr||(lv==='pro'&&pos.isSB&&pf>=0.34&&roll<0.55))){
+    return {turnId:game.turnId,action:'raise',targetBet:raiseTo(openSize)};
+   }
+   return {turnId:game.turnId,action:'check'};
+  }
+  if(canRaise&&pf>=openThr&&roll<(lv==='pro'?0.88:0.82)){
+   const extraLimps=Math.max(0,Math.floor(potTotal/bb)-2);
+   return {turnId:game.turnId,action:'raise',targetBet:raiseTo(openSize+extraLimps*0.8)};
+  }
+  if(toCall<=bb&&(pf>=0.30||(pos.isBB&&pf>=0.20)||pos.isLate&&pf>=0.32))return {turnId:game.turnId,action:'call'};
+  return {turnId:game.turnId,action:'fold'};
+ }
+ // Facing a raise (betCount === 1) or 3-bet+ (betCount >= 2)
+ const aggProf=pkGetOppProfile(pkHandCtx.lastAggressorIdx);
+ const looseAdj=(lv==='pro'&&aggProf.known)?(aggProf.vpip-0.27)*0.22:0;
+ if(betCount===1){
+  const threeBetThr=(pos.isBTN||pos.isBB)?0.68:0.72;
+  const bluff3Bet=lv==='pro'&&pos.isBTN&&suited&&rHi===12&&rLo<=3&&roll<0.28; // A2s-A5s blocker 3-bet
+  if(canRaise&&(pf>=threeBetThr+looseAdj||bluff3Bet)&&roll<(lv==='pro'?0.82:0.72)){
+   const mult3=pos.isIP?3.0:3.7;
+   const t3=Math.min(maxTotal,Math.max(minTarget,Math.round(game.currentBet*mult3)));
+   return {turnId:game.turnId,action:'raise',targetBet:t3};
+  }
+  const callThr=(pos.isBB?0.32:(pos.isLate?0.36:0.46))+looseAdj;
+  if(pf>=callThr&&toCall<=bb*4.5)return {turnId:game.turnId,action:'call'};
+  if(pf>=callThr-0.05&&potOdds<=0.28)return {turnId:game.turnId,action:'call'};
+  return {turnId:game.turnId,action:'fold'};
+ }
+ // Facing 3-bet / 4-bet+
+ const fourBetThr=betCount===2?0.78:0.87;
+ if(canRaise&&pf>=fourBetThr&&roll<0.85){
+  const t4=Math.min(maxTotal,Math.max(minTarget,Math.round(game.currentBet*2.5)));
+  return {turnId:game.turnId,action:'raise',targetBet:t4};
+ }
+ const call3Thr=(betCount===2?0.58:0.72)+(lv==='pro'&&aggProf.known?(0.20-aggProf.pfr)*0.25:0);
+ if(pf>=call3Thr&&potOdds<=0.34)return {turnId:game.turnId,action:'call'};
+ if(pf>=0.60&&pos.isIP&&potOdds<=0.25&&effBB>=35)return {turnId:game.turnId,action:'call'}; // set-mining / deep implied odds
+ return {turnId:game.turnId,action:'fold'};
+}
+
 function pkChooseAIMove(game,actorIdx){
  const p=game.players[actorIdx];
- const lv=pkEffectiveAILevel(game,p);
- const isPro=lv==='pro';
- const isStrong=lv==='strong'||isPro;
+ const lv=normAILevel(p.aiStrength||cfgAIStrength);
  const toCall=Math.max(0,game.currentBet-p.bet);
  const maxTotal=p.bet+p.chips;
  const minTarget=game.currentBet+game.minRaise;
- const canRaise=maxTotal>game.currentBet;
+ const canRaise=maxTotal>game.currentBet&&canPlayerRaise(game,p);
  const pots=computeSidePots(game.players);
- const potTotal=pots.reduce((s,pt)=>s+pt.amount,0);
- let str=pkEstimateHandStrength(p.hole,game.board);
- const hasDraw=pkHasDrawPotential(p.hole,game.board);
- if(isStrong&&hasDraw){
-  str=Math.min(0.99,str+(isPro?0.14:0.11));
- }
- if(isPro&&game.stage==='preflop'&&Array.isArray(p.hole)&&p.hole.length===2){
-  const hi=Math.max(p.hole[0].val,p.hole[1].val);
-  const paired=p.hole[0].val===p.hole[1].val;
-  const suited=p.hole[0].suit===p.hole[1].suit;
-  if(paired&&hi>=10)str=Math.min(0.99,str+0.08);
-  else if(suited&&hi>=11)str=Math.min(0.99,str+0.05);
- }
- const roll=secureInt(100)/100;
+ const potTotal=Math.max(game.bb,pots.reduce((s,pt)=>s+pt.amount,0));
+ const pos=pkGetPositionInfo(game,actorIdx);
+ const oppSeats=pos.oppSeats;
 
- if(toCall===0){
-  const betThreshold=isPro?0.52:(isStrong?0.58:0.68);
-  const betFreq=isPro?0.8:(isStrong?0.74:0.65);
-  const semiBluff=isPro&&hasDraw&&roll<0.45;
-  if(canRaise&&((str>betThreshold&&roll<betFreq)||semiBluff)){
-   const potFrac=isPro?0.78:(isStrong?0.72:0.6);
-   const capFrac=isPro?0.75:(isStrong?0.65:0.5);
-   const rawTarget=game.currentBet+Math.max(game.minRaise,Math.min(Math.floor(potTotal*potFrac)||game.bb*2,Math.floor(maxTotal*capFrac)));
-   const target=Math.max(minTarget,Math.min(maxTotal,rawTarget));
-   return {turnId:game.turnId,action:'raise',targetBet:target};
+ if(game.stage==='preflop'){
+  return pkPreflopDecision(game,p,lv,pos,toCall,potTotal,maxTotal,minTarget,canRaise);
+ }
+
+ // Postflop: board texture + fast range-weighted Monte Carlo equity
+ const fastCap=pkAutoMode?(lv==='pro'?20:(lv==='strong'?12:7)):(lv==='pro'?42:(lv==='strong'?24:12));
+ const eq=pkEstimateEquityMC(game,p.hole,game.board,oppSeats,lv,fastCap);
+ const tex=pkAnalyzeBoard(p.hole,game.board);
+ const nOpps=Math.max(1,oppSeats.length);
+ const potOdds=toCall/Math.max(1,potTotal+toCall);
+ const roll=secureInt(100)/100;
+ const betSizeTarget=frac=>{
+  const added=Math.max(game.minRaise,Math.round((potTotal+toCall)*frac));
+  return Math.min(maxTotal,Math.max(minTarget,game.currentBet+added));
+ };
+ const isWet=tex.boardFlush>=2||tex.boardConnected>=2;
+ const isPFR=pkHandCtx.preflopRaiserIdx===actorIdx;
+ const effBB=(p.bet+p.chips)/Math.max(1,game.bb);
+ const spr=(p.bet+p.chips)/Math.max(1,potTotal);
+
+ // ===== NORMAL: solid equity-driven recreational player =====
+ if(lv==='normal'){
+  if(toCall===0){
+   if(canRaise){
+    if(eq>=0.62&&roll<0.84)return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(isWet?0.66:0.52)};
+    if(isPFR&&game.stage==='flop'&&nOpps<=2&&roll<0.42)return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(0.45)};
+    if((tex.hasFlushDraw||tex.hasOESD)&&roll<0.24)return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(0.50)};
+   }
+   return {turnId:game.turnId,action:'check'};
   }
+  if(canRaise&&eq>=0.76&&roll<0.75)return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(0.75)};
+  const drawBoost=(tex.hasFlushDraw?0.10:(tex.hasOESD?0.08:(tex.hasGutshot?0.03:0)));
+  if(eq+drawBoost>=potOdds+0.03)return {turnId:game.turnId,action:'call'};
+  if(toCall<=game.bb&&eq>=0.25)return {turnId:game.turnId,action:'call'};
+  return {turnId:game.turnId,action:'fold'};
+ }
+
+ // ===== STRONG: texture-aware sizing, semi-bluffs, kicker caution =====
+ if(lv==='strong'){
+  const strongValue=tex.heroCat>=3||tex.hasOverPair||(tex.hasTopPair&&tex.hasStrongKicker);
+  if(toCall===0){
+   if(canRaise){
+    // Occasional trap with monster in position on dry flop
+    if(tex.heroCat>=3&&pos.isIP&&game.stage==='flop'&&!isWet&&roll<0.22)return {turnId:game.turnId,action:'check'};
+    if(eq>=0.58||strongValue){
+     const sz=isWet?0.72:(eq>=0.72?0.66:0.44);
+     return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(sz)};
+    }
+    if(isPFR&&game.stage==='flop'&&nOpps<=2&&(!isWet||tex.hasBackdoorFlush)&&roll<0.58){
+     return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(isWet?0.55:0.33)};
+    }
+    if((tex.hasFlushDraw||tex.hasOESD)&&roll<(pos.isIP?0.46:0.32)){
+     return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(0.62)};
+    }
+   }
+   return {turnId:game.turnId,action:'check'};
+  }
+  const implied=game.stage!=='river'&&spr>=3.5&&(tex.hasFlushDraw||tex.hasOESD)?0.07:0;
+  if(canRaise&&(eq>=0.80||(strongValue&&eq>=0.70&&!tex.boardTrips))&&roll<0.78){
+   return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(isWet?0.85:0.70)};
+  }
+  if(canRaise&&(tex.hasNutFlushDraw||tex.hasOESD)&&game.stage==='flop'&&nOpps===1&&roll<0.22){
+   return {turnId:game.turnId,action:'raise',targetBet:betSizeTarget(0.85)};
+  }
+  if(eq+implied>=potOdds+0.015)return {turnId:game.turnId,action:'call'};
+  return {turnId:game.turnId,action:'fold'};
+ }
+
+ // ===== PRO: Adaptive EV engine across Fold / Check / Call / Sizings / All-in =====
+ // Estimate opponents' collective fold probability against a bet of fraction `frac`
+ const avgFoldToBet=(()=>{
+  let sum=0;
+  for(const oi of oppSeats)sum+=pkGetOppProfile(oi).foldToBet;
+  return sum/Math.max(1,oppSeats.length);
+ })();
+ const estFoldProb=frac=>{
+  // Adaptive fold equity: stays conservative vs calling stations and multi-way pots
+  let baseF=avgFoldToBet+(frac-0.55)*0.14;
+  if(isPFR&&game.stage==='flop')baseF+=0.06;
+  if(game.stage==='river'&&tex.hasNutFlushBlocker)baseF+=0.10;
+  if(isWet)baseF-=0.05;
+  if(toCall>0)baseF-=0.14; // Raises face tighter continuing ranges
+  baseF=Math.max(0.05,Math.min(0.58,baseF));
+  return Math.pow(baseF,nOpps);
+ };
+ // Realistic equity drop when opponents call a bet/raise of size `frac`
+ const eqVsCall=frac=>{
+  if(tex.heroCat>=3)return Math.max(0.05,Math.min(0.99,eq-0.04*frac*(1-eq)));
+  if(eq>=0.65)return Math.max(0.05,Math.min(0.99,eq-(0.10+0.10*frac)*(1-eq)));
+  return Math.max(0.03,Math.min(0.99,eq*(0.72-0.18*Math.min(1.2,frac))));
+ };
+ const implied=(game.stage!=='river'&&spr>=3.0)?((tex.hasNutFlushDraw?0.09:(tex.hasFlushDraw||tex.hasOESD?0.065:(tex.hasGutshot?0.025:0)))*potTotal):0;
+
+ const candidates=[];
+ if(toCall===0){
+  candidates.push({act:'check',target:0,ev:eq*potTotal+(pos.isIP&&tex.heroCat>=3?potTotal*0.04:0)});
+ }else{
+  // Fold EV is 0; MDF encourages slightly wider defense vs single small bets in HU
+  const mdfBonus=(nOpps===1&&toCall<=potTotal*0.6&&eq>=0.24)?potTotal*0.025:0;
+  candidates.push({act:'fold',target:0,ev:0});
+  candidates.push({act:'call',target:0,ev:eq*(potTotal+toCall)-toCall+implied+mdfBonus});
+ }
+
+ if(canRaise){
+  const fracs=spr<=2.2?[0.55,1.0]:[0.33,0.55,0.78,1.12];
+  const seenTargets=new Set();
+  for(const frac of fracs){
+   const tgt=betSizeTarget(frac);
+   if(tgt<=game.currentBet||seenTargets.has(tgt))continue;
+   // Bluff discipline: do not spew large bluffs with pure air into calling stations or facing bets
+   if(eq<0.35&&!tex.hasFlushDraw&&!tex.hasOESD&&(toCall>0||avgFoldToBet<0.34||(game.stage==='river'&&!tex.hasNutFlushBlocker&&roll>0.25)))continue;
+   if(toCall>0&&eq<0.72&&!(tex.hasNutFlushDraw&&game.stage==='flop'&&nOpps===1))continue;
+   seenTargets.add(tgt);
+   const invest=tgt-p.bet;
+   const addedOverCall=tgt-game.currentBet;
+   const fEq=estFoldProb(frac);
+   const eqC=eqVsCall(frac);
+   const winPot=potTotal+invest+addedOverCall;
+   const ev=(fEq*potTotal)+((1-fEq)*(eqC*winPot-invest));
+   // Penalize pure-air river/turn bluffs into multi-way pots & encourage strong value sizing
+   let adj=ev;
+   if(nOpps>=3&&eq<0.40&&!tex.hasFlushDraw&&!tex.hasOESD)adj-=potTotal*0.18;
+   if(game.stage==='river'&&eq>=0.28&&eq<=0.56&&!tex.hasNutFlushBlocker)adj-=potTotal*0.12; // prefer showdown value
+   if(game.stage==='river'&&eq<0.24&&!tex.hasNutFlushBlocker&&roll>0.28)adj-=potTotal*0.14;
+   candidates.push({act:'raise',target:tgt,ev:adj,frac});
+  }
+  if(!seenTargets.has(maxTotal)&&maxTotal>game.currentBet){
+   const invest=maxTotal-p.bet;
+   const jamFrac=invest/Math.max(1,potTotal);
+   if(jamFrac<=2.6||effBB<=14){
+    const fEq=estFoldProb(Math.min(1.6,jamFrac));
+    const eqC=eqVsCall(Math.min(1.5,jamFrac));
+    const ev=(fEq*potTotal)+((1-fEq)*(eqC*(potTotal+invest*2)-invest));
+    candidates.push({act:'raise',target:maxTotal,ev:ev-potTotal*0.02,frac:jamFrac});
+   }
+  }
+ }
+
+ candidates.sort((a,b)=>b.ev-a.ev);
+ let pick=candidates[0];
+ // Subtle mixed-frequency balancing on very close EV spots (harder to exploit)
+ if(candidates.length>1&&candidates[1].ev>=pick.ev-potTotal*0.03&&roll<0.24){
+  pick=candidates[1];
+ }
+ // Occasional slowplay trap with nuts/sets IP on dry flop
+ if(toCall===0&&tex.heroCat>=3&&!isWet&&pos.isIP&&game.stage==='flop'&&roll<0.26){
   return {turnId:game.turnId,action:'check'};
  }
-
- const potOdds=toCall/Math.max(1,potTotal+toCall);
- const raiseThreshold=isPro?0.64:(isStrong?0.7:0.78);
- const raiseFreq=isPro?0.66:(isStrong?0.58:0.45);
- if(canRaise&&str>raiseThreshold&&roll<raiseFreq){
-  const potFrac=isPro?0.9:(isStrong?0.85:0.7);
-  const capFrac=isPro?0.85:(isStrong?0.78:0.65);
-  const rawTarget=game.currentBet+Math.max(game.minRaise,Math.min(Math.floor(potTotal*potFrac)||game.minRaise,Math.floor(maxTotal*capFrac)));
-  const target=Math.max(minTarget,Math.min(maxTotal,rawTarget));
-  return {turnId:game.turnId,action:'raise',targetBet:target};
- }
- const margin=isPro?0.02:(isStrong?0.06:0.16);
- const cheapCap=isPro?Math.floor(game.bb*1.5):(isStrong?Math.floor(game.bb*1.25):game.bb);
- if(str+margin>=potOdds||toCall<=cheapCap){
-  return {turnId:game.turnId,action:'call'};
- }
+ if(pick.act==='raise')return {turnId:game.turnId,action:'raise',targetBet:pick.target};
+ if(pick.act==='call')return {turnId:game.turnId,action:'call'};
+ if(pick.act==='check')return {turnId:game.turnId,action:'check'};
  return {turnId:game.turnId,action:'fold'};
 }
 function pkScheduleAITurn(){
