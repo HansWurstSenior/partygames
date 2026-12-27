@@ -3360,7 +3360,9 @@ function chRenderStyleModal() {
   + `<button type="button" class="${animMode === 'battle' ? 'is-active' : ''}" data-ch-style="anim" data-val="battle">⚔️ Battle</button>`
   + `</div>`
   + `<p class="ch-style-note">${esc(L('Im Battle-Modus gibt es beim Schlagen kurze Mini-Kampfphasen (Schwertschlag, Blitz, Zauberstrahl, Boulder), Trefferschock und Effekte – auf Wunsch samt Sound (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Battle Mode adds quick clash animations on captures (sword slash, lightning, arcane beam, boulder smash) with sparks and optional sound (follows the global sound toggle). Stored locally per device.', 'In’n Battle-Modus gifft dat bi’t Slahn korte Mini-Kampfszenen mit Effekten un Sound (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
-  + reducedNote;
+  + reducedNote
+  + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Änderungen werden sofort gespeichert', 'Changes are saved automatically', 'Ännern warrt foorts spiekert'))}</span>`
+  + `<button type="button" class="ch-primary" data-ch-style="done">✓ ${esc(L('Fertig', 'Done', 'Klaar'))}</button></div>`;
 }
 
 function chOpenStyleModal() {
@@ -3452,6 +3454,8 @@ styleDlg?.addEventListener('click', e => {
   if (val === 'battle') chRunStyleDemoBattle();
  } else if (kind === 'demo-battle') {
   chRunStyleDemoBattle();
+ } else if (kind === 'done') {
+  chCloseStyleModal();
  }
 });
 styleDlg?.addEventListener('close', () => {
