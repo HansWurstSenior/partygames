@@ -27,6 +27,7 @@ REQUIRED_SCRIPT_IDS = [
     "mia-ui",
     "kniffeln-game",
     "perudo-game-module",
+    "pokern-game",
     "schach-game",
     "backgammon-game",
     "partygames-core",
@@ -290,11 +291,13 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
     bg_mod_js = find_script_by_id(html_text, "backgammon-game") or (external_js or {}).get("js/backgammon-game.js", "")
     swim_mod_js = find_script_by_id(html_text, "schwimmen-game") or (external_js or {}).get("js/schwimmen-game.js", "")
     kn_mod_js = find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")
+    pk_mod_js = find_script_by_id(html_text, "pokern-game") or find_poker_script(html_text) or (external_js or {}).get("js/pokern-game.js", "")
+    ch_mod_js = find_script_by_id(html_text, "schach-game") or (external_js or {}).get("js/schach-game.js", "")
     module_specs = [
         ("schwimmen", swim_mod_js, "ROOM_PREFIX", "ONLINE_PROTOCOL"),
         ("kniffeln", kn_mod_js, "KN_ROOM_PREFIX", "KN_PROTOCOL"),
-        ("pokern", find_poker_script(html_text), "PK_ROOM_PREFIX", "PK_PROTOCOL"),
-        ("schach", find_script_by_id(html_text, "schach-game"), "CH_ROOM_PREFIX", "CH_PROTOCOL"),
+        ("pokern", pk_mod_js, "PK_ROOM_PREFIX", "PK_PROTOCOL"),
+        ("schach", ch_mod_js, "CH_ROOM_PREFIX", "CH_PROTOCOL"),
         ("backgammon", bg_mod_js, "BG_ROOM_PREFIX", "BG_PROTOCOL"),
     ]
     diag_proto_m = re.search(r'\bconst\s+diagProtocol\s*=([^;\n]+);', net_js)
@@ -399,9 +402,9 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
     ww_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "toggleWerwolfRules" in m.group(1) and "window.openWerwolf" in m.group(1)), "")
     wiring_pairs = [
         ("data-bg", bg_body),
-        ("data-ch", find_script_by_id(html_text, "schach-game")),
+        ("data-ch", find_script_by_id(html_text, "schach-game") or (external_js or {}).get("js/schach-game.js", "")),
         ("data-kn", find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")),
-        ("data-pk", find_poker_script(html_text)),
+        ("data-pk", find_script_by_id(html_text, "pokern-game") or find_poker_script(html_text) or (external_js or {}).get("js/pokern-game.js", "")),
         ("data-pr", find_script_by_id(html_text, "perudo-game-module")),
         ("data-mx", find_script_by_id(html_text, "mia-ui")),
         ("data-hs", hs_scope),
@@ -445,7 +448,7 @@ def main() -> int:
     html_path_obj = Path(args.html_path)
     html_text = html_path_obj.read_text(encoding="utf-8")
     ext_js_local: dict[str, str] = {}
-    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js"):
+    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js", "js/pokern-game.js", "js/schach-game.js"):
         ext_local = html_path_obj.parent / ext_rel
         if ext_local.is_file():
             ext_js_local[ext_rel] = ext_local.read_text(encoding="utf-8")
@@ -487,7 +490,7 @@ def main() -> int:
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
-                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js") if r in names}
+                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js", "js/pokern-game.js", "js/schach-game.js") if r in names}
                 errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")

@@ -3045,6 +3045,7 @@ async function bgCreateRoom() {
  }
  bgResetOnline(true);
  bgOnline.onlineName = hostName;
+ window.PartygamesNet?.resetPinAttempts?.('bg');
  bgOnline.isHost = true;
  bgOnline.hostName = hostName;
  bgOnline.pin = rawPin;
@@ -3131,7 +3132,8 @@ async function bgCreateRoom() {
      bgRender(); return;
     }
     if (d.type === 'BG_JOIN') {
-     if (String(d.pin || '') !== bgOnline.pin) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'pin' }); } catch (_) {} return; }
+     const bgPinChk = window.PartygamesNet?.checkPinAttempt ? window.PartygamesNet.checkPinAttempt('bg', conn.peer, String(d.pin || '') === bgOnline.pin) : { allowed: String(d.pin || '') === bgOnline.pin, locked: false, retryAfterSec: 0 };
+     if (!bgPinChk.allowed) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: bgPinChk.locked ? 'pin-locked' : 'pin', retryAfterSec: bgPinChk.retryAfterSec }); setTimeout(() => { try { conn.close(); } catch (_) {} }, 250); } catch (_) {} return; }
      if (g || bgOnline.players.length >= 2) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'full' }); } catch (_) {} return; }
      const guestName = String(d.name || 'Gast').trim().slice(0, 24) || 'Gast';
      if (bgOnline.players.some(pl => String(pl.name || '').trim().toLocaleLowerCase() === guestName.toLocaleLowerCase())) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'name' }); } catch (_) {} return; }
@@ -3313,7 +3315,10 @@ async function bgJoinRoom(slot, pin, resume = null) {
     session.resumeToken = ''; session.retryDeadline = 0;
     if (session.retryTimer) { clearTimeout(session.retryTimer); session.retryTimer = null; }
     conn.intentionalClose = true; try { conn.close(); } catch (_) {}
-    bgOnline.status = d.reason === 'pin'
+    const bgWait = Math.max(1, Number(d.retryAfterSec) || 15);
+    bgOnline.status = d.reason === 'pin-locked'
+     ? L('Zu viele falsche Zugangscodes. Bitte ' + bgWait + ' Sek. warten.', 'Too many wrong access codes. Please wait ' + bgWait + 's.', 'To vele verkehrte Togangscodes. Bitte ' + bgWait + ' Sek. töven.')
+     : d.reason === 'pin'
      ? L('Falscher Zugangscode.', 'Wrong access code.', 'Falscher Togangscode.')
      : d.reason === 'name'
       ? L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.', 'That name is already taken in this lobby. Please pick another name.', 'Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')
@@ -3396,6 +3401,7 @@ setInterval(() => {
 
 setInterval(() => {
  if (app.hidden || !g || g.mode === 'tutorial' || !g.timeLimitSec) return;
+ if (g.mode !== 'online' && document.querySelector('dialog[open]')) return;
  if (g.phase !== 'roll' && g.phase !== 'move' && g.phase !== 'double-offer' && g.phase !== 'resign-offer') return;
  const activeCol = (g.phase === 'double-offer' ? bgOppCol(g.doubleOfferBy) : (g.phase === 'resign-offer' ? bgOppCol(g.resignOfferBy) : g.turn));
  if (!g.clocks || typeof g.clocks[activeCol] !== 'number') return;

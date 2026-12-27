@@ -442,7 +442,7 @@ function startLocalGame() {
         
 
         /* --- Verbindung auf- und abbauen --- */
-        function teardownNetwork() {clearTimeout(swimAITimer);swimAITimer=null;swimAIPublic=[];document.getElementById('swim-ai-events')?.replaceChildren();
+        function teardownNetwork() {window.PartygamesNet?.resetPinAttempts?.('swim');clearTimeout(swimAITimer);swimAITimer=null;swimAIPublic=[];document.getElementById('swim-ai-events')?.replaceChildren();
             clearNetRecovery();
             networkGeneration++;hostCreating=false;joinInProgress=false;
             cancelRoomSearch();
@@ -692,7 +692,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             const myName=requireOnlineName('inet-online-player-name');
             if(!myName)return;
             teardownNetwork();mode='online';isHost=true;myPlayerIdx=0;
-            customRoomName='';roomPin=pinRaw||String(1000+secureRandomInt(9000));hostCreating=true;
+            customRoomName='';window.PartygamesNet?.resetPinAttempts?.('swim');roomPin=pinRaw||String(1000+secureRandomInt(9000));hostCreating=true;
             const generation=networkGeneration,btn=document.getElementById('inet-btn-create-lobby');btn.disabled=true;
             setInternetStatus('Verbinde mit dem öffentlichen Vermittlungsdienst …');
             try{await loadPeerLib();}catch(_){if(generation===networkGeneration){hostCreating=false;btn.disabled=false;showNoInternet();}return;}
@@ -2715,7 +2715,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 if(!c)return true;
                 if(d.protocol!==ONLINE_PROTOCOL){rejectJoin(c,'Die Online-Versionen sind nicht kompatibel. Bitte die App auf allen Geräten aktualisieren.');return true;}
                 if(typeof d.playerName!=='string'||!d.playerName.trim()||d.playerName.length>40||!/^[a-f0-9]{48}$/.test(d.resumeToken)){rejectJoin(c,'Ungültige Anmeldung.');return true;}
-                if(String(d.pin)!==roomPin){rejectJoin(c,'Falscher Zugangscode.');return true;}
+                const swPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('swim',c.peer,String(d.pin)===roomPin):{allowed:String(d.pin)===roomPin,locked:false,retryAfterSec:0};if(!swPinChk.allowed){rejectJoin(c,swPinChk.locked?'Zu viele falsche Zugangscodes. Bitte kurz warten.':'Falscher Zugangscode.');return true;}
                 if(d.instance&&d.instance!==netSession.instance){netSend(c,{type:'NET_SESSION_GONE'});networkLater(()=>c.close(),500);return true;}
                 if(member&&c.lobbyReady){sendAssignment(c,players.indexOf(member));return true;}
                 let idx=players.findIndex(p=>p.resumeToken===d.resumeToken);

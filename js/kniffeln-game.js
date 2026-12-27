@@ -1161,6 +1161,7 @@ async function knCreateRoom(){
  knOnline.onlineName=hostName;
  knResetOnline(true);
  knOnline.onlineName=hostName;
+ window.PartygamesNet?.resetPinAttempts?.('kn');
  knOnline.isHost=true;
  knOnline.myIdx=0;
  knOnline.hostName=hostName;
@@ -1257,7 +1258,7 @@ async function knCreateRoom(){
      if(knOnline.conns.includes(conn)){if(!g)knBroadcastLobby();return;}
      if(knOnline.conns.length>=7){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(_){}return;}
      if(g){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(_){}return;}
-     if(String(d.pin||'')!==knOnline.pin){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.')});conn.close();}catch(_){}return;}
+     const knPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('kn',conn.peer,String(d.pin||'')===knOnline.pin):{allowed:String(d.pin||'')===knOnline.pin,locked:false,retryAfterSec:0};if(!knPinChk.allowed){const wait=knPinChk.retryAfterSec;const msg=knPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg});conn.close();}catch(_){}return;}
      const guestName=String(d.name||'').trim().slice(0,24)||('Spieler '+(knOnline.players.length+1));
      if(knOnline.players.some(pl=>String(pl.name||'').trim().toLocaleLowerCase()===guestName.toLocaleLowerCase())){
       try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(_){}
