@@ -46,7 +46,7 @@ const CH_PIECE_SETS = [
  { id: 'modern',   name: () => L('Modern', 'Modern', 'Modern'), desc: () => L('Schlicht & kantig', 'Bold geometric', 'Schlicht & kantig') },
  { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
 ];
-const CH_ANIM_MODES = ['off', 'smooth', 'battle'];
+const CH_ANIM_MODES = ['smooth', 'battle', 'battleplus'];
 let boardTheme = 'classic';
 let pieceSet = 'staunton';
 let animMode = 'smooth';
@@ -785,6 +785,7 @@ function loadCfg() {
    if (CH_BOARD_THEMES.some(t => t.id === raw.boardTheme)) boardTheme = raw.boardTheme;
    if (CH_PIECE_SETS.some(p => p.id === raw.pieceSet)) pieceSet = raw.pieceSet;
    if (CH_ANIM_MODES.includes(raw.animMode)) animMode = raw.animMode;
+   else if (raw.animMode === 'off') animMode = 'smooth';
   }
  } catch (_) {}
 }
@@ -2846,6 +2847,7 @@ let chAudioCtx = null;
 let chPendingAnim = null;
 let chActiveAnim = null;
 let chFxTimers = [];
+let chDemoTimers = [];
 let chDemoCycle = 0;
 let styleFocus = null;
 const styleDlg = document.getElementById('ch-style-modal');
@@ -2891,6 +2893,36 @@ function chPlaySfx(kind, pType = 'P') {
   } else if (kind === 'capture-smooth') {
    tone('square', 190, 75, now, 0.08, 0.06);
    tone('triangle', 420, 150, now + 0.02, 0.07, 0.05);
+  } else if (kind === 'battleplus') {
+   // Layered power-up + heavy impact synth for Battle+
+   tone('sine', 160, 420, now, 0.22, 0.045);
+   if (pType === 'Q') {
+    tone('sawtooth', 880, 170, now + 0.22, 0.34, 0.065);
+    tone('triangle', 1320, 260, now + 0.26, 0.32, 0.055);
+    tone('sine', 120, 36, now + 0.32, 0.36, 0.14);
+    tone('triangle', 523.25, 1046.5, now + 0.42, 0.28, 0.045);
+   } else if (pType === 'B') {
+    tone('sawtooth', 1480, 220, now + 0.2, 0.22, 0.055);
+    tone('square', 960, 180, now + 0.3, 0.2, 0.045);
+    tone('sawtooth', 1680, 280, now + 0.36, 0.18, 0.04);
+    tone('sine', 140, 48, now + 0.26, 0.24, 0.1);
+   } else if (pType === 'R') {
+    tone('triangle', 135, 34, now + 0.22, 0.38, 0.16);
+    tone('square', 92, 30, now + 0.24, 0.3, 0.075);
+    tone('sawtooth', 210, 52, now + 0.34, 0.24, 0.055);
+   } else if (pType === 'N') {
+    tone('square', 580, 150, now + 0.22, 0.14, 0.06);
+    tone('triangle', 190, 52, now + 0.28, 0.26, 0.13);
+    tone('sawtooth', 720, 240, now + 0.38, 0.16, 0.045);
+   } else if (pType === 'K') {
+    tone('sawtooth', 360, 88, now + 0.22, 0.24, 0.065);
+    tone('triangle', 150, 42, now + 0.26, 0.32, 0.14);
+    tone('triangle', 440, 880, now + 0.4, 0.24, 0.05);
+   } else {
+    tone('square', 380, 115, now + 0.2, 0.13, 0.055);
+    tone('triangle', 180, 62, now + 0.26, 0.2, 0.11);
+    tone('square', 520, 160, now + 0.35, 0.1, 0.04);
+   }
   } else if (kind === 'battle') {
    if (pType === 'Q') {
     tone('sawtooth', 760, 190, now, 0.22, 0.055);
@@ -2934,9 +2966,26 @@ function chClearFX() {
  chActiveAnim = null;
  out.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
  out.querySelectorAll('.ch-anim-hide').forEach(el => el.classList.remove('ch-anim-hide'));
- out.querySelectorAll('.ch-board-frame.ch-shake-sm,.ch-board-frame.ch-shake-lg').forEach(el => el.classList.remove('ch-shake-sm', 'ch-shake-lg'));
+ out.querySelectorAll('.ch-board-frame.ch-shake-sm,.ch-board-frame.ch-shake-lg,.ch-board-frame.ch-shake-xl').forEach(el => el.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl'));
 }
 
+function chClearDemoFX() {
+ while (chDemoTimers.length) clearTimeout(chDemoTimers.pop());
+ const prev = styleDlg?.querySelector('#ch-style-preview');
+ if (prev) {
+  prev.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl');
+  prev.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
+ }
+}
+function chDemoLater(fn, ms) {
+ const id = setTimeout(() => {
+  const i = chDemoTimers.indexOf(id);
+  if (i >= 0) chDemoTimers.splice(i, 1);
+  fn();
+ }, ms);
+ chDemoTimers.push(id);
+ return id;
+}
 function chFxLater(fn, ms) {
  const id = setTimeout(() => {
   const idx = chFxTimers.indexOf(id);
@@ -2968,7 +3017,16 @@ function chClashSVG(pType) {
   + '</svg>';
 }
 
-function chBattleWord(pType, isEp) {
+function chBattleWord(pType, isEp, isPlus = false) {
+ if (isPlus) {
+  if (isEp) return L('MEISTERSWIPE!', 'MEGA SWIPE!', 'MEISTERSWIPE!');
+  if (pType === 'Q') return L('KRAWUMM!!', 'KABOOM!!', 'KRAWUMM!!');
+  if (pType === 'R') return L('ERDBEBEN!!', 'QUAKE!!', 'EERDBEVEN!!');
+  if (pType === 'B') return L('DONNERZAP!!', 'THUNDER!!', 'DUNNERZAP!!');
+  if (pType === 'N') return L('KRACH-WUMMS!!', 'CRUSH!!', 'KRACH-WUMMS!!');
+  if (pType === 'K') return L('MAJESTÄTISCH!', 'ROYAL K.O.!', 'MAJESTÄTISCH!');
+  return L('VOLLETREFFER!', 'CRITICAL!', 'VULLTREFFER!');
+ }
  if (isEp) return L('FLUPP!', 'SWIPE!', 'FLUPP!');
  if (pType === 'Q') return L('KRAWUMM!', 'KABOOM!', 'KRAWUMM!');
  if (pType === 'R') return L('RUMMS!', 'SMASH!', 'RUMMS!');
@@ -2976,6 +3034,55 @@ function chBattleWord(pType, isEp) {
  if (pType === 'N') return L('WUMMS!', 'CLANG!', 'WUMMS!');
  if (pType === 'K') return L('PENG!', 'SLASH!', 'PENG!');
  return L('ZACK!', 'POW!', 'ZACK!');
+}
+function chSpawnParticleBurst(layer, cxPct, cyPct, colors, count = 10, distPx = 38, isLg = false) {
+ for (let i = 0; i < count; i++) {
+  const ang = (Math.PI * 2 * i) / count + (i % 2 ? 0.18 : -0.15);
+  const d = distPx * (0.68 + (i % 3) * 0.28);
+  const el = document.createElement('span');
+  el.className = 'ch-fx-particle' + (isLg ? ' is-lg' : '');
+  el.style.left = cxPct + '%';
+  el.style.top = cyPct + '%';
+  el.style.background = colors[i % colors.length];
+  el.style.color = colors[i % colors.length];
+  el.style.setProperty('--dx', Math.round(Math.cos(ang) * d) + 'px');
+  el.style.setProperty('--dy', Math.round(Math.sin(ang) * d) + 'px');
+  el.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (150 + i * 32)) + 'deg');
+  layer.appendChild(el);
+ }
+}
+function chSpawnGhost(layer, pieceCode, rot, xPx, yPx) {
+ const gEl = document.createElement('div');
+ gEl.className = 'ch-fx-ghost';
+ gEl.innerHTML = pieceSVG(pieceCode, rot, '');
+ gEl.style.setProperty('--gx', Math.round(xPx) + 'px');
+ gEl.style.setProperty('--gy', Math.round(yPx) + 'px');
+ layer.appendChild(gEl);
+}
+function chSpawnFlash(layer, cxPct, cyPct, variant = '') {
+ const fl = document.createElement('span');
+ fl.className = 'ch-fx-flash' + (variant ? ' ' + variant : '');
+ fl.style.setProperty('--cx', cxPct + '%');
+ fl.style.setProperty('--cy', cyPct + '%');
+ layer.appendChild(fl);
+ chFxLater(() => fl.remove(), 300);
+}
+function chSpawnBeamEx(layer, x1Pct, y1Pct, x2Pct, y2Pct, color, isMega = false) {
+ const w = layer.clientWidth || 320;
+ const h = layer.clientHeight || 320;
+ const x1 = (x1Pct / 100) * w, y1 = (y1Pct / 100) * h;
+ const x2 = (x2Pct / 100) * w, y2 = (y2Pct / 100) * h;
+ const len = Math.max(10, Math.hypot(x2 - x1, y2 - y1));
+ const ang = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+ const beam = document.createElement('span');
+ beam.className = 'ch-fx-beam' + (isMega ? ' is-mega' : '');
+ beam.style.left = x1Pct + '%';
+ beam.style.top = y1Pct + '%';
+ beam.style.width = len + 'px';
+ beam.style.background = `linear-gradient(90deg, transparent, ${color}, #fff)`;
+ beam.style.color = color;
+ beam.style.rotate = ang + 'deg';
+ layer.appendChild(beam);
 }
 
 function chSpawnParticles(layer, cxPct, cyPct, colors, count = 8, distPx = 34) {
@@ -3034,13 +3141,15 @@ function chMountPendingAnim() {
  chPendingAnim = null;
  if (!anim || !g) return;
  const mode = chEffectiveAnimMode();
+ const isPlus = mode === 'battleplus';
+ const isAnyBattle = mode === 'battle' || isPlus;
  const pType = anim.piece?.[1] || 'P';
  if (anim.isMate) chPlaySfx('mate', pType);
  else if (anim.promo) chPlaySfx('promo', pType);
- else if (anim.captured) chPlaySfx(mode === 'battle' ? 'battle' : 'capture-smooth', pType);
+ else if (anim.captured) chPlaySfx(isPlus ? 'battleplus' : (mode === 'battle' ? 'battle' : 'capture-smooth'), pType);
  else if (anim.castleRook) chPlaySfx('castle', pType);
  else chPlaySfx('move', pType);
- if (anim.isCheck && !anim.isMate) chFxLater(() => chPlaySfx('check', pType), 120);
+ if (anim.isCheck && !anim.isMate) chFxLater(() => chPlaySfx('check', pType), isAnyBattle && anim.captured ? (isPlus ? 480 : 300) : 140);
 
  if (mode === 'off') return;
  const wrap = out.querySelector('.ch-board-wrap');
@@ -3082,20 +3191,22 @@ function chMountPendingAnim() {
  attEl.style.transform = `translate3d(${fP.x}px,${fP.y}px,0) scale(1.08)`;
  layer.appendChild(attEl);
 
- const isBattleCapture = mode === 'battle' && !!anim.captured;
+ const isBattleCapture = isAnyBattle && !!anim.captured;
+ const isBattlePlusCapture = isPlus && !!anim.captured;
  const isRanged = isBattleCapture && (pType === 'Q' || pType === 'B') && !anim.enPassant;
- const totalMs = isBattleCapture ? 920 : 280;
+ const totalMs = isBattlePlusCapture ? 2150 : (isBattleCapture ? 1420 : 440);
 
  if (!isBattleCapture) {
+  // Enjoyable Smooth glide (~380ms) with knight hop, castling rook & promo ring
   if (anim.captured) {
    const defEl = document.createElement('div');
    defEl.className = 'ch-fx-piece';
    defEl.innerHTML = pieceSVG(anim.captured, rotD, '');
    defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`;
-   defEl.style.transition = 'transform .2s ease-in, opacity .2s ease-in';
+   defEl.style.transition = 'transform .32s ease-in, opacity .32s ease-in';
    layer.insertBefore(defEl, attEl);
    requestAnimationFrame(() => {
-    defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(.2) rotate(25deg)`;
+    defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(.2) rotate(32deg)`;
     defEl.style.opacity = '0';
    });
   }
@@ -3107,32 +3218,36 @@ function chMountPendingAnim() {
    rkEl.className = 'ch-fx-piece';
    rkEl.innerHTML = pieceSVG(anim.castleRook.piece, isTable && anim.castleRook.piece?.[0] === 'b', '');
    rkEl.style.transform = `translate3d(${rfP.x}px,${rfP.y}px,0)`;
-   rkEl.style.transition = 'transform .24s cubic-bezier(.22,.85,.32,1)';
+   rkEl.style.transition = 'transform .38s cubic-bezier(.22,.85,.32,1)';
    layer.appendChild(rkEl);
    requestAnimationFrame(() => { rkEl.style.transform = `translate3d(${rtP.x}px,${rtP.y}px,0)`; });
   }
   const midX = (fP.x + tP.x) / 2;
-  const midY = (fP.y + tP.y) / 2 - (pType === 'N' ? 18 : 6);
+  const midY = (fP.y + tP.y) / 2 - (pType === 'N' ? (isPlus ? 28 : 22) : (isPlus ? 10 : 7));
+  if (isPlus) chSpawnGhost(layer, anim.piece, rotA, fP.x, fP.y);
   if (typeof attEl.animate === 'function') {
    attEl.animate([
     { transform: `translate3d(${fP.x}px,${fP.y}px,0) scale(1.06)` },
-    { transform: `translate3d(${midX}px,${midY}px,0) scale(${pType === 'N' ? 1.24 : 1.12})`, offset: 0.5 },
+    { transform: `translate3d(${midX}px,${midY}px,0) scale(${pType === 'N' ? 1.26 : 1.13})`, offset: 0.5 },
     { transform: `translate3d(${tP.x}px,${tP.y}px,0) scale(1)` }
-   ], { duration: 240, easing: 'cubic-bezier(.22,.85,.32,1)', fill: 'forwards' });
+   ], { duration: isPlus ? 410 : 380, easing: 'cubic-bezier(.22,.85,.32,1)', fill: 'forwards' });
   } else {
-   attEl.style.transition = 'transform .23s cubic-bezier(.22,.85,.32,1)';
+   attEl.style.transition = 'transform .36s cubic-bezier(.22,.85,.32,1)';
    requestAnimationFrame(() => { attEl.style.transform = `translate3d(${tP.x}px,${tP.y}px,0) scale(1)`; });
   }
   chFxLater(() => {
    if (anim.promo) {
     attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
-    chSpawnRing(layer, tCx, tCy, 'is-promo');
-    chSpawnParticles(layer, tCx, tCy, ['#fde047', '#fbbf24', '#fff'], 8, 28);
+    chSpawnRing(layer, tCx, tCy, isPlus ? 'is-shock is-gold' : 'is-promo');
+    chSpawnParticleBurst(layer, tCx, tCy, ['#fde047', '#fbbf24', '#fff'], isPlus ? 14 : 9, isPlus ? 42 : 30, isPlus);
    } else if (anim.castleRook) {
+    chSpawnRing(layer, tCx, tCy, isPlus ? 'is-shock is-gold' : '');
+   } else if (isPlus) {
     chSpawnRing(layer, tCx, tCy);
    }
-  }, 190);
- } else {
+  }, 310);
+ } else if (!isBattlePlusCapture) {
+  // ===== BATTLE (4 Phases, ~1.42s — relaxed & enjoyable) =====
   const defEl = document.createElement('div');
   defEl.className = 'ch-fx-piece';
   defEl.innerHTML = pieceSVG(anim.captured, rotD, '');
@@ -3145,25 +3260,27 @@ function chMountPendingAnim() {
   const approachX = isRanged ? fP.x : (fP.x + (dx / dist) * stopDist);
   const approachY = isRanged ? fP.y : (fP.y + (dy / dist) * stopDist);
 
+  // Phase 1: Charge (0..380ms)
   if (typeof attEl.animate === 'function') {
    attEl.animate([
     { transform: `translate3d(${fP.x}px,${fP.y}px,0) scale(1.06)` },
-    { transform: `translate3d(${(fP.x + approachX) / 2}px,${(fP.y + approachY) / 2 - (pType === 'N' ? 26 : 10)}px,0) scale(1.25)` },
+    { transform: `translate3d(${(fP.x + approachX) / 2}px,${(fP.y + approachY) / 2 - (pType === 'N' ? 28 : 12)}px,0) scale(1.26)` },
     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.18)` }
-   ], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+   ], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
   } else {
    attEl.style.transform = `translate3d(${approachX}px,${approachY}px,0) scale(1.18)`;
   }
 
+  // Phase 2: Clash / Beam + Shake + Comic Word (380..760ms)
   chFxLater(() => {
    if (isRanged) {
-    chSpawnBeam(layer, fCx, fCy, cCx, cCy, pType === 'Q' ? '#fde047' : '#38bdf8');
+    chSpawnBeamEx(layer, fCx, fCy, cCx, cCy, pType === 'Q' ? '#fde047' : '#38bdf8', false);
    } else if (typeof attEl.animate === 'function') {
     attEl.animate([
      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.18)` },
-     { transform: `translate3d(${cP.x - (dx / dist) * 4}px,${cP.y - (dy / dist) * 4}px,0) scale(1.26) rotate(${dx >= 0 ? 12 : -12}deg)` },
+     { transform: `translate3d(${cP.x - (dx / dist) * 4}px,${cP.y - (dy / dist) * 4}px,0) scale(1.28) rotate(${dx >= 0 ? 14 : -14}deg)` },
      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.1)` }
-    ], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    ], { duration: 340, easing: 'ease-out', fill: 'forwards' });
    }
    const clash = document.createElement('div');
    clash.className = 'ch-fx-clash';
@@ -3172,50 +3289,187 @@ function chMountPendingAnim() {
    clash.innerHTML = chClashSVG(pType);
    layer.appendChild(clash);
 
-   frame.classList.remove('ch-shake-sm', 'ch-shake-lg');
+   frame.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl');
    void frame.offsetWidth;
    frame.classList.add(['Q', 'R', 'K'].includes(pType) ? 'ch-shake-lg' : 'ch-shake-sm');
 
    if (typeof defEl.animate === 'function') {
     defEl.animate([
      { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`, filter: 'brightness(1)' },
-     { transform: `translate3d(${cP.x + 6}px,${cP.y - 3}px,0) scale(1.12) rotate(12deg)`, filter: 'brightness(2.2) saturate(0)' },
-     { transform: `translate3d(${cP.x - 6}px,${cP.y + 3}px,0) scale(.96) rotate(-14deg)`, filter: 'brightness(1.4)' }
-    ], { duration: 240, easing: 'linear', fill: 'forwards' });
+     { transform: `translate3d(${cP.x + 7}px,${cP.y - 4}px,0) scale(1.14) rotate(14deg)`, filter: 'brightness(2.2) saturate(0)' },
+     { transform: `translate3d(${cP.x - 6}px,${cP.y + 4}px,0) scale(.95) rotate(-14deg)`, filter: 'brightness(1.35)' }
+    ], { duration: 360, easing: 'linear', fill: 'forwards' });
    }
    const pal = pType === 'B' ? ['#38bdf8', '#bae6fd', '#fff'] : (pType === 'Q' ? ['#fde047', '#f59e0b', '#fff'] : ['#fb923c', '#fde047', '#ef4444', '#fff']);
-   chSpawnParticles(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 12 : 8, 38);
-   chSpawnBadge(layer, cCx, cCy - 4, chBattleWord(pType, !!anim.enPassant));
-  }, 240);
+   chSpawnParticleBurst(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 12 : 9, 42, false);
+   chSpawnBadge(layer, cCx, cCy - 5, chBattleWord(pType, !!anim.enPassant, false));
+  }, 380);
 
+  // Phase 3: K.O. spin-out + Phase 4: Victor claims square (760..1220ms)
   chFxLater(() => {
-   const spin = (dx >= 0 ? 1 : -1) * 320;
+   const spin = (dx >= 0 ? 1 : -1) * 360;
    if (typeof defEl.animate === 'function') {
     defEl.animate([
      { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(.96) rotate(0deg)`, opacity: 1 },
-     { transform: `translate3d(${cP.x + (dx >= 0 ? 18 : -18)}px,${cP.y - 16}px,0) scale(.18) rotate(${spin}deg)`, opacity: 0 }
-    ], { duration: 280, easing: 'ease-in', fill: 'forwards' });
+     { transform: `translate3d(${cP.x + (dx >= 0 ? 22 : -22)}px,${cP.y - 20}px,0) scale(.18) rotate(${spin}deg)`, opacity: 0 }
+    ], { duration: 420, easing: 'ease-in', fill: 'forwards' });
    } else {
     defEl.style.opacity = '0';
    }
    if (typeof attEl.animate === 'function') {
     attEl.animate([
      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.1)` },
-     { transform: `translate3d(${tP.x}px,${tP.y - 8}px,0) scale(1.18)` },
+     { transform: `translate3d(${tP.x}px,${tP.y - 10}px,0) scale(1.2)` },
      { transform: `translate3d(${tP.x}px,${tP.y}px,0) scale(1)` }
-    ], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+    ], { duration: 440, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
    } else {
     attEl.style.transform = `translate3d(${tP.x}px,${tP.y}px,0) scale(1)`;
    }
-  }, 490);
+  }, 760);
 
   if (anim.promo) {
    chFxLater(() => {
     attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
     chSpawnRing(layer, tCx, tCy, 'is-promo');
-    chSpawnBadge(layer, tCx, tCy - 6, '👑', 'is-promo');
-   }, 710);
+    chSpawnBadge(layer, tCx, tCy - 7, '👑', 'is-promo');
+   }, 1080);
   }
+ } else {
+  // ===== BATTLE+ (5 Cinematic Phases, ~2.15s — dramatic yet snappy!) =====
+  const dimEl = document.createElement('div');
+  dimEl.className = 'ch-fx-dim';
+  dimEl.style.setProperty('--cx', cCx + '%');
+  dimEl.style.setProperty('--cy', cCy + '%');
+  dimEl.style.setProperty('--dur', '1.95s');
+  layer.appendChild(dimEl);
+
+  const defEl = document.createElement('div');
+  defEl.className = 'ch-fx-piece';
+  defEl.innerHTML = pieceSVG(anim.captured, rotD, '');
+  defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`;
+  layer.appendChild(defEl);
+  layer.appendChild(attEl);
+
+  const dx = cP.x - fP.x, dy = cP.y - fP.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const ux = dx / dist, uy = dy / dist;
+  const stopDist = isRanged ? 0 : Math.min(dist * 0.68, Math.max(0, dist - (sqW / 8) * 0.45));
+  const approachX = isRanged ? fP.x : (fP.x + ux * stopDist);
+  const approachY = isRanged ? fP.y : (fP.y + uy * stopDist);
+  const flashVar = pType === 'B' ? 'is-cyan' : (pType === 'Q' || pType === 'K' ? 'is-gold' : 'is-fire');
+  const ringVar = pType === 'B' ? 'is-shock is-cyan' : (pType === 'Q' || pType === 'K' ? 'is-shock is-gold' : 'is-shock');
+  const pal = pType === 'B'
+   ? ['#38bdf8', '#e0f2fe', '#a855f7', '#fff']
+   : (pType === 'Q' || pType === 'K'
+    ? ['#fde047', '#f59e0b', '#fb7185', '#fff']
+    : ['#fb923c', '#fde047', '#ef4444', '#fff']);
+
+  // Phase 0: Power-Up / Anticipation (0..320ms)
+  chSpawnRing(layer, fCx, fCy, 'is-charge');
+  if (typeof attEl.animate === 'function') {
+   attEl.animate([
+    { transform: `translate3d(${fP.x}px,${fP.y}px,0) scale(1.05)` },
+    { transform: `translate3d(${fP.x - ux * 8}px,${fP.y - uy * 8 - 6}px,0) scale(1.26)` }
+   ], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+  }
+
+  // Phase 1: Charge with ghost afterimages (300..660ms)
+  chFxLater(() => {
+   if (!isRanged) {
+    chSpawnGhost(layer, anim.piece, rotA, fP.x, fP.y);
+    chFxLater(() => chSpawnGhost(layer, anim.piece, rotA, (fP.x + approachX) / 2, (fP.y + approachY) / 2 - 12), 110);
+   }
+   if (typeof attEl.animate === 'function') {
+    attEl.animate([
+     { transform: `translate3d(${fP.x - ux * 8}px,${fP.y - uy * 8 - 6}px,0) scale(1.26)` },
+     { transform: `translate3d(${(fP.x + approachX) / 2}px,${(fP.y + approachY) / 2 - (pType === 'N' ? 38 : 16)}px,0) scale(${pType === 'N' ? 1.42 : 1.3})` },
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.24)` }
+    ], { duration: 360, easing: 'cubic-bezier(.22,.82,.26,1)', fill: 'forwards' });
+   } else {
+    attEl.style.transform = `translate3d(${approachX}px,${approachY}px,0) scale(1.24)`;
+   }
+  }, 300);
+
+  // Phase 2: Impact Hit-Stop, Screen Flash, Mega Beam/Clash, Shockwave & Combo (660..1200ms)
+  chFxLater(() => {
+   chSpawnFlash(layer, cCx, cCy, flashVar);
+   chSpawnRing(layer, cCx, cCy, ringVar);
+   if (isRanged) {
+    const beamCol = pType === 'Q' ? '#fde047' : '#38bdf8';
+    chSpawnBeamEx(layer, fCx, fCy, cCx, cCy, beamCol, true);
+    if (pType === 'B') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy + 2, cCx, cCy - 2, '#c084fc', false), 140);
+    if (pType === 'Q') chFxLater(() => chSpawnBeamEx(layer, fCx, fCy - 2, cCx, cCy + 2, '#fb7185', false), 150);
+   } else if (typeof attEl.animate === 'function') {
+    attEl.animate([
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.24)` },
+     { transform: `translate3d(${cP.x - ux * 3}px,${cP.y - uy * 3}px,0) scale(1.38) rotate(${dx >= 0 ? 18 : -18}deg)` },
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.16)` }
+    ], { duration: 280, easing: 'ease-out', fill: 'forwards' });
+   }
+   const clash = document.createElement('div');
+   clash.className = 'ch-fx-clash is-mega';
+   clash.style.left = cCx + '%';
+   clash.style.top = cCy + '%';
+   clash.innerHTML = chClashSVG(pType);
+   layer.appendChild(clash);
+
+   frame.classList.remove('ch-shake-sm', 'ch-shake-lg', 'ch-shake-xl');
+   void frame.offsetWidth;
+   frame.classList.add('ch-shake-xl');
+
+   if (typeof defEl.animate === 'function') {
+    defEl.animate([
+     { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`, filter: 'brightness(1)' },
+     { transform: `translate3d(${cP.x + 10}px,${cP.y - 6}px,0) scale(1.22) rotate(16deg)`, filter: 'brightness(2.8) saturate(0)' },
+     { transform: `translate3d(${cP.x - 9}px,${cP.y + 5}px,0) scale(.92) rotate(-18deg)`, filter: 'brightness(1.8)' },
+     { transform: `translate3d(${cP.x + 6}px,${cP.y - 3}px,0) scale(1.04) rotate(8deg)`, filter: 'brightness(2.1)' }
+    ], { duration: 500, easing: 'linear', fill: 'forwards' });
+   }
+   chSpawnParticleBurst(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 18 : 14, 54, true);
+   chSpawnBadge(layer, cCx, cCy - 6, chBattleWord(pType, !!anim.enPassant, true), 'is-mega');
+
+   // Secondary combo shockwave beat
+   chFxLater(() => {
+    chSpawnRing(layer, cCx, cCy, 'is-shock');
+    chSpawnParticleBurst(layer, cCx, cCy, pal, 8, 36, false);
+   }, 220);
+  }, 660);
+
+  // Phase 3: Dramatic K.O. spin-out + Phase 4: Victor claims square (1200..1950ms)
+  chFxLater(() => {
+   const spin = (dx >= 0 ? 1 : -1) * 540;
+   if (typeof defEl.animate === 'function') {
+    defEl.animate([
+     { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(1) rotate(0deg)`, opacity: 1 },
+     { transform: `translate3d(${cP.x + (dx >= 0 ? 32 : -32)}px,${cP.y - 28}px,0) scale(.12) rotate(${spin}deg)`, opacity: 0 }
+    ], { duration: 520, easing: 'ease-in', fill: 'forwards' });
+   } else {
+    defEl.style.opacity = '0';
+   }
+   chFxLater(() => {
+    if (typeof attEl.animate === 'function') {
+     attEl.animate([
+      { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.16)` },
+      { transform: `translate3d(${tP.x}px,${tP.y - 14}px,0) scale(1.28)` },
+      { transform: `translate3d(${tP.x}px,${tP.y}px,0) scale(1)` }
+     ], { duration: 480, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+    } else {
+     attEl.style.transform = `translate3d(${tP.x}px,${tP.y}px,0) scale(1)`;
+    }
+   }, 160);
+  }, 1200);
+
+  // Landing shockwave / promotion reveal
+  chFxLater(() => {
+   if (anim.promo) {
+    attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
+    chSpawnRing(layer, tCx, tCy, 'is-shock is-gold');
+    chSpawnParticleBurst(layer, tCx, tCy, ['#fde047', '#fbbf24', '#fff'], 14, 46, true);
+    chSpawnBadge(layer, tCx, tCy - 8, '👑', 'is-promo');
+   } else {
+    chSpawnRing(layer, tCx, tCy, 'is-gold');
+   }
+  }, 1680);
  }
 
  if (anim.isCheck || anim.isMate) {
@@ -3223,9 +3477,9 @@ function chMountPendingAnim() {
   if (kPos) {
    const kV = chSquareToVisual(kPos.r, kPos.c, flip);
    const kCx = (kV.vc + 0.5) * 12.5, kCy = (kV.vr + 0.5) * 12.5;
-   const checkDelay = isBattleCapture ? 740 : 210;
+   const checkDelay = isBattlePlusCapture ? 1680 : (isBattleCapture ? 1120 : 320);
    chFxLater(() => {
-    chSpawnRing(layer, kCx, kCy, 'is-check');
+    chSpawnRing(layer, kCx, kCy, isPlus ? 'is-shock is-check' : 'is-check');
     chSpawnBadge(layer, kCx, kCy - 6, anim.isMate ? L('MATT!', 'MATE!', 'MATT!') : L('SCHACH!', 'CHECK!', 'SCHACH!'), anim.isMate ? 'is-mate' : 'is-check');
    }, checkDelay);
   }
@@ -3233,89 +3487,164 @@ function chMountPendingAnim() {
 
  chFxLater(() => {
   chClearFX();
- }, totalMs + (anim.isCheck || anim.isMate ? 240 : 40));
+ }, totalMs + (anim.isCheck || anim.isMate ? 420 : 80));
 }
-
 function chStyleSummaryText() {
  const bName = (CH_BOARD_THEMES.find(t => t.id === boardTheme) || CH_BOARD_THEMES[0]).name();
  const pName = (CH_PIECE_SETS.find(p => p.id === pieceSet) || CH_PIECE_SETS[0]).name();
- const aName = animMode === 'battle' ? L('⚔️ Battle', '⚔️ Battle', '⚔️ Battle') : (animMode === 'smooth' ? L('Flüssig', 'Smooth', 'Fletend') : L('Aus', 'Off', 'Ut'));
+ const aName = animMode === 'battleplus' ? '💥 Battle+' : (animMode === 'battle' ? '⚔️ Battle' : L('Flüssig', 'Smooth', 'Fletend'));
  return `${bName} · ${pName} · ${aName}`;
 }
 
-function chRunStyleDemoBattle() {
+function chRunStyleDemoBattle(demoMode = null) {
  if (!styleDlg) return;
  const prev = styleDlg.querySelector('#ch-style-preview');
  const grid = prev?.querySelector('.ch-style-preview-grid');
  if (!prev || !grid) return;
- prev.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
- prev.classList.remove('ch-shake-lg');
+ chClearDemoFX();
+ const isPlus = (demoMode || (animMode === 'battleplus' ? 'battleplus' : 'battle')) === 'battleplus';
  const fighters = [
-  { p: 'wN', d: 'bP', word: chBattleWord('N', false), ranged: false, pal: ['#fb923c', '#fde047', '#fff'] },
-  { p: 'wQ', d: 'bR', word: chBattleWord('Q', false), ranged: true,  pal: ['#fde047', '#f59e0b', '#fff'] },
-  { p: 'wB', d: 'bN', word: chBattleWord('B', false), ranged: true,  pal: ['#38bdf8', '#bae6fd', '#fff'] },
-  { p: 'wR', d: 'bB', word: chBattleWord('R', false), ranged: false, pal: ['#fb923c', '#ef4444', '#fef08a'] }
+  { p: 'wN', d: 'bP', word: chBattleWord('N', false, isPlus), ranged: false, pal: ['#fb923c', '#fde047', '#fff'] },
+  { p: 'wQ', d: 'bR', word: chBattleWord('Q', false, isPlus), ranged: true,  pal: ['#fde047', '#f59e0b', '#fb7185', '#fff'] },
+  { p: 'wB', d: 'bN', word: chBattleWord('B', false, isPlus), ranged: true,  pal: ['#38bdf8', '#bae6fd', '#c084fc', '#fff'] },
+  { p: 'wR', d: 'bB', word: chBattleWord('R', false, isPlus), ranged: false, pal: ['#fb923c', '#ef4444', '#fef08a'] }
  ];
  const pick = fighters[chDemoCycle % fighters.length];
  chDemoCycle++;
  const pType = pick.p[1];
- chPlaySfx('battle', pType);
+ chPlaySfx(isPlus ? 'battleplus' : 'battle', pType);
+
  const layer = document.createElement('div');
  layer.className = 'ch-fx-layer';
  prev.appendChild(layer);
+ if (isPlus) {
+  const dim = document.createElement('div');
+  dim.className = 'ch-fx-dim';
+  dim.style.setProperty('--cx', '87.5%');
+  dim.style.setProperty('--cy', '75%');
+  dim.style.setProperty('--dur', '1.9s');
+  layer.appendChild(dim);
+ }
+
  const w = prev.clientWidth || 280;
  const h = prev.clientHeight || 140;
  const fX = 0, fY = h * 0.5, tX = w * 0.75, tY = h * 0.5;
+ const midX = pick.ranged ? fX : w * 0.56;
+
+ const def = document.createElement('div');
+ def.className = 'ch-fx-piece';
+ def.innerHTML = pieceSVG(pick.d, false, '');
+ def.style.transform = `translate3d(${tX}px,${tY}px,0)`;
+ layer.appendChild(def);
+
  const att = document.createElement('div');
  att.className = 'ch-fx-piece is-lifted';
  att.innerHTML = pieceSVG(pick.p, false, '');
  att.style.transform = `translate3d(${fX}px,${fY}px,0)`;
  layer.appendChild(att);
- const def = document.createElement('div');
- def.className = 'ch-fx-piece';
- def.innerHTML = pieceSVG(pick.d, false, '');
- def.style.transform = `translate3d(${tX}px,${tY}px,0)`;
- layer.insertBefore(def, att);
- const midX = pick.ranged ? fX : w * 0.56;
- if (typeof att.animate === 'function') {
-  att.animate([
-   { transform: `translate3d(${fX}px,${fY}px,0) scale(1.05)` },
-   { transform: `translate3d(${midX}px,${fY - 6}px,0) scale(1.22)` }
-  ], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
- }
- setTimeout(() => {
-  if (!layer.isConnected) return;
-  if (pick.ranged) chSpawnBeam(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8');
-  const clash = document.createElement('div');
-  clash.className = 'ch-fx-clash';
-  clash.style.left = '87.5%'; clash.style.top = '75%';
-  clash.innerHTML = chClashSVG(pType);
-  layer.appendChild(clash);
-  prev.classList.add('ch-shake-lg');
-  chSpawnParticles(layer, 87.5, 75, pick.pal, 10, 32);
-  chSpawnBadge(layer, 76, 36, pick.word);
-  if (typeof def.animate === 'function') {
-   def.animate([
-    { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, opacity: 1 },
-    { transform: `translate3d(${tX + 12}px,${tY - 12}px,0) scale(.18) rotate(300deg)`, opacity: 0 }
-   ], { duration: 300, easing: 'ease-in', fill: 'forwards' });
-  }
- }, 240);
- setTimeout(() => {
-  if (!layer.isConnected) return;
+
+ if (!isPlus) {
   if (typeof att.animate === 'function') {
    att.animate([
-    { transform: `translate3d(${midX}px,${fY - 6}px,0) scale(1.2)` },
-    { transform: `translate3d(${tX}px,${tY}px,0) scale(1)` }
-   ], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+    { transform: `translate3d(${fX}px,${fY}px,0) scale(1.05)` },
+    { transform: `translate3d(${midX}px,${fY - 10}px,0) scale(1.24)` }
+   ], { duration: 360, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
   }
- }, 480);
- setTimeout(() => {
-  prev.classList.remove('ch-shake-lg');
-  layer.remove();
- }, 980);
+  chDemoLater(() => {
+   if (!layer.isConnected) return;
+   if (pick.ranged) chSpawnBeamEx(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8', false);
+   const clash = document.createElement('div');
+   clash.className = 'ch-fx-clash';
+   clash.style.left = '87.5%'; clash.style.top = '75%';
+   clash.innerHTML = chClashSVG(pType);
+   layer.appendChild(clash);
+   prev.classList.add('ch-shake-lg');
+   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, 11, 36, false);
+   chSpawnBadge(layer, 76, 36, pick.word);
+   if (typeof def.animate === 'function') {
+    def.animate([
+     { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, opacity: 1 },
+     { transform: `translate3d(${tX + 14}px,${tY - 14}px,0) scale(.18) rotate(320deg)`, opacity: 0 }
+    ], { duration: 420, easing: 'ease-in', fill: 'forwards' });
+   }
+  }, 360);
+  chDemoLater(() => {
+   if (!layer.isConnected) return;
+   if (typeof att.animate === 'function') {
+    att.animate([
+     { transform: `translate3d(${midX}px,${fY - 10}px,0) scale(1.24)` },
+     { transform: `translate3d(${tX}px,${tY}px,0) scale(1)` }
+    ], { duration: 400, easing: 'ease-out', fill: 'forwards' });
+   }
+  }, 760);
+  chDemoLater(() => { chClearDemoFX(); }, 1440);
+ } else {
+  // Battle+ preview (~2.05s)
+  chSpawnRing(layer, 12.5, 75, 'is-charge');
+  if (typeof att.animate === 'function') {
+   att.animate([
+    { transform: `translate3d(${fX}px,${fY}px,0) scale(1.05)` },
+    { transform: `translate3d(${fX}px,${fY - 6}px,0) scale(1.26)` }
+   ], { duration: 280, easing: 'ease-out', fill: 'forwards' });
+  }
+  chDemoLater(() => {
+   if (!layer.isConnected) return;
+   if (!pick.ranged) chSpawnGhost(layer, pick.p, false, fX, fY);
+   if (typeof att.animate === 'function') {
+    att.animate([
+     { transform: `translate3d(${fX}px,${fY - 6}px,0) scale(1.26)` },
+     { transform: `translate3d(${midX}px,${fY - 16}px,0) scale(1.34)` }
+    ], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+   }
+  }, 280);
+  chDemoLater(() => {
+   if (!layer.isConnected) return;
+   const flashVar = pType === 'B' ? 'is-cyan' : (pType === 'Q' ? 'is-gold' : 'is-fire');
+   const ringVar = pType === 'B' ? 'is-shock is-cyan' : (pType === 'Q' ? 'is-shock is-gold' : 'is-shock');
+   chSpawnFlash(layer, 87.5, 75, flashVar);
+   chSpawnRing(layer, 87.5, 75, ringVar);
+   if (pick.ranged) {
+    chSpawnBeamEx(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8', true);
+    chDemoLater(() => { if (layer.isConnected) chSpawnBeamEx(layer, 12.5, 72, 87.5, 78, pType === 'Q' ? '#fb7185' : '#c084fc', false); }, 140);
+   }
+   const clash = document.createElement('div');
+   clash.className = 'ch-fx-clash is-mega';
+   clash.style.left = '87.5%'; clash.style.top = '75%';
+   clash.innerHTML = chClashSVG(pType);
+   layer.appendChild(clash);
+   prev.classList.add('ch-shake-xl');
+   chSpawnParticleBurst(layer, 87.5, 75, pick.pal, 16, 48, true);
+   chSpawnBadge(layer, 72, 28, pick.word, 'is-mega');
+   if (typeof def.animate === 'function') {
+    def.animate([
+     { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, filter: 'brightness(1)' },
+     { transform: `translate3d(${tX + 8}px,${tY - 5}px,0) scale(1.22) rotate(14deg)`, filter: 'brightness(2.6) saturate(0)' },
+     { transform: `translate3d(${tX - 6}px,${tY + 4}px,0) scale(.94) rotate(-14deg)`, filter: 'brightness(1.8)' }
+    ], { duration: 480, easing: 'linear', fill: 'forwards' });
+   }
+   chDemoLater(() => { if (layer.isConnected) chSpawnRing(layer, 87.5, 75, 'is-shock'); }, 220);
+  }, 620);
+  chDemoLater(() => {
+   if (!layer.isConnected) return;
+   if (typeof def.animate === 'function') {
+    def.animate([
+     { transform: `translate3d(${tX}px,${tY}px,0) scale(.96) rotate(0deg)`, opacity: 1 },
+     { transform: `translate3d(${tX + 24}px,${tY - 22}px,0) scale(.12) rotate(500deg)`, opacity: 0 }
+    ], { duration: 480, easing: 'ease-in', fill: 'forwards' });
+   }
+   chDemoLater(() => {
+    if (!layer.isConnected) return;
+    if (typeof att.animate === 'function') {
+     att.animate([
+      { transform: `translate3d(${midX}px,${fY - 16}px,0) scale(1.34)` },
+      { transform: `translate3d(${tX}px,${tY}px,0) scale(1)` }
+     ], { duration: 440, easing: 'ease-out', fill: 'forwards' });
+    }
+   }, 140);
+  }, 1120);
+  chDemoLater(() => { chClearDemoFX(); }, 2120);
+ }
 }
-
 function chRenderStyleModal() {
  if (!styleDlg) return;
  const box = document.getElementById('ch-style-content');
@@ -3348,18 +3677,18 @@ function chRenderStyleModal() {
   : '';
 
  box.innerHTML = `<div id="ch-style-preview" class="ch-style-preview" data-ch-board="${boardTheme}"><div class="ch-style-preview-grid">${previewCells}</div></div>`
-  + `<div class="ch-demo-row"><button type="button" class="ch-primary" data-ch-style="demo-battle" style="min-height:36px;padding:5px 14px;font-size:12.5px">⚔️ ${esc(L('Kampf-Vorschau abspielen', 'Play battle preview', 'Kampf-Vörschau afspölen'))}</button></div>`
+  + `<div class="ch-demo-row"><button type="button" class="ch-primary" data-ch-style="demo-battle" style="min-height:36px;padding:5px 14px;font-size:12.5px">${animMode === 'battleplus' ? '💥 ' + esc(L('Battle+-Vorschau abspielen', 'Play Battle+ preview', 'Battle+-Vörschau afspölen')) : '⚔️ ' + esc(L('Kampf-Vorschau abspielen', 'Play battle preview', 'Kampf-Vörschau afspölen'))}</button></div>`
   + `<h3>${esc(L('Brett-Optik', 'Board style', 'Brett-Optik'))}</h3>`
   + `<div class="ch-theme-grid">${boardBtns}</div>`
   + `<h3>${esc(L('Figuren-Stil', 'Piece set', 'Figuren-Stil'))}</h3>`
   + `<div class="ch-piece-grid">${pieceBtns}</div>`
   + `<h3>${esc(L('Animationen & Battle-Modus', 'Animations & Battle Mode', 'Animationen & Battle-Modus'))}</h3>`
   + `<div class="ch-anim-grid">`
-  + `<button type="button" class="${animMode === 'off' ? 'is-active' : ''}" data-ch-style="anim" data-val="off">${esc(L('Aus', 'Off', 'Ut'))}</button>`
   + `<button type="button" class="${animMode === 'smooth' ? 'is-active' : ''}" data-ch-style="anim" data-val="smooth">${esc(L('Flüssig', 'Smooth', 'Fletend'))}</button>`
   + `<button type="button" class="${animMode === 'battle' ? 'is-active' : ''}" data-ch-style="anim" data-val="battle">⚔️ Battle</button>`
+  + `<button type="button" class="${animMode === 'battleplus' ? 'is-active' : ''}" data-ch-style="anim" data-val="battleplus">💥 Battle+</button>`
   + `</div>`
-  + `<p class="ch-style-note">${esc(L('Im Battle-Modus gibt es beim Schlagen kurze Mini-Kampfphasen (Schwertschlag, Blitz, Zauberstrahl, Boulder), Trefferschock und Effekte – auf Wunsch samt Sound (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Battle Mode adds quick clash animations on captures (sword slash, lightning, arcane beam, boulder smash) with sparks and optional sound (follows the global sound toggle). Stored locally per device.', 'In’n Battle-Modus gifft dat bi’t Slahn korte Mini-Kampfszenen mit Effekten un Sound (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
+  + `<p class="ch-style-note">${esc(L('Flüssig (Standard): ruhiges Gleiten mit Bogensprung beim Springer. Battle (~1,4 s): kurze Mini-Kämpfe beim Schlagen. Battle+ (~2,1 s): Aufladung, Nachzieheffekt, Arena-Spotlight, Doppel-Schockwelle und stärkere Sounds (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Smooth (default): calm glide with a knight hop. Battle (~1.4s): short capture clashes. Battle+ (~2.1s): power-up, afterimages, arena spotlight, double shockwaves, and punchier sound (follows the global sound toggle). Stored locally per device.', 'Fletend (Standard): ruhig Glieden mit Bagensprung bi’n Springer. Battle (~1,4 s): korte Mini-Kämpf. Battle+ (~2,1 s): Opladen, Arena-Spotlight, Dubbel-Schockwell un starkere Sounds (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
   + reducedNote
   + `<div class="ch-style-footer"><span class="ch-style-saved">✓ ${esc(L('Änderungen werden sofort gespeichert', 'Changes are saved automatically', 'Ännern warrt foorts spiekert'))}</span>`
   + `<button type="button" class="ch-primary" data-ch-style="done">✓ ${esc(L('Fertig', 'Done', 'Klaar'))}</button></div>`;
@@ -3451,7 +3780,7 @@ styleDlg?.addEventListener('click', e => {
   pieceSet = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
  } else if (kind === 'anim' && CH_ANIM_MODES.includes(val)) {
   animMode = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
-  if (val === 'battle') chRunStyleDemoBattle();
+  if (val === 'battle' || val === 'battleplus') chRunStyleDemoBattle(val);
  } else if (kind === 'demo-battle') {
   chRunStyleDemoBattle();
  } else if (kind === 'done') {
@@ -3459,11 +3788,12 @@ styleDlg?.addEventListener('click', e => {
  }
 });
 styleDlg?.addEventListener('close', () => {
+ chClearDemoFX();
  if (styleFocus?.isConnected) styleFocus.focus();
  styleFocus = null;
 });
 window.addEventListener('pagehide', () => {
- chClearFX();
+ chClearFX(); chClearDemoFX();
  if (chAudioCtx) { try { chAudioCtx.close().catch(() => {}); } catch (_) {} chAudioCtx = null; }
 });
 
