@@ -1,4 +1,4 @@
-name: Release-ZIP entpacken, taggen & Pages deployen
+name: Release-ZIP entpacken, prüfen, taggen & Pages deployen
 
 on:
   push:
@@ -26,21 +26,93 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Release-ZIP prüfen, entpacken & Release-Infos auslesen
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Release-ZIP prüfen, entpacken & Node-Tests ausführen
         id: unpack
         shell: python3 {0}
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
         run: |
           import json, os, re, shutil, stat, subprocess, sys, tempfile, zipfile
           from pathlib import Path
 
           repo = Path(".").resolve()
+
+          def run_cmd(cmd, label):
+              print(f"--- {label} ---")
+              res = subprocess.run(cmd, capture_output=True, text=True)
+              if res.stdout.strip():
+                  print(res.stdout.strip())
+              if res.stderr.strip():
+                  print(res.stderr.strip())
+              if res.returncode != 0:
+                  raise RuntimeError(f"{label} fehlgeschlagen (Exit {res.returncode})")
+
+          def run_node_checks(root, zip_path=None):
+              node_bin = shutil.which("node")
+              if not node_bin:
+                  raise RuntimeError("node wurde nicht im PATH gefunden.")
+              run_cmd([node_bin, "--version"], "Node.js-Version")
+
+              def pick_asset_script(name):
+                  cand = root / "assets" / name
+                  if cand.is_file():
+                      return cand
+                  fallback = repo / "assets" / name
+                  return fallback if fallback.is_file() else None
+
+              # Python-Syntaxprüfung ohne __pycache__/.pyc-Erzeugung
+              assets_dir = root / "assets"
+              if assets_dir.is_dir():
+                  py_files = sorted(assets_dir.glob("*.py"))
+                  for pyf in py_files:
+                      compile(pyf.read_text(encoding="utf-8"), str(pyf), "exec")
+                  print(f"OK: Python-Syntaxprüfung bestanden ({len(py_files)} Dateien in assets/).")
+
+              checker = pick_asset_script("release_check.py")
+              if not checker:
+                  raise RuntimeError("assets/release_check.py nicht gefunden.")
+              rc_cmd = [
+                  sys.executable, str(checker),
+                  "--html", str(root / "index.html"),
+                  "--sw", str(root / "sw.js"),
+              ]
+              if zip_path is not None:
+                  rc_cmd.extend(["--zip", str(zip_path)])
+              run_cmd(rc_cmd, "release_check.py (inkl. node --check)")
+
+              ice_file = root / "ice-config.js"
+              if not ice_file.is_file():
+                  ice_file = repo / "ice-config.js"
+              if ice_file.is_file():
+                  run_cmd([node_bin, "--check", str(ice_file)], "node --check ice-config.js")
+
+              bg_test = pick_asset_script("backgammon_rules_test.py")
+              if bg_test:
+                  run_cmd(
+                      [sys.executable, str(bg_test), "--html", str(root / "index.html")],
+                      "backgammon_rules_test.py (Node)"
+                  )
+
+              tut_test = pick_asset_script("tutorial_test.py")
+              if tut_test and (root / "js").is_dir():
+                  run_cmd(
+                      [sys.executable, str(tut_test), "--html", str(root / "index.html"), "--js", str(root / "js")],
+                      "tutorial_test.py (Node)"
+                  )
+
           releases_dir = repo / "releases"
           zips = sorted(
               [p for p in releases_dir.iterdir() if p.is_file() and p.suffix.lower() == ".zip"]
           ) if releases_dir.is_dir() else []
 
           if not zips:
-              print("Keine Release-ZIP in releases/ gefunden – überspringe Entpacken, Tag und Release.")
+              print("Keine Release-ZIP in releases/ gefunden – führe Node-Prüfungen direkt auf main aus.")
+              run_node_checks(repo, zip_path=None)
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
                   f.write("unpacked=false\n")
               sys.exit(0)
@@ -141,20 +213,8 @@ jobs:
                   if not (stage / req).is_file():
                       raise ValueError(f"Pflichtdatei fehlt in ZIP: {req}")
 
-              checker = stage / "assets" / "release_check.py"
-              if not checker.is_file():
-                  checker = repo / "assets" / "release_check.py"
-              if checker.is_file():
-                  res = subprocess.run(
-                      [sys.executable, str(checker), "--html", str(stage / "index.html"), "--sw", str(stage / "sw.js"), "--zip", str(target_zip)],
-                      capture_output=True, text=True
-                  )
-                  if res.stdout.strip():
-                      print(res.stdout.strip())
-                  if res.stderr.strip():
-                      print(res.stderr.strip())
-                  if res.returncode != 0:
-                      raise RuntimeError(f"release_check.py fehlgeschlagen (Exit {res.returncode})")
+              # Alle Prüfungen inkl. Node-Tests laufen auf stage/, bevor main verändert wird
+              run_node_checks(stage, zip_path=target_zip)
 
               # Vorhandene Live-TURN-Konfiguration schützen, falls ZIP leere Vorlage liefert
               repo_ice = repo / "ice-config.js"
@@ -273,6 +333,8 @@ jobs:
           for p in repo.rglob("*"):
               rel = p.relative_to(repo)
               if rel.parts[0] in skip_top or not p.is_file():
+                  continue
+              if "__pycache__" in rel.parts or rel.suffix == ".pyc":
                   continue
               if rel.name in skip_files or (rel.parts[0] == "assets" and rel.suffix == ".py"):
                   continue
