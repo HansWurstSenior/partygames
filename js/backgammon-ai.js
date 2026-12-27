@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Backgammon AI v3.4 (7 Levels: 1..7 + Luck Engine + Web Worker Support)
+// Partygames Backgammon AI v3.5 (7 Levels: 1..7 + MET/Janowski Cube + Luck Engine + Worker)
 // Level 6 (Experte / Expert) & Level 7 (Meister / Master):
 // - Tournament Opening Book (all 15 non-double opening rolls)
 // - Keith Count & EPC-6 effective pip evaluation in pure races & cube decisions
@@ -1013,21 +1013,150 @@ function chooseTurn(state, side, legalTurns, level, inWorker = false) {
  return scored[0].moves;
 }
 
+// ============================================================================
+// Analytical Match Equity Table (1..11 away) & Janowski Cube Engine
+// ============================================================================
+const MET_MAX_AWAY = 11;
+const MET_G_FRAC = 0.255;
+const MET_BG_FRAC = 0.012;
+const MET_BASE_EFF = 0.68;
+const CUBE_EFF_RACE = 0.60;
+const CUBE_EFF_CONTACT = 0.66;
+
+const MET_TABLES = (() => {
+ const maxA = MET_MAX_AWAY;
+ const p1 = 1 - MET_G_FRAC - MET_BG_FRAC;
+ const p2 = MET_G_FRAC;
+ const p3 = MET_BG_FRAC;
+ const eff = MET_BASE_EFF;
+ const pre = Array.from({ length: maxA + 1 }, () => new Array(maxA + 1).fill(0.5));
+ const cr = new Array(maxA + 1).fill(0.5);
+ const post = new Array(maxA + 1).fill(0.5);
+
+ function lookup(a, b, crPlayed, isCr) {
+  if (a <= 0) return 1;
+  if (b <= 0) return 0;
+  if (a === 1 && b === 1) return 0.5;
+  if (isCr) {
+   if (a === 1) return cr[b];
+   if (b === 1) return 1 - cr[a];
+  }
+  if (a === 1) return crPlayed ? post[b] : cr[b];
+  if (b === 1) return crPlayed ? (1 - post[a]) : (1 - cr[a]);
+  return pre[a][b];
+ }
+
+ function cubeless(a, b, stake, w, crPlayed, isCr) {
+  const outcome = (da, db) => {
+   const na = a - da, nb = b - db;
+   if (na <= 0) return 1;
+   if (nb <= 0) return 0;
+   const nextCr = !crPlayed && !isCr && a > 1 && b > 1 && (na === 1 || nb === 1);
+   return lookup(na, nb, crPlayed || isCr, nextCr);
+  };
+  const winV = p1 * outcome(stake, 0) + p2 * outcome(2 * stake, 0) + p3 * outcome(3 * stake, 0);
+  const loseV = p1 * outcome(0, stake) + p2 * outcome(0, 2 * stake) + p3 * outcome(0, 3 * stake);
+  return w * winV + (1 - w) * loseV;
+ }
+
+ // Crawford & Post-Crawford tables (index = trailer away count 2..11)
+ for (let b = 2; b <= maxA; b++) {
+  cr[b] = cubeless(1, b, 1, 0.5, false, true);
+  if (b === 2) {
+   post[b] = 0.5; // Exact Free Drop at 1-away / 2-away post-Crawford
+  } else {
+   const drop = post[b - 1];
+   const lose1 = cubeless(1, b, 1, 0, true, false);
+   const lose2 = cubeless(1, b, 2, 0, true, false);
+   const wTp = Math.max(0.05, Math.min(0.5, (drop - lose2) / Math.max(1e-6, 1 - lose2)));
+   const eDtNow = 0.5 + 0.5 * lose2;
+   const eDead = 0.5 + 0.5 * lose1;
+   const eLive = drop + (1 - drop) * (0.5 - wTp) / Math.max(1e-6, 1 - wTp);
+   const eWait = (1 - eff) * eDead + eff * eLive;
+   post[b] = Math.min(Math.max(drop, eDtNow), eWait);
+  }
+ }
+
+ // Pre-Crawford symmetric DP table (a >= 2, b >= 2)
+ for (let sum = 4; sum <= 2 * maxA; sum++) {
+  for (let a = 2; a <= maxA; a++) {
+   const b = sum - a;
+   if (b < a || b > maxA) continue;
+   if (a === b) { pre[a][b] = 0.5; continue; }
+   const wDrop = lookup(a - 1, b, false, a - 1 === 1);
+   const lDrop = lookup(a, b - 1, false, b - 1 === 1);
+   const w2 = cubeless(a, b, 2, 1, false, false);
+   const l2 = cubeless(a, b, 2, 0, false, false);
+   const span = Math.max(1e-6, w2 - l2);
+   const wCp = Math.max(0.55, Math.min(0.95, (wDrop - l2) / span));
+   const wTp = Math.min(0.45, Math.max(0.05, (lDrop - l2) / span));
+   const eDead = cubeless(a, b, 1, 0.5, false, false);
+   const eLive = lDrop + (wDrop - lDrop) * (0.5 - wTp) / Math.max(1e-6, wCp - wTp);
+   const val = Math.max(0.5, Math.min(0.999, (1 - eff) * eDead + eff * eLive));
+   pre[a][b] = val;
+   pre[b][a] = 1 - val;
+  }
+ }
+ return { pre, cr, post };
+})();
+
+function getMatchEquity(myAway, oppAway, opts = null) {
+ const a = Math.round(Number(myAway));
+ const b = Math.round(Number(oppAway));
+ if (!Number.isFinite(a) || !Number.isFinite(b)) return 0.5;
+ if (a <= 0) return 1;
+ if (b <= 0) return 0;
+ if (a === 1 && b === 1) return 0.5;
+ const isCr = !!(opts && opts.crawford);
+ const crPlayed = !!(opts && opts.crawfordPlayed);
+ const ca = Math.min(MET_MAX_AWAY, a);
+ const cb = Math.min(MET_MAX_AWAY, b);
+ if (isCr) {
+  if (a === 1) return MET_TABLES.cr[cb];
+  if (b === 1) return 1 - MET_TABLES.cr[ca];
+ }
+ if (a === 1) return crPlayed ? MET_TABLES.post[cb] : MET_TABLES.cr[cb];
+ if (b === 1) return crPlayed ? (1 - MET_TABLES.post[ca]) : (1 - MET_TABLES.cr[ca]);
+ if (a <= MET_MAX_AWAY && b <= MET_MAX_AWAY) return MET_TABLES.pre[a][b];
+ const z = (b - a) / (2 * Math.sqrt(a + b));
+ return 1 / (1 + Math.exp(-1.7 * z));
+}
+
+function normalCdf(z) {
+ // Abramowitz & Stegun 7.1.26 approximation (max error < 1.5e-7)
+ const sign = z < 0 ? -1 : 1;
+ const x = Math.abs(z) / Math.SQRT2;
+ const t = 1 / (1 + 0.3275911 * x);
+ const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+ return 0.5 * (1 + sign * y);
+}
+
 function normalizeMatchCtx(state, side, matchCtx) {
  const ctx = matchCtx || state?.matchCtx || null;
- if (!ctx || !Number.isFinite(Number(ctx.matchTarget)) || Number(ctx.matchTarget) <= 1) return null;
- const target = Number(ctx.matchTarget);
- const myScore = Number(side === 1 ? ctx.scores?.w : ctx.scores?.b) || 0;
- const oppScore = Number(side === 1 ? ctx.scores?.b : ctx.scores?.w) || 0;
- const cubeVal = Math.max(1, Number(ctx.cubeVal || state?.cubeVal) || 1);
- const cubeOwner = ctx.cubeOwner ?? state?.cubeOwner ?? null;
- const crawford = !!ctx.crawfordGame;
+ const rawTarget = Number(ctx?.matchTarget);
+ const isMoney = !Number.isFinite(rawTarget) || rawTarget <= 1;
+ const cubeVal = Math.max(1, Math.round(Number(ctx?.cubeVal ?? state?.cubeVal) || 1));
+ const cubeOwnerRaw = ctx?.cubeOwner ?? state?.cubeOwner ?? null;
+ const myCol = side === 1 ? 'w' : 'b';
+ const cubeOwnerRole = !cubeOwnerRaw ? 'center' : (cubeOwnerRaw === myCol ? 'offerer' : 'responder');
+ const crawford = !isMoney && !!ctx?.crawfordGame;
+ const crawfordPlayed = !isMoney && !!ctx?.crawfordPlayed;
+ const useJacoby = isMoney && !!(ctx?.useJacoby ?? state?.useJacoby);
+ if (isMoney) {
+  return { isMoney: true, myAway: 0, oppAway: 0, cubeVal, cubeOwner: cubeOwnerRaw, cubeOwnerRole, crawford: false, crawfordPlayed: false, useJacoby };
+ }
+ const myScore = Number(side === 1 ? ctx?.scores?.w : ctx?.scores?.b) || 0;
+ const oppScore = Number(side === 1 ? ctx?.scores?.b : ctx?.scores?.w) || 0;
  return {
-  myAway: Math.max(1, target - myScore),
-  oppAway: Math.max(1, target - oppScore),
+  isMoney: false,
+  myAway: Math.max(1, Math.round(rawTarget) - myScore),
+  oppAway: Math.max(1, Math.round(rawTarget) - oppScore),
   cubeVal,
-  cubeOwner,
-  crawford
+  cubeOwner: cubeOwnerRaw,
+  cubeOwnerRole,
+  crawford,
+  crawfordPlayed,
+  useJacoby: false
  };
 }
 
@@ -1040,75 +1169,272 @@ function raceCountsForCube(state, side, cfg) {
  return { myK: keithCount(state, side), oppK: keithCount(state, -side) };
 }
 
+function boardGammonFeatures(state, side) {
+ const pts = state.points;
+ const opp = -side;
+ const myBar = side === 1 ? state.bar.w : state.bar.b;
+ const oppBar = side === 1 ? state.bar.b : state.bar.w;
+ const myOff = side === 1 ? state.off.w : state.off.b;
+ const oppOff = side === 1 ? state.off.b : state.off.w;
+ let myHome = 0, oppHome = 0, myBack = 0, oppBack = 0;
+ for (let k = 0; k < 6; k++) {
+  const myH = side === 1 ? k : (23 - k);
+  const opH = side === 1 ? (23 - k) : k;
+  const vMyH = pts[myH] * side;
+  const vOpH = pts[opH] * side;
+  if (vMyH >= 2) myHome++;
+  else if (vMyH < 0) oppBack += -vMyH;
+  if (vOpH <= -2) oppHome++;
+  else if (vOpH > 0) myBack += vOpH;
+ }
+ let myPrime = 0, oppPrime = 0, myRun = 0, oppRun = 0;
+ for (let d = 1; d <= 24; d++) {
+  const idx = side === 1 ? (d - 1) : (24 - d);
+  const v = pts[idx] * side;
+  if (v >= 2) { myRun++; if (myRun > myPrime) myPrime = myRun; } else myRun = 0;
+  if (v <= -2) { oppRun++; if (oppRun > oppPrime) oppPrime = oppRun; } else oppRun = 0;
+ }
+ return { myBar, oppBar, myOff, oppOff, myHome, oppHome, myBack, oppBack, myPrime, oppPrime };
+}
+
+function estimateOutcomeProbs(state, offererSide, cfg) {
+ const opp = -offererSide;
+ const myOff = offererSide === 1 ? state.off.w : state.off.b;
+ const oppOff = offererSide === 1 ? state.off.b : state.off.w;
+ if (myOff >= 15) {
+  const mult = terminalWinScore(state, offererSide);
+  const isBg = mult >= 7200 ? 1 : 0;
+  const isG = mult >= 6200 ? 1 : 0;
+  return { winProb: 1, gammonWin: isG, bgWin: isBg, gammonLoss: 0, bgLoss: 0, isPureRace: isPureRace(state) };
+ }
+ if (oppOff >= 15) {
+  const mult = terminalWinScore(state, opp);
+  const isBg = mult >= 7200 ? 1 : 0;
+  const isG = mult >= 6200 ? 1 : 0;
+  return { winProb: 0, gammonWin: 0, bgWin: 0, gammonLoss: isG, bgLoss: isBg, isPureRace: isPureRace(state) };
+ }
+
+ const race = isPureRace(state);
+ if (race) {
+  let winProb;
+  const bothBear6 = myOff >= 9 && oppOff >= 9 && canBearOffFast(state, offererSide) && canBearOffFast(state, opp);
+  if (bothBear6) {
+   const t = ensureBearoff6();
+   const onIdx = t.idxOf.get(encodeHome7(state, offererSide));
+   const waitIdx = t.idxOf.get(encodeHome7(state, opp));
+   if (onIdx !== undefined && waitIdx !== undefined) {
+    winProb = bearoff6WinProb(t, onIdx, waitIdx);
+   }
+  }
+  const { myK, oppK } = raceCountsForCube(state, offererSide, cfg);
+  if (winProb === undefined) {
+   const z = (oppK - myK + 4.08) / (1.504 * Math.sqrt(Math.max(10, myK + oppK)));
+   winProb = normalCdf(z);
+  }
+  winProb = Math.max(0.001, Math.min(0.999, winProb));
+  let gammonWin = 0, gammonLoss = 0;
+  const lead = oppK - myK;
+  if (oppOff === 0 && lead > 28) {
+   gammonWin = winProb * Math.min(0.58, (lead - 28) / 55);
+  }
+  if (myOff === 0 && -lead > 28) {
+   gammonLoss = (1 - winProb) * Math.min(0.58, (-lead - 28) / 55);
+  }
+  return { winProb, gammonWin, bgWin: 0, gammonLoss, bgLoss: 0, isPureRace: true };
+ }
+
+ const rawScore = evaluateBoard(state, offererSide, cfg);
+ // +12 score bias represents the offerer's immediate on-roll advantage in contact play
+ const winProb = Math.max(0.005, Math.min(0.995, 1 / (1 + Math.exp(-(rawScore + 12) / 125))));
+ const f = boardGammonFeatures(state, offererSide);
+ let gammonWin = 0, bgWin = 0, gammonLoss = 0, bgLoss = 0;
+ if (f.oppOff === 0) {
+  let gRate = 0.19;
+  if (f.myHome >= 4) gRate += (f.myHome - 3) * 0.07;
+  if (f.oppBar > 0) gRate += Math.min(2, f.oppBar) * 0.12;
+  if (f.myOff > 0) gRate += f.myOff * 0.025;
+  if (f.oppBack > 0) gRate += Math.min(3, f.oppBack) * 0.04;
+  if (f.myPrime >= 4) gRate += (f.myPrime - 3) * 0.06;
+  gRate = Math.min(0.78, gRate);
+  gammonWin = winProb * gRate;
+  if (f.oppBar > 0 || f.oppBack > 0) {
+   const bgShare = Math.min(0.28, 0.04 + 0.05 * f.oppBar + 0.04 * Math.min(3, f.oppBack) + (f.myHome >= 5 ? 0.04 : 0));
+   bgWin = gammonWin * bgShare;
+  }
+ }
+ if (f.myOff === 0) {
+  let glRate = 0.19;
+  if (f.oppHome >= 4) glRate += (f.oppHome - 3) * 0.07;
+  if (f.myBar > 0) glRate += Math.min(2, f.myBar) * 0.12;
+  if (f.oppOff > 0) glRate += f.oppOff * 0.025;
+  if (f.myBack > 0) glRate += Math.min(3, f.myBack) * 0.04;
+  if (f.oppPrime >= 4) glRate += (f.oppPrime - 3) * 0.06;
+  glRate = Math.min(0.78, glRate);
+  gammonLoss = (1 - winProb) * glRate;
+  if (f.myBar > 0 || f.myBack > 0) {
+   const bglShare = Math.min(0.28, 0.04 + 0.05 * f.myBar + 0.04 * Math.min(3, f.myBack) + (f.oppHome >= 5 ? 0.04 : 0));
+   bgLoss = gammonLoss * bglShare;
+  }
+ }
+ return { winProb, gammonWin, bgWin, gammonLoss, bgLoss, isPureRace: false };
+}
+
+function cubeOutcomeTable(m, stake) {
+ if (m.isMoney) {
+  const gOn = !(m.useJacoby && stake === 1);
+  return {
+   w1: stake, w2: gOn ? 2 * stake : stake, w3: gOn ? 3 * stake : stake,
+   l1: -stake, l2: gOn ? -2 * stake : -stake, l3: gOn ? -3 * stake : -stake
+  };
+ }
+ const res = (da, db) => {
+  const na = m.myAway - da, nb = m.oppAway - db;
+  if (na <= 0) return 1;
+  if (nb <= 0) return 0;
+  const nextCr = !m.crawfordPlayed && !m.crawford && m.myAway > 1 && m.oppAway > 1 && (na === 1 || nb === 1);
+  return getMatchEquity(na, nb, { crawford: nextCr, crawfordPlayed: m.crawfordPlayed || m.crawford });
+ };
+ return {
+  w1: res(stake, 0), w2: res(2 * stake, 0), w3: res(3 * stake, 0),
+  l1: res(0, stake), l2: res(0, 2 * stake), l3: res(0, 3 * stake)
+ };
+}
+
+// Evaluates a cube position strictly from `offererSide`'s POV (assumed to be on roll).
+function evaluateCubeDecision(state, offererSide, level = 6, matchCtx = null) {
+ const cfg = LEVEL_CFG[6];
+ const m = normalizeMatchCtx(state, offererSide, matchCtx);
+ const probs = estimateOutcomeProbs(state, offererSide, cfg);
+ const pWin = probs.winProb;
+ const lTot = Math.max(0, 1 - pWin);
+ const gwR = pWin > 1e-6 ? Math.max(0, (probs.gammonWin - probs.bgWin) / pWin) : 0;
+ const bgwR = pWin > 1e-6 ? Math.max(0, probs.bgWin / pWin) : 0;
+ const swR = Math.max(0, 1 - gwR - bgwR);
+ const glR = lTot > 1e-6 ? Math.max(0, (probs.gammonLoss - probs.bgLoss) / lTot) : 0;
+ const bglR = lTot > 1e-6 ? Math.max(0, probs.bgLoss / lTot) : 0;
+ const slR = Math.max(0, 1 - glR - bglR);
+
+ const o1 = cubeOutcomeTable(m, m.cubeVal);
+ const o2 = cubeOutcomeTable(m, m.cubeVal * 2);
+ const o4 = cubeOutcomeTable(m, m.cubeVal * 4);
+ const blendW = o => swR * o.w1 + gwR * o.w2 + bgwR * o.w3;
+ const blendL = o => slR * o.l1 + glR * o.l2 + bglR * o.l3;
+
+ const eDrop = o1.w1;
+ const lDrop1 = o1.l1;
+ const W1 = blendW(o1), L1 = blendL(o1);
+ const W2 = blendW(o2), L2 = blendL(o2);
+ const W4 = blendW(o4), L4 = blendL(o4);
+ const eDead1 = pWin * W1 + lTot * L1;
+ const eDead2 = pWin * W2 + lTot * L2;
+
+ const baseEff = probs.isPureRace ? CUBE_EFF_RACE : CUBE_EFF_CONTACT;
+ const respCanRecube = (m.cubeVal * 2 < 64) && (m.isMoney || m.oppAway > m.cubeVal * 2);
+ const offCanRecube = (m.cubeVal * 2 < 64) && (m.isMoney || m.myAway > m.cubeVal * 2);
+ let effDt = respCanRecube ? baseEff : 0;
+ if (!m.isMoney && m.myAway <= m.cubeVal * 2 && m.oppAway > m.cubeVal * 2 && respCanRecube) {
+  effDt = Math.max(effDt, 0.85);
+ }
+
+ const span2 = Math.max(1e-6, W2 - L2);
+ const cpDead = Math.max(0.05, Math.min(0.99, (eDrop - L2) / span2));
+ const tpDead = Math.max(0.01, Math.min(0.95, (lDrop1 - L2) / span2));
+
+ let eqDoubleTake, cpOfferer;
+ if (effDt > 0) {
+  const pOffDrop4 = Math.max(0.01, Math.min(0.9, (o2.l1 - L4) / Math.max(1e-6, W4 - L4)));
+  const edtAt = p => {
+   const ed = p * W2 + (1 - p) * L2;
+   const el = p <= pOffDrop4 ? o2.l1 : (o2.l1 + (W2 - o2.l1) * (p - pOffDrop4) / Math.max(1e-6, 1 - pOffDrop4));
+   return Math.min(ed, (1 - effDt) * ed + effDt * el);
+  };
+  eqDoubleTake = edtAt(pWin);
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) {
+   const mid = 0.5 * (lo + hi);
+   if (edtAt(mid) < eDrop) lo = mid; else hi = mid;
+  }
+  cpOfferer = 0.5 * (lo + hi);
+ } else {
+  eqDoubleTake = eDead2;
+  cpOfferer = cpDead;
+ }
+
+ const effNd = (respCanRecube || offCanRecube) ? baseEff : 0;
+ let eqNoDouble;
+ if (m.cubeOwnerRole === 'center') {
+  let tpSelf = tpDead;
+  if (effNd > 0 && respCanRecube) {
+   const pRespDrop4 = Math.max(0.1, Math.min(0.99, (o2.w1 - L4) / Math.max(1e-6, W4 - L4)));
+   const edtRespAt = p => {
+    const ed = p * W2 + (1 - p) * L2;
+    const el = p >= pRespDrop4 ? o2.w1 : (L2 + (o2.w1 - L2) * p / Math.max(1e-6, pRespDrop4));
+    return (1 - effNd) * ed + effNd * el;
+   };
+   let lo = 0, hi = 1;
+   for (let i = 0; i < 30; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (edtRespAt(mid) < lDrop1) lo = mid; else hi = mid;
+   }
+   tpSelf = 0.5 * (lo + hi);
+  }
+  const eLiveNd = pWin <= tpSelf
+   ? lDrop1
+   : (pWin >= cpOfferer ? eDrop : (lDrop1 + (eDrop - lDrop1) * (pWin - tpSelf) / Math.max(1e-6, cpOfferer - tpSelf)));
+  eqNoDouble = Math.max(eDead1, (1 - effNd) * eDead1 + effNd * eLiveNd);
+ } else {
+  const eLiveNd = pWin >= cpOfferer
+   ? eDrop
+   : (L1 + (eDrop - L1) * pWin / Math.max(1e-6, cpOfferer));
+  eqNoDouble = effNd > 0 ? Math.max(eDead1, (1 - effNd) * eDead1 + effNd * eLiveNd) : eDead1;
+ }
+
+ const canDouble = !m.crawford && m.cubeVal < 64 && m.cubeOwnerRole !== 'responder' && (m.isMoney || m.myAway > m.cubeVal);
+ const eqAfterDouble = Math.min(eqDoubleTake, eDrop);
+ let action = 'no-double';
+ if (canDouble) {
+  if (eqNoDouble > eDrop && eqDoubleTake > eDrop) action = 'too-good';
+  else if (eqAfterDouble >= eqNoDouble) action = 'double';
+ }
+ const takeAction = eqDoubleTake <= eDrop ? 'take' : 'drop';
+ const matchEquity = m.isMoney ? null : getMatchEquity(m.myAway, m.oppAway, { crawford: m.crawford, crawfordPlayed: m.crawfordPlayed });
+
+ return {
+  canDouble,
+  action,
+  takeAction,
+  eqNoDouble,
+  eqDoubleTake,
+  eqDrop: eDrop,
+  edge: eqAfterDouble - eqNoDouble,
+  tp: 1 - cpOfferer,
+  cp: cpOfferer,
+  winProb: pWin,
+  gammonWin: probs.gammonWin,
+  gammonLoss: probs.gammonLoss,
+  bgWin: probs.bgWin,
+  bgLoss: probs.bgLoss,
+  isPureRace: probs.isPureRace,
+  isMoney: m.isMoney,
+  matchEquity
+ };
+}
+
 function shouldOfferDouble(state, side, level, matchCtx = null) {
  const lvl = resolveLevel(level);
  if (lvl <= 1) return false;
- const cfg = LEVEL_CFG[lvl];
- const myCol = side === 1 ? 'w' : 'b';
- const m = normalizeMatchCtx(state, side, matchCtx);
- if (m) {
-  if (m.crawford) return false;
-  if (m.cubeOwner && m.cubeOwner !== myCol) return false;
-  if (m.myAway <= m.cubeVal) return false;
- }
- const race = isPureRace(state);
- const oppWinDead = !!(m && m.oppAway <= m.cubeVal * 2);
- const gammonLive = (side === 1 ? state.off.b : state.off.w) === 0;
- if (race) {
-  const { myK, oppK } = raceCountsForCube(state, side, cfg);
-  const lead = oppK - myK;
-  let threshold = Math.max(3, Math.round(myK * 0.08));
-  let tooGood = Math.max(10, Math.round(myK * 0.22));
-  if (m) {
-   if (oppWinDead) {
-    threshold = Math.max(2, Math.round(myK * 0.06));
-    tooGood = gammonLive ? (tooGood + 4) : 999;
-   } else {
-    const diff = m.oppAway - m.myAway;
-    if (diff >= 2) { threshold = Math.max(2, threshold - 2); tooGood += 4; }
-    else if (diff <= -2) { threshold += 3; }
-   }
-  }
-  return lead >= threshold && lead <= tooGood && myK < 120;
- }
- const score = evaluateBoard(state, side, cfg);
- if (oppWinDead && !gammonLive) return score > 25;
- let low = 90, high = 245;
- if (m) {
-  if (oppWinDead && gammonLive) { low = 45; high = 420; }
-  else if (m.myAway - m.oppAway >= 3) { low = 65; high = 290; }
- }
- return score > low && score < high;
+ const res = evaluateCubeDecision(state, side, lvl, matchCtx);
+ if (!res.canDouble || res.action !== 'double') return false;
+ if (lvl === 2) return res.edge >= (res.isMoney ? 0.06 : 0.015);
+ if (lvl === 3) return res.edge >= (res.isMoney ? 0.03 : 0.008);
+ return true;
 }
 
 function shouldAcceptDouble(state, side, level, matchCtx = null) {
  const lvl = resolveLevel(level);
- const cfg = LEVEL_CFG[lvl];
- const m = normalizeMatchCtx(state, side, matchCtx);
- const race = isPureRace(state);
- const bothAtMatchPoint = !!(m && m.myAway <= m.cubeVal * 2 && m.oppAway <= m.cubeVal * 2);
- const onlyIAmAtMatchPoint = !!(m && m.myAway <= m.cubeVal * 2 && m.oppAway > m.cubeVal * 2);
- if (race) {
-  const { myK, oppK } = raceCountsForCube(state, side, cfg);
-  const behind = myK - oppK;
-  let takePct = 0.13;
-  if (bothAtMatchPoint) takePct = 0.17;
-  else if (onlyIAmAtMatchPoint) takePct = 0.11;
-  else if (m && m.oppAway <= m.cubeVal * 2) takePct = 0.18;
-  return behind <= Math.max(5, Math.round(oppK * takePct));
- }
- const score = evaluateBoard(state, side, cfg);
- let cutoff = -135;
- if (bothAtMatchPoint) {
-  cutoff = -220;
- } else if (onlyIAmAtMatchPoint) {
-  cutoff = -115;
- } else if (m) {
-  const gammonLive = (side === 1 ? state.off.w : state.off.b) === 0;
-  if (gammonLive && m.myAway <= m.cubeVal * 4) cutoff = -185;
-  else if (m.oppAway <= m.cubeVal * 2) cutoff = -195;
- }
- return score > cutoff;
+ // Responder is `side`; evaluate strictly from offerer's POV (`-side`) who is on roll!
+ const offererRes = evaluateCubeDecision(state, -side, lvl, matchCtx);
+ return offererRes.takeAction === 'take';
 }
 
 function evaluateTurn(afterState, side, legalTurns, beforeState = null, includeHint = false) {
@@ -1304,6 +1630,8 @@ window.PartygamesBackgammonAI = Object.freeze({
  chooseTurn,
  chooseTurnAsync,
  cancelAsync,
+ getMatchEquity,
+ evaluateCubeDecision,
  shouldOfferDouble,
  shouldAcceptDouble,
  pipCount,

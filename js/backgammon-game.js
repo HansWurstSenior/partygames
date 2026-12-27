@@ -2321,7 +2321,7 @@ function bgScheduleAiTurn() {
    return;
   }
   if (g.phase === 'double-offer') {
-   const ctx = { scores: g.scores, matchTarget: g.matchTarget, cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, crawfordGame: g.crawfordGame };
+   const ctx = { scores: g.scores, matchTarget: g.matchTarget, cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, crawfordGame: g.crawfordGame, crawfordPlayed: !!g.crawfordPlayed, useJacoby: !!g.useJacoby, useCube: !!g.useCube };
    const accept = window.PartygamesBackgammonAI?.shouldAcceptDouble?.(g, bgSideNum(g.aiColor), g.aiLevel, ctx) ?? true;
    if (accept && bgCanBeaverNow() && bgAiShouldBeaver(ctx)) {
     aiThinking = false;
@@ -2334,7 +2334,7 @@ function bgScheduleAiTurn() {
   }
 
   if (g.phase === 'roll') {
-   if (bgCanOfferDoubleNow() && window.PartygamesBackgammonAI?.shouldOfferDouble?.(g, bgSideNum(g.aiColor), g.aiLevel, { scores: g.scores, matchTarget: g.matchTarget, cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, crawfordGame: g.crawfordGame })) {
+   if (bgCanOfferDoubleNow() && window.PartygamesBackgammonAI?.shouldOfferDouble?.(g, bgSideNum(g.aiColor), g.aiLevel, { scores: g.scores, matchTarget: g.matchTarget, cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, crawfordGame: g.crawfordGame, crawfordPlayed: !!g.crawfordPlayed, useJacoby: !!g.useJacoby, useCube: !!g.useCube })) {
     aiThinking = false;
     bgOfferDouble();
     return;
@@ -2435,6 +2435,11 @@ function bgAiShouldBeaver(ctx) {
  if (!g || !g.aiColor) return false;
  const aiSide = bgSideNum(g.aiColor);
  const oppSide = -aiSide;
+ if (window.PartygamesBackgammonAI?.evaluateCubeDecision) {
+  const oppRes = window.PartygamesBackgammonAI.evaluateCubeDecision(g, oppSide, g.aiLevel, ctx);
+  // Beaver only when opponent doubled prematurely AND AI is clearly favored (even with opponent on roll).
+  return oppRes.action === 'no-double' && (1 - oppRes.winProb) >= 0.52;
+ }
  if (bgIsPureRaceLocal(g)) {
   const myK = window.PartygamesBackgammonAI?.keithCount ? window.PartygamesBackgammonAI.keithCount(g, aiSide) : bgPipCount(g, g.aiColor);
   const oppK = window.PartygamesBackgammonAI?.keithCount ? window.PartygamesBackgammonAI.keithCount(g, oppSide) : bgPipCount(g, bgOppCol(g.aiColor));
