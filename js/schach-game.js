@@ -665,15 +665,35 @@ function loadCfg() {
    if (['human','ai-b','ai-w'].includes(raw.opponent)) localOpponent = raw.opponent;
    if (raw.aiLevel !== undefined) localAiLevel = chNormalizeAiLevel(raw.aiLevel);
    if (['random','w','b'].includes(raw.hostColorPref)) hostColorPref = raw.hostColorPref;
+   if (['0','180+2','300+0','600+5','900+10'].includes(String(raw.timePreset))) localTimePreset = String(raw.timePreset);
+   if (typeof raw.showEvalBar === 'boolean') showEvalBar = raw.showEvalBar;
   }
  } catch (_) {}
 }
+let localTimePreset = '0';
+let showEvalBar = false;
+let chEvalState = { fen: '', cp: 0, text: '0.0', whitePct: 50, seq: 0 };
+const CH_TIME_PRESETS = {
+ '0': { base: 0, inc: 0, label: 'Ohne Uhr' },
+ '180+2': { base: 180, inc: 2, label: '3+2 (Blitz)' },
+ '300+0': { base: 300, inc: 0, label: '5+0 (Blitz)' },
+ '600+5': { base: 600, inc: 5, label: '10+5 (Rapid)' },
+ '900+10': { base: 900, inc: 10, label: '15+10 (Rapid)' }
+};
+function chParseTimePreset(p) { return CH_TIME_PRESETS[String(p)] || CH_TIME_PRESETS['0']; }
+function chFormatClock(sec) {
+ const s = Math.max(0, Math.ceil(Number(sec) || 0));
+ const m = Math.floor(s / 60), r = s % 60;
+ return m + ':' + String(r).padStart(2, '0');
+}
 function saveCfg() {
- try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref })); } catch (_) {}
+ try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref, timePreset: localTimePreset, showEvalBar })); } catch (_) {}
 }
 loadCfg();
 
-function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, drawDeclinedBy = null, drawDeclinedTurnId = -1, rematchOffer = null, posCounts = null, statsRecorded = false, turnId = 1, aiColor = null, aiLevel = 5 }) {
+function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null, status = 'playing', winner = null, drawOffer = null, drawDeclinedBy = null, drawDeclinedTurnId = -1, rematchOffer = null, posCounts = null, statsRecorded = false, turnId = 1, aiColor = null, aiLevel = 5, timePreset = '0', clocks = null }) {
+ const tp = chParseTimePreset(timePreset);
+ const initClocks = (clocks && typeof clocks.w === 'number' && typeof clocks.b === 'number') ? { w: Math.max(0, clocks.w), b: Math.max(0, clocks.b) } : { w: tp.base, b: tp.base };
  const st = fromFEN(fen);
  const pc = (posCounts && typeof posCounts === 'object' && Object.keys(posCounts).length) ? { ...posCounts } : {};
  if (!Object.keys(pc).length) pc[posKeyFromState(st)] = 1;
@@ -694,6 +714,10 @@ function makeNewGame({ mode, names, fen = START_FEN, moves = [], lastMove = null
   turnId,
   aiColor: (mode === 'local' || mode === 'practice') ? aiColor : null,
   aiLevel: (mode === 'local' || mode === 'practice') ? chNormalizeAiLevel(aiLevel) : 5,
+  timePreset: (mode === 'tutorial' || !CH_TIME_PRESETS[String(timePreset)]) ? '0' : String(timePreset),
+  timeBaseSec: mode === 'tutorial' ? 0 : tp.base,
+  timeIncSec: mode === 'tutorial' ? 0 : tp.inc,
+  clocks: initClocks,
   history: []
  };
 }
@@ -731,6 +755,8 @@ function executeMove(mv, skipBroadcast = false) {
  const nextMoves = allLegalMoves(next);
  const san = buildSAN(g, legal, next, nextMoves);
 
+ const moverCol = g.turn;
+ if (g.timeBaseSec > 0 && g.timeIncSec > 0 && g.clocks) g.clocks[moverCol] = (Number(g.clocks[moverCol]) || 0) + g.timeIncSec;
  g.board = next.board;
  g.turn = next.turn;
  g.castling = next.castling;
@@ -753,6 +779,7 @@ function executeMove(mv, skipBroadcast = false) {
 
  if (!skipBroadcast && g.mode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
+ if (showEvalBar && g.status === 'playing') chRefreshEvalBar();
  if (chIsAiTurn()) chScheduleAiMove();
  return true;
 }
@@ -858,6 +885,109 @@ async function exportChessCSV() {
  csvFeedback = L('Partie als CSV gespeichert ✓', 'Game exported as CSV ✓', 'Partie as CSV spiekert ✓');
  chRender();
 }
+
+function buildChessPGN() {
+ if (!g) return '';
+ const now = new Date();
+ const pad = n => String(n).padStart(2, '0');
+ const dateStr = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+ const result = g.status === 'playing' ? '*'
+  : (g.winner === 'w' ? '1-0' : (g.winner === 'b' ? '0-1' : '1/2-1/2'));
+ const termMap = {
+  checkmate: 'Normal',
+  resigned: 'Normal',
+  timeout: 'Time forfeit',
+  stalemate: 'Normal',
+  'draw-50': 'Normal',
+  'draw-rep': 'Normal',
+  'draw-insuff': 'Normal',
+  'draw-agreed': 'Normal'
+ };
+ const tc = g.timeBaseSec > 0 ? `${g.timeBaseSec}+${g.timeIncSec}` : '-';
+ const safeTag = s => String(s || '').replace(/["\r\n]+/g, ' ').trim();
+ const headers = [
+  `[Event "Partygames Schach (${safeTag(g.mode)})"]`,
+  `[Site "Partygames"]`,
+  `[Date "${dateStr}"]`,
+  `[White "${safeTag(g.names.w)}"]`,
+  `[Black "${safeTag(g.names.b)}"]`,
+  `[Result "${result}"]`,
+  `[TimeControl "${tc}"]`,
+  `[Termination "${termMap[g.status] || 'Unterminated'}"]`
+ ];
+ const body = [];
+ for (let i = 0; i < g.moves.length; i += 2) {
+  const num = Math.floor(i / 2) + 1;
+  const wM = g.moves[i]?.san || '';
+  const bM = g.moves[i + 1]?.san || '';
+  body.push(`${num}. ${wM}${bM ? ' ' + bM : ''}`);
+ }
+ body.push(result);
+ return headers.join('\n') + '\n\n' + body.join(' ') + '\n';
+}
+
+async function exportChessPGN() {
+ if (!g) return;
+ const pgn = buildChessPGN();
+ const now = new Date();
+ const pad = n => String(n).padStart(2, '0');
+ const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}-${pad(now.getHours())}-${pad(now.getMinutes())}`;
+ const filename = `Schach-${stamp}.pgn`;
+ const blob = new Blob([pgn], { type: 'application/x-chess-pgn;charset=utf-8' });
+ let shared = false;
+ try {
+  const file = new File([blob], filename, { type: 'text/plain' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+   await navigator.share({ title: filename, files: [file] });
+   shared = true;
+  }
+ } catch (e) {
+  if (e && e.name === 'AbortError') return;
+ }
+ if (!shared) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+ }
+ csvFeedback = L('Partie als PGN gespeichert ✓', 'Game exported as PGN ✓', 'Partie as PGN spiekert ✓');
+ chRender();
+}
+
+function chRefreshEvalBar() {
+ if (!g || !showEvalBar || !window.PartygamesChessAI?.analyzeAsync) return;
+ if (g.status !== 'playing') return;
+ const fen = toFEN(g);
+ if (chEvalState.fen === fen) return;
+ const seq = ++chEvalState.seq;
+ const turnAtReq = g.turn;
+ chEvalState.fen = fen;
+ window.PartygamesChessAI.analyzeAsync(fen, null, res => {
+  if (seq !== chEvalState.seq || !g || toFEN(g) !== fen) return;
+  const rawCp = Number(res?.best?.score) || 0;
+  const whiteCp = turnAtReq === 'w' ? rawCp : -rawCp;
+  let txt, pct;
+  if (Math.abs(whiteCp) >= 90000) {
+   const plies = Math.max(1, 100000 - Math.abs(whiteCp));
+   const movesToMate = Math.ceil(plies / 2);
+   txt = (whiteCp > 0 ? '+M' : '-M') + movesToMate;
+   pct = whiteCp > 0 ? 100 : 0;
+  } else {
+   const clamped = Math.max(-1000, Math.min(1000, whiteCp));
+   txt = (clamped > 0 ? '+' : '') + (clamped / 100).toFixed(1);
+   pct = Math.max(4, Math.min(96, Math.round(50 + 50 * Math.tanh(clamped / 360))));
+  }
+  chEvalState.cp = whiteCp;
+  chEvalState.text = txt;
+  chEvalState.whitePct = pct;
+  const fill = document.getElementById('ch-eval-fill');
+  const lbl = document.getElementById('ch-eval-txt');
+  if (fill) fill.style.width = pct + '%';
+  if (lbl) lbl.textContent = txt;
+ });
+}
+
 
 function importChessCSVText(text) {
  const rows = chParseCSVRows(text);
@@ -1660,6 +1790,9 @@ function statusBannerHTML() {
  if (g.status === 'checkmate') {
   const wName = g.winner === 'w' ? g.names.w : g.names.b;
   endBanner = `<div class="ch-banner">🏆 ${esc(L('Schachmatt! Gewinner: ', 'Checkmate! Winner: ', 'Schachmatt! Winner: ') + wName)}</div>`;
+ } else if (g.status === 'timeout') {
+  const wName = g.winner === 'w' ? g.names.w : g.names.b;
+  endBanner = `<div class="ch-banner">⏱️ ${esc(L('Zeit abgelaufen! Gewinner: ', 'Time out! Winner: ', 'Tiet aflopen! Winner: ') + wName)}</div>`;
  } else if (g.status === 'resigned') {
   const wName = g.winner === 'w' ? g.names.w : g.names.b;
   endBanner = `<div class="ch-banner">🏳️ ${esc(L('Aufgabe! Gewinner: ', 'Resignation! Winner: ', 'Upgaav! Winner: ') + wName)}</div>`;
@@ -1813,6 +1946,14 @@ function renderLocalSetup() {
      + `<p class="ch-note" style="margin:6px 0 0;font-size:11px">${esc(L('Richtwerte nach Online-Rapid-Skala (FIDE startet seit 2024 bei 1.400).', 'Approximate Online Rapid scale (FIDE floor is 1,400 since 2024).', 'Richtweerte na Online-Rapid-Skala (FIDE fangt siet 2024 bi 1.400 an).'))}</p>`
      + `</div>`
    : '')
+  + `<label for="ch-local-time" style="margin-top:10px">${esc(L('Schachuhr (Zeit pro Spieler)', 'Chess clock (time per player)', 'Schachklock (Tiet pro Speler)'))}</label>`
+  + `<select id="ch-local-time">`
+  + `<option value="0"${localTimePreset==='0'?' selected':''}>${esc(L('Ohne Uhr', 'No clock', 'Ahn Klock'))}</option>`
+  + `<option value="180+2"${localTimePreset==='180+2'?' selected':''}>3 + 2 (${esc(L('Blitz', 'Blitz', 'Blitz'))})</option>`
+  + `<option value="300+0"${localTimePreset==='300+0'?' selected':''}>5 + 0 (${esc(L('Blitz', 'Blitz', 'Blitz'))})</option>`
+  + `<option value="600+5"${localTimePreset==='600+5'?' selected':''}>10 + 5 (${esc(L('Rapid', 'Rapid', 'Rapid'))})</option>`
+  + `<option value="900+10"${localTimePreset==='900+10'?' selected':''}>15 + 10 (${esc(L('Rapid', 'Rapid', 'Rapid'))})</option>`
+  + `</select>`
   + `<div class="ch-setup-grid" style="margin-top:8px">`
   + `<div><label for="ch-local-w">${esc(L('Weiß (zieht zuerst)', 'White (moves first)', 'Witt (tüht toeerst)'))}</label><input id="ch-local-w" maxlength="24" value="${esc(wVal)}"${wDisabled}/></div>`
   + `<div><label for="ch-local-b">${esc(L('Schwarz', 'Black', 'Swatt'))}</label><input id="ch-local-b" maxlength="24" value="${esc(bVal)}"${bDisabled}/></div>`
@@ -1852,7 +1993,9 @@ function renderGameBoard() {
   return `<div class="ch-player-bar${active ? ' ch-active' : ''}${flipBar ? ' ch-flipped' : ''}">`
    + `<div class="ch-player-id"><span class="ch-color-dot ${col}"></span><span class="ch-player-name">${esc(name + meTag)}</span>`
    + (active ? `<span class="ch-turn-pill">${esc(g.aiColor === col && aiThinking ? L('KI denkt …', 'AI thinking …', 'KI denkt na …') : L('Am Zug', 'To move', 'An’n Toog'))}</span>` : '')
-   + `</div><div class="ch-captured">${caps.map(p => pieceSVG(p, false, '')).join('')}${adv > 0 ? `<span class="ch-adv">+${adv}</span>` : ''}</div></div>`;
+   + `</div><div style="display:flex;align-items:center;gap:6px;min-width:0"><div class="ch-captured">${caps.map(p => pieceSVG(p, false, '')).join('')}${adv > 0 ? `<span class="ch-adv">+${adv}</span>` : ''}</div>`
+   + (g.timeBaseSec > 0 ? `<span class="ch-clock-pill${active ? ' active' : ''}${(Number(g.clocks?.[col]) || 0) <= 30 ? ' low' : ''}" data-ch-clock="${col}">⏱ ${chFormatClock(g.clocks?.[col])}</span>` : '')
+   + `</div></div>`;
  };
 
  let sqHtml = '';
@@ -1926,6 +2069,7 @@ function renderGameBoard() {
   + statusBannerHTML()
   + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
+  + (showEvalBar ? `<div class="ch-eval-wrap" aria-label="${esc(L('Stellungsbewertung', 'Evaluation bar', 'Stellungsbewertung'))}"><div class="ch-eval-bar"><div class="ch-eval-fill" id="ch-eval-fill" style="width:${chEvalState.whitePct}%"></div></div><span class="ch-eval-txt" id="ch-eval-txt">${esc(chEvalState.text)}</span></div>` : '')
   + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
   + renderPlayerBar(botColor, false)
   + `<div class="ch-actions-row">`
@@ -1935,6 +2079,8 @@ function renderGameBoard() {
    ? `<button type="button" data-ch="offer-draw"${canDrawOffer ? '' : ' disabled'}${g.aiColor ? ` title="${esc(L('Gegen KI nicht verfügbar', 'Not available vs. AI', 'Gegen KI nich verfügbar'))}"` : (drawBlockedThisTurn ? ` title="${esc(L('Erst im nächsten Zug wieder möglich', 'Available again next move', 'Eerst in’n nächsten Toog wedder mööglich'))}"` : '')}>🤝 ${esc(L('Remis', 'Draw', 'Remis'))}</button>`
      + `<button type="button" class="ch-danger" data-ch="resign"${canResign ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
    : `<button type="button" class="ch-primary" data-ch="rematch"${(isOnline && g.rematchOffer === chOnline?.myColor) ? ' disabled' : ''}>↻ ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
+  + `<button type="button" data-ch="pgn-export">⤓ PGN</button>`
+  + `<button type="button" data-ch="toggle-eval">${showEvalBar ? '📊 ' + esc(L('Eval: An', 'Eval: On', 'Eval: An')) : '📊 ' + esc(L('Eval: Aus', 'Eval: Off', 'Eval: Ut'))}</button>`
   + `<button type="button" data-ch="csv-export">⤓ ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isOnline ? `<button type="button" data-ch="online-diag">📡 ${esc(L('Diagnose', 'Diagnostics', 'Diagnose'))}</button>` : '')
@@ -2332,7 +2478,8 @@ out.addEventListener('click', e => {
    w: aiColor === 'w' ? aiLabel : localNames.w,
    b: aiColor === 'b' ? aiLabel : localNames.b
   };
-  g = makeNewGame({ mode: 'local', names: matchNames, aiColor, aiLevel: localAiLevel });
+  chEvalState = { fen: '', cp: 0, text: '0.0', whitePct: 50, seq: chEvalState.seq + 1 };
+  g = makeNewGame({ mode: 'local', names: matchNames, aiColor, aiLevel: localAiLevel, timePreset: localTimePreset });
   chRender();
   if (chIsAiTurn()) chScheduleAiMove();
   return;
@@ -2396,12 +2543,15 @@ out.addEventListener('click', e => {
    coachHintMove = null; coachFeedback = null; coachBusy = false;
    const nextAiCol = g.aiColor ? (g.aiColor === 'w' ? 'b' : 'w') : null;
    const keepMode = g.mode === 'practice' ? 'practice' : 'local';
-   g = makeNewGame({ mode: keepMode, names: { w: g.names.b, b: g.names.w }, aiColor: nextAiCol, aiLevel: g.aiLevel || localAiLevel });
+   chEvalState = { fen: '', cp: 0, text: '0.0', whitePct: 50, seq: chEvalState.seq + 1 };
+   g = makeNewGame({ mode: keepMode, names: { w: g.names.b, b: g.names.w }, aiColor: nextAiCol, aiLevel: g.aiLevel || localAiLevel, timePreset: g.timePreset || '0' });
    chRender();
    if (chIsAiTurn()) chScheduleAiMove();
   }
   return;
  }
+ if (act === 'pgn-export') { exportChessPGN(); return; }
+ if (act === 'toggle-eval') { showEvalBar = !showEvalBar; saveCfg(); chRender(); if (showEvalBar && g?.status === 'playing') chRefreshEvalBar(); return; }
  if (act === 'csv-export') { exportChessCSV(); return; }
  if (act === 'csv-import-btn') { document.getElementById('ch-csv-file')?.click(); return; }
  if (act === 'online-diag') { window.PartygamesNet.openDiagnostics(); return; }
@@ -2447,6 +2597,7 @@ out.addEventListener('change', e => {
  }
  if (t.id === 'ch-local-ai-level') { localAiLevel = chNormalizeAiLevel(t.value); saveCfg(); return; }
  if (t.id === 'ch-local-layout') { localLayout = t.value; saveCfg(); return; }
+ if (t.id === 'ch-local-time') { localTimePreset = CH_TIME_PRESETS[t.value] ? t.value : '0'; saveCfg(); return; }
  if (t.id === 'ch-host-color') { hostColorPref = t.value; saveCfg(); return; }
  if (t.id === 'ch-csv-file') {
   const file = t.files?.[0];
@@ -2586,6 +2737,30 @@ window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) chRender();
  if (rules.open) chRenderRules();
 });
+
+setInterval(() => {
+ if (app.hidden || !g || g.mode === 'tutorial' || g.status !== 'playing' || !g.timeBaseSec || !g.clocks) return;
+ if (g.mode !== 'online' && document.querySelector('dialog[open]')) return;
+ if (g.mode === 'online' && !chOnline?.isHost) return;
+ const col = g.turn;
+ if (typeof g.clocks[col] !== 'number') return;
+ g.clocks[col] = Math.max(0, g.clocks[col] - 1);
+ const rem = g.clocks[col];
+ out.querySelectorAll(`[data-ch-clock="${col}"]`).forEach(el => {
+  el.textContent = '⏱ ' + chFormatClock(rem);
+  el.classList.toggle('low', rem <= 30);
+ });
+ if (rem <= 0) {
+  chClearAiTimer();
+  g.status = 'timeout';
+  g.winner = col === 'w' ? 'b' : 'w';
+  g.drawOffer = null;
+  chCelebrateWin();
+  if (g.mode === 'online' && chOnline?.isHost) chBroadcastState();
+  chRender();
+ }
+}, 1000);
+
 window.addEventListener('beforeunload', e => {
  if (g && g.mode !== 'tutorial' && g.status === 'playing' && !window.partygamesExitApproved && !window.partygamesUpdateApproved) { e.preventDefault(); e.returnValue = ''; }
 });
