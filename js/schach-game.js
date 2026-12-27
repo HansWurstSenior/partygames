@@ -42,7 +42,7 @@ const CH_BOARD_THEMES = [
 ];
 const CH_PIECE_SETS = [
  { id: 'staunton', name: () => L('Klassisch', 'Classic', 'Klassisch'), desc: () => L('Turnier-Standard', 'Tournament look', 'Turnier-Standard') },
- { id: 'pixel',    name: () => L('16-Bit Pixel', '16-Bit Pixel', '16-Bit Pixel'), desc: () => L('Retro-Sprites', 'Retro sprites', 'Retro-Sprites') },
+ { id: 'pixel',    name: () => L('Modern Pixel', 'Modern Pixel', 'Modern Pixel'), desc: () => L('16×16 Monochrom', '16×16 monochrome', '16×16 Monochrom') },
  { id: 'modern',   name: () => L('Modern', 'Modern', 'Modern'), desc: () => L('Schlicht & kantig', 'Bold geometric', 'Schlicht & kantig') },
  { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
 ];
@@ -66,12 +66,12 @@ const MODERN_PATHS = {
 // Fantasy RPG / Battle-Chess silhouettes (paladin king, arcane queen, fortress rook,
 // battle mage bishop, armored dragon-steed knight, shielded squire pawn)
 function fantasyPieceMarkup(type, isW) {
- const main = isW ? '#f8fafc' : '#262135';
- const dark = isW ? '#cbd5e1' : '#14111f';
- const rim  = isW ? '#1e293b' : '#f1f5f9';
- const acc  = isW ? '#f59e0b' : '#ef4444';
- const gem  = isW ? '#38bdf8' : '#fb923c';
- const shieldFill = isW ? '#2563eb' : '#991b1b';
+ const main = isW ? '#faf6ec' : '#2e2e36';
+ const dark = isW ? '#d6cebc' : '#18181f';
+ const rim  = isW ? '#292524' : '#e5e7eb';
+ const acc  = isW ? '#d97706' : '#a1a1aa';
+ const gem  = isW ? '#fef08a' : '#f4f4f5';
+ const shieldFill = isW ? '#e7dfd0' : '#474752';
  if (type === 'K') {
   return `<path d="M10 38c3-7 6-10 12.5-10S32 31 35 38z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.6"/>`
    + `<path d="M15 24c0-5 3.3-8.5 7.5-8.5s7.5 3.5 7.5 8.5v5.5H15z" fill="${main}" stroke="${rim}" stroke-width="1.6"/>`
@@ -119,96 +119,96 @@ function fantasyPieceMarkup(type, isW) {
   + `<path d="M10.5 39h24" stroke="${rim}" stroke-width="2" stroke-linecap="round"/>`;
 }
 
-// 16-Bit Retro Pixel-Art chess sprites (16x16 grid, cached RLE SVG paths, zero <defs>/IDs)
+// Modern-Pixel chess sprites (16x16 geometric grid matching Modern, Monochrome A, cached RLE paths)
 const PIXEL_SPRITES = {
  K: [
   '......oooo......',
-  '......oggo......',
-  '....oooggooo....',
-  '....oggggggo....',
-  '....oooggooo....',
-  '..oooohhhhoooo..',
-  '.ohgmmgmmgmmgso.',
-  '.ohmmmmmmmmmmso.',
+  '......ohso......',
+  '....ooohsooo....',
+  '....ohmmmmso....',
+  '....ooossooo....',
+  '......oooo......',
+  '..oooooooooooo..',
   '..ohmmmmmmmmso..',
-  '...oaaaaaaaao...',
+  '..ohmmmoommmso..',
+  '..ohmmo..ommso..',
+  '..ohmmmoommmso..',
   '...ohmmmmmmso...',
-  '...ohmaaaamso...',
-  '..ohmmmmmmmmso..',
-  '..ohssssssssso..',
+  '...ohmmmmmmso...',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ],
  Q: [
-  '.oo...oooo...oo.',
-  'oggo..oggo..oggo',
-  'ohmo.ohggmo.omso',
-  'ohmmohmmmmsohmso',
-  '.ohmmmmmmmmmmso.',
-  '..ohgmmggmmgso..',
-  '...ohmmmmmmso...',
-  '...ohmmmmmmso...',
-  '...oaaaaaaaao...',
-  '...ohmmmmmmso...',
-  '...ohmaaaamso...',
+  'oo....oooo....oo',
+  'oho...ohso...oso',
+  'ooo..oohsoo..ooo',
+  '.oo..ohmmso..oo.',
+  '.oho.ohmmso.oso.',
+  '.ohmoohmmsoomso.',
+  '.ohmmohmmsoomso.',
   '..ohmmmmmmmmso..',
   '..ohmmmmmmmmso..',
-  '..ohssssssssso..',
+  '..ohmmmmmmmmso..',
+  '...ohmmmmmmso...',
+  '...ohmmmmmmso...',
+  '..ohmmmmmmmmso..',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ],
  R: [
+  '................',
   '..ooo.oooo.ooo..',
-  '..oho.ohho.oso..',
+  '..oho.ohso.oso..',
   '..ohooooooohso..',
   '..ohmmmmmmmmso..',
-  '..oohsssssssoo..',
-  '...oaaaaaaaao...',
-  '...ohmmmmmmso...',
-  '...ohmmssmmso...',
-  '...ohmmssmmso...',
   '...ohmmmmmmso...',
   '...ohmmmmmmso...',
-  '..ohmmmmmmmmso..',
-  '..ohmmmmmmmmso..',
-  '..ohssssssssso..',
+  '...ohmmoommso...',
+  '...ohmo..omso...',
+  '...ohmo..omso...',
+  '...ohmo..omso...',
+  '...ohmo..omso...',
+  '..ohmmo..ommso..',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ],
  B: [
   '......oooo......',
-  '......oggo......',
-  '.....ohhhso.....',
-  '....ohmmgmso....',
-  '...ohmmgsomso...',
-  '...ohmmogmmso...',
-  '...ohmmmmmmso...',
-  '....ohmmmmso....',
-  '...oaaaaaaaao...',
+  '......ohso......',
+  '.....oohsoo.....',
   '....ohmmmmso....',
   '...ohmmmmmmso...',
-  '...ohmaaaamso...',
+  '..ohmmoommmmso..',
+  '..ohmmmoommmso..',
+  '..ohmmmmoommso..',
+  '..ohmmmmmoomso..',
   '..ohmmmmmmmmso..',
-  '..ohssssssssso..',
+  '...ohmmmmmmso...',
+  '...ohmmmmmmso...',
+  '..ohmmmmmmmmso..',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ],
  N: [
-  '......oo..oo....',
-  '.....ohmmooho...',
-  '....ohmmmmmaao..',
-  '...ohmmhmmmaao..',
-  '..ohmommmmmaao..',
-  '.ohmmmmmmmmaao..',
-  '.ohommmmmmmaao..',
-  '.oohooooohmaao..',
-  '..ooo..ohmmmao..',
-  '......ohmmmaao..',
-  '.....ohmmmmmao..',
+  '................',
+  '......oooo......',
+  '.....ohmmmmo....',
   '....ohmmmmmmso..',
+  '...ohmoommmmso..',
   '...ohmmmmmmmso..',
-  '..ohssssssssso..',
+  '..ohmmmsommmso..',
+  '.ohhmooommmmso..',
+  '.oooo..ohmmmso..',
+  '.......ohmmmso..',
+  '......ohmmmmso..',
+  '.....ohmmmmmso..',
+  '....ohmmmmmmso..',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ],
  P: [
@@ -219,14 +219,14 @@ const PIXEL_SPRITES = {
   '....ohmmmmso....',
   '....ohmmmmso....',
   '.....ohmmso.....',
-  '...oaaaaaaaao...',
-  '....ohmmmmso....',
+  '......oooo......',
+  '.....ohhhso.....',
   '....ohmmmmso....',
   '...ohmmmmmmso...',
   '...ohmmmmmmso...',
-  '..ohmmmmmmmmso..',
-  '..ohssssssssso..',
+  '...ohmmmmmmso...',
   '..oaaaaaaaaaao..',
+  '..osssssssssso..',
   '..oooooooooooo..'
  ]
 };
@@ -236,9 +236,9 @@ function pixelPieceMarkup(type, isW) {
  if (PIXEL_CACHE[key]) return PIXEL_CACHE[key];
  const rows = PIXEL_SPRITES[type] || PIXEL_SPRITES.P;
  const pal = isW
-  ? { o: '#1b1f32', s: '#9aa8be', m: '#e5eaf2', h: '#ffffff', a: '#3b82f6', g: '#fbbf24' }
-  : { o: '#e2e8f0', s: '#1b1726', m: '#332d45', h: '#6b6380', a: '#dc2626', g: '#fbbf24' };
- const byCol = { o: '', s: '', m: '', h: '', a: '', g: '' };
+  ? { o: '#0f172a', s: '#cbd5e1', m: '#f8fafc', h: '#ffffff', a: '#64748b' }
+  : { o: '#e2e8f0', s: '#0f172a', m: '#272f3d', h: '#646473', a: '#94a3b8' };
+ const byCol = { o: '', s: '', m: '', h: '', a: '' };
  for (let y = 0; y < 16; y++) {
   const row = rows[y];
   let x = 0;
@@ -251,7 +251,7 @@ function pixelPieceMarkup(type, isW) {
   }
  }
  let outSvg = '';
- for (const k of ['o', 's', 'm', 'h', 'a', 'g']) {
+ for (const k of ['o', 's', 'm', 'h', 'a']) {
   if (byCol[k]) outSvg += `<path fill="${pal[k]}" d="${byCol[k]}"/>`;
  }
  PIXEL_CACHE[key] = outSvg;
