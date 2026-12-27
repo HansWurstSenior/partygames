@@ -32,14 +32,116 @@ const PIECE_PATHS = {
  P: '<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"/>'
 };
 
-function pieceSVG(code, rot180 = false, cls = 'ch-piece') {
+const CH_BOARD_THEMES = [
+ { id: 'classic',    swL: '#e7dfc8', swD: '#5d8b6f', name: () => L('Waldgrün', 'Forest', 'Wooldgröön') },
+ { id: 'wood',       swL: '#ebd3a9', swD: '#9b633c', name: () => L('Holz', 'Wood', 'Holt') },
+ { id: 'tournament', swL: '#e2e8f0', swD: '#48698c', name: () => L('Turnier', 'Tournament', 'Turnier') },
+ { id: 'marble',     swL: '#f1f5f0', swD: '#4a6e5e', name: () => L('Marmor', 'Marble', 'Marmor') },
+ { id: 'castle',     swL: '#d6cec0', swD: '#665e53', name: () => L('Burgstein', 'Stone', 'Borgsteen') },
+ { id: 'neon',       swL: '#2d3c59', swD: '#121a2d', name: () => L('Neon', 'Neon', 'Neon') }
+];
+const CH_PIECE_SETS = [
+ { id: 'staunton', name: () => L('Klassisch', 'Classic', 'Klassisch'), desc: () => L('Turnier-Standard', 'Tournament look', 'Turnier-Standard') },
+ { id: 'royal',    name: () => L('Royal Gold', 'Royal Gold', 'Royal Gold'), desc: () => L('Elfenbein & Gold', 'Ivory & gold', 'Elfenbeen & Gold') },
+ { id: 'modern',   name: () => L('Modern', 'Modern', 'Modern'), desc: () => L('Schlicht & kantig', 'Bold geometric', 'Schlicht & kantig') },
+ { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
+];
+const CH_ANIM_MODES = ['off', 'smooth', 'battle'];
+let boardTheme = 'classic';
+let pieceSet = 'staunton';
+let animMode = 'smooth';
+
+// Modern geometric silhouettes (zero <defs> IDs for crisp reuse)
+const MODERN_PATHS = {
+ K: '<rect x="19.5" y="4.5" width="6" height="10" rx="1"/><rect x="16" y="7.5" width="13" height="4.2" rx="1"/><path d="M12 37L14.5 18h16L33 37z"/><rect x="9.5" y="34" width="26" height="5.5" rx="2"/><circle cx="22.5" cy="24.5" r="3" fill="none" stroke-width="1.8"/>',
+ Q: '<path d="M10.5 34L8 14l7.5 8 7-13.5L29.5 22 37 14l-2.5 20z"/><circle cx="8" cy="12" r="2.6"/><circle cx="22.5" cy="7.5" r="3"/><circle cx="37" cy="12" r="2.6"/><rect x="9.5" y="34" width="26" height="5.5" rx="2"/>',
+ R: '<path d="M10 10h6v5h3.5v-5h6v5H29v-5h6v9l-3 3v12H13V22l-3-3z"/><rect x="9.5" y="34" width="26" height="5.5" rx="2"/><rect x="19" y="22" width="7" height="12" rx="3.5" fill="none" stroke-width="1.5"/>',
+ B: '<path d="M22.5 7c6 5 10.5 11.5 10.5 18.5 0 4-3 7.5-6.5 8.5h-8c-3.5-1-6.5-4.5-6.5-8.5C12 18.5 16.5 12 22.5 7z"/><circle cx="22.5" cy="6" r="2.6"/><path d="M17.5 19.5l10 10" fill="none" stroke-width="2"/><rect x="10.5" y="34" width="24" height="5.5" rx="2"/>',
+ N: '<path d="M13 34l3-15-5-1.5 1.5-5.5L22 7l10.5 3.5c3 5 3.5 14 2 23.5z"/><path d="M23 14.5l-5.5 3.5" fill="none" stroke-width="1.8"/><circle cx="19" cy="13" r="1.4" fill="currentColor" stroke="none"/><rect x="10" y="34" width="25" height="5.5" rx="2"/>',
+ P: '<circle cx="22.5" cy="13.5" r="6.2"/><path d="M14 34c0-7.5 3.5-12 8.5-12s8.5 4.5 8.5 12z"/><rect x="11" y="34" width="23" height="5.5" rx="2"/>'
+};
+
+// Fantasy RPG / Battle-Chess silhouettes (paladin king, arcane queen, fortress rook,
+// battle mage bishop, armored dragon-steed knight, shielded squire pawn)
+function fantasyPieceMarkup(type, isW) {
+ const main = isW ? '#f8fafc' : '#262135';
+ const dark = isW ? '#cbd5e1' : '#14111f';
+ const rim  = isW ? '#1e293b' : '#f1f5f9';
+ const acc  = isW ? '#f59e0b' : '#ef4444';
+ const gem  = isW ? '#38bdf8' : '#fb923c';
+ const shieldFill = isW ? '#2563eb' : '#991b1b';
+ if (type === 'K') {
+  return `<path d="M10 38c3-7 6-10 12.5-10S32 31 35 38z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.6"/>`
+   + `<path d="M15 24c0-5 3.3-8.5 7.5-8.5s7.5 3.5 7.5 8.5v5.5H15z" fill="${main}" stroke="${rim}" stroke-width="1.6"/>`
+   + `<path d="M18 22h9v3.5l-4.5 2.5-4.5-2.5z" fill="${dark}" stroke="${rim}" stroke-width="1.2"/>`
+   + `<path d="M12.5 17L10 8l7 5 5.5-7 5.5 7 7-5-2.5 9z" fill="${acc}" stroke="${rim}" stroke-width="1.5" stroke-linejoin="round"/>`
+   + `<circle cx="22.5" cy="13" r="2" fill="${gem}" stroke="${rim}" stroke-width="1"/>`
+   + `<path d="M9 39h27" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ }
+ if (type === 'Q') {
+  return `<path d="M8.5 38.5L13 21h19l4.5 17.5z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.6"/>`
+   + `<path d="M16.5 22c0-4 2.7-7 6-7s6 3 6 7v4h-12z" fill="${main}" stroke="${rim}" stroke-width="1.5"/>`
+   + `<path d="M11 16L8 7.5l8 5.5 6.5-8 6.5 8 8-5.5L34 16z" fill="${acc}" stroke="${rim}" stroke-width="1.4" stroke-linejoin="round"/>`
+   + `<circle cx="22.5" cy="28" r="3.4" fill="${gem}" stroke="${rim}" stroke-width="1.2"/>`
+   + `<circle cx="22.5" cy="5.5" r="2.2" fill="${gem}" stroke="${rim}" stroke-width="1"/>`
+   + `<path d="M12 38.5h21" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>`;
+ }
+ if (type === 'R') {
+  return `<path d="M8 14V7.5h5.5V11h3.8V7.5h10.4V11h3.8V7.5H37V14l-3 3v18.5l2.5 3H8.5l2.5-3V17z" fill="${main}" stroke="${rim}" stroke-width="1.6" stroke-linejoin="round"/>`
+   + `<rect x="11" y="14" width="23" height="3.2" fill="${dark}" stroke="${rim}" stroke-width="1.1"/>`
+   + `<path d="M18 38.5v-8.5a4.5 4.5 0 0 1 9 0v8.5z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.4"/>`
+   + `<path d="M18 22h3v3h-3zM24 22h3v3h-3z" fill="${gem}" stroke="${rim}" stroke-width=".9"/>`
+   + `<path d="M7.5 39h30" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ }
+ if (type === 'B') {
+  return `<path d="M11.5 38.5l4-16c1.5-6 4.5-10.5 7-13.5 2.5 3 5.5 7.5 7 13.5l4 16z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.6" stroke-linejoin="round"/>`
+   + `<path d="M17.5 20.5c0-3 2.3-5.5 5-5.5s5 2.5 5 5.5l-1 4h-8z" fill="${main}" stroke="${rim}" stroke-width="1.3"/>`
+   + `<path d="M22.5 16v9M19 20.5h7" stroke="${acc}" stroke-width="1.8" stroke-linecap="round"/>`
+   + `<line x1="33.5" y1="38" x2="36.5" y2="10.5" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>`
+   + `<polygon points="36.5,4.5 39.8,9 36.5,13 33.2,9" fill="${gem}" stroke="${rim}" stroke-width="1"/>`
+   + `<path d="M10.5 39h24" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>`;
+ }
+ if (type === 'N') {
+  return `<path d="M13 38.5c0-9 5-13 5.5-19l-5 1.5c-3.5 1-5-1.5-4.5-4.5L14 10l3.5-5 4 3 3-3.5 2 4.5c6 2.5 9.5 10 9 29.5z" fill="${main}" stroke="${rim}" stroke-width="1.6" stroke-linejoin="round"/>`
+   + `<path d="M22 9.5l5 3 4.5 8-3.5 1.5-5-6.5z" fill="${acc}" stroke="${rim}" stroke-width="1.2"/>`
+   + `<path d="M15 26l14 4v8.5H13.5z" fill="${shieldFill}" stroke="${rim}" stroke-width="1.2"/>`
+   + `<circle cx="15.2" cy="13.8" r="2.1" fill="${gem}" stroke="${rim}" stroke-width=".9"/>`
+   + `<path d="M10.5 39h25.5" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/>`;
+ }
+ return `<line x1="33" y1="38" x2="33" y2="12" stroke="${rim}" stroke-width="2" stroke-linecap="round"/>`
+  + `<polygon points="33,6.5 36,13.5 30,13.5" fill="${acc}" stroke="${rim}" stroke-width="1"/>`
+  + `<path d="M12.5 38.5c1-7 4-11 9.5-11s8.5 4 9.5 11z" fill="${main}" stroke="${rim}" stroke-width="1.6"/>`
+  + `<circle cx="22" cy="17.5" r="5.8" fill="${main}" stroke="${rim}" stroke-width="1.6"/>`
+  + `<path d="M17.5 13c2-3.5 7-3.5 9 0" fill="${acc}" stroke="${rim}" stroke-width="1.2"/>`
+  + `<path d="M11 22.5h11v6.5c0 4-5.5 7-5.5 7s-5.5-3-5.5-7z" fill="${shieldFill}" stroke="${acc}" stroke-width="1.6"/>`
+  + `<path d="M10.5 39h24" stroke="${rim}" stroke-width="2" stroke-linecap="round"/>`;
+}
+
+function pieceSVG(code, rot180 = false, cls = 'ch-piece', forceSet = null) {
  if (!code) return '';
  const col = code[0], type = code[1];
  const isW = col === 'w';
+ const useSet = forceSet || pieceSet || 'staunton';
+ const c = (cls ? cls + ' ' : '') + (rot180 ? 'rot180' : '');
+ const clsAttr = c.trim() ? ` class="${c.trim()}"` : '';
+ if (useSet === 'fantasy') {
+  return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true">${fantasyPieceMarkup(type, isW)}</svg>`;
+ }
+ if (useSet === 'royal') {
+  const fill = isW ? '#fff7dc' : '#1f1b24';
+  const stroke = isW ? '#5b3b12' : '#fbbf24';
+  const innerRim = isW ? '#f59e0b' : '#b45309';
+  const gemDot = (isW && type !== 'P') ? `<circle cx="22.5" cy="${type === 'R' ? '37.2' : (type === 'N' ? '37.2' : '8')}" r="1.7" fill="#38bdf8" stroke="none"/>` : '';
+  return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true" style="fill:${fill};stroke:${stroke};stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:${innerRim}">${PIECE_PATHS[type] || ''}<path d="M12 37.2h21" fill="none" stroke="${innerRim}" stroke-width="1.4"/>${gemDot}</svg>`;
+ }
+ if (useSet === 'modern') {
+  const fill = isW ? '#f8fafc' : '#18181b';
+  const stroke = isW ? '#0f172a' : '#e2e8f0';
+  return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true" style="fill:${fill};stroke:${stroke};stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:${stroke}">${MODERN_PATHS[type] || PIECE_PATHS[type] || ''}</svg>`;
+ }
  const fill = isW ? '#fffdf5' : '#18181b';
  const stroke = isW ? '#18181b' : '#e4e4e7';
- const c = cls + (rot180 ? ' rot180' : '');
- return `<svg class="${c}" viewBox="0 0 45 45" aria-hidden="true" style="fill:${fill};stroke:${stroke};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:${stroke}">${PIECE_PATHS[type] || ''}</svg>`;
+ return `<svg${clsAttr} viewBox="0 0 45 45" aria-hidden="true" style="fill:${fill};stroke:${stroke};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:${stroke}">${PIECE_PATHS[type] || ''}</svg>`;
 }
 
 // ============================================================================
@@ -461,11 +563,24 @@ function chHandleTutorialMove(mv) {
  else if (Array.isArray(les.accept)) ok = les.accept.includes(uci);
 
  if (ok) {
+  const tutMoved = g.board[legal.fr][legal.fc];
+  const tutCapSq = legal.enPassant ? { r: legal.fr, c: legal.tc } : { r: legal.tr, c: legal.tc };
+  const tutCap = legal.enPassant ? g.board[legal.fr][legal.tc] : g.board[legal.tr][legal.tc];
+  const tutRook = legal.castle === 'K'
+   ? { fr: legal.fr, fc: 7, tr: legal.fr, tc: 5, piece: tutMoved[0] + 'R' }
+   : (legal.castle === 'Q' ? { fr: legal.fr, fc: 0, tr: legal.fr, tc: 3, piece: tutMoved[0] + 'R' } : null);
   g.board = next.board;
   g.turn = next.turn;
   g.castling = next.castling;
   g.ep = next.ep;
   g.lastMove = { fr: legal.fr, fc: legal.fc, tr: legal.tr, tc: legal.tc };
+  chPendingAnim = {
+   from: { r: legal.fr, c: legal.fc }, to: { r: legal.tr, c: legal.tc },
+   piece: tutMoved, captured: tutCap, captureSq: tutCapSq, enPassant: !!legal.enPassant,
+   castleRook: tutRook, promo: legal.promo || '',
+   isCheck: isInCheck(g.board, g.turn), isMate: nextMoves.length === 0 && isInCheck(g.board, g.turn),
+   flipBoard: false, isTabletop: false
+  };
   selectedSq = null; legalTargets = []; pendingPromo = null;
   tutSolved = true;
   tutFeedbackType = 'ok';
@@ -667,6 +782,9 @@ function loadCfg() {
    if (['random','w','b'].includes(raw.hostColorPref)) hostColorPref = raw.hostColorPref;
    if (['0','180+2','300+0','600+5','900+10'].includes(String(raw.timePreset))) localTimePreset = String(raw.timePreset);
    if (typeof raw.showEvalBar === 'boolean') showEvalBar = raw.showEvalBar;
+   if (CH_BOARD_THEMES.some(t => t.id === raw.boardTheme)) boardTheme = raw.boardTheme;
+   if (CH_PIECE_SETS.some(p => p.id === raw.pieceSet)) pieceSet = raw.pieceSet;
+   if (CH_ANIM_MODES.includes(raw.animMode)) animMode = raw.animMode;
   }
  } catch (_) {}
 }
@@ -687,7 +805,7 @@ function chFormatClock(sec) {
  return m + ':' + String(r).padStart(2, '0');
 }
 function saveCfg() {
- try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref, timePreset: localTimePreset, showEvalBar })); } catch (_) {}
+ try { localStorage.setItem('partygames_chess_cfg', JSON.stringify({ w: localNames.w, b: localNames.b, layout: localLayout, opponent: localOpponent, aiLevel: localAiLevel, hostColorPref, timePreset: localTimePreset, showEvalBar, boardTheme, pieceSet, animMode })); } catch (_) {}
 }
 loadCfg();
 
@@ -756,6 +874,12 @@ function executeMove(mv, skipBroadcast = false) {
  const san = buildSAN(g, legal, next, nextMoves);
 
  const moverCol = g.turn;
+ const movedPiece = g.board[legal.fr][legal.fc];
+ const capSq = legal.enPassant ? { r: legal.fr, c: legal.tc } : { r: legal.tr, c: legal.tc };
+ const capPiece = legal.enPassant ? g.board[legal.fr][legal.tc] : g.board[legal.tr][legal.tc];
+ const castleRook = legal.castle === 'K'
+  ? { fr: legal.fr, fc: 7, tr: legal.fr, tc: 5, piece: moverCol + 'R' }
+  : (legal.castle === 'Q' ? { fr: legal.fr, fc: 0, tr: legal.fr, tc: 3, piece: moverCol + 'R' } : null);
  if (g.timeBaseSec > 0 && g.timeIncSec > 0 && g.clocks) g.clocks[moverCol] = (Number(g.clocks[moverCol]) || 0) + g.timeIncSec;
  g.board = next.board;
  g.turn = next.turn;
@@ -777,6 +901,14 @@ function executeMove(mv, skipBroadcast = false) {
  buzz(g.status !== 'playing' ? [45, 50, 75] : (legal.capture ? 32 : 16));
  if (g.status !== 'playing') chCelebrateWin();
 
+ const execFlip = g.mode === 'online' ? (chOnline?.myColor === 'b') : (g.aiColor ? g.aiColor === 'w' : (localLayout === 'autoflip' && moverCol === 'b'));
+ chPendingAnim = {
+  from: { r: legal.fr, c: legal.fc }, to: { r: legal.tr, c: legal.tc },
+  piece: movedPiece, captured: capPiece, captureSq: capSq, enPassant: !!legal.enPassant,
+  castleRook, promo: legal.promo || '',
+  isCheck: g.status === 'playing' && isInCheck(g.board, g.turn), isMate: g.status === 'checkmate',
+  flipBoard: execFlip, isTabletop: g.mode !== 'online' && !g.aiColor && localLayout === 'tabletop'
+ };
  if (!skipBroadcast && g.mode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
  if (showEvalBar && g.status === 'playing') chRefreshEvalBar();
@@ -785,6 +917,7 @@ function executeMove(mv, skipBroadcast = false) {
 }
 
 function undoLocalMove() {
+ chClearFX(); chPendingAnim = null;
  if (!g || (g.mode !== 'local' && g.mode !== 'practice') || !g.history.length) return;
  coachHintMove = null; coachFeedback = null; coachBusy = false;
  chClearAiTimer();
@@ -1231,6 +1364,8 @@ function chSendToHost(msg) {
 function chApplyStateFromHost(state, myColor) {
  if (!state || !state.fen) return;
  const prevStatus = g?.status || 'playing';
+ const prevBoard = (g && g.mode === 'online') ? g.board : null;
+ const prevTurnId = (g && g.mode === 'online') ? (g.turnId || 0) : 0;
  if (myColor === 'w' || myColor === 'b') chOnline.myColor = myColor;
  const st = fromFEN(state.fen);
  g = {
@@ -1253,6 +1388,27 @@ function chApplyStateFromHost(state, myColor) {
  selectedSq = null; legalTargets = []; pendingPromo = null;
  if (prevStatus === 'playing' && g.status !== 'playing') chCelebrateWin();
  else if (g.status === 'playing') chStopCelebration();
+ if (prevBoard && (state.turnId || 1) > prevTurnId && g.lastMove) {
+  const lm = g.lastMove;
+  const mp = prevBoard[lm.fr]?.[lm.fc] || g.board[lm.tr]?.[lm.tc];
+  const cpDirect = prevBoard[lm.tr]?.[lm.tc];
+  const isEp = !cpDirect && mp?.[1] === 'P' && lm.fc !== lm.tc && !!prevBoard[lm.fr]?.[lm.tc];
+  const cp = isEp ? prevBoard[lm.fr][lm.tc] : cpDirect;
+  const rook = (mp?.[1] === 'K' && Math.abs(lm.tc - lm.fc) === 2)
+   ? (lm.tc > lm.fc ? { fr: lm.fr, fc: 7, tr: lm.fr, tc: 5, piece: mp[0] + 'R' } : { fr: lm.fr, fc: 0, tr: lm.fr, tc: 3, piece: mp[0] + 'R' })
+   : null;
+  const finalP = g.board[lm.tr]?.[lm.tc];
+  const promo = (mp && finalP && mp[1] === 'P' && finalP[1] !== 'P') ? finalP[1] : '';
+  if (mp) {
+   chPendingAnim = {
+    from: { r: lm.fr, c: lm.fc }, to: { r: lm.tr, c: lm.tc },
+    piece: mp, captured: cp || null, captureSq: isEp ? { r: lm.fr, c: lm.tc } : { r: lm.tr, c: lm.tc },
+    enPassant: isEp, castleRook: rook, promo,
+    isCheck: g.status === 'playing' && isInCheck(g.board, g.turn), isMate: g.status === 'checkmate',
+    flipBoard: chOnline?.myColor === 'b', isTabletop: false
+   };
+  }
+ }
  if (chOnline?.gameNotice && chOnline.gameNoticeTone === 'warn') chSetGameNotice('', '');
  chRender();
 }
@@ -1731,6 +1887,7 @@ function canInteractNow() {
 
 function handleSquareClick(r, c) {
  if (!canInteractNow()) return;
+ if (chActiveAnim) chClearFX();
  // If clicking a legal destination for currently selected piece
  if (selectedSq) {
   const matches = legalTargets.filter(m => m.tr === r && m.tc === c);
@@ -1919,6 +2076,7 @@ function renderOnlineLobby() {
   + `<button type="button" data-ch="online-diag" class="online-inline-diag-btn">${esc(L('Netzwerkdiagnose', 'Network diagnostics', 'Nettwarkdiagnose'))}</button>`
   + `</div>`
   + (o.view === 'lobby' ? `<button type="button" class="pg-share-btn" data-ch="online-share-pre" style="width:100%;margin-top:8px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>` : '')
+  + `<button type="button" class="ch-style-btn" data-ch="open-style"><span>🎨 ${esc(L('Optik & Battle-Modus', 'Look & Battle Mode', 'Optik & Battle-Modus'))}</span><span class="ch-style-btn-sub">${esc(chStyleSummaryText())}</span></button>`
   + body
   + `<input type="file" id="ch-csv-file" accept=".csv,text/csv" hidden/></div>`;
 }
@@ -1968,6 +2126,7 @@ function renderLocalSetup() {
      + `<p class="ch-note">${esc(L('Statistik wird lokal aus Sicht von Weiß (ohne Elo-Änderung) gezählt.', 'Local 2-player stats are tracked from White’s perspective (no Elo change).', 'Statistik warrt lokal ut Sicht vun Witt (ahn Elo-Ännern) tellt.'))}</p>`
    : `<p class="ch-note">${esc(L('Deine Figuren stehen automatisch unten. Die KI rechnet lokal im Browser – komplett offline.', 'Your pieces are automatically at the bottom. The AI runs locally in your browser — 100% offline.', 'Diene Figuren staht automatisch ünnen. De KI rekent lokal in’n Browser – komplett offline.'))}</p>`)
   + `<div style="display:grid;gap:8px;margin-top:12px">`
+  + `<button type="button" class="ch-style-btn" data-ch="open-style"><span>🎨 ${esc(L('Optik & Battle-Modus', 'Look & Battle Mode', 'Optik & Battle-Modus'))}</span><span class="ch-style-btn-sub">${esc(chStyleSummaryText())}</span></button>`
   + `<button type="button" class="ch-primary" data-ch="local-start">${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
   + `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('Gespeicherte CSV laden', 'Load saved CSV', 'Spiekert CSV laden'))}</button>`
   + `</div>`
@@ -2018,6 +2177,7 @@ function renderGameBoard() {
    if (isLastTo) cls.push('last-to');
    if (isSel) cls.push('selected');
    if (isCheckSq) cls.push('in-check');
+   if (g.status === 'checkmate' && piece && piece[1] === 'K' && piece[0] !== g.winner) cls.push('ch-king-fall');
    if (g.mode === 'practice' && coachHintMove) {
     if (coachHintMove.fr === r && coachHintMove.fc === c) cls.push('tut-hint-from');
     if (coachHintMove.tr === r && coachHintMove.tc === c) cls.push('tut-hint-to');
@@ -2070,7 +2230,7 @@ function renderGameBoard() {
   + coachHtml
   + renderPlayerBar(topColor, isTabletop && topColor === 'b')
   + (showEvalBar ? `<div class="ch-eval-wrap" aria-label="${esc(L('Stellungsbewertung', 'Evaluation bar', 'Stellungsbewertung'))}"><div class="ch-eval-bar"><div class="ch-eval-fill" id="ch-eval-fill" style="width:${chEvalState.whitePct}%"></div></div><span class="ch-eval-txt" id="ch-eval-txt">${esc(chEvalState.text)}</span></div>` : '')
-  + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
   + renderPlayerBar(botColor, false)
   + `<div class="ch-actions-row">`
   + (isPractice ? `<button type="button" data-ch="learn-back">← ${esc(L('Schach lernen', 'Learn Chess', 'Schach lehren'))}</button>` : '')
@@ -2080,6 +2240,7 @@ function renderGameBoard() {
      + `<button type="button" class="ch-danger" data-ch="resign"${canResign ? '' : ' disabled'}>🏳️ ${esc(L('Aufgeben', 'Resign', 'Upgeven'))}</button>`
    : `<button type="button" class="ch-primary" data-ch="rematch"${(isOnline && g.rematchOffer === chOnline?.myColor) ? ' disabled' : ''}>↻ ${esc(L('Revanche', 'Rematch', 'Revanche'))}</button><button type="button" onclick="window.PartygamesStats?.open('chess')">▤ ${esc(L('Statistik', 'Stats', 'Statistik'))}</button>`)
   + `<button type="button" data-ch="pgn-export">⤓ PGN</button>`
+  + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
   + `<button type="button" data-ch="toggle-eval">${showEvalBar ? '📊 ' + esc(L('Eval: An', 'Eval: On', 'Eval: An')) : '📊 ' + esc(L('Eval: Aus', 'Eval: Off', 'Eval: Ut'))}</button>`
   + `<button type="button" data-ch="csv-export">⤓ ${esc(L('CSV speichern', 'Save CSV', 'CSV spiekern'))}</button>`
   + (canCsvImport ? `<button type="button" data-ch="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
@@ -2251,9 +2412,10 @@ function renderChessIntro() {
   + `<span class="ch-tut-prog">${doneCount} / ${lessons.length} ${esc(L('gelöst', 'done', 'löst'))}</span></div>`
   + `<div class="ch-tut-dots">${dotsHtml}</div>`
   + `<div class="ch-tut-card">${cardHtml}</div>`
-  + `<div class="ch-board-frame"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board" aria-label="${esc(p.title)}">${sqHtml}</div></div></div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
+  + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
   + (hasPrev ? `<button type="button" data-ch="intro-prev">◀ ${esc(L('Zurück', 'Prev', 'Trügg'))}</button>` : '')
   + (hasNext
    ? `<button type="button" class="ch-primary" data-ch="intro-next">${esc(L('Weiter', 'Next', 'Wieter'))} ▶</button>`
@@ -2327,9 +2489,10 @@ function renderTutorial() {
   + (tutShowHint && !tutSolved ? `<p class="ch-note" style="margin:6px 0 0;color:#fde68a">💡 ${esc(L(les.hint.de, les.hint.en, les.hint.pd))}</p>` : '')
   + (tutFeedback ? `<p style="margin:6px 0 0;font-weight:800;font-size:13.5px">${tutFeedbackType === 'ok' ? '✅ ' : '⚠️ '}${esc(tutFeedback)}</p>` : '')
   + `</div>`
-  + `<div class="ch-board-frame"><div class="ch-board">${sqHtml}</div>${promoHtml}</div>`
+  + `<div class="ch-board-frame" data-ch-board="${boardTheme}"><div class="ch-board-wrap"><div class="ch-board">${sqHtml}</div></div>${promoHtml}</div>`
   + `<div class="ch-actions-row">`
   + `<button type="button" data-ch="learn-back">← ${esc(L('Menü', 'Menu', 'Menü'))}</button>`
+  + `<button type="button" data-ch="open-style">🎨 ${esc(L('Optik', 'Style', 'Optik'))}</button>`
   + `<button type="button" data-ch="tut-prev"${tutIdx > 0 ? '' : ' disabled'}>◀ ${esc(L('Zurück', 'Prev', 'Trügg'))}</button>`
   + (!tutSolved ? `<button type="button" data-ch="tut-hint">💡 ${esc(L('Tipp', 'Hint', 'Tipp'))}</button>` : '')
   + `<button type="button" data-ch="tut-reset">↺ ${esc(L('Neu', 'Reset', 'Nieg'))}</button>`
@@ -2354,6 +2517,7 @@ function chRender() {
   out.innerHTML = renderLearnMenu();
  } else if (chMode === 'tutorial') {
   out.innerHTML = renderTutorial();
+  chMountPendingAnim();
  } else if (chMode === 'practice' && !g) {
   out.innerHTML = renderPracticeSetup();
  } else if (g) {
@@ -2376,6 +2540,7 @@ function chRender() {
    }
   }
   out.innerHTML = renderGameBoard();
+  chMountPendingAnim();
  } else if (chMode === 'online') {
   if (!chOnline) chResetOnline(false);
   out.innerHTML = renderOnlineLobby();
@@ -2550,6 +2715,7 @@ out.addEventListener('click', e => {
   }
   return;
  }
+ if (act === 'open-style') { chOpenStyleModal(); return; }
  if (act === 'pgn-export') { exportChessPGN(); return; }
  if (act === 'toggle-eval') { showEvalBar = !showEvalBar; saveCfg(); chRender(); if (showEvalBar && g?.status === 'playing') chRefreshEvalBar(); return; }
  if (act === 'csv-export') { exportChessCSV(); return; }
@@ -2672,6 +2838,541 @@ out.addEventListener('input', e => {
  }
 });
 
+
+// ============================================================================
+// Audio SFX, Move Animations & Battle-Chess Choreography (10.7.0)
+// ============================================================================
+let chAudioCtx = null;
+let chPendingAnim = null;
+let chActiveAnim = null;
+let chFxTimers = [];
+let chDemoCycle = 0;
+let styleFocus = null;
+const styleDlg = document.getElementById('ch-style-modal');
+
+function chReducedMotion() {
+ try { return !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches; } catch (_) { return false; }
+}
+function chEffectiveAnimMode() {
+ return chReducedMotion() ? 'off' : (CH_ANIM_MODES.includes(animMode) ? animMode : 'smooth');
+}
+function chGetAudioCtx() {
+ if (window.soundOn === false) return null;
+ try {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!chAudioCtx || chAudioCtx.state === 'closed') chAudioCtx = new Ctx();
+  if (chAudioCtx.state === 'suspended') chAudioCtx.resume().catch(() => {});
+  return chAudioCtx;
+ } catch (_) { return null; }
+}
+function chPlaySfx(kind, pType = 'P') {
+ const ctx = chGetAudioCtx();
+ if (!ctx) return;
+ try {
+  const now = ctx.currentTime;
+  const tone = (type, f0, f1, t0, dur, vol) => {
+   const osc = ctx.createOscillator();
+   const gain = ctx.createGain();
+   osc.type = type;
+   osc.frequency.setValueAtTime(f0, t0);
+   if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+   gain.gain.setValueAtTime(0.001, t0);
+   gain.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+   gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+   osc.connect(gain); gain.connect(ctx.destination);
+   osc.start(t0); osc.stop(t0 + dur + 0.02);
+  };
+  if (kind === 'move') {
+   tone('triangle', 270, 120, now, 0.055, 0.08);
+  } else if (kind === 'castle') {
+   tone('triangle', 240, 110, now, 0.055, 0.08);
+   tone('triangle', 310, 140, now + 0.08, 0.06, 0.08);
+  } else if (kind === 'capture-smooth') {
+   tone('square', 190, 75, now, 0.08, 0.06);
+   tone('triangle', 420, 150, now + 0.02, 0.07, 0.05);
+  } else if (kind === 'battle') {
+   if (pType === 'Q') {
+    tone('sawtooth', 760, 190, now, 0.22, 0.055);
+    tone('triangle', 1080, 320, now + 0.04, 0.22, 0.05);
+    tone('sine', 130, 48, now + 0.14, 0.22, 0.1);
+   } else if (pType === 'B') {
+    tone('sawtooth', 1240, 260, now, 0.16, 0.05);
+    tone('square', 880, 220, now + 0.06, 0.12, 0.04);
+   } else if (pType === 'R') {
+    tone('triangle', 145, 42, now, 0.24, 0.13);
+    tone('square', 98, 40, now + 0.04, 0.18, 0.06);
+   } else if (pType === 'N') {
+    tone('square', 520, 180, now, 0.1, 0.055);
+    tone('triangle', 200, 65, now + 0.06, 0.16, 0.1);
+   } else if (pType === 'K') {
+    tone('sawtooth', 320, 95, now, 0.14, 0.06);
+    tone('triangle', 160, 52, now + 0.05, 0.2, 0.11);
+   } else {
+    tone('square', 340, 130, now, 0.09, 0.05);
+    tone('triangle', 180, 80, now + 0.04, 0.1, 0.07);
+   }
+  } else if (kind === 'check') {
+   tone('triangle', 660, 660, now, 0.09, 0.065);
+   tone('triangle', 880, 880, now + 0.09, 0.13, 0.065);
+  } else if (kind === 'promo') {
+   tone('triangle', 523.25, 523.25, now, 0.12, 0.06);
+   tone('triangle', 659.25, 659.25, now + 0.08, 0.12, 0.06);
+   tone('triangle', 783.99, 1046.5, now + 0.16, 0.28, 0.075);
+  } else if (kind === 'mate') {
+   tone('triangle', 392, 392, now, 0.14, 0.06);
+   tone('triangle', 523.25, 523.25, now + 0.12, 0.14, 0.07);
+   tone('triangle', 659.25, 783.99, now + 0.24, 0.34, 0.08);
+  }
+ } catch (_) {}
+}
+
+function chClearFX() {
+ while (chFxTimers.length) {
+  clearTimeout(chFxTimers.pop());
+ }
+ chActiveAnim = null;
+ out.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
+ out.querySelectorAll('.ch-anim-hide').forEach(el => el.classList.remove('ch-anim-hide'));
+ out.querySelectorAll('.ch-board-frame.ch-shake-sm,.ch-board-frame.ch-shake-lg').forEach(el => el.classList.remove('ch-shake-sm', 'ch-shake-lg'));
+}
+
+function chFxLater(fn, ms) {
+ const id = setTimeout(() => {
+  const idx = chFxTimers.indexOf(id);
+  if (idx >= 0) chFxTimers.splice(idx, 1);
+  fn();
+ }, ms);
+ chFxTimers.push(id);
+ return id;
+}
+
+function chSquareToVisual(r, c, flipBoard) {
+ return { vr: flipBoard ? 7 - r : r, vc: flipBoard ? 7 - c : c };
+}
+
+function chClashSVG(pType) {
+ if (pType === 'Q') {
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,2 39,23 62,24 43,38 50,60 32,47 14,60 21,38 2,24 25,23" fill="#fde047" stroke="#b45309" stroke-width="3"/><circle cx="32" cy="32" r="10" fill="#fff"/></svg>';
+ }
+ if (pType === 'B') {
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="36,3 14,35 30,35 24,61 50,27 34,27" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3" stroke-linejoin="round"/></svg>';
+ }
+ if (pType === 'R') {
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 42,18 60,14 50,32 60,50 40,46 32,60 24,46 4,50 14,32 4,14 22,18" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#fef08a"/></svg>';
+ }
+ return '<svg viewBox="0 0 64 64" aria-hidden="true">'
+  + '<line x1="12" y1="52" x2="50" y2="10" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>'
+  + '<line x1="52" y1="52" x2="14" y2="10" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>'
+  + '<circle cx="32" cy="32" r="9" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>'
+  + '</svg>';
+}
+
+function chBattleWord(pType, isEp) {
+ if (isEp) return L('FLUPP!', 'SWIPE!', 'FLUPP!');
+ if (pType === 'Q') return L('KRAWUMM!', 'KABOOM!', 'KRAWUMM!');
+ if (pType === 'R') return L('RUMMS!', 'SMASH!', 'RUMMS!');
+ if (pType === 'B') return L('ZAP!', 'ZAP!', 'ZAP!');
+ if (pType === 'N') return L('WUMMS!', 'CLANG!', 'WUMMS!');
+ if (pType === 'K') return L('PENG!', 'SLASH!', 'PENG!');
+ return L('ZACK!', 'POW!', 'ZACK!');
+}
+
+function chSpawnParticles(layer, cxPct, cyPct, colors, count = 8, distPx = 34) {
+ for (let i = 0; i < count; i++) {
+  const ang = (Math.PI * 2 * i) / count + (i % 2 ? 0.18 : -0.15);
+  const d = distPx * (0.72 + (i % 3) * 0.24);
+  const el = document.createElement('span');
+  el.className = 'ch-fx-particle';
+  el.style.left = cxPct + '%';
+  el.style.top = cyPct + '%';
+  el.style.background = colors[i % colors.length];
+  el.style.setProperty('--dx', Math.round(Math.cos(ang) * d) + 'px');
+  el.style.setProperty('--dy', Math.round(Math.sin(ang) * d) + 'px');
+  el.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (120 + i * 25)) + 'deg');
+  layer.appendChild(el);
+ }
+}
+
+function chSpawnRing(layer, cxPct, cyPct, extraCls = '') {
+ const ring = document.createElement('span');
+ ring.className = 'ch-fx-ring' + (extraCls ? ' ' + extraCls : '');
+ ring.style.left = cxPct + '%';
+ ring.style.top = cyPct + '%';
+ layer.appendChild(ring);
+}
+
+function chSpawnBadge(layer, cxPct, cyPct, text, extraCls = '') {
+ const b = document.createElement('span');
+ b.className = 'ch-fx-badge' + (extraCls ? ' ' + extraCls : '');
+ b.style.left = Math.max(14, Math.min(86, cxPct)) + '%';
+ b.style.top = Math.max(12, Math.min(88, cyPct)) + '%';
+ b.textContent = text;
+ layer.appendChild(b);
+}
+
+function chSpawnBeam(layer, x1Pct, y1Pct, x2Pct, y2Pct, color) {
+ const w = layer.clientWidth || 320;
+ const h = layer.clientHeight || 320;
+ const x1 = (x1Pct / 100) * w, y1 = (y1Pct / 100) * h;
+ const x2 = (x2Pct / 100) * w, y2 = (y2Pct / 100) * h;
+ const len = Math.max(10, Math.hypot(x2 - x1, y2 - y1));
+ const ang = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+ const beam = document.createElement('span');
+ beam.className = 'ch-fx-beam';
+ beam.style.left = x1Pct + '%';
+ beam.style.top = y1Pct + '%';
+ beam.style.width = len + 'px';
+ beam.style.background = `linear-gradient(90deg, transparent, ${color}, #fff)`;
+ beam.style.color = color;
+ beam.style.rotate = ang + 'deg';
+ layer.appendChild(beam);
+}
+
+function chMountPendingAnim() {
+ const anim = chPendingAnim;
+ chPendingAnim = null;
+ if (!anim || !g) return;
+ const mode = chEffectiveAnimMode();
+ const pType = anim.piece?.[1] || 'P';
+ if (anim.isMate) chPlaySfx('mate', pType);
+ else if (anim.promo) chPlaySfx('promo', pType);
+ else if (anim.captured) chPlaySfx(mode === 'battle' ? 'battle' : 'capture-smooth', pType);
+ else if (anim.castleRook) chPlaySfx('castle', pType);
+ else chPlaySfx('move', pType);
+ if (anim.isCheck && !anim.isMate) chFxLater(() => chPlaySfx('check', pType), 120);
+
+ if (mode === 'off') return;
+ const wrap = out.querySelector('.ch-board-wrap');
+ const frame = out.querySelector('.ch-board-frame');
+ if (!wrap || !frame) return;
+
+ chClearFX();
+ chActiveAnim = anim;
+ const flip = !!anim.flipBoard;
+ const isTable = !!anim.isTabletop;
+ const rotA = isTable && anim.piece?.[0] === 'b';
+ const rotD = isTable && anim.captured?.[0] === 'b';
+
+ const fV = chSquareToVisual(anim.from.r, anim.from.c, flip);
+ const tV = chSquareToVisual(anim.to.r, anim.to.c, flip);
+ const capV = anim.captureSq ? chSquareToVisual(anim.captureSq.r, anim.captureSq.c, flip) : tV;
+ const sqW = wrap.clientWidth || 320;
+ const sqH = wrap.clientHeight || 320;
+ const fxPx = (v) => ({ x: (v.vc / 8) * sqW, y: (v.vr / 8) * sqH });
+ const fP = fxPx(fV), tP = fxPx(tV), cP = fxPx(capV);
+ const tCx = (tV.vc + 0.5) * 12.5, tCy = (tV.vr + 0.5) * 12.5;
+ const fCx = (fV.vc + 0.5) * 12.5, fCy = (fV.vr + 0.5) * 12.5;
+ const cCx = (capV.vc + 0.5) * 12.5, cCy = (capV.vr + 0.5) * 12.5;
+
+ const hideSq = (r, c) => {
+  const el = wrap.querySelector(`.ch-sq[data-r="${r}"][data-c="${c}"]`);
+  if (el) el.classList.add('ch-anim-hide');
+ };
+ hideSq(anim.to.r, anim.to.c);
+ if (anim.castleRook) hideSq(anim.castleRook.tr, anim.castleRook.tc);
+
+ const layer = document.createElement('div');
+ layer.className = 'ch-fx-layer';
+ wrap.appendChild(layer);
+
+ const attEl = document.createElement('div');
+ attEl.className = 'ch-fx-piece is-lifted';
+ attEl.innerHTML = pieceSVG(anim.piece, rotA, '');
+ attEl.style.transform = `translate3d(${fP.x}px,${fP.y}px,0) scale(1.08)`;
+ layer.appendChild(attEl);
+
+ const isBattleCapture = mode === 'battle' && !!anim.captured;
+ const isRanged = isBattleCapture && (pType === 'Q' || pType === 'B') && !anim.enPassant;
+ const totalMs = isBattleCapture ? 920 : 280;
+
+ if (!isBattleCapture) {
+  if (anim.captured) {
+   const defEl = document.createElement('div');
+   defEl.className = 'ch-fx-piece';
+   defEl.innerHTML = pieceSVG(anim.captured, rotD, '');
+   defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`;
+   defEl.style.transition = 'transform .2s ease-in, opacity .2s ease-in';
+   layer.insertBefore(defEl, attEl);
+   requestAnimationFrame(() => {
+    defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(.2) rotate(25deg)`;
+    defEl.style.opacity = '0';
+   });
+  }
+  if (anim.castleRook) {
+   const rfV = chSquareToVisual(anim.castleRook.fr, anim.castleRook.fc, flip);
+   const rtV = chSquareToVisual(anim.castleRook.tr, anim.castleRook.tc, flip);
+   const rfP = fxPx(rfV), rtP = fxPx(rtV);
+   const rkEl = document.createElement('div');
+   rkEl.className = 'ch-fx-piece';
+   rkEl.innerHTML = pieceSVG(anim.castleRook.piece, isTable && anim.castleRook.piece?.[0] === 'b', '');
+   rkEl.style.transform = `translate3d(${rfP.x}px,${rfP.y}px,0)`;
+   rkEl.style.transition = 'transform .24s cubic-bezier(.22,.85,.32,1)';
+   layer.appendChild(rkEl);
+   requestAnimationFrame(() => { rkEl.style.transform = `translate3d(${rtP.x}px,${rtP.y}px,0)`; });
+  }
+  const midX = (fP.x + tP.x) / 2;
+  const midY = (fP.y + tP.y) / 2 - (pType === 'N' ? 18 : 6);
+  if (typeof attEl.animate === 'function') {
+   attEl.animate([
+    { transform: `translate3d(${fP.x}px,${fP.y}px,0) scale(1.06)` },
+    { transform: `translate3d(${midX}px,${midY}px,0) scale(${pType === 'N' ? 1.24 : 1.12})`, offset: 0.5 },
+    { transform: `translate3d(${tP.x}px,${tP.y}px,0) scale(1)` }
+   ], { duration: 240, easing: 'cubic-bezier(.22,.85,.32,1)', fill: 'forwards' });
+  } else {
+   attEl.style.transition = 'transform .23s cubic-bezier(.22,.85,.32,1)';
+   requestAnimationFrame(() => { attEl.style.transform = `translate3d(${tP.x}px,${tP.y}px,0) scale(1)`; });
+  }
+  chFxLater(() => {
+   if (anim.promo) {
+    attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
+    chSpawnRing(layer, tCx, tCy, 'is-promo');
+    chSpawnParticles(layer, tCx, tCy, ['#fde047', '#fbbf24', '#fff'], 8, 28);
+   } else if (anim.castleRook) {
+    chSpawnRing(layer, tCx, tCy);
+   }
+  }, 190);
+ } else {
+  const defEl = document.createElement('div');
+  defEl.className = 'ch-fx-piece';
+  defEl.innerHTML = pieceSVG(anim.captured, rotD, '');
+  defEl.style.transform = `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`;
+  layer.insertBefore(defEl, attEl);
+
+  const dx = cP.x - fP.x, dy = cP.y - fP.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const stopDist = isRanged ? 0 : Math.min(dist * 0.68, Math.max(0, dist - (sqW / 8) * 0.45));
+  const approachX = isRanged ? fP.x : (fP.x + (dx / dist) * stopDist);
+  const approachY = isRanged ? fP.y : (fP.y + (dy / dist) * stopDist);
+
+  if (typeof attEl.animate === 'function') {
+   attEl.animate([
+    { transform: `translate3d(${fP.x}px,${fP.y}px,0) scale(1.06)` },
+    { transform: `translate3d(${(fP.x + approachX) / 2}px,${(fP.y + approachY) / 2 - (pType === 'N' ? 26 : 10)}px,0) scale(1.25)` },
+    { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.18)` }
+   ], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+  } else {
+   attEl.style.transform = `translate3d(${approachX}px,${approachY}px,0) scale(1.18)`;
+  }
+
+  chFxLater(() => {
+   if (isRanged) {
+    chSpawnBeam(layer, fCx, fCy, cCx, cCy, pType === 'Q' ? '#fde047' : '#38bdf8');
+   } else if (typeof attEl.animate === 'function') {
+    attEl.animate([
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.18)` },
+     { transform: `translate3d(${cP.x - (dx / dist) * 4}px,${cP.y - (dy / dist) * 4}px,0) scale(1.26) rotate(${dx >= 0 ? 12 : -12}deg)` },
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.1)` }
+    ], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+   }
+   const clash = document.createElement('div');
+   clash.className = 'ch-fx-clash';
+   clash.style.left = cCx + '%';
+   clash.style.top = cCy + '%';
+   clash.innerHTML = chClashSVG(pType);
+   layer.appendChild(clash);
+
+   frame.classList.remove('ch-shake-sm', 'ch-shake-lg');
+   void frame.offsetWidth;
+   frame.classList.add(['Q', 'R', 'K'].includes(pType) ? 'ch-shake-lg' : 'ch-shake-sm');
+
+   if (typeof defEl.animate === 'function') {
+    defEl.animate([
+     { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(1)`, filter: 'brightness(1)' },
+     { transform: `translate3d(${cP.x + 6}px,${cP.y - 3}px,0) scale(1.12) rotate(12deg)`, filter: 'brightness(2.2) saturate(0)' },
+     { transform: `translate3d(${cP.x - 6}px,${cP.y + 3}px,0) scale(.96) rotate(-14deg)`, filter: 'brightness(1.4)' }
+    ], { duration: 240, easing: 'linear', fill: 'forwards' });
+   }
+   const pal = pType === 'B' ? ['#38bdf8', '#bae6fd', '#fff'] : (pType === 'Q' ? ['#fde047', '#f59e0b', '#fff'] : ['#fb923c', '#fde047', '#ef4444', '#fff']);
+   chSpawnParticles(layer, cCx, cCy, pal, pType === 'Q' || pType === 'R' ? 12 : 8, 38);
+   chSpawnBadge(layer, cCx, cCy - 4, chBattleWord(pType, !!anim.enPassant));
+  }, 240);
+
+  chFxLater(() => {
+   const spin = (dx >= 0 ? 1 : -1) * 320;
+   if (typeof defEl.animate === 'function') {
+    defEl.animate([
+     { transform: `translate3d(${cP.x}px,${cP.y}px,0) scale(.96) rotate(0deg)`, opacity: 1 },
+     { transform: `translate3d(${cP.x + (dx >= 0 ? 18 : -18)}px,${cP.y - 16}px,0) scale(.18) rotate(${spin}deg)`, opacity: 0 }
+    ], { duration: 280, easing: 'ease-in', fill: 'forwards' });
+   } else {
+    defEl.style.opacity = '0';
+   }
+   if (typeof attEl.animate === 'function') {
+    attEl.animate([
+     { transform: `translate3d(${approachX}px,${approachY}px,0) scale(1.1)` },
+     { transform: `translate3d(${tP.x}px,${tP.y - 8}px,0) scale(1.18)` },
+     { transform: `translate3d(${tP.x}px,${tP.y}px,0) scale(1)` }
+    ], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+   } else {
+    attEl.style.transform = `translate3d(${tP.x}px,${tP.y}px,0) scale(1)`;
+   }
+  }, 490);
+
+  if (anim.promo) {
+   chFxLater(() => {
+    attEl.innerHTML = pieceSVG(anim.piece[0] + anim.promo, rotA, '');
+    chSpawnRing(layer, tCx, tCy, 'is-promo');
+    chSpawnBadge(layer, tCx, tCy - 6, '👑', 'is-promo');
+   }, 710);
+  }
+ }
+
+ if (anim.isCheck || anim.isMate) {
+  const kPos = findKing(g.board, g.turn);
+  if (kPos) {
+   const kV = chSquareToVisual(kPos.r, kPos.c, flip);
+   const kCx = (kV.vc + 0.5) * 12.5, kCy = (kV.vr + 0.5) * 12.5;
+   const checkDelay = isBattleCapture ? 740 : 210;
+   chFxLater(() => {
+    chSpawnRing(layer, kCx, kCy, 'is-check');
+    chSpawnBadge(layer, kCx, kCy - 6, anim.isMate ? L('MATT!', 'MATE!', 'MATT!') : L('SCHACH!', 'CHECK!', 'SCHACH!'), anim.isMate ? 'is-mate' : 'is-check');
+   }, checkDelay);
+  }
+ }
+
+ chFxLater(() => {
+  chClearFX();
+ }, totalMs + (anim.isCheck || anim.isMate ? 240 : 40));
+}
+
+function chStyleSummaryText() {
+ const bName = (CH_BOARD_THEMES.find(t => t.id === boardTheme) || CH_BOARD_THEMES[0]).name();
+ const pName = (CH_PIECE_SETS.find(p => p.id === pieceSet) || CH_PIECE_SETS[0]).name();
+ const aName = animMode === 'battle' ? L('⚔️ Battle', '⚔️ Battle', '⚔️ Battle') : (animMode === 'smooth' ? L('Flüssig', 'Smooth', 'Fletend') : L('Aus', 'Off', 'Ut'));
+ return `${bName} · ${pName} · ${aName}`;
+}
+
+function chRunStyleDemoBattle() {
+ if (!styleDlg) return;
+ const prev = styleDlg.querySelector('#ch-style-preview');
+ const grid = prev?.querySelector('.ch-style-preview-grid');
+ if (!prev || !grid) return;
+ prev.querySelectorAll('.ch-fx-layer').forEach(el => el.remove());
+ prev.classList.remove('ch-shake-lg');
+ const fighters = [
+  { p: 'wN', d: 'bP', word: chBattleWord('N', false), ranged: false, pal: ['#fb923c', '#fde047', '#fff'] },
+  { p: 'wQ', d: 'bR', word: chBattleWord('Q', false), ranged: true,  pal: ['#fde047', '#f59e0b', '#fff'] },
+  { p: 'wB', d: 'bN', word: chBattleWord('B', false), ranged: true,  pal: ['#38bdf8', '#bae6fd', '#fff'] },
+  { p: 'wR', d: 'bB', word: chBattleWord('R', false), ranged: false, pal: ['#fb923c', '#ef4444', '#fef08a'] }
+ ];
+ const pick = fighters[chDemoCycle % fighters.length];
+ chDemoCycle++;
+ const pType = pick.p[1];
+ chPlaySfx('battle', pType);
+ const layer = document.createElement('div');
+ layer.className = 'ch-fx-layer';
+ prev.appendChild(layer);
+ const w = prev.clientWidth || 280;
+ const h = prev.clientHeight || 140;
+ const fX = 0, fY = h * 0.5, tX = w * 0.75, tY = h * 0.5;
+ const att = document.createElement('div');
+ att.className = 'ch-fx-piece is-lifted';
+ att.innerHTML = pieceSVG(pick.p, false, '');
+ att.style.transform = `translate3d(${fX}px,${fY}px,0)`;
+ layer.appendChild(att);
+ const def = document.createElement('div');
+ def.className = 'ch-fx-piece';
+ def.innerHTML = pieceSVG(pick.d, false, '');
+ def.style.transform = `translate3d(${tX}px,${tY}px,0)`;
+ layer.insertBefore(def, att);
+ const midX = pick.ranged ? fX : w * 0.56;
+ if (typeof att.animate === 'function') {
+  att.animate([
+   { transform: `translate3d(${fX}px,${fY}px,0) scale(1.05)` },
+   { transform: `translate3d(${midX}px,${fY - 6}px,0) scale(1.22)` }
+  ], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+ }
+ setTimeout(() => {
+  if (!layer.isConnected) return;
+  if (pick.ranged) chSpawnBeam(layer, 12.5, 75, 87.5, 75, pType === 'Q' ? '#fde047' : '#38bdf8');
+  const clash = document.createElement('div');
+  clash.className = 'ch-fx-clash';
+  clash.style.left = '87.5%'; clash.style.top = '75%';
+  clash.innerHTML = chClashSVG(pType);
+  layer.appendChild(clash);
+  prev.classList.add('ch-shake-lg');
+  chSpawnParticles(layer, 87.5, 75, pick.pal, 10, 32);
+  chSpawnBadge(layer, 76, 36, pick.word);
+  if (typeof def.animate === 'function') {
+   def.animate([
+    { transform: `translate3d(${tX}px,${tY}px,0) scale(1)`, opacity: 1 },
+    { transform: `translate3d(${tX + 12}px,${tY - 12}px,0) scale(.18) rotate(300deg)`, opacity: 0 }
+   ], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+  }
+ }, 240);
+ setTimeout(() => {
+  if (!layer.isConnected) return;
+  if (typeof att.animate === 'function') {
+   att.animate([
+    { transform: `translate3d(${midX}px,${fY - 6}px,0) scale(1.2)` },
+    { transform: `translate3d(${tX}px,${tY}px,0) scale(1)` }
+   ], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+  }
+ }, 480);
+ setTimeout(() => {
+  prev.classList.remove('ch-shake-lg');
+  layer.remove();
+ }, 980);
+}
+
+function chRenderStyleModal() {
+ if (!styleDlg) return;
+ const box = document.getElementById('ch-style-content');
+ const titleEl = document.getElementById('ch-style-title');
+ const closeBtn = document.getElementById('ch-style-close');
+ if (titleEl) titleEl.textContent = '🎨 ' + L('Optik & Battle-Modus', 'Look & Battle Mode', 'Optik & Battle-Modus');
+ if (closeBtn) closeBtn.textContent = L('Schließen', 'Close', 'Tomaken');
+ if (!box) return;
+
+ const previewPieces = ['bK', 'bQ', 'bR', 'bN', 'wP', 'wB', 'wN', 'wK'];
+ const previewCells = previewPieces.map((pc, i) => {
+  const r = Math.floor(i / 4), c = i % 4;
+  return `<div class="ch-style-preview-sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}">${pieceSVG(pc, false, '')}</div>`;
+ }).join('');
+
+ const boardBtns = CH_BOARD_THEMES.map(bt =>
+  `<button type="button" class="ch-style-card${boardTheme === bt.id ? ' is-active' : ''}" data-ch-style="board" data-val="${bt.id}">`
+  + `<span class="ch-swatch"><span style="background:${bt.swL}"></span><span style="background:${bt.swD}"></span></span>`
+  + `<span>${esc(bt.name())}</span></button>`
+ ).join('');
+
+ const pieceBtns = CH_PIECE_SETS.map(ps =>
+  `<button type="button" class="ch-piece-card${pieceSet === ps.id ? ' is-active' : ''}" data-ch-style="pieces" data-val="${ps.id}">`
+  + `<span class="ch-piece-card-icons">${pieceSVG('wN', false, '', ps.id)}${pieceSVG('bQ', false, '', ps.id)}</span>`
+  + `<span style="min-width:0"><strong>${esc(ps.name())}</strong><br><span style="font-size:10.5px;opacity:.82">${esc(ps.desc())}</span></span></button>`
+ ).join('');
+
+ const reducedNote = chReducedMotion()
+  ? `<p class="ch-style-note" style="color:#fde68a">ℹ️ ${esc(L('Dein Gerät hat „Bewegungen reduzieren“ aktiviert – Animationen bleiben daher automatisch aus.', 'Your device has Reduced Motion enabled — animations stay off automatically.', 'Dien Gerät hett „Bewegen minnern“ an – Animationen blievt dorüm ut.'))}</p>`
+  : '';
+
+ box.innerHTML = `<div id="ch-style-preview" class="ch-style-preview" data-ch-board="${boardTheme}"><div class="ch-style-preview-grid">${previewCells}</div></div>`
+  + `<div class="ch-demo-row"><button type="button" class="ch-primary" data-ch-style="demo-battle" style="min-height:36px;padding:5px 14px;font-size:12.5px">⚔️ ${esc(L('Kampf-Vorschau abspielen', 'Play battle preview', 'Kampf-Vörschau afspölen'))}</button></div>`
+  + `<h3>${esc(L('Brett-Optik', 'Board style', 'Brett-Optik'))}</h3>`
+  + `<div class="ch-theme-grid">${boardBtns}</div>`
+  + `<h3>${esc(L('Figuren-Stil', 'Piece set', 'Figuren-Stil'))}</h3>`
+  + `<div class="ch-piece-grid">${pieceBtns}</div>`
+  + `<h3>${esc(L('Animationen & Battle-Modus', 'Animations & Battle Mode', 'Animationen & Battle-Modus'))}</h3>`
+  + `<div class="ch-anim-grid">`
+  + `<button type="button" class="${animMode === 'off' ? 'is-active' : ''}" data-ch-style="anim" data-val="off">${esc(L('Aus', 'Off', 'Ut'))}</button>`
+  + `<button type="button" class="${animMode === 'smooth' ? 'is-active' : ''}" data-ch-style="anim" data-val="smooth">${esc(L('Flüssig', 'Smooth', 'Fletend'))}</button>`
+  + `<button type="button" class="${animMode === 'battle' ? 'is-active' : ''}" data-ch-style="anim" data-val="battle">⚔️ Battle</button>`
+  + `</div>`
+  + `<p class="ch-style-note">${esc(L('Im Battle-Modus gibt es beim Schlagen kurze Mini-Kampfphasen (Schwertschlag, Blitz, Zauberstrahl, Boulder), Trefferschock und Effekte – auf Wunsch samt Sound (folgt dem globalen Ton-Schalter). Gilt lokal pro Gerät.', 'Battle Mode adds quick clash animations on captures (sword slash, lightning, arcane beam, boulder smash) with sparks and optional sound (follows the global sound toggle). Stored locally per device.', 'In’n Battle-Modus gifft dat bi’t Slahn korte Mini-Kampfszenen mit Effekten un Sound (folgt den globalen Ton-Schalter). Gellt lokal för dien Gerät.'))}</p>`
+  + reducedNote;
+}
+
+function chOpenStyleModal() {
+ if (!styleDlg) return;
+ styleFocus = document.activeElement;
+ chRenderStyleModal();
+ if (!styleDlg.open) styleDlg.showModal();
+}
+function chCloseStyleModal() {
+ if (styleDlg?.open) styleDlg.close();
+}
+
 function chLeave(mode = 'hide') {
  const toSetup = mode === 'setup' || mode === 'force-setup';
  if (g && g.mode !== 'tutorial' && g.status === 'playing' && mode !== 'force' && mode !== 'force-setup') {
@@ -2681,6 +3382,7 @@ function chLeave(mode = 'hide') {
   );
   return false;
  }
+ chClearFX(); chPendingAnim = null;
  chClearAiTimer();
  chStopCelebration();
  g = null; selectedSq = null; legalTargets = []; pendingPromo = null; csvFeedback = '';
@@ -2699,6 +3401,7 @@ function chLeave(mode = 'hide') {
 }
 
 window.openSchach = (mode = 'online') => {
+ chClearFX(); chPendingAnim = null;
  chClearAiTimer();
  chStopCelebration();
  chMode = mode === 'local' ? 'local' : (mode === 'tutorial' ? 'learn-menu' : 'online');
@@ -2720,7 +3423,7 @@ window.openSchachRules = () => {
 
 window.CollectionGameNav ??= {};
 window.CollectionGameNav.ch = {
- within() { return false; },
+ within() { if (styleDlg?.open) { chCloseStyleModal(); return true; } return false; },
  leave: chLeave,
  open(view) { if (view === 'rules') window.openSchachRules(); else window.openSchach(); }
 };
@@ -2733,9 +3436,38 @@ rules.addEventListener('close', () => {
  else document.getElementById('ch-rules-button')?.focus();
 });
 
+document.getElementById('ch-style-close')?.addEventListener('click', chCloseStyleModal);
+styleDlg?.addEventListener('click', e => {
+ if (e.target === e.currentTarget) { chCloseStyleModal(); return; }
+ const btn = e.target.closest?.('button[data-ch-style]');
+ if (!btn) return;
+ const kind = btn.dataset.chStyle;
+ const val = btn.dataset.val;
+ if (kind === 'board' && CH_BOARD_THEMES.some(t => t.id === val)) {
+  boardTheme = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
+ } else if (kind === 'pieces' && CH_PIECE_SETS.some(p => p.id === val)) {
+  pieceSet = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
+ } else if (kind === 'anim' && CH_ANIM_MODES.includes(val)) {
+  animMode = val; saveCfg(); chRenderStyleModal(); if (!app.hidden) chRender();
+  if (val === 'battle') chRunStyleDemoBattle();
+ } else if (kind === 'demo-battle') {
+  chRunStyleDemoBattle();
+ }
+});
+styleDlg?.addEventListener('close', () => {
+ if (styleFocus?.isConnected) styleFocus.focus();
+ styleFocus = null;
+});
+window.addEventListener('pagehide', () => {
+ chClearFX();
+ if (chAudioCtx) { try { chAudioCtx.close().catch(() => {}); } catch (_) {} chAudioCtx = null; }
+});
+
+
 window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) chRender();
  if (rules.open) chRenderRules();
+ if (styleDlg?.open) chRenderStyleModal();
 });
 
 setInterval(() => {
