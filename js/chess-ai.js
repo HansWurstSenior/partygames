@@ -1022,16 +1022,16 @@ const AI_LEVELS = [
  { maxDepth: 1, qDepth: 0, bookProb: 0.00, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 150,  noiseCp: 160, blunderChance: 0.20 },
  // 3: Locker (~750 Elo)
  { maxDepth: 1, qDepth: 0, bookProb: 0.20, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 200,  noiseCp: 80,  blunderChance: 0.08 },
- // 4: Gelegenheit (~900 Elo)
- { maxDepth: 2, qDepth: 0, bookProb: 0.40, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 300,  noiseCp: 65,  blunderChance: 0.05 },
- // 5: Solide (~1.050 Elo)
- { maxDepth: 2, qDepth: 0, bookProb: 0.60, detailedEval: false, useTT: false, checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 400,  noiseCp: 25,  blunderChance: 0.00 },
- // 6: Fortgeschritten (~1.250 Elo)
- { maxDepth: 2, qDepth: 2, bookProb: 0.75, detailedEval: true,  useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 600,  noiseCp: 18,  blunderChance: 0.00 },
- // 7: Verein (~1.425 Elo)
- { maxDepth: 3, qDepth: 3, bookProb: 0.85, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 850,  noiseCp: 10,  blunderChance: 0.00 },
- // 8: Stark (~1.600 Elo)
- { maxDepth: 4, qDepth: 4, bookProb: 0.92, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: true,  useLMR: false, useSEE: true,  timeLimitMs: 1100, noiseCp: 0,   blunderChance: 0.00 },
+ // 4: Gelegenheit (~925 Elo)
+ { maxDepth: 2, qDepth: 1, bookProb: 0.45, detailedEval: false, useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: false, timeLimitMs: 320,  noiseCp: 45,  blunderChance: 0.02 },
+ // 5: Solide (~1.125 Elo)
+ { maxDepth: 3, qDepth: 2, bookProb: 0.65, detailedEval: true,  useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 480,  noiseCp: 12,  blunderChance: 0.00 },
+ // 6: Fortgeschritten (~1.350 Elo)
+ { maxDepth: 3, qDepth: 3, bookProb: 0.80, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 700,  noiseCp: 6,   blunderChance: 0.00 },
+ // 7: Verein (~1.575 Elo)
+ { maxDepth: 4, qDepth: 4, bookProb: 0.90, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1050, noiseCp: 0,   blunderChance: 0.00 },
+ // 8: Stark (~1.750 Elo)
+ { maxDepth: 5, qDepth: 5, bookProb: 0.95, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1350, noiseCp: 0,   blunderChance: 0.00 },
  // 9: Experte (~1.850 Elo)
  { maxDepth: 8, qDepth: 6, bookProb: 1.00, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1650, noiseCp: 0,   blunderChance: 0.00 },
  // 10: Meister (~2.000+ Elo)
