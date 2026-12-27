@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.6 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
+// Partygames Chess AI v3.7 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================
@@ -1027,7 +1027,7 @@ const AI_LEVELS = [
  // 5: Solide (~1.125 Elo)
  { maxDepth: 3, qDepth: 2, bookProb: 0.65, detailedEval: true,  useTT: true,  checkExt: false, usePVS: false, useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 480,  noiseCp: 12,  blunderChance: 0.00 },
  // 6: Fortgeschritten (~1.350 Elo)
- { maxDepth: 3, qDepth: 3, bookProb: 0.80, detailedEval: true,  useTT: true,  checkExt: false, usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 700,  noiseCp: 6,   blunderChance: 0.00 },
+ { maxDepth: 3, qDepth: 3, bookProb: 0.80, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: false, useLMR: false, useSEE: true,  timeLimitMs: 900,  noiseCp: 6,   blunderChance: 0.00 },
  // 7: Verein (~1.575 Elo)
  { maxDepth: 4, qDepth: 4, bookProb: 0.90, detailedEval: true,  useTT: true,  checkExt: true,  usePVS: true,  useNMP: true,  useLMR: true,  useSEE: true,  timeLimitMs: 1050, noiseCp: 0,   blunderChance: 0.00 },
  // 8: Stark (~1.750 Elo)
@@ -1075,6 +1075,17 @@ function buildRepHistory(repKeys) {
  return { hi: Uint32Array.from(hiArr), lo: Uint32Array.from(loArr), len: hiArr.length };
 }
 
+function hasClearRay(b, r1, c1, r2, c2) {
+ const dr = r2 > r1 ? 1 : (r2 < r1 ? -1 : 0);
+ const dc = c2 > c1 ? 1 : (c2 < c1 ? -1 : 0);
+ let r = r1 + dr, c = c1 + dc;
+ while (r !== r2 || c !== c2) {
+  if (b[r * 8 + c] !== EMPTY) return false;
+  r += dr; c += dc;
+ }
+ return true;
+}
+
 function countRingAttacks(b, kingSq, bySign) {
  if (kingSq < 0) return 0;
  const kr = kingSq >>> 3, kc = kingSq & 7;
@@ -1085,16 +1096,39 @@ function countRingAttacks(b, kingSq, bySign) {
   const a = p < 0 ? -p : p;
   if (a < 2 || a > 5) continue;
   const r = sq >>> 3, c = sq & 7;
-  if (Math.abs(r - kr) <= 2 && Math.abs(c - kc) <= 2) {
-   attackers++;
+  if (a === 2) {
+   // Knight attacks any square in the king's 3x3 ring (or king directly)
+   let hits = false;
+   for (let i = 0; i < 8; i++) {
+    const nr = r + N_OFF[i][0], nc = c + N_OFF[i][1];
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && Math.abs(nr - kr) <= 1 && Math.abs(nc - kc) <= 1) {
+     hits = true; break;
+    }
+   }
+   if (hits) attackers++;
    continue;
   }
-  if (a === 4 || a === 5) {
-   if (r === kr || c === kc) attackers++;
+  // Sliders: directly adjacent piece always threatens the king ring
+  if (Math.abs(r - kr) <= 1 && Math.abs(c - kc) <= 1) { attackers++; continue; }
+  // Direct unblocked ray to king or immediate adjacent square on same line/diagonal
+  let hits = false;
+  if ((a === 4 || a === 5) && (Math.abs(r - kr) <= 1 || Math.abs(c - kc) <= 1)) {
+   const tr = Math.abs(r - kr) <= 1 ? r : kr;
+   const tc = Math.abs(c - kc) <= 1 ? c : kc;
+   if ((tr !== r || tc !== c) && (tr === r || tc === c) && hasClearRay(b, r, c, tr, tc)) hits = true;
   }
-  if (a === 3 || a === 5) {
-   if (Math.abs(r - kr) === Math.abs(c - kc)) attackers++;
+  if (!hits && (a === 3 || a === 5)) {
+   for (let dr = -1; dr <= 1 && !hits; dr++) {
+    const tr = kr + dr;
+    if (tr < 0 || tr > 7) continue;
+    for (let dc = -1; dc <= 1; dc++) {
+     const tc = kc + dc;
+     if (tc < 0 || tc > 7 || (tr === r && tc === c)) continue;
+     if (Math.abs(r - tr) === Math.abs(c - tc) && hasClearRay(b, r, c, tr, tc)) { hits = true; break; }
+    }
+   }
   }
+  if (hits) attackers++;
  }
  return attackers;
 }
@@ -1107,13 +1141,17 @@ const LMR_TABLE = Array.from({ length: 64 }, (_, d) => {
  return row;
 });
 
-function searchBestMove(fen, level, repKeys = null) {
+function searchBestMove(fen, level, repKeys = null, diagOut = null) {
+ const startMs = Date.now();
  const lvlNum = resolveLevelNum(level);
  const cfg = AI_LEVELS[lvlNum];
  const pos = parseFEN(fen);
  const rootMoves = generateLegalMoves(pos, false);
  if (!rootMoves.length) return null;
- if (rootMoves.length === 1) return toMoveObj(rootMoves[0]);
+ if (rootMoves.length === 1) {
+  if (diagOut) Object.assign(diagOut, { level: lvlNum, book: false, depth: 0, maxDepth: cfg.maxDepth, nodes: 0, ms: Date.now() - startMs, timedOut: false, topScore: null, chosenUci: moveToUci(rootMoves[0]), chosenScore: null, poolSize: 1, totalMoves: 1, noiseWin: 0 });
+  return toMoveObj(rootMoves[0]);
+ }
 
  // Opening book lookup according to level book probability
  const bookKey = String(fen).trim().split(/\s+/).slice(0, 4).join(' ');
@@ -1121,7 +1159,9 @@ function searchBestMove(fen, level, repKeys = null) {
  if (bookMoves && cfg.bookProb > 0 && Math.random() < cfg.bookProb) {
   const validBook = bookMoves.map(u => uciToMove(rootMoves, u)).filter(Boolean);
   if (validBook.length) {
-   return toMoveObj(validBook[Math.floor(Math.random() * validBook.length)]);
+   const chosen = validBook[Math.floor(Math.random() * validBook.length)];
+   if (diagOut) Object.assign(diagOut, { level: lvlNum, book: true, depth: 0, maxDepth: cfg.maxDepth, nodes: 0, ms: Date.now() - startMs, timedOut: false, topScore: null, chosenUci: moveToUci(chosen), chosenScore: null, poolSize: validBook.length, totalMoves: rootMoves.length, noiseWin: 0 });
+   return toMoveObj(chosen);
   }
  }
 
@@ -1144,8 +1184,10 @@ function searchBestMove(fen, level, repKeys = null) {
  const repHist = buildRepHistory(repKeys);
  const pathHi = new Uint32Array(128);
  const pathLo = new Uint32Array(128);
+ const pathMoves = new Int32Array(128);
  pathHi[0] = pos.keyHi;
  pathLo[0] = pos.keyLo;
+ pathMoves[0] = 0;
  let pathLen = 1;
 
  function isRepetition() {
@@ -1160,9 +1202,13 @@ function searchBestMove(fen, level, repKeys = null) {
   return false;
  }
 
- const startMs = Date.now();
  let timedOut = false;
+ let anyTimeout = false;
+ let completedDepth = 0;
  let nodes = 0;
+ const noiseWin = (cfg.noiseCp > 0)
+  ? ((cfg.blunderChance > 0 && Math.random() < cfg.blunderChance) ? Math.round(cfg.noiseCp * 1.8) : cfg.noiseCp)
+  : 0;
 
  function scoreMove(mv, ttBest, ply) {
   if (mv === ttBest) return 1000000;
@@ -1183,10 +1229,8 @@ function searchBestMove(fen, level, repKeys = null) {
     if (killers[ply][1] === mv) return 45000;
    }
    if (ply > 0 && pathLen >= 2) {
-    const prevSq = mvTo(0);
-    const cmKey = ((pathHi[pathLen - 1] ^ pathLo[pathLen - 1]) & 63) << 6;
-    if (counterMoves[cmKey | (mvTo(mv) & 63)] === mv) s += 32000;
-    void prevSq;
+    const prevMv = pathMoves[pathLen - 1];
+    if (prevMv && counterMoves[prevMv & 4095] === mv) return 32000;
    }
    if (flags === 4 || flags === 5) s += 5000;
    s += historyTbl[(mvFrom(mv) << 6) | mvTo(mv)];
@@ -1203,6 +1247,7 @@ function searchBestMove(fen, level, repKeys = null) {
    while (j >= 0 && scores[j] < sc) { moves[j + 1] = moves[j]; scores[j + 1] = scores[j]; j--; }
    moves[j + 1] = m; scores[j + 1] = sc;
   }
+  return scores;
  }
 
  function quiesce(alpha, beta, qDepth, ply) {
@@ -1218,17 +1263,17 @@ function searchBestMove(fen, level, repKeys = null) {
    const caps = generateLegalMoves(pos, true);
    if (!caps.length) return alpha;
    const useDelta = useSEE && nonPawnTotal(pos.b) > 600;
-   sortMoves(caps, 0, ply < 64 ? ply : 63);
+   const capScores = sortMoves(caps, 0, ply < 64 ? ply : 63);
    for (let i = 0; i < caps.length; i++) {
     const mv = caps[i];
     const flags = mvFlags(mv);
     const promo = mvPromo(mv);
     if (useSEE && !promo && (flags === 1 || flags === 2)) {
+     if (capScores[i] < 0) break; // Losing captures (SEE < 0) sorted to tail
      if (useDelta) {
       const vicVal = flags === 2 ? VAL[1] : VAL[Math.abs(pos.b[mvTo(mv)])];
       if (standPat + vicVal + 220 < alpha) continue;
      }
-     if (seeCapture(pos, mv) < 0) continue;
     }
     const undo = makeMove(pos, mv);
     const sc = -quiesce(-beta, -alpha, qDepth - 1, ply + 1);
@@ -1241,7 +1286,7 @@ function searchBestMove(fen, level, repKeys = null) {
   }
   const evasions = generateLegalMoves(pos, false);
   if (!evasions.length) return -100000 + ply;
-  if (qDepth <= 0) return evaluate(pos, detailedEval);
+  if (qDepth <= -2 || ply >= 60) return evaluate(pos, detailedEval);
   sortMoves(evasions, 0, ply < 64 ? ply : 63);
   for (let i = 0; i < evasions.length; i++) {
    const undo = makeMove(pos, evasions[i]);
@@ -1267,7 +1312,7 @@ function searchBestMove(fen, level, repKeys = null) {
   const ttIdx = pos.keyLo & TT_MASK;
   if (useTT && ttFlag[ttIdx] !== 0 && ttKeyHi[ttIdx] === pos.keyHi && ttKeyLo[ttIdx] === pos.keyLo) {
    ttBest = ttMove[ttIdx];
-   if (!pvNode && ttDepth[ttIdx] >= depthOrig) {
+   if (!pvNode && pos.halfmove < 80 && ttDepth[ttIdx] >= depthOrig) {
     const fl = ttFlag[ttIdx], sc = fromTTScore(ttScore[ttIdx], ply);
     if (fl === 1) return sc;
     if (fl === 2 && sc > alpha) alpha = sc;
@@ -1291,7 +1336,7 @@ function searchBestMove(fen, level, repKeys = null) {
 
   // Reverse Futility Pruning (Static Null Move) on shallow non-PV nodes
   if (useNMP && !pvNode && !inCheck && searchDepth <= 3 && beta < MATE_THRESHOLD && beta > -MATE_THRESHOLD
-      && staticEval - 90 * searchDepth >= beta) {
+      && staticEval - 115 * searchDepth >= beta) {
    return staticEval;
   }
 
@@ -1306,7 +1351,7 @@ function searchBestMove(fen, level, repKeys = null) {
    pos.halfmove = oldHm + 1;
    pos.keyHi = (oldHi ^ Z_SIDE_HI ^ Z_EP_HI[oldEpIdx] ^ Z_EP_HI[8]) >>> 0;
    pos.keyLo = (oldLo ^ Z_SIDE_LO ^ Z_EP_LO[oldEpIdx] ^ Z_EP_LO[8]) >>> 0;
-   pathHi[pathLen] = pos.keyHi; pathLo[pathLen] = pos.keyLo; pathLen++;
+   pathHi[pathLen] = pos.keyHi; pathLo[pathLen] = pos.keyLo; pathMoves[pathLen] = 0; pathLen++;
    const nmpSc = -negamax(searchDepth - 1 - R, -beta, -beta + 1, ply + 1, false);
    pathLen--;
    pos.turn = -pos.turn;
@@ -1341,12 +1386,16 @@ function searchBestMove(fen, level, repKeys = null) {
   for (let i = 0; i < legal.length; i++) {
    const mv = legal[i];
    const isQuiet = mvFlags(mv) === 0 && !mvPromo(mv);
-   if (canFutility && isQuiet && best > -MATE_THRESHOLD && mv !== k0 && mv !== k1) {
-    if (i >= 4 + searchDepth * searchDepth) break;
-    if (staticEval + 130 * searchDepth <= alpha) continue;
-   }
+   const doFutilityCheck = canFutility && isQuiet && best > -MATE_THRESHOLD && mv !== k0 && mv !== k1;
    const undo = makeMove(pos, mv);
-   if (pathLen < 127) { pathHi[pathLen] = pos.keyHi; pathLo[pathLen] = pos.keyLo; }
+   const oppKSqF = (doFutilityCheck || (useLMR && searchDepth >= 3 && i >= 3 && !inCheck && isQuiet && mv !== k0 && mv !== k1))
+    ? findKingSq(pos.b, pos.turn) : -1;
+   const givesCheckMv = oppKSqF >= 0 && isAttacked(pos.b, oppKSqF, -pos.turn);
+   if (doFutilityCheck && !givesCheckMv) {
+    if (i >= 4 + searchDepth * searchDepth) { unmakeMove(pos, undo); break; }
+    if (staticEval + 130 * searchDepth <= alpha) { unmakeMove(pos, undo); continue; }
+   }
+   if (pathLen < 127) { pathHi[pathLen] = pos.keyHi; pathLo[pathLen] = pos.keyLo; pathMoves[pathLen] = mv; }
    pathLen++;
 
    let sc;
@@ -1355,9 +1404,7 @@ function searchBestMove(fen, level, repKeys = null) {
    } else {
     let reduced = false;
     if (useLMR && searchDepth >= 3 && i >= 3 && !inCheck && isQuiet && mv !== k0 && mv !== k1) {
-     const oppKSq = findKingSq(pos.b, pos.turn);
-     const givesCheck = oppKSq >= 0 && isAttacked(pos.b, oppKSq, -pos.turn);
-     if (!givesCheck) {
+     if (!givesCheckMv) {
       const hVal = historyTbl[(mvFrom(mv) << 6) | mvTo(mv)];
       let R = LMR_TABLE[searchDepth < 64 ? searchDepth : 63][i < 64 ? i : 63];
       if (pvNode || hVal > 4000) R = R > 1 ? R - 1 : 1;
@@ -1382,10 +1429,10 @@ function searchBestMove(fen, level, repKeys = null) {
    if (alpha >= beta) {
     if (isQuiet && ply < 64) {
      if (killers[ply][0] !== mv) { killers[ply][1] = killers[ply][0]; killers[ply][0] = mv; }
-    if (ply > 0 && pathLen >= 2) {
-     const cmKey = ((pathHi[pathLen - 1] ^ pathLo[pathLen - 1]) & 63) << 6;
-     counterMoves[cmKey | (mvTo(mv) & 63)] = mv;
-    }
+     if (ply > 0 && pathLen >= 2) {
+      const prevMv = pathMoves[pathLen - 1];
+      if (prevMv) counterMoves[prevMv & 4095] = mv;
+     }
      const bonus = searchDepth * searchDepth;
      const hIdx = (mvFrom(mv) << 6) | mvTo(mv);
      const curH = historyTbl[hIdx] + bonus;
@@ -1428,31 +1475,51 @@ function searchBestMove(fen, level, repKeys = null) {
   for (let i = 0; i < rootMoves.length; i++) {
    const mv = rootMoves[i];
    const undo = makeMove(pos, mv);
-   pathHi[1] = pos.keyHi; pathLo[1] = pos.keyLo; pathLen = 2;
+   pathHi[1] = pos.keyHi; pathLo[1] = pos.keyLo; pathMoves[1] = mv; pathLen = 2;
    let sc;
-   if (!usePVS || i === 0) {
+   let exact = true;
+   if (i === 0) {
     sc = -negamax(d - 1, -beta, -alpha, 1, true);
-   } else {
-    sc = -negamax(d - 1, -alpha - 1, -alpha, 1, true);
-    if (sc > alpha && sc < beta && !timedOut) {
-     sc = -negamax(d - 1, -beta, -alpha, 1, true);
+   } else if (noiseWin > 0) {
+    // Keep exact scores for every move within [iterBestScore - noiseWin, +inf).
+    // Fail-low moves return <= floorAlpha (< iterBestScore - noiseWin) and are flagged exact=false
+    // so they can NEVER tie with top and sneak into the random noise pool!
+    const floorAlpha = iterBestScore > -SEARCH_INF ? Math.max(initAlpha, iterBestScore - noiseWin - 1) : initAlpha;
+    if (usePVS) {
+     sc = -negamax(d - 1, -floorAlpha - 1, -floorAlpha, 1, true);
+     if (sc > floorAlpha && sc < beta && !timedOut) {
+      sc = -negamax(d - 1, -beta, -floorAlpha, 1, true);
+     }
+    } else {
+     sc = -negamax(d - 1, -beta, -floorAlpha, 1, true);
     }
+    if (sc <= floorAlpha) exact = false;
+   } else {
+    if (!usePVS) {
+     sc = -negamax(d - 1, -beta, -alpha, 1, true);
+    } else {
+     sc = -negamax(d - 1, -alpha - 1, -alpha, 1, true);
+     if (sc > alpha && sc < beta && !timedOut) {
+      sc = -negamax(d - 1, -beta, -alpha, 1, true);
+     }
+    }
+    if (sc <= alpha) exact = false;
    }
    pathLen = 1;
    unmakeMove(pos, undo);
    if (timedOut && d > 1) break;
-   curScored.push({ mv, score: sc });
+   curScored.push({ mv, score: (exact || i === 0) ? sc : (noiseWin > 0 ? Math.min(sc, iterBestScore - noiseWin - 1) : -SEARCH_INF + 1), exact: exact || i === 0 });
    if (sc > iterBestScore) { iterBestScore = sc; iterBest = mv; }
    if (sc > alpha) alpha = sc;
-   if (i === 0 && initAlpha > -SEARCH_INF && sc <= initAlpha) break; // Fail-low: re-search full window
-   if (initBeta < SEARCH_INF && sc >= initBeta) break; // Fail-high: widen and re-search full window
+   if (noiseWin === 0 && i === 0 && initAlpha > -SEARCH_INF && sc <= initAlpha) break; // Fail-low: re-search
+   if (initBeta < SEARCH_INF && sc >= initBeta) break; // Fail-high: widen and re-search
   }
   return { curScored, iterBest, iterBestScore };
  }
 
  for (let d = 1; d <= maxDepth; d++) {
   timedOut = false;
-  const useAsp = usePVS && cfg.noiseCp === 0 && d >= 3 && prevScore > -MATE_THRESHOLD && prevScore < MATE_THRESHOLD;
+  const useAsp = usePVS && noiseWin === 0 && d >= 3 && prevScore > -MATE_THRESHOLD && prevScore < MATE_THRESHOLD;
   let res;
   if (!useAsp) {
    res = searchRootIteration(d, -SEARCH_INF, SEARCH_INF);
@@ -1467,11 +1534,13 @@ function searchBestMove(fen, level, repKeys = null) {
    }
   }
 
+  if (timedOut) anyTimeout = true;
   if (!timedOut || d === 1) {
    bestMove = res.iterBest;
    prevScore = res.iterBestScore;
    scoredMoves = res.curScored;
-   scoredMoves.sort((a, b) => b.score - a.score);
+   completedDepth = d;
+   scoredMoves.sort((a, b) => (b.score - a.score) || ((b.exact ? 1 : 0) - (a.exact ? 1 : 0)));
    rootMoves.length = 0;
    for (let i = 0; i < scoredMoves.length; i++) rootMoves.push(scoredMoves[i].mv);
    if (res.iterBestScore > MATE_THRESHOLD) break; // Forced mate found
@@ -1479,18 +1548,32 @@ function searchBestMove(fen, level, repKeys = null) {
   if (Date.now() - startMs > timeLimitMs * 0.65) break;
  }
 
- if (!scoredMoves.length) return toMoveObj(bestMove);
- scoredMoves.sort((a, b) => b.score - a.score);
-
- if (cfg.noiseCp > 0) {
-  const top = scoredMoves[0].score;
-  // Never intentionally skip a forced checkmate on levels >= 3
-  if (lvlNum >= 3 && top > MATE_THRESHOLD) return toMoveObj(scoredMoves[0].mv);
-  const win = (cfg.blunderChance > 0 && Math.random() < cfg.blunderChance) ? Math.round(cfg.noiseCp * 1.8) : cfg.noiseCp;
-  const pool = scoredMoves.filter(x => x.score >= top - win);
-  return toMoveObj(pool[Math.floor(Math.random() * pool.length)].mv);
+ let chosenEntry = { mv: bestMove, score: prevScore, exact: true };
+ let poolSize = 1;
+ if (scoredMoves.length) {
+  scoredMoves.sort((a, b) => (b.score - a.score) || ((b.exact ? 1 : 0) - (a.exact ? 1 : 0)));
+  chosenEntry = scoredMoves[0];
+  if (noiseWin > 0) {
+   const top = scoredMoves[0].score;
+   if (!(lvlNum >= 3 && top > MATE_THRESHOLD)) {
+    const pool = scoredMoves.filter(x => x.exact && x.score >= top - noiseWin);
+    if (pool.length) {
+     poolSize = pool.length;
+     chosenEntry = pool[Math.floor(Math.random() * pool.length)];
+    }
+   }
+  }
  }
- return toMoveObj(scoredMoves[0].mv);
+ if (diagOut) {
+  Object.assign(diagOut, {
+   level: lvlNum, book: false, depth: completedDepth, maxDepth, nodes,
+   ms: Date.now() - startMs, timedOut: anyTimeout,
+   topScore: scoredMoves.length ? scoredMoves[0].score : prevScore,
+   chosenUci: moveToUci(chosenEntry.mv), chosenScore: chosenEntry.score,
+   poolSize, totalMoves: rootMoves.length, noiseWin
+  });
+ }
+ return toMoveObj(chosenEntry.mv);
 }
 
 function moveToUci(mv) {
@@ -1564,6 +1647,7 @@ function analyzePosition(fen, playedUci) {
    while (j >= 0 && sc[j] < v) { moves[j + 1] = moves[j]; sc[j + 1] = sc[j]; j--; }
    moves[j + 1] = m; sc[j + 1] = v;
   }
+  return sc;
  }
  function quiesceA(alpha, beta, qd, ply) {
   nodes++;
@@ -1577,16 +1661,16 @@ function analyzePosition(fen, playedUci) {
    if (qd <= 0) return alpha;
    const caps = generateLegalMoves(pos, true);
    if (!caps.length) return alpha;
-   sortMovesA(caps, 0, ply < 16 ? ply : 15);
+   const capScores = sortMovesA(caps, 0, ply < 16 ? ply : 15);
    const useDelta = nonPawnTotal(pos.b) > 600;
    for (let i = 0; i < caps.length; i++) {
     const mv = caps[i], flags = mvFlags(mv), promo = mvPromo(mv);
     if (!promo && (flags === 1 || flags === 2)) {
+     if (capScores[i] < 0) break;
      if (useDelta) {
       const vicVal = flags === 2 ? VAL[1] : VAL[Math.abs(pos.b[mvTo(mv)])];
       if (sp + vicVal + 220 < alpha) continue;
      }
-     if (seeCapture(pos, mv) < 0) continue;
     }
     const u = makeMove(pos, mv);
     const s = -quiesceA(-beta, -alpha, qd - 1, ply + 1);
@@ -1599,7 +1683,7 @@ function analyzePosition(fen, playedUci) {
   }
   const evasions = generateLegalMoves(pos, false);
   if (!evasions.length) return -100000 + ply;
-  if (qd <= 0) return evaluate(pos, detailedEval);
+  if (qd <= -2 || ply >= 15) return evaluate(pos, detailedEval);
   sortMovesA(evasions, 0, ply < 16 ? ply : 15);
   for (let i = 0; i < evasions.length; i++) {
    const u = makeMove(pos, evasions[i]);
@@ -1639,7 +1723,7 @@ function analyzePosition(fen, playedUci) {
   const pvNode = (beta - alpha) > 1;
   if (!pvNode && !inCheck && depth <= 3 && beta < MATE_THRESHOLD && beta > -MATE_THRESHOLD) {
    const se = evaluate(pos, detailedEval);
-   if (se - 95 * depth >= beta) return se;
+   if (se - 115 * depth >= beta) return se;
   }
   const legal = generateLegalMoves(pos, false);
   if (!legal.length) return inCheck ? (-100000 + ply) : 0;
@@ -1738,11 +1822,12 @@ if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.
     const analysis = analyzePosition(fen, playedUci || null);
     self.postMessage({ id, cmd: 'analyze', analysis });
    } else {
-    const move = searchBestMove(fen, level, repKeys || null);
-    self.postMessage({ id, cmd: 'move', move });
+    const diag = { src: 'worker' };
+    const move = searchBestMove(fen, level, repKeys || null, diag);
+    self.postMessage({ id, cmd: 'move', move, diag });
    }
-  } catch (_) {
-   self.postMessage({ id, cmd: cmd || 'move', move: null, analysis: null });
+  } catch (err) {
+   self.postMessage({ id, cmd: cmd || 'move', move: null, analysis: null, error: String(err && err.message || err) });
   }
  };
  return;
@@ -1758,10 +1843,18 @@ function runMainThreadFallback(req) {
  setTimeout(() => {
   if (!pendingMap.has(req.id)) return;
   pendingMap.delete(req.id);
-  if (req.cmd === 'analyze') {
-   req.cb(analyzePosition(req.fen, req.playedUci || null));
-  } else {
-   req.cb(searchBestMove(req.fen, req.level, req.repKeys || null));
+  try {
+   if (req.cmd === 'analyze') {
+    req.cb(analyzePosition(req.fen, req.playedUci || null));
+   } else {
+    const diag = { src: 'fallback' };
+    const mv = searchBestMove(req.fen, req.level, req.repKeys || null, diag);
+    req.cb(mv, diag);
+   }
+  } catch (err) {
+   const msg = String(err && err.message || err);
+   try { window.PartygamesAppDiagLog?.log('chess-ai-error', { src: 'fallback', cmd: req.cmd, msg }); } catch (_) {}
+   req.cb(null, { src: 'fallback', error: msg });
   }
  }, 40);
 }
@@ -1772,11 +1865,19 @@ function ensureWorker() {
  try {
   worker = new Worker('./js/chess-ai.js');
   worker.onmessage = e => {
-   const { id, cmd, move, analysis } = e.data || {};
+   const { id, cmd, move, analysis, diag, error } = e.data || {};
    const req = pendingMap.get(id);
    if (!req) return;
+   if (error) {
+    try { window.PartygamesAppDiagLog?.log('chess-ai-error', { src: 'worker', cmd, msg: String(error) }); } catch (_) {}
+    if (cmd !== 'analyze' && !move) {
+     runMainThreadFallback(req);
+     return;
+    }
+   }
    pendingMap.delete(id);
-   req.cb(cmd === 'analyze' ? analysis : move);
+   if (cmd === 'analyze') req.cb(analysis);
+   else req.cb(move, diag || { src: 'worker' });
   };
   worker.onerror = () => {
    workerDisabled = true;

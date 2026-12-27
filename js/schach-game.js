@@ -898,9 +898,10 @@ function chScheduleAiMove() {
     if (adj >= 1) repKeys.push([k, adj]);
    }
   }
-  window.PartygamesChessAI.chooseMoveAsync(fenSnap, lvlSnap, mv => {
+  window.PartygamesChessAI.chooseMoveAsync(fenSnap, lvlSnap, (mv, diag) => {
    if (!g || g.turnId !== expectedTurnId || !chIsAiTurn()) { aiThinking = false; return; }
    aiThinking = false;
+   try { window.PartygamesAppDiagLog?.log('chess-ai-move', { turnId: expectedTurnId, ok: !!mv, ...(diag || {}) }); } catch (_) {}
    if (mv) executeMove(mv);
    else chRender();
   }, repKeys);
