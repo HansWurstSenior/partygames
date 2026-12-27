@@ -47,7 +47,7 @@ const CH_PIECE_SETS = [
  { id: 'fantasy',  name: () => L('Fantasy', 'Fantasy', 'Fantasy'), desc: () => L('Ritter & Magier', 'Knights & mages', 'Ridders & Magiers') }
 ];
 const CH_ANIM_MODES = ['smooth', 'battle', 'battleplus'];
-const CH_VIEW_MODES = ['flat', 'tilt', 'iso'];
+const CH_VIEW_MODES = ['flat', 'tilt'];
 let boardTheme = 'classic';
 let pieceSet = 'staunton';
 let animMode = 'smooth';
@@ -789,6 +789,7 @@ function loadCfg() {
    if (CH_ANIM_MODES.includes(raw.animMode)) animMode = raw.animMode;
    else if (raw.animMode === 'off') animMode = 'smooth';
    if (CH_VIEW_MODES.includes(raw.viewMode)) viewMode = raw.viewMode;
+   else if (raw.viewMode === 'iso') viewMode = 'tilt';
   }
  } catch (_) {}
 }
@@ -3586,7 +3587,7 @@ function chMountPendingAnim() {
 function chStyleSummaryText() {
  const bName = (CH_BOARD_THEMES.find(t => t.id === boardTheme) || CH_BOARD_THEMES[0]).name();
  const pName = (CH_PIECE_SETS.find(p => p.id === pieceSet) || CH_PIECE_SETS[0]).name();
- const vName = viewMode === 'iso' ? L('Iso', 'Iso', 'Iso') : (viewMode === 'tilt' ? L('3D', '3D', '3D') : '');
+ const vName = viewMode === 'tilt' ? L('3D', '3D', '3D') : '';
  const aName = animMode === 'battleplus' ? '💥 Battle+' : (animMode === 'battle' ? '⚔️ Battle' : L('Flüssig', 'Smooth', 'Fletend'));
  return `${bName} · ${pName}${vName ? ' · ' + vName : ''} · ${aName}`;
 }
@@ -3785,9 +3786,8 @@ function chRenderStyleModal() {
   + `<div class="ch-view-grid">`
   + `<button type="button" class="${viewMode === 'flat' ? 'is-active' : ''}" data-ch-style="view" data-val="flat">${esc(L('2D', '2D', '2D'))}</button>`
   + `<button type="button" class="${viewMode === 'tilt' ? 'is-active' : ''}" data-ch-style="view" data-val="tilt">${esc(L('3D-Tisch', '3D Table', '3D-Disch'))}</button>`
-  + `<button type="button" class="${viewMode === 'iso' ? 'is-active' : ''}" data-ch-style="view" data-val="iso">${esc(L('Isometrisch', 'Isometric', 'Isometrisch'))}</button>`
   + `</div>`
-  + `<p class="ch-style-note">${esc(L('3D-Tisch kippt das Brett nach hinten und stellt die Figuren aufrecht auf (nutzt die volle Handy-Breite). Isometrisch dreht es zusätzlich um 45° (ideal auf breiteren Displays).', '3D Table tilts the board back with upright pieces (uses full phone width). Isometric also rotates it 45° diagonally (best on wider screens).', '3D-Disch kippt dat Brett na achteren un stellt de Figuren uprecht hen (bruukt de vull Handy-Breedte). Isometrisch dreiht dat dorto üm 45° (ideal up breedere Displays).'))}</p>`
+  + `<p class="ch-style-note">${esc(L('3D-Tisch kippt das Brett nach hinten mit aufrechten Figuren, Bodenschatten und 3D-Kante – Linien bleiben klar und gut tippbar.', '3D Table tilts the board back with upright pieces, ground shadows, and a 3D edge — lines stay crisp and easy to tap.', '3D-Disch kippt dat Brett na achteren mit uprechte Figuren, Schadden un 3D-Kant – Lienen blievt klor.'))}</p>`
   + `<h3>${esc(L('Animationen & Battle-Modus', 'Animations & Battle Mode', 'Animationen & Battle-Modus'))}</h3>`
   + `<div class="ch-anim-grid">`
   + `<button type="button" class="${animMode === 'smooth' ? 'is-active' : ''}" data-ch-style="anim" data-val="smooth">${esc(L('Flüssig', 'Smooth', 'Fletend'))}</button>`
