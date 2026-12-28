@@ -3379,22 +3379,6 @@ function chSpawnBeamEx(layer, x1Pct, y1Pct, x2Pct, y2Pct, color, isMega = false)
  layer.appendChild(beam);
 }
 
-function chSpawnParticles(layer, cxPct, cyPct, colors, count = 8, distPx = 34) {
- for (let i = 0; i < count; i++) {
-  const ang = (Math.PI * 2 * i) / count + (i % 2 ? 0.18 : -0.15);
-  const d = distPx * (0.72 + (i % 3) * 0.24);
-  const el = document.createElement('span');
-  el.className = 'ch-fx-particle';
-  el.style.left = cxPct + '%';
-  el.style.top = cyPct + '%';
-  el.style.background = colors[i % colors.length];
-  el.style.setProperty('--dx', Math.round(Math.cos(ang) * d) + 'px');
-  el.style.setProperty('--dy', Math.round(Math.sin(ang) * d) + 'px');
-  el.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (120 + i * 25)) + 'deg');
-  layer.appendChild(el);
- }
-}
-
 function chSpawnRing(layer, cxPct, cyPct, extraCls = '') {
  const ring = document.createElement('span');
  ring.className = 'ch-fx-ring' + (extraCls ? ' ' + extraCls : '');
@@ -3436,24 +3420,6 @@ function chSpawnBadge(layer, cxPct, cyPct, text, extraCls = '') {
  inner.textContent = text;
  b.appendChild(inner);
  layer.appendChild(b);
-}
-
-function chSpawnBeam(layer, x1Pct, y1Pct, x2Pct, y2Pct, color) {
- const w = layer.clientWidth || 320;
- const h = layer.clientHeight || 320;
- const x1 = (x1Pct / 100) * w, y1 = (y1Pct / 100) * h;
- const x2 = (x2Pct / 100) * w, y2 = (y2Pct / 100) * h;
- const len = Math.max(10, Math.hypot(x2 - x1, y2 - y1));
- const ang = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
- const beam = document.createElement('span');
- beam.className = 'ch-fx-beam';
- beam.style.left = x1Pct + '%';
- beam.style.top = y1Pct + '%';
- beam.style.width = len + 'px';
- beam.style.background = `linear-gradient(90deg, transparent, ${color}, #fff)`;
- beam.style.color = color;
- beam.style.rotate = ang + 'deg';
- layer.appendChild(beam);
 }
 
 function chMountPendingAnim() {

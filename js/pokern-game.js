@@ -542,7 +542,6 @@ function startNewHand(game,isFirst=false){
  }
 }
 
-function countInHand(game){return game.players.filter(p=>!p.folded&&!p.eliminated).length;}
 function countCanAct(game){return game.players.filter(p=>!p.folded&&!p.eliminated&&!p.allIn).length;}
 function allMatchedOrAllIn(game){
  for(const p of game.players){

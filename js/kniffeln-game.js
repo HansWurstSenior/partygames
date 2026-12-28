@@ -47,7 +47,6 @@ const KN_VARIANTS=['classic','pro','extreme'];
 function isExtremeKniffel(sheet){return sheet?.knVariant==='pro'||sheet?.knVariant==='extreme';}
 function isD10Kniffel(sheet){return sheet?.knVariant==='extreme';}
 function canUseExtraChip(game){if(!game||game.over||!isD10Kniffel(game)||!['digital','online'].includes(game.mode))return false;const sh=game.sheets[game.current];return !!(game.hasRolled&&game.rollsLeft===0&&!game.extraRollUsed&&sh&&(sh.extraChips||0)>0);}
-function diceCountForSheet(sheet){return isExtremeKniffel(sheet)?6:5;}
 function lowerCatsForSheet(sheet){
  if(!sheet)return LOWER_CLASSIC;
  if(sheet.knVariant==='extreme')return LOWER_EXTREME;
@@ -253,7 +252,6 @@ function aiMultisets(k){
 const AI_OUT=[0,1,2,3,4,5,6].map(aiMultisets),AI_ALL=AI_OUT[5],AI_ALL6=AI_OUT[6];
 const aiKey=c=>c[0]+6*c[1]+36*c[2]+216*c[3]+1296*c[4]+7776*c[5];
 const aiKey6=c=>c[0]+7*c[1]+49*c[2]+343*c[3]+2401*c[4]+16807*c[5];
-function aiDiceFromCounts(c){const d=[];c.forEach((n,f)=>{for(let i=0;i<n;i++)d.push(f+1)});return d}
 
 // Lazy-built dense DP tables (zero GC churn across Classic 5×D6, Pro 6×D6, Extreme 5×D6+D10)
 let aiTablesCache=null;

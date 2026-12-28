@@ -2840,13 +2840,6 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const active = document.activeElement;
             if (active && dialog.contains(active)) (starterPending?document.getElementById('starter-keep'):document.getElementById('btn-smart-swap'))?.focus();
         }
-        function trapHand789Focus(event) {
-            if (event.key !== 'Tab') return;
-            const draw = document.getElementById('btn-hand-789-draw');
-            const keep = document.getElementById('btn-hand-789-keep');
-            if (event.shiftKey && document.activeElement === draw) { event.preventDefault(); keep.focus(); }
-            else if (!event.shiftKey && document.activeElement === keep) { event.preventDefault(); draw.focus(); }
-        }
         function renderHand789Dialog() {
             const dialog = document.getElementById('modal-hand-789');
             if (!dialog) return;
@@ -3313,9 +3306,6 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             if (lastGameKey) return lastGameKey;
             if (mode === 'online' && netSession?.instance) return netSession.instance + ':' + (roundId || String(roundNumber));
             return '';
-        }
-        function clubCornerSymbol() {
-            return '<svg class="club-corner-352" viewBox="0 0 24 24" width="20" height="21" aria-hidden="true" focusable="false"><path d="M12 2C9.5 2 7.6 3.9 7.6 6.3C7.6 7.9 8.4 9.2 9.6 10C8.7 9.6 7.8 9.1 6.4 9.1C3.9 9.1 2 11 2 13.5C2 16 3.9 17.9 6.4 17.9C8.3 17.9 9.9 16.7 10.6 15C10.5 17.7 9.6 20.1 8.1 22H15.9C14.4 20.1 13.5 17.7 13.4 15C14.1 16.7 15.7 17.9 17.6 17.9C20.1 17.9 22 16 22 13.5C22 11 20.1 9.1 17.6 9.1C16.2 9.1 15.3 9.6 14.4 10C15.6 9.2 16.4 7.9 16.4 6.3C16.4 3.9 14.5 2 12 2Z" fill="#101010"/></svg>';
         }
         function roundHandMarkup(hand) {
             if(!Array.isArray(hand)||hand.length!==3)return '<div class="round-hand-352">Keine Karten in dieser Runde.</div>';
