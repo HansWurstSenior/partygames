@@ -23,6 +23,7 @@ REQUIRED_SCRIPT_IDS = [
     "partygames-health",
     "partygames-net",
     "schwimmen-game",
+    "werwolf-game",
     "mia-engine",
     "mia-ui",
     "kniffeln-game",
@@ -32,6 +33,15 @@ REQUIRED_SCRIPT_IDS = [
     "backgammon-game",
     "partygames-core",
 ]
+EXTERNAL_GAME_FILES = (
+    "js/backgammon-game.js",
+    "js/schwimmen-game.js",
+    "js/kniffeln-game.js",
+    "js/pokern-game.js",
+    "js/schach-game.js",
+    "js/werwolf-game.js",
+    "js/perudo-game.js",
+)
 JSON_ZIP_FILES = [
     "manifest.webmanifest",
     "hochstapler-begriffe.json",
@@ -410,16 +420,22 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
             errors.append(f"Missing statistics element/module: {req_id}")
 
     hs_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "EXTRA_URL=" in m.group(1) and "window.openHochstapler" in m.group(1)), "")
-    ww_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "toggleWerwolfRules" in m.group(1) and "window.openWerwolf" in m.group(1)), "")
+    ww_scope = (
+        find_script_by_id(html_text, "werwolf-game")
+        or (external_js or {}).get("js/werwolf-game.js", "")
+        or next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "toggleWerwolfRules" in m.group(1) and "window.openWerwolf" in m.group(1)), "")
+    )
+    sh_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "class SHGame" in m.group(1) and "window.openSecretHitler" in m.group(1)), "")
     wiring_pairs = [
         ("data-bg", bg_body),
         ("data-ch", find_script_by_id(html_text, "schach-game") or (external_js or {}).get("js/schach-game.js", "")),
         ("data-kn", find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")),
         ("data-pk", find_script_by_id(html_text, "pokern-game") or find_poker_script(html_text) or (external_js or {}).get("js/pokern-game.js", "")),
-        ("data-pr", find_script_by_id(html_text, "perudo-game-module")),
+        ("data-pr", find_script_by_id(html_text, "perudo-game-module") or (external_js or {}).get("js/perudo-game.js", "")),
         ("data-mx", find_script_by_id(html_text, "mia-ui")),
         ("data-hs", hs_scope),
         ("data-ww", ww_scope),
+        ("data-sh", sh_scope),
     ]
     for attr, scope in wiring_pairs:
         vals = sorted(set(v for v in re.findall(rf'\b{re.escape(attr)}="([^"]+)"', html_text) if "${" not in v and "'+" not in v and '"+' not in v))
@@ -459,7 +475,7 @@ def main() -> int:
     html_path_obj = Path(args.html_path)
     html_text = html_path_obj.read_text(encoding="utf-8")
     ext_js_local: dict[str, str] = {}
-    for ext_rel in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js", "js/pokern-game.js", "js/schach-game.js"):
+    for ext_rel in EXTERNAL_GAME_FILES:
         ext_local = html_path_obj.parent / ext_rel
         if ext_local.is_file():
             ext_js_local[ext_rel] = ext_local.read_text(encoding="utf-8")
@@ -501,7 +517,7 @@ def main() -> int:
                         errs.append(f"JS syntax error in {js_name}: {last_line}")
             if "index.html" in names:
                 zip_html = zf.read("index.html").decode("utf-8")
-                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in ("js/backgammon-game.js", "js/schwimmen-game.js", "js/kniffeln-game.js", "js/pokern-game.js", "js/schach-game.js") if r in names}
+                zip_ext_js = {r: zf.read(r).decode("utf-8") for r in EXTERNAL_GAME_FILES if r in names}
                 errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
