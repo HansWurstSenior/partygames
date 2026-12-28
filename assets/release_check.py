@@ -25,10 +25,11 @@ REQUIRED_SCRIPT_IDS = [
     "schwimmen-game",
     "hochstapler-game",
     "werwolf-game",
-    "mia-engine",
-    "mia-ui",
+    "secret-hitler-game",
+    "meiern-engine",
+    "meiern-game",
     "kniffeln-game",
-    "perudo-game-module",
+    "perudo-game",
     "pokern-game",
     "schach-game",
     "backgammon-game",
@@ -42,6 +43,9 @@ EXTERNAL_GAME_FILES = (
     "js/schach-game.js",
     "js/hochstapler-game.js",
     "js/werwolf-game.js",
+    "js/secret-hitler-game.js",
+    "js/meiern-engine.js",
+    "js/meiern-game.js",
     "js/perudo-game.js",
 )
 JSON_ZIP_FILES = [
@@ -432,14 +436,18 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
         or (external_js or {}).get("js/werwolf-game.js", "")
         or next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "toggleWerwolfRules" in m.group(1) and "window.openWerwolf" in m.group(1)), "")
     )
-    sh_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "class SHGame" in m.group(1) and "window.openSecretHitler" in m.group(1)), "")
+    sh_scope = (
+        find_script_by_id(html_text, "secret-hitler-game")
+        or (external_js or {}).get("js/secret-hitler-game.js", "")
+        or next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "class SHGame" in m.group(1) and "window.openSecretHitler" in m.group(1)), "")
+    )
     wiring_pairs = [
         ("data-bg", bg_body),
         ("data-ch", find_script_by_id(html_text, "schach-game") or (external_js or {}).get("js/schach-game.js", "")),
         ("data-kn", find_script_by_id(html_text, "kniffeln-game") or (external_js or {}).get("js/kniffeln-game.js", "")),
         ("data-pk", find_script_by_id(html_text, "pokern-game") or find_poker_script(html_text) or (external_js or {}).get("js/pokern-game.js", "")),
-        ("data-pr", find_script_by_id(html_text, "perudo-game-module") or (external_js or {}).get("js/perudo-game.js", "")),
-        ("data-mx", find_script_by_id(html_text, "mia-ui")),
+        ("data-pr", find_script_by_id(html_text, "perudo-game") or (external_js or {}).get("js/perudo-game.js", "")),
+        ("data-mx", find_script_by_id(html_text, "meiern-game") or (external_js or {}).get("js/meiern-game.js", "")),
         ("data-hs", hs_scope),
         ("data-ww", ww_scope),
         ("data-sh", sh_scope),
