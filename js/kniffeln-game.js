@@ -182,6 +182,55 @@ function sheetTotals(s){
  const yBonus=(s.yahtzeeBonus||0)*extraYahtzeePoints(s)+(s.extremeBonus||0)*extremeBonusPoints(s);
  return {upper,bonus,upperTotal:upper+bonus,lower,yBonus,grand:upper+bonus+lower+yBonus};
 }
+function knUpperBonusPace(sheet,target){
+ const ext=isExtremeKniffel(sheet),maxDie=ext?6:5;
+ let filledCnt=0,filledFaceSum=0,openMax=0,upSum=0;
+ for(let i=0;i<6;i++){
+  const f=i+1,v=sheet?.[UPPER[i]];
+  if(typeof v==='number'){filledCnt++;filledFaceSum+=f;upSum+=v;}
+  else openMax+=maxDie*f;
+ }
+ const reachable=upSum+openMax>=target;
+ const par=Math.round((filledFaceSum*target)/21);
+ return {filledCnt,reachable,delta:upSum-par,par};
+}
+function knPlayerBadges(sh,tot){
+ const ext=isExtremeKniffel(sh),d10=isD10Kniffel(sh);
+ const badges=[];
+ const extKn=(sh.extremeKniffel===75?1:0)+(Number(sh.extremeBonus)||0);
+ if(ext&&extKn>0)badges.push({cls:'is-extreme',txt:'💥 '+(extKn>1?extKn+'× ':'')+L('Extrem','Extreme','Extrem')});
+ const kn=(sh.yahtzee===50?1:0)+(d10?0:(Number(sh.yahtzeeBonus)||0));
+ if(kn>0)badges.push({cls:'is-kniffel',txt:'👑 '+(kn>1?kn+'× ':'')+L('Kniffel','Yahtzee','Kniffel')});
+ if(ext&&sh.highway===50)badges.push({cls:'is-epic',txt:'🛣️ Highway'});
+ if(d10&&sh.twoTriples===45)badges.push({cls:'is-epic',txt:'💎 '+L('2× Dreier','2 Triples','2× Dreier')});
+ if(ext&&sh.bigFullHouse===45)badges.push({cls:'is-epic',txt:'🏰 '+L('Großes FH','Big FH','Groot FH')});
+ if(sh.largeStraight===40&&!(ext&&sh.highway===50))badges.push({cls:'is-epic',txt:'✨ '+L('Gr. Straße','Lg. Straight','Gr. Straat')});
+ if(tot.bonus>0)badges.push({cls:'is-bonus',txt:'✓ '+L('Bonus','Bonus','Bonus')});
+ return badges;
+}
+function knRenderPodiumHtml(totals){
+ const ranked=g.names.map((_,idx)=>({idx,score:totals[idx].grand,tot:totals[idx],sh:g.sheets[idx]||{}}));
+ ranked.sort((a,b)=>(b.score-a.score)||(a.idx-b.idx));
+ const topScore=ranked.length?ranked[0].score:0;
+ const isSolo=ranked.length===1;
+ let rank=0;
+ const rows=ranked.map((r,pos)=>{
+  if(pos===0||r.score!==ranked[pos-1].score)rank=pos+1;
+  const medal=rank===1?'🥇':(rank===2?'🥈':(rank===3?'🥉':'#'+rank));
+  const rankCls=rank<=3?' is-rank-'+rank:'';
+  const diff=topScore-r.score;
+  const badges=knPlayerBadges(r.sh,r.tot);
+  const badgeHtml=badges.length?'<div class="kn-podium-badges">'+badges.map(b=>'<span class="kn-podium-badge '+b.cls+'">'+esc(b.txt)+'</span>').join('')+'</div>':'';
+  const diffHtml=(!isSolo&&diff>0)?'<span class="kn-podium-diff">−'+diff+'</span>':'';
+  const scoreAria=r.score+' '+L('Punkte','points','Punten');
+  return '<div role="listitem" class="kn-podium-row'+rankCls+(isSolo?' is-solo':'')+'">'
+   +'<span class="kn-podium-rank" aria-label="'+esc(rank+'. '+L('Platz','place','Platz'))+'">'+medal+'</span>'
+   +'<div class="kn-podium-main"><div class="kn-podium-name">'+person(r.idx)+'</div>'+badgeHtml+'</div>'
+   +'<div class="kn-podium-score-wrap"><span class="kn-podium-score" aria-label="'+esc(scoreAria)+'">'+r.score+'</span>'+diffHtml+'</div>'
+   +'</div>';
+ }).join('');
+ return '<div class="kn-podium" role="list" aria-label="'+esc(L('Endstand','Final standings','Endstand'))+'">'+rows+'</div>';
+}
 
 
 /* KI-Gegner: Exakte 2-Wurf-DP für alle Varianten (Classic 5×D6, Pro 6×D6, Extreme 5×D6+D10)
@@ -645,7 +694,7 @@ let entryOrder='free',knVariant='classic';
 let g=null,rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=null;
 let knAudioCtx=null,knFxTimer=null,knLandTimer=null,knLandMask=null,knLastScored=null,knLastScoredTimer=null,knLastHighlightSig='',knActiveFxTier='',knActiveDieFx=null,knDieFxAnimSig='',knShownTurnId=-1,knShownTurnKeys=new Set(),knShownTurnMaxTier=0;
 const KN_HIGHLIGHT_MODES=['off','on','plus'];
-let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knTensionActive=false;
+let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knConfirmScratchOn=true,knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knTensionActive=false;
 const KN_LOCK_SVG='<span class="kn-lock-badge" aria-hidden="true"><svg class="kn-lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.8 7V5.1a3.2 3.2 0 0 1 6.4 0V7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="2.8" y="7" width="10.4" height="7.2" rx="2" fill="currentColor"/></svg></span>';
 const KN_DICE_THEMES=[
  {id:'classic',pal:null,sw:'#fff7dd',rim:'#c6a662',pip:'#1d2622',name:()=>L('Klassisch','Classic','Klassisch')},
@@ -697,12 +746,12 @@ function knIsOpponentTurn(game){
  if(game.mode==='online')return !!knOnline&&game.current!==knOnline.myIdx;
  return game.mode==='digital'&&Array.isArray(game.ai)&&!!normalizeAiLevel(game.ai[game.current]);
 }
-function knStyleAreDefaults(){return knDiceTheme==='classic'&&knRollSpeed===2&&knAnimMode==='shake'&&knHighlightMode==='plus';}
+function knStyleAreDefaults(){return knDiceTheme==='classic'&&knRollSpeed===2&&knAnimMode==='shake'&&knHighlightMode==='plus'&&knConfirmScratchOn===true;}
 function knStyleSummaryText(){
  const th=knActiveDiceTheme().name();
  const am=(KN_ANIM_MODES.find(m=>m.id===knAnimMode)||KN_ANIM_MODES[0]).name();
  const hm=knHighlightMode==='off'?L('Aus','Off','Ut'):(knHighlightMode==='on'?L('An','On','An'):'Show');
- return th+' · '+am+' · '+L('T','S','T')+knRollSpeed+' · '+hm;
+ return th+' · '+am+' · '+L('T','S','T')+knRollSpeed+' · '+hm+(knConfirmScratchOn?'':' · '+L('Ohne Nachfrage','No prompt','Ahn Nafraag'));
 }
 function knUpdateStyleSummary(){
  const txt=knStyleSummaryText();
@@ -1204,7 +1253,7 @@ function knNotifyLeave(){
 }
 knResetOnline(false);
 
-function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,activeFlags,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes,diceTheme:knDiceTheme,rollSpeed:knRollSpeed,animMode:knAnimMode,highlightMode:knHighlightMode,showHighlights:knHighlightMode!=='off'})) }catch(e){}}
+function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,activeFlags,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes,diceTheme:knDiceTheme,rollSpeed:knRollSpeed,animMode:knAnimMode,highlightMode:knHighlightMode,showHighlights:knHighlightMode!=='off',confirmScratch:knConfirmScratchOn}))}catch(e){}}
 try{
  const st=JSON.parse(localStorage.getItem('collection-kniffeln-setup'));
  if(st&&typeof st==='object'){
@@ -1213,6 +1262,7 @@ try{
   if(KN_ANIM_MODE_IDS.includes(st.animMode))knAnimMode=st.animMode;
   if(KN_HIGHLIGHT_MODES.includes(st.highlightMode))knHighlightMode=st.highlightMode;
   else if(typeof st.showHighlights==='boolean')knHighlightMode=st.showHighlights?'plus':'off';
+  if(typeof st.confirmScratch==='boolean')knConfirmScratchOn=st.confirmScratch;
   if(Array.isArray(st.names)){
    names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});
    edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));
@@ -1803,7 +1853,7 @@ function knRequestPickDigital(cat){
  const s=g.sheets[g.current];
  if(!s||s[cat]!==null||!scoringCategories(g.dice,s).includes(cat))return;
  if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
- if(calcScore(cat,g.dice,s)>0){scoreCategoryDigital(cat);return;}
+ if(!knConfirmScratchOn||calcScore(cat,g.dice,s)>0){scoreCategoryDigital(cat);return;}
  const gameRef=g,turnId=g.turnId;
  const msg=knScratchConfirmMessage(cat,s,true);
  knConfirmScratch(cat,msg,()=>{
@@ -1931,7 +1981,7 @@ function renderScoreSheet(){
  };
 
  UPPER.forEach(renderRow);
- html+='<tr class="kn-sum"><td>'+esc(L(isExtremeKniffel(g)?'Oben (Bonus +45 ab 73)':'Oben (Bonus +35 ab 63)',isExtremeKniffel(g)?'Upper (Bonus +45 at 73)':'Upper (Bonus +35 at 63)',isExtremeKniffel(g)?'Baven (Bonus +45 af 73)':'Baven (Bonus +35 af 63)'))+'</td>'+colOrder.map(i=>{const t=totals[i];const target=isExtremeKniffel(g)?73:63;const bPts=isExtremeKniffel(g)?45:35;const pct=Math.min(100,Math.round((t.upper/target)*100));const done=t.bonus>0;const ubPop=knLastScored&&knLastScored.player===i&&knLastScored.upperBonus&&(Date.now()-knLastScored.ts<950);return '<td data-kn-bonus-cell="'+i+'" class="'+(!g.over&&i===active?'kn-active-col':'')+(ubPop?' kn-bonus-pop':'')+'"><div class="kn-bonus-val">'+t.upper+' / '+target+(done?' <span class="kn-bonus-badge">✓ +'+bPts+'</span>':'')+'</div><div class="kn-bonus-bar'+(done?' is-done':'')+'" aria-hidden="true"><span style="width:'+pct+'%"></span></div></td>';}).join('')+'</tr>';
+ html+='<tr class="kn-sum"><td>'+esc(L(isExtremeKniffel(g)?'Oben (Bonus +45 ab 73)':'Oben (Bonus +35 ab 63)',isExtremeKniffel(g)?'Upper (Bonus +45 at 73)':'Upper (Bonus +35 at 63)',isExtremeKniffel(g)?'Baven (Bonus +45 af 73)':'Baven (Bonus +35 af 63)'))+'</td>'+colOrder.map(i=>{const t=totals[i];const target=isExtremeKniffel(g)?73:63;const bPts=isExtremeKniffel(g)?45:35;const pct=Math.min(100,Math.round((t.upper/target)*100));const done=t.bonus>0;const ubPop=knLastScored&&knLastScored.player===i&&knLastScored.upperBonus&&(Date.now()-knLastScored.ts<950);const pace=knUpperBonusPace(g.sheets[i],target);let paceHtml='';if(done){paceHtml=' <span class="kn-bonus-badge">✓ +'+bPts+'</span>';}else if(!pace.reachable){paceHtml=' <span class="kn-bonus-pace is-missed" title="'+esc(L('Bonus nicht mehr erreichbar','Bonus no longer reachable','Bonus nich mehr to kriegen'))+'">×</span>';}else if(pace.filledCnt>0){const pCls=pace.delta>0?'is-pos':(pace.delta<0?'is-neg':'is-even');const pTxt=pace.delta>0?'+'+pace.delta:(pace.delta<0?'−'+Math.abs(pace.delta):'±0');paceHtml=' <span class="kn-bonus-pace '+pCls+'" title="'+esc(L('Bonus-Kurs zum Schnitt ('+pace.par+' Pkt.)','Bonus pace vs. target ('+pace.par+' pts)','Bonus-Kurs to’n Snitt ('+pace.par+' Pkt.)'))+'">'+pTxt+'</span>';}return '<td data-kn-bonus-cell="'+i+'" class="'+(!g.over&&i===active?'kn-active-col':'')+(ubPop?' kn-bonus-pop':'')+'"><div class="kn-bonus-val">'+t.upper+' / '+target+paceHtml+'</div><div class="kn-bonus-bar'+(done?' is-done':(!pace.reachable?' is-missed':''))+'" aria-hidden="true"><span style="width:'+pct+'%"></span></div></td>';}).join('')+'</tr>';
  lowerCatsForSheet(g).forEach(renderRow);
  html+='<tr class="kn-sum"><td>'+esc(L('Folge-Kniffel-Bonus','Extra Yahtzee Bonus','Folge-Kniffel-Bonus'))+'</td>'+colOrder.map(pIdx=>{const s=g.sheets[pIdx];
   const step=extraYahtzeePoints(s);
@@ -2716,8 +2766,14 @@ function render(focus=false){
    const maxScore=Math.max(...totals.map(t=>t.grand));
    const winnerIndices=g.names.map((_,i)=>totals[i].grand===maxScore?i:-1).filter(i=>i>=0);
    const winBorder=winnerIndices.length===1?';border-color:'+knGamePal(winnerIndices[0]).color:'';
-   topHTML='<div class="kn-box" style="text-align:center'+winBorder+'"><div style="font-size:42px;margin-bottom:4px" aria-hidden="true">👑</div><h2>'+esc(L('Spiel beendet!','Game over!','Spöl beendt!'))+'</h2>'
-   +'<p style="font-size:18px;font-weight:900;color:#fde68a">'+esc(winnerIndices.length>1?L('Gleichstand: ','Tie: ','Gleichstand: '):L('Gewonnen: ','Winner: ','Winner: '))+winnerIndices.map(i=>person(i)).join(', ')+' ('+maxScore+' '+esc(L('Punkte','points','Punten'))+')</p>'
+   const goSub=g.names.length===1
+    ?esc(L('Dein Endergebnis','Your final score','Dien Endergebnis'))
+    :(winnerIndices.length>1
+     ?esc(L('Gleichstand: ','Tie: ','Gliekstand: '))+winnerIndices.map(i=>person(i)).join(', ')
+     :esc(L('Sieger: ','Winner: ','Winner: '))+person(winnerIndices[0]));
+   topHTML='<div class="kn-box kn-gameover-box" style="text-align:center'+winBorder+'"><div style="font-size:36px;margin-bottom:2px" aria-hidden="true">👑</div><h2>'+esc(L('Spiel beendet!','Game over!','Spöl beendt!'))+'</h2>'
+   +'<p class="kn-gameover-sub">'+goSub+'</p>'
+   +knRenderPodiumHtml(totals)
    +(g.mode==='online'&&knOnline&&!knOnline.isHost
     ?'<p class="kn-note" style="margin:10px 0 0">'+esc(L('Nur der Host kann eine Revanche im gleichen Raum starten.','Only the host can start a rematch in the same room.','Nur der Host kann eene Revanche im gleichen Ruum starten.'))+'</p>'
     :'')
@@ -2876,7 +2932,7 @@ out.addEventListener('change',e=>{
   const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!(g.manualBonusAdded||g.manualExtremeBonusAdded);
   const allowed=scratchOnly?[0]:allowedOptionsForCat(cat,s);
   if(!allowed.includes(val))return;
-  if(val===0){
+  if(val===0&&knConfirmScratchOn){
    const sel=e.target,gameRef=g,turnId=g.turnId;
    knConfirmScratch(cat,knScratchConfirmMessage(cat,s,false),()=>{
     if(g!==gameRef||!g||g.turnId!==turnId||g.over)return;
@@ -3172,6 +3228,7 @@ function knApplyStyleChange(opt,val){
  if(opt==='theme'&&KN_DICE_THEME_IDS.includes(val)){knDiceTheme=val;saveSetup();knUpdateStyleSummary();if(g)render();return true;}
  if(opt==='speed'&&[1,2,3].includes(Number(val))){knRollSpeed=Number(val);saveSetup();knUpdateStyleSummary();if(g)render();return true;}
  if(opt==='anim'&&KN_ANIM_MODE_IDS.includes(val)){knAnimMode=val;saveSetup();knUpdateStyleSummary();if(g)render();return true;}
+ if(opt==='scratch-confirm'){knConfirmScratchOn=val==='on';saveSetup();knUpdateStyleSummary();return true;}
  if(opt==='highlights'&&KN_HIGHLIGHT_MODES.includes(val)){
   knHighlightMode=val;
   if(val==='off')knClearFx();
@@ -3182,7 +3239,7 @@ function knApplyStyleChange(opt,val){
  return false;
 }
 function knResetStyleDefaults(){
- knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knStyleResetNotice=true;
+ knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knConfirmScratchOn=true;knStyleResetNotice=true;
  saveSetup();knUpdateStyleSummary();if(g)render();
 }
 function knRenderStyleModal(pulsePreview=false){
@@ -3229,6 +3286,11 @@ function knRenderStyleModal(pulsePreview=false){
   +'<button type="button" class="'+(knHighlightMode==='on'?'is-active':'')+'" data-kn-style="highlights" data-val="on">'+esc(L('An','On','An'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='plus'?'is-active is-show':'')+'" data-kn-style="highlights" data-val="plus">✨ '+esc(L('Show','Show','Show'))+'</button>'
   +'</div><p class="kn-style-note">'+esc(knHighlightMode==='plus'?L('Banner + Effekte direkt auf den Treffer-Würfeln & Feld-Glanz; Gegner dezent & stumm.','Banner + effects right on matching dice & row glow; opponents muted & silent.','Banner + Effekten direkt op de Treffer-Wörpel & Feld-Glanz; Gegner sacht & still.'):(knHighlightMode==='on'?L('Kompaktes Banner & Sound; Gegner dezent & stumm.','Compact banner & sound; opponents muted & silent.','Kompakt Banner & Sound; Gegner sacht & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.')))+'</p></div>'
+  +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Streichen-Nachfrage','Scratch prompt','Strieken-Nafraag'))+'</p>'
+  +'<div class="kn-style-seg kn-seg-2">'
+  +'<button type="button" class="'+(knConfirmScratchOn?'is-active':'')+'" data-kn-style="scratch-confirm" data-val="on">'+esc(L('An','On','An'))+'</button>'
+  +'<button type="button" class="'+(!knConfirmScratchOn?'is-active':'')+'" data-kn-style="scratch-confirm" data-val="off">'+esc(L('Aus','Off','Ut'))+'</button>'
+  +'</div><p class="kn-style-note">'+esc(knConfirmScratchOn?L('Fragt vor jedem Streichen (0 Punkte) kurz nach.','Asks briefly before scratching any box for 0 points.','Fraagt vör jeden Strieken (0 Punkte) kort na.'):L('Streicht Felder sofort ohne Sicherheitsabfrage.','Scratches boxes immediately without confirmation.','Strickt Felder foorts ahn Nafraag.'))+'</p></div>'
   +'<div class="kn-style-footer">'
   +'<button type="button" class="kn-style-reset-btn" data-kn-style="reset"'+(isDef?' disabled':'')+'>↺ '+esc(L('Standard','Default','Standard'))+'</button>'
   +'<span class="kn-style-saved">✓ '+esc(savedTxt)+'</span>'
