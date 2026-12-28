@@ -4347,12 +4347,12 @@ function renderOnlineLobby() {
    + `<button type="button" data-bg="online-cancel-join">${esc(L('Abbrechen', 'Cancel', 'Afbreken'))}</button>`
    + `</div></div>` : '';
 
-  body = `<div class="bg-online-box">`
+  body = bgRenderPrefsButtonHtml()
+   + `<div class="bg-online-box" style="margin-top:8px">`
    + `<div class="pg-lobby-actions">`
    + `<button type="button" class="bg-primary pg-lobby-action-btn" data-bg="online-create"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>${esc(L('Lobby Erstellen', 'Create lobby', 'Lobby erstellen'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</span></button>`
    + `<button type="button" class="pg-lobby-action-btn" data-bg="online-join-menu"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>${esc(L('Lobby beitreten', 'Join lobby', 'Lobby bitreden'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Raum1 bis Raum4 anzeigen', 'Show Room1 to Room4', 'Ruum1 bet Ruum4 wiesen'))}</span></button>`
    + `</div>${modalHtml}${roomsHtml}`
-   + bgRenderPrefsButtonHtml()
    + `</div>`;
  }
 
