@@ -1,4 +1,4 @@
-name: Release-ZIP entpacken, prüfen, taggen & Pages deployen
+name: Release-ZIP entpacken, taggen & Pages deployen
 
 on:
   push:
@@ -18,18 +18,22 @@ concurrency:
 jobs:
   unpack-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Repository auschecken
+        # Hinweis: Im Actions-Log erscheint eine Node-20-Abkündigungswarnung (läuft bereits erzwungen auf Node 24);
+        # vor dem Anheben auf eine neuere Major-Version die aktuellen Action-Releases auf GitHub gegenprüfen.
         uses: actions/checkout@v4
 
       - name: Node.js einrichten
+        # Hinweis: Siehe oben (Node-20-Abkündigungswarnung im Actions-Log).
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          node-version: lts/*
 
       - name: Release-ZIP prüfen, entpacken & Node-Tests ausführen
         id: unpack
@@ -343,13 +347,16 @@ jobs:
               shutil.copy2(p, dst)
 
       - name: GitHub Pages konfigurieren
+        # Hinweis: Siehe oben (Node-20-Abkündigungswarnung im Actions-Log).
         uses: actions/configure-pages@v5
 
       - name: Pages-Artefakt hochladen
+        # Hinweis: Lädt intern actions/upload-artifact@v4 (Node-20-Abkündigungswarnung).
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: GitHub Pages deployen
         id: deployment
+        # Hinweis: Siehe oben (Node-20-Abkündigungswarnung im Actions-Log).
         uses: actions/deploy-pages@v4
