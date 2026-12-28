@@ -2,16 +2,16 @@
 
 <html data-app-screen="screen-menu" lang="de">
 <head>
-<script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
+<script id="collection-lang-preload">window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.12.7" name="application-version"/>
-<meta name="application-build" content="10.12.7-bg-online-btn"/>
+<meta content="10.12.9" name="application-version"/>
+<meta name="application-build" content="10.12.9-kn-fx"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.12.7 · Zehn Partyspiele</title>
+<title>Partygames 10.12.9 · Zehn Partyspiele</title>
 <script id="pg-early-diag">(()=>{
  'use strict';
  let level='error';
@@ -360,7 +360,7 @@ button[data-card-type]{-webkit-user-drag:none}
 @keyframes winner-arrive{from{opacity:0;transform:translateY(28px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes winner-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
 @keyframes winner-rays{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#modal-game-over *,#modal-game-over .winner-panel,#modal-game-over .winner-crown{animation:none !important}.winner-rays{display:none}#mx-app.mx-rolling .mx-die-slot svg{animation:none}#kn-app .kn-rolling .kn-die-btn svg{animation:none}#pr-app.pr-rolling .pr-die-slot svg{animation:none}#pk-app .pk-mini-card,#pk-app .pk-gameover-card,#pk-app .pk-gameover-card .pk-winner-crown{animation:none !important}}
+@media(prefers-reduced-motion:reduce){#modal-game-over *,#modal-game-over .winner-panel,#modal-game-over .winner-crown{animation:none !important}.winner-rays{display:none}#mx-app.mx-rolling .mx-die-slot svg{animation:none}#kn-app .kn-rolling .kn-die-btn svg,#kn-app .kn-die-btn.kn-die-land svg,#kn-app .kn-fx-banner,#kn-app .kn-fx-ring,#kn-app .kn-fx-particle,#kn-app .kn-score-pop,#kn-app .kn-bonus-pop{animation:none !important}#pr-app.pr-rolling .pr-die-slot svg{animation:none}#pk-app .pk-mini-card,#pk-app .pk-gameover-card,#pk-app .pk-gameover-card .pk-winner-crown{animation:none !important}}
 *, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}
 ::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}
 *, ::after, ::before{box-sizing:border-box;border-width:0px;border-style:solid;border-color:rgb(229, 231, 235)}
@@ -1352,8 +1352,39 @@ html[data-theme="dark"] #mx-app .mx-die-slot{background:#171717 !important;borde
 #kn-app .kn-die-btn.kn-held{border-color:#fbbf24 !important;background:#1d4e34 !important;transform:translateY(-4px);box-shadow:0 6px 14px #0006}
 #kn-app .kn-die-btn svg{width:46px;height:46px;display:block}
 #kn-app .kn-die-tag{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:3px;color:#fde68a;min-height:13px}
+#kn-app .kn-die-btn.kn-die-d10:not(.kn-held){border-color:#4ade80 !important;box-shadow:0 0 0 1px rgba(74,222,128,.28),0 0 12px rgba(34,197,94,.22)}
 #kn-app .kn-rolling .kn-die-btn:not(.kn-held) svg{animation:kn-wobble .12s ease-in-out infinite alternate}
-@keyframes kn-wobble{from{transform:rotate(-11deg) scale(.96)}to{transform:rotate(11deg) scale(1.04)}}
+#kn-app .kn-rolling .kn-die-btn:nth-child(even):not(.kn-held) svg{animation-name:kn-wobble-alt;animation-duration:.135s;animation-delay:-.04s}
+#kn-app .kn-rolling .kn-die-btn:nth-child(3n):not(.kn-held) svg{animation-delay:-.07s}
+@keyframes kn-wobble{from{transform:rotate(-12deg) translateY(-1px) scale(.94)}to{transform:rotate(12deg) translateY(1px) scale(1.06)}}
+@keyframes kn-wobble-alt{from{transform:rotate(13deg) translateY(1px) scale(.95)}to{transform:rotate(-11deg) translateY(-2px) scale(1.05)}}
+#kn-app .kn-die-btn.kn-die-land svg{animation:kn-die-land .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes kn-die-land{0%{transform:scale(.76) rotate(-8deg)}60%{transform:scale(1.1) rotate(2deg)}100%{transform:scale(1) rotate(0deg)}}
+#kn-app .kn-dice-sticky{transition:box-shadow .22s ease,border-color .22s ease}
+#kn-app .kn-dice-sticky.kn-fx-glow-strong{box-shadow:0 0 0 2px rgba(56,189,248,.6),0 0 18px rgba(56,189,248,.32)}
+#kn-app .kn-dice-sticky.kn-fx-glow-epic{box-shadow:0 0 0 2px rgba(56,189,248,.85),0 0 22px rgba(167,139,250,.45)}
+#kn-app .kn-dice-sticky.kn-fx-glow-kniffel{box-shadow:0 0 0 2.5px rgba(251,191,36,.95),0 0 26px rgba(251,191,36,.52)}
+#kn-app .kn-dice-sticky.kn-fx-glow-extreme{box-shadow:0 0 0 3px rgba(251,146,60,.95),0 0 30px rgba(253,224,71,.58)}
+#kn-app .kn-score-pop{display:inline-block;animation:kn-score-pop .52s cubic-bezier(.22,1,.36,1) both}
+#kn-app .kn-score-pop.kn-score-hit{color:#fde047 !important;text-shadow:0 0 8px rgba(251,191,36,.55)}
+#kn-app .kn-bonus-pop{background:rgba(251,191,36,.24) !important;color:#fde047 !important;animation:kn-bonus-flash .9s ease-out both}
+@keyframes kn-score-pop{0%{transform:scale(.62)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes kn-bonus-flash{0%{transform:scale(.95);box-shadow:inset 0 0 0 2px #fde047}40%{transform:scale(1.06);box-shadow:inset 0 0 0 2px #fde047,0 0 14px rgba(251,191,36,.55)}100%{transform:scale(1);box-shadow:none}}
+#kn-app .kn-fx-host{position:fixed;top:calc(var(--collection-topbar-height,56px) + 12px);left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;justify-content:center;width:min(348px,calc(100vw - 24px))}
+#kn-app .kn-fx-banner{position:relative;z-index:2;text-align:center;padding:10px 18px;border-radius:16px;border:2px solid #fde68a;background:rgba(7,49,30,.96);color:#fef9c3;box-shadow:0 12px 32px rgba(0,0,0,.55);max-width:100%;animation:kn-fx-pop 1.8s cubic-bezier(.18,.89,.32,1.2) forwards}
+#kn-app .kn-fx-banner.kn-fx-tier-strong{border-color:#38bdf8;background:rgba(8,36,52,.96);color:#e0f2fe;animation-duration:1.65s}
+#kn-app .kn-fx-banner.kn-fx-tier-epic{border-color:#a78bfa;background:linear-gradient(135deg,rgba(24,24,68,.97),rgba(12,56,74,.97));color:#f5f3ff;box-shadow:0 12px 34px rgba(0,0,0,.58),0 0 22px rgba(167,139,250,.45);animation-duration:1.85s}
+#kn-app .kn-fx-banner.kn-fx-tier-kniffel{border-color:#fde047;background:linear-gradient(135deg,rgba(69,39,4,.97),rgba(14,66,40,.97));color:#fef08a;box-shadow:0 14px 36px rgba(0,0,0,.62),0 0 26px rgba(251,191,36,.58);animation-duration:2.1s}
+#kn-app .kn-fx-banner.kn-fx-tier-extreme{border-color:#fde047;background:linear-gradient(135deg,rgba(124,45,18,.97),rgba(88,28,135,.96));color:#fff7ed;box-shadow:0 14px 40px rgba(0,0,0,.68),0 0 32px rgba(251,146,60,.7);animation-duration:2.35s}
+#kn-app .kn-fx-banner.is-reduced{animation:none !important;opacity:1}
+#kn-app .kn-fx-title{font:900 clamp(18px,5vw,22px)/1.18 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+#kn-app .kn-fx-sub{margin-top:3px;font:800 13px/1.25 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;opacity:.95}
+#kn-app .kn-fx-ring{position:absolute;z-index:1;width:120px;height:60px;border-radius:999px;border:3px solid #fde047;opacity:0;animation:kn-fx-ring .75s ease-out forwards}
+#kn-app .kn-fx-ring.is-delayed{animation-delay:.16s;border-color:#fb923c}
+#kn-app .kn-fx-particle{position:absolute;z-index:1;width:8px;height:8px;border-radius:2px;left:50%;top:50%;opacity:0;animation:kn-fx-spark .88s cubic-bezier(.16,.84,.3,1) forwards}
+@keyframes kn-fx-pop{0%{opacity:0;transform:translateY(-14px) scale(.72)}13%{opacity:1;transform:translateY(0) scale(1.06)}22%{opacity:1;transform:translateY(0) scale(1)}82%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(.94)}}
+@keyframes kn-fx-ring{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes kn-fx-spark{0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.35) rotate(var(--rot))}}
 #kn-app .kn-sheet-wrap{overflow-x:auto;border:1px solid #3f7c5c;border-radius:14px;background:#052818;margin-top:12px}
 #kn-app table.kn-sheet{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.15;min-width:320px}
 #kn-app .kn-sheet th,#kn-app .kn-sheet td{padding:4px 6px;border-bottom:1px solid #24573d;text-align:center;vertical-align:middle}
@@ -1400,6 +1431,14 @@ html[data-theme="dark"] #kn-app .kn-box,html[data-theme="dark"] #kn-rules{backgr
 html[data-theme="dark"] #kn-app :is(button,input,select),html[data-theme="dark"] #kn-rules button{background:#303030;color:#fff;border-color:#888}
 html[data-theme="dark"] #kn-app .kn-die-btn{background:#1d1d1d !important;border-color:#666 !important}
 html[data-theme="dark"] #kn-app .kn-die-btn.kn-held{background:#383838 !important;border-color:#fff !important}
+html[data-theme="dark"] #kn-app .kn-die-btn.kn-die-d10:not(.kn-held){border-color:#4ade80 !important;box-shadow:0 0 0 1px rgba(74,222,128,.3),0 0 12px rgba(34,197,94,.26)}
+html[data-theme="dark"] #kn-app .kn-dice-sticky{background:rgba(24,24,24,.96) !important;border-color:#4d4d4d}
+html[data-theme="dark"] #kn-app .kn-fx-banner.kn-fx-tier-strong{border-color:#38bdf8 !important;background:rgba(12,35,52,.97) !important;color:#e0f2fe !important}
+html[data-theme="dark"] #kn-app .kn-fx-banner.kn-fx-tier-epic{border-color:#a78bfa !important;background:linear-gradient(135deg,rgba(28,25,64,.98),rgba(17,50,68,.98)) !important;color:#f5f3ff !important}
+html[data-theme="dark"] #kn-app .kn-fx-banner.kn-fx-tier-kniffel{border-color:#fde047 !important;background:linear-gradient(135deg,rgba(62,38,8,.98),rgba(20,52,32,.98)) !important;color:#fef08a !important}
+html[data-theme="dark"] #kn-app .kn-fx-banner.kn-fx-tier-extreme{border-color:#fde047 !important;background:linear-gradient(135deg,rgba(110,40,16,.98),rgba(74,24,112,.97)) !important;color:#fff7ed !important}
+html[data-theme="dark"] #kn-app .kn-score-pop.kn-score-hit{color:#fde047 !important}
+html[data-theme="dark"] #kn-app .kn-bonus-pop{background:rgba(251,191,36,.22) !important;color:#fde047 !important}
 html[data-theme="dark"] #kn-app .kn-sheet-wrap{background:#181818;border-color:#555}
 html[data-theme="dark"] #kn-app .kn-sheet th:first-child,html[data-theme="dark"] #kn-app .kn-sheet td:first-child{background:#1e1e1e}
 html[data-theme="dark"] #kn-app .kn-sheet thead th{background:#262626;color:#fff}
@@ -3152,7 +3191,7 @@ dialog#ch-style-modal .ch-style-footer button{flex:0 0 auto !important;min-heigh
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('schach')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('backgammon')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.12.7 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.12.9 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
@@ -5893,7 +5932,7 @@ function mountLobbyBadges() {
 <p class="rules-note">Bei Problemen: auf Host und suchendem Gerät denselben Versuch durchführen, danach beide Protokolle kopieren oder speichern. „Registriert“ bestätigt noch keine Verbindung zwischen Geräten.</p>
 <textarea aria-label="Netzwerkprotokoll" id="net-diagnostic-text" readonly="" spellcheck="false"></textarea><p id="net-diag-feedback" role="status"></p></div>
 <div class="net-diag-actions"><button class="rules-close" onclick="copyNetDiagnostics()" type="button">Kopieren</button><button class="rules-close" onclick="downloadNetDiagnostics()" type="button">Speichern / Datei teilen</button><button class="rules-close" onclick="clearNetDiagnostics()" type="button">Leeren</button></div></div></div>
-<script>
+<script id="collection-i18n">
 (function(){
 'use strict';
 const dictionary=Object.create(null),plattDictionary=Object.create(null);const loadedLangs=new Set(['de']);window.__i18nLoaded=loadedLangs;window.ensureLanguageLoaded=async function(lang){if(lang!=='en'&&lang!=='pd')return true;if(loadedLangs.has(lang))return true;try{const url=new URL('./i18n/'+lang+'.json',document.baseURI||location.href).href;const resp=await fetch(url,{cache:'no-cache'});if(!resp.ok)return false;const data=await resp.json();if(!data||typeof data!=='object')return false;const target=lang==='en'?dictionary:plattDictionary;for(const [k,v] of Object.entries(data)){if(typeof k==='string'&&typeof v==='string')target[k]=v;}loadedLangs.add(lang);return true;}catch(_){return false;}};
@@ -6344,7 +6383,7 @@ localize();
 <script id="secret-hitler-game" src="./js/secret-hitler-game.js"></script>
 <script id="meiern-engine" src="./js/meiern-engine.js"></script>
 <script id="meiern-game" src="./js/meiern-game.js"></script>
-<script>
+<script id="collection-nav">
 class CollectionHistory {
  constructor(adapter,driver,session){this.adapter=adapter;this.driver=driver;this.session=session;this.counter=0;this.index=0;this.busy=false;this.entries=[{id:0,route:adapter.read()}];driver.replace(this.token(0));this.update()}
  token(id){return {session:this.session,id}}key(route){return JSON.stringify(route)}update(){this.adapter.update(this.index>0&&!this.busy)}
@@ -6390,7 +6429,7 @@ reconcileMenuLocks();
 <details id="update-history" hidden><summary id="update-history-title"></summary><p id="update-history-description"></p><div id="update-history-list"></div></details>
 </div>
 <div class="updates-footer"><p id="update-warning"></p><div class="updates-actions"><button type="button" id="update-install" hidden></button><button type="button" id="update-check"></button><button type="button" id="update-later"></button></div></div>
-</dialog><script>(()=>{
+</dialog><script id="partygames-updater">(()=>{
 'use strict';
 const $=id=>document.getElementById(id),dialog=$('update-dialog'),bell=$('update-bell');
 const current=document.querySelector('meta[name="application-version"]').content;
@@ -6607,7 +6646,7 @@ window.addEventListener('online',()=>check());
 for(const id of ['lang-de','lang-en','lang-pd'])$(id)?.addEventListener('click',()=>queueMicrotask(render));
 window.addEventListener('collection-languagechange',render);
 render();queueMicrotask(()=>check());
-})();</script><dialog aria-labelledby="app-exit-title" data-no-translate="" id="app-exit-result"><h2 id="app-exit-title"></h2><p id="app-exit-text"></p><button autofocus="" id="app-exit-ack" type="button"></button></dialog><script>(()=>{
+})();</script><dialog aria-labelledby="app-exit-title" data-no-translate="" id="app-exit-result"><h2 id="app-exit-title"></h2><p id="app-exit-text"></p><button autofocus="" id="app-exit-ack" type="button"></button></dialog><script id="partygames-exit">(()=>{
 let requesting=false;
 function fallback(){
  window.partygamesExitApproved=false;requesting=false;const en=window.gameLanguage==='en',pd=window.gameLanguage==='pd',d=document.getElementById('app-exit-result');

@@ -3,6 +3,11 @@
   "stand": "2026-11-28",
   "hinweis": "Zusatzbegriffe für Hochstapler. Eintrag = {\"de\":\"…\",\"en\":\"…\"}. Neue Einträge einfach in der passenden Kategorie ergänzen; neue Kategorien als neuen Schlüssel anlegen (optional englischer Name unter kategorienamen_en). Datei im Repository hochladen und in Hochstapler auf 'Begriffe aktualisieren' tippen.",
   "kategorienamen_en": {
+    "Alltag": "Everyday objects",
+    "Essen & Trinken": "Food & drink",
+    "Orte": "Places",
+    "Tiere": "Animals",
+    "Freizeit": "Leisure",
     "Berufe": "Professions",
     "Filme & Serien": "Movies & Series",
     "Länder & Städte": "Countries & Cities"
