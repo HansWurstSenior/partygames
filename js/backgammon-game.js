@@ -290,6 +290,7 @@ let cfgOneClick = true;
 let cfgAutoConfirm = false;
 let cfgAutoRoll = false;
 let cfgAutoSkipNoMoves = false;
+let cfgMoveSpeed = 'normal'; // 'normal' | 'fast'
 let cfgTimeLimitSec = 0; // 0 | 60 | 180 | 300
 let cfgBoardTheme = 'classic'; // 'classic' | 'tournament'
 let cfgLastMoveMark = 'on'; // 'on' | 'off' | 'opponent'
@@ -1280,6 +1281,7 @@ function bgLoadCfg() {
    if (typeof raw.autoRoll === 'boolean') cfgAutoRoll = raw.autoRoll;
    if (typeof raw.autoSkipNoMoves === 'boolean') cfgAutoSkipNoMoves = raw.autoSkipNoMoves;
    if (!cfgAutoRoll) cfgAutoSkipNoMoves = false;
+   if (['normal','fast'].includes(raw.moveSpeed)) cfgMoveSpeed = raw.moveSpeed;
    if ([0,60,180,300].includes(Number(raw.timeLimitSec))) cfgTimeLimitSec = Number(raw.timeLimitSec);
    if (['classic','tournament'].includes(raw.boardTheme)) cfgBoardTheme = raw.boardTheme;
    if (['on','off','opponent'].includes(raw.lastMoveMark)) cfgLastMoveMark = raw.lastMoveMark;
@@ -1294,7 +1296,7 @@ function bgSaveCfg() {
   localStorage.setItem('partygames_backgammon_cfg', JSON.stringify({
    w: localNames.w, b: localNames.b, opponent: localOpponent,
    aiLevel: localAiLevel, matchTarget: cfgMatchTarget, useCube: cfgUseCube, useJacoby: cfgUseJacoby, useBeaver: cfgUseBeaver,
-   oneClick: cfgOneClick, autoConfirm: cfgAutoConfirm, autoRoll: cfgAutoRoll, autoSkipNoMoves: cfgAutoSkipNoMoves, timeLimitSec: cfgTimeLimitSec,
+   oneClick: cfgOneClick, autoConfirm: cfgAutoConfirm, autoRoll: cfgAutoRoll, autoSkipNoMoves: cfgAutoSkipNoMoves, moveSpeed: cfgMoveSpeed, timeLimitSec: cfgTimeLimitSec,
    boardTheme: cfgBoardTheme, lastMoveMark: cfgLastMoveMark, pointNumbers: cfgPointNumbers, mirrorBoard: cfgMirrorBoard, hostColorPref
   }));
  } catch (_) {}
@@ -1906,7 +1908,7 @@ function bgMaybeAutoRoll() {
   } else {
    bgDoRoll();
   }
- }, 420);
+ }, cfgMoveSpeed === 'fast' ? 160 : 420);
 }
 function bgMaybeAutoSkipNoMoves() {
  if (!cfgAutoRoll || !cfgAutoSkipNoMoves || !g || g.mode === 'tutorial' || g.phase !== 'move' || !g.noMoves) return;
@@ -1923,7 +1925,7 @@ function bgMaybeAutoSkipNoMoves() {
   } else {
    bgCommitTurn();
   }
- }, 900);
+ }, cfgMoveSpeed === 'fast' ? 380 : 900);
 }
 function bgMaybeAutoBearOff() {
  if (!g || g.mode === 'tutorial' || g.phase !== 'move') return;
@@ -1955,7 +1957,7 @@ function bgMaybeAutoBearOff() {
   } else {
    bgCommitTurn();
   }
- }, 380);
+ }, cfgMoveSpeed === 'fast' ? 150 : 380);
 }
 function bgSwapDice() {
  if (!g || g.phase !== 'move' || g.noMoves || !bgCanActNow()) return;
@@ -2168,7 +2170,7 @@ function bgDoRoll(skipBroadcast = false) {
  coachHintUsed = false;
  diceRollAnim = true;
  if (diceRollAnimTimer) clearTimeout(diceRollAnimTimer);
- diceRollAnimTimer = setTimeout(() => { diceRollAnim = false; }, 480);
+ diceRollAnimTimer = setTimeout(() => { diceRollAnim = false; }, cfgMoveSpeed === 'fast' ? 200 : 480);
 
  if (!skipBroadcast && g.mode === 'online' && bgOnline?.isHost) bgBroadcastState();
  bgRender();
@@ -2414,7 +2416,7 @@ function bgPlayLocalStep(step) {
    } else {
     bgCommitTurn();
    }
-  }, 220);
+  }, cfgMoveSpeed === 'fast' ? 90 : 220);
  }
 }
 
@@ -2534,7 +2536,7 @@ function bgScheduleAiTurn() {
      if (!g || g.turnId !== expectedTurn || g.phase !== 'move' || g.turn !== g.aiColor) { aiThinking = false; return; }
      aiThinking = false;
      bgCommitTurn();
-    }, 950);
+    }, cfgMoveSpeed === 'fast' ? 380 : 950);
     return;
    }
    const playChosen = chosen => {
@@ -2580,7 +2582,7 @@ function bgScheduleAiTurn() {
       buzz(st.hit ? 30 : 12);
       bgPlaySfx(st.hit ? 'hit' : (st.to === 'off' ? 'bearoff' : 'move'));
       bgRender();
-      aiTimer = setTimeout(runNext, 360);
+      aiTimer = setTimeout(runNext, cfgMoveSpeed === 'fast' ? 130 : 360);
      } else {
       aiThinking = false;
       bgCommitTurn();
@@ -2596,7 +2598,7 @@ function bgScheduleAiTurn() {
     playChosen(chosen);
    }
   }
- }, 380);
+ }, cfgMoveSpeed === 'fast' ? 140 : 380);
 }
 
 function bgOfferDouble(skipBroadcast = false) {
@@ -2977,7 +2979,7 @@ function bgResetOnline(destroyPeer = true) {
   view: 'lobby', isHost: false, myColor: 'w', roomCode: '', pin: '1111', hostName: '',
   players: [], peer: null, conns: [], timers: new Set(), status: '',
   knownRooms: {}, probeState: {}, scanning: false, joinExpanded: false,
-  pinModalCode: null, pinModalError: '', prefsOpen: false,
+  pinModalCode: null, pinModalError: '',
   onlineName: window.PartygamesNet.getOnlineName(24), resumeToken: '', retryDeadline: 0, retryTimer: null,
   gameNotice: '', gameNoticeTone: '', gameNoticeSeq: 0
  };
@@ -3980,8 +3982,47 @@ function bgFormatPipDiff(mine, opp) {
  if (d === 0) return { txt: '±0', cls: 'even' };
  return d < 0 ? { txt: '\u2212' + Math.abs(d), cls: 'ahead' } : { txt: '+' + d, cls: 'behind' };
 }
+function bgPrefsSummaryText() {
+ const parts = [
+  cfgOneClick ? (cfgAutoConfirm ? L('1-Klick Turbo', '1-Click Turbo', '1-Klick Turbo') : L('1-Klick', '1-Click', '1-Klick')) : L('2-Klick', '2-Click', '2-Klick')
+ ];
+ if (cfgAutoRoll) parts.push(cfgAutoSkipNoMoves ? 'Auto+Skip' : 'Auto');
+ if (cfgMoveSpeed === 'fast') parts.push(L('Schnell', 'Fast', 'Gau'));
+ parts.push(cfgBoardTheme === 'tournament' ? L('Blau/Rot', 'Blue/Red', 'Blau/Root') : L('Klassisch', 'Classic', 'Klassisch'));
+ return parts.join(' · ');
+}
+function bgUpdatePrefsSummary() {
+ const txt = bgPrefsSummaryText();
+ out.querySelectorAll('[data-bg-prefs-summary]').forEach(el => { el.textContent = txt; });
+}
+function bgRenderPrefsButtonHtml() {
+ return `<button type="button" class="bg-style-btn" data-bg="open-settings">`
+  + `<span class="bg-style-btn-label">⚙️ ${esc(L('Bedienung & Optik', 'Controls & look', 'Stüern & Optik'))}</span>`
+  + `<span class="bg-style-btn-sub" data-bg-prefs-summary>${esc(bgPrefsSummaryText())}</span>`
+  + `</button>`;
+}
+function bgRenderMatchRulesHtml(isOnline = false) {
+ const title = isOnline
+  ? L('Match-Regeln (für beide)', 'Match rules (both players)', 'Match-Regeln (för beide)')
+  : L('Match-Regeln', 'Match rules', 'Match-Regeln');
+ const showJacoby = cfgUseCube && cfgMatchTarget === 1;
+ const showBeaver = cfgUseCube;
+ const cubeExtrasHtml = showBeaver
+  ? (showJacoby
+   ? `<div><label for="bg-use-jacoby">${esc(L('Jacoby (Einzelspiel)', 'Jacoby (Single game)', 'Jacoby (Enkelspöl)'))}</label><select id="bg-use-jacoby"><option value="0"${!cfgUseJacoby?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseJacoby?' selected':''}>${esc(L('An (Gammon ab ×2)', 'On (Gammon at ×2)', 'An (Gammon af ×2)'))}</option></select></div>`
+     + `<div><label for="bg-use-beaver">${esc(L('Beaver (Rück-Doppler)', 'Beaver (Redouble)', 'Beaver (Trügg-Verd.)'))}</label><select id="bg-use-beaver"><option value="0"${!cfgUseBeaver?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseBeaver?' selected':''}>${esc(L('An (×4 behalten)', 'On (Keep cube ×4)', 'An (×4 behollen)'))}</option></select></div>`
+   : `<div style="grid-column:1 / -1"><label for="bg-use-beaver">${esc(L('Beaver (Rück-Doppler)', 'Beaver (Redouble)', 'Beaver (Trügg-Verd.)'))}</label><select id="bg-use-beaver"><option value="0"${!cfgUseBeaver?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseBeaver?' selected':''}>${esc(L('An (×4 behalten)', 'On (Keep cube ×4)', 'An (×4 behollen)'))}</option></select></div>`)
+  : '';
+ return `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(title)}</p>`
+  + `<div class="bg-setup-grid">`
+  + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option><option value="7"${cfgMatchTarget===7?' selected':''}>${esc(L('Match bis 7 Punkte', 'Match to 7 points', 'Match bet 7 Punkte'))}</option><option value="9"${cfgMatchTarget===9?' selected':''}>${esc(L('Match bis 9 Punkte', 'Match to 9 points', 'Match bet 9 Punkte'))}</option><option value="11"${cfgMatchTarget===11?' selected':''}>${esc(L('Match bis 11 Punkte', 'Match to 11 points', 'Match bet 11 Punkte'))}</option></select></div>`
+  + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
+  + cubeExtrasHtml
+  + `<div style="grid-column:1 / -1"><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus (Kein Limit)', 'Off (No limit)', 'Ut (Keen Limit)'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>${esc(L('1 Minute', '1 minute', '1 Minuut'))}</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>${esc(L('3 Minuten', '3 minutes', '3 Minuten'))}</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>${esc(L('5 Minuten', '5 minutes', '5 Minuten'))}</option></select></div>`
+  + `</div></div>`;
+}
 function bgApplyPrefChange(prefKey, value) {
- if (prefKey === 'one-click') { cfgOneClick = value !== '0'; cfgAutoConfirm = value === '1-auto'; bgSaveCfg(); if (g) bgRender(); return true; }
+ if (prefKey === 'one-click') { cfgOneClick = value !== '0'; cfgAutoConfirm = value === '1-auto'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
  if (prefKey === 'auto-roll') {
   cfgAutoRoll = value !== '0';
   cfgAutoSkipNoMoves = value === '1-skip';
@@ -3989,13 +4030,26 @@ function bgApplyPrefChange(prefKey, value) {
   if ((!cfgAutoRoll || (!cfgAutoSkipNoMoves && g?.phase === 'move' && g?.noMoves)) && autoRollTimer) { clearTimeout(autoRollTimer); autoRollTimer = null; }
   else if (g && g.phase === 'roll') bgMaybeAutoRoll();
   else if (g && g.phase === 'move' && g.noMoves && cfgAutoSkipNoMoves) bgMaybeAutoSkipNoMoves();
+  if (bgSettingsDlg?.open) {
+   bgRenderSettingsModal();
+   document.getElementById('dlg-bg-auto-roll')?.focus({ preventScroll: true });
+  }
   if (g) bgRender();
+  bgUpdatePrefsSummary();
   return true;
  }
- if (prefKey === 'board-theme') { cfgBoardTheme = value === 'tournament' ? 'tournament' : 'classic'; bgSaveCfg(); if (g) bgRender(); return true; }
- if (prefKey === 'last-move-mark') { cfgLastMoveMark = ['on','off','opponent'].includes(value) ? value : 'on'; bgSaveCfg(); if (g) bgRender(); return true; }
- if (prefKey === 'point-numbers') { cfgPointNumbers = ['own','white'].includes(value) ? value : 'own'; bgSaveCfg(); if (g) bgRender(); return true; }
- if (prefKey === 'mirror-board') { cfgMirrorBoard = value === 'left' ? 'left' : 'right'; bgSaveCfg(); if (g) bgRender(); return true; }
+ if (prefKey === 'move-speed') {
+  cfgMoveSpeed = value === 'fast' ? 'fast' : 'normal';
+  bgSaveCfg();
+  app.classList.toggle('bg-fast', cfgMoveSpeed === 'fast');
+  if (g) bgRender();
+  bgUpdatePrefsSummary();
+  return true;
+ }
+ if (prefKey === 'board-theme') { cfgBoardTheme = value === 'tournament' ? 'tournament' : 'classic'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
+ if (prefKey === 'last-move-mark') { cfgLastMoveMark = ['on','off','opponent'].includes(value) ? value : 'on'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
+ if (prefKey === 'point-numbers') { cfgPointNumbers = ['own','white'].includes(value) ? value : 'own'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
+ if (prefKey === 'mirror-board') { cfgMirrorBoard = value === 'left' ? 'left' : 'right'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
  return false;
 }
 function bgRenderSettingsModal() {
@@ -4004,7 +4058,7 @@ function bgRenderSettingsModal() {
  const titleEl = document.getElementById('bg-settings-title');
  const closeBtn = document.getElementById('bg-settings-close');
  if (!dlg || !box) return;
- if (titleEl) titleEl.textContent = '⚙️ ' + L('Einstellungen', 'Settings', 'Instelln');
+ if (titleEl) titleEl.textContent = '⚙️ ' + L('Bedienung & Optik', 'Controls & look', 'Stüern & Optik');
  if (closeBtn) closeBtn.textContent = L('Schließen', 'Close', 'Tomaken');
  box.innerHTML = bgRenderLocalPrefsHtml('dlg-');
 }
@@ -4020,17 +4074,22 @@ function bgCloseSettingsModal() {
  if (dlg && dlg.open) dlg.close();
 }
 function bgRenderLocalPrefsHtml(idPrefix = '') {
- return `<div class="bg-setup-grid">`
-  + `<div><label for="${idPrefix}bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="${idPrefix}bg-one-click" data-bg-pref="one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo)', '1-Click (Turbo)', '1-Klick (Turbo)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>1-Klick</option><option value="0"${!cfgOneClick?' selected':''}>2-Klick</option></select></div>`
-  + `<div><label for="${idPrefix}bg-auto-roll">${esc(L('Auto-Würfeln', 'Auto-roll', 'Auto-Wörpeln'))}</label><select id="${idPrefix}bg-auto-roll" data-bg-pref="auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgAutoRoll && !cfgAutoSkipNoMoves?' selected':''}>${esc(L('An', 'On', 'An'))}</option><option value="1-skip"${cfgAutoRoll && cfgAutoSkipNoMoves?' selected':''}>${esc(L('An + Skip', 'On + Skip', 'An + Skip'))}</option></select></div>`
-  + `</div>`
-  + `<div class="bg-setup-grid" style="margin-top:8px">`
+ const skipHint = (cfgAutoRoll && cfgAutoSkipNoMoves)
+  ? `<p class="bg-note bg-prefs-hint">${esc(L('„An + Skip“ überspringt Fehlwürfe nach kurzer Anzeige automatisch.', '“On + Skip” auto-skips rolls with no legal move after a brief pause.', '„An + Skip“ överspringt Fehlwörp na korte Anzeige automatisch.'))}</p>`
+  : '';
+ return `<div class="bg-prefs-section bg-prefs-section-first"><p class="bg-prefs-title">${esc(L('Bedienung & Spieltempo', 'Controls & pace', 'Stüern & Tempo'))}</p>`
+  + `<div class="bg-prefs-stack">`
+  + `<div><label for="${idPrefix}bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="${idPrefix}bg-one-click" data-bg-pref="one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo / Auto-Ende)', '1-Click (Turbo / Auto-end)', '1-Klick (Turbo / Auto-Enn)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Mit Bestätigung)', '1-Click (With confirm)', '1-Klick (Mit Bestätigen)'))}</option><option value="0"${!cfgOneClick?' selected':''}>${esc(L('2-Klick (Ziel wählen)', '2-Click (Pick target)', '2-Klick (Teel wählen)'))}</option></select></div>`
+  + `<div><label for="${idPrefix}bg-auto-roll">${esc(L('Automatisch würfeln', 'Auto-roll dice', 'Automatisch wörpeln'))}</label><select id="${idPrefix}bg-auto-roll" data-bg-pref="auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus (Manuell)', 'Off (Manual)', 'Ut (Manuell)'))}</option><option value="1"${cfgAutoRoll && !cfgAutoSkipNoMoves?' selected':''}>${esc(L('An (Automatisch)', 'On (Automatic)', 'An (Automatisch)'))}</option><option value="1-skip"${cfgAutoRoll && cfgAutoSkipNoMoves?' selected':''}>${esc(L('An + Skip', 'On + Skip', 'An + Skip'))}</option></select>${skipHint}</div>`
+  + `<div><label for="${idPrefix}bg-move-speed">${esc(L('Zug-Tempo', 'Move speed', 'Toog-Tempo'))}</label><select id="${idPrefix}bg-move-speed" data-bg-pref="move-speed"><option value="normal"${cfgMoveSpeed==='normal'?' selected':''}>${esc(L('Normal (Standard)', 'Normal (Default)', 'Normal (Standard)'))}</option><option value="fast"${cfgMoveSpeed==='fast'?' selected':''}>${esc(L('Schnell (kürzere Pausen)', 'Fast (shorter pauses)', 'Gau (kortere Pausen)'))}</option></select></div>`
+  + `</div></div>`
+  + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Optik & Brettansicht', 'Look & board view', 'Optik & Brettansicht'))}</p>`
+  + `<div class="bg-setup-grid">`
   + `<div><label for="${idPrefix}bg-board-theme">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</label><select id="${idPrefix}bg-board-theme" data-bg-pref="board-theme"><option value="classic"${cfgBoardTheme==='classic'?' selected':''}>${esc(L('Klassisch', 'Classic', 'Klassisch'))}</option><option value="tournament"${cfgBoardTheme==='tournament'?' selected':''}>${esc(L('Blau / Rot', 'Blue / Red', 'Blau / Root'))}</option></select></div>`
   + `<div><label for="${idPrefix}bg-last-move-mark">${esc(L('Letzter Zug', 'Last move', 'Letzten Toog'))}</label><select id="${idPrefix}bg-last-move-mark" data-bg-pref="last-move-mark"><option value="on"${cfgLastMoveMark==='on'?' selected':''}>${esc(L('Ein', 'On', 'An'))}</option><option value="off"${cfgLastMoveMark==='off'?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="opponent"${cfgLastMoveMark==='opponent'?' selected':''}>${esc(L('Nur Gegner', 'Opponent only', 'Bloots Gegner'))}</option></select></div>`
   + `<div><label for="${idPrefix}bg-point-numbers">${esc(L('Punktnummern', 'Point numbers', 'Punktnummern'))}</label><select id="${idPrefix}bg-point-numbers" data-bg-pref="point-numbers"><option value="own"${cfgPointNumbers==='own'?' selected':''}>${esc(L('Eigene Sicht', 'Own view', 'Egen Sicht'))}</option><option value="white"${cfgPointNumbers==='white'?' selected':''}>${esc(L('Weiß-Sicht', 'White view', 'Witt-Sicht'))}</option></select></div>`
   + `<div><label for="${idPrefix}bg-mirror-board">${esc(L('Heimfeld', 'Home board', 'Heemfeld'))}</label><select id="${idPrefix}bg-mirror-board" data-bg-pref="mirror-board"><option value="right"${cfgMirrorBoard==='right'?' selected':''}>${esc(L('Rechts (Std.)', 'Right (std.)', 'Rechts (Std.)'))}</option><option value="left"${cfgMirrorBoard==='left'?' selected':''}>${esc(L('Links (Spiegel)', 'Left (Mirror)', 'Links (Spegel)'))}</option></select></div>`
-  + `</div>`
-  + `<p class="bg-note" style="margin:6px 0 0;font-size:11px">${esc(L('„An + Skip“ überspringt Fehlwürfe automatisch.', '“On + Skip” auto-skips rolls with no legal move.', '„An + Skip“ överspringt Fehlwörp automatisch.'))}</p>`;
+  + `</div></div>`;
 }
 
 function renderOnlineLobby() {
@@ -4045,16 +4104,9 @@ function renderOnlineLobby() {
    + `<button type="button" class="pg-share-btn" data-bg="online-share-host" style="width:100%;margin-top:4px">${SHARE_SVG}<span>${esc(L('Code teilen & einladen', 'Share code & invite', 'Code delen & inladen'))}</span></button>`
    + `<p class="bg-note" style="margin-top:10px">${esc(L('Spieler in der Lobby: ', 'Players in lobby: ', 'Spelers in de Lobby: ') + o.players.length + '/2')}</p>`
    + `<ul style="margin:6px 0 10px;padding-left:18px">${o.players.map((p, i) => `<li><strong>${esc(p.name)}</strong>${i === 0 ? ' (Host)' : ''}</li>`).join('')}</ul>`
-   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Match-Regeln (für beide)', 'Match rules (both players)', 'Match-Regeln (för beide)'))}</p>`
-   + `<div class="bg-setup-grid">`
-   + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option><option value="7"${cfgMatchTarget===7?' selected':''}>${esc(L('Match bis 7 Punkte', 'Match to 7 points', 'Match bet 7 Punkte'))}</option><option value="9"${cfgMatchTarget===9?' selected':''}>${esc(L('Match bis 9 Punkte', 'Match to 9 points', 'Match bet 9 Punkte'))}</option><option value="11"${cfgMatchTarget===11?' selected':''}>${esc(L('Match bis 11 Punkte', 'Match to 11 points', 'Match bet 11 Punkte'))}</option></select></div>`
-   + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
-   + `<div><label for="bg-use-jacoby">${esc(L('Jacoby (Einzel)', 'Jacoby (Single)', 'Jacoby (Enkel)'))}</label><select id="bg-use-jacoby"${(!cfgUseCube || cfgMatchTarget !== 1)?' disabled':''}><option value="0"${!cfgUseJacoby?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseJacoby?' selected':''}>${esc(L('An', 'On', 'An'))}</option></select></div>`
-   + `<div><label for="bg-use-beaver">${esc(L('Beaver (×4)', 'Beaver (×4)', 'Beaver (×4)'))}</label><select id="bg-use-beaver"${!cfgUseCube?' disabled':''}><option value="0"${!cfgUseBeaver?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseBeaver?' selected':''}>${esc(L('An', 'On', 'An'))}</option></select></div>`
-   + `<div style="grid-column:1 / -1"><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>1 Min</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>3 Min</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>5 Min</option></select></div>`
-   + `</div></div>`
-   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Deine Einstellungen (nur auf deinem Gerät)', 'Your settings (this device only)', 'Dien Instelln (bloots op dien Gerät)'))}</p>`
-   + bgRenderLocalPrefsHtml()
+   + bgRenderMatchRulesHtml(true)
+   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Nur auf deinem Gerät', 'This device only', 'Bloots op dien Gerät'))}</p>`
+   + bgRenderPrefsButtonHtml()
    + `</div>`
    + `<div style="display:grid;gap:8px;margin-top:12px">`
    + `<button type="button" class="bg-primary" data-bg="online-start"${canStart ? '' : ' disabled'}>${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
@@ -4065,8 +4117,8 @@ function renderOnlineLobby() {
   body = `<div class="bg-online-box">`
    + `<p><strong>${esc(L('Raum ', 'Room ', 'Ruum ') + (Number(o.roomCode) - 999))}</strong> · Host: <strong>${esc(o.hostName)}</strong></p>`
    + `<p class="bg-note">${esc(o.status)}</p>`
-   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Deine Einstellungen (nur auf deinem Gerät)', 'Your settings (this device only)', 'Dien Instelln (bloots op dien Gerät)'))}</p>`
-   + bgRenderLocalPrefsHtml()
+   + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Nur auf deinem Gerät', 'This device only', 'Bloots op dien Gerät'))}</p>`
+   + bgRenderPrefsButtonHtml()
    + `</div>`
    + `<button type="button" data-bg="online-leave" style="width:100%;margin-top:12px">${esc(L('Raum verlassen', 'Leave room', 'Ruum verlaten'))}</button>`
    + `</div>`;
@@ -4113,7 +4165,7 @@ function renderOnlineLobby() {
    + `<button type="button" class="bg-primary pg-lobby-action-btn" data-bg="online-create"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-circle-plus"></use></svg><span>${esc(L('Lobby Erstellen', 'Create lobby', 'Lobby erstellen'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Du wirst Host', 'You become host', 'Du warrst Host'))}</span></button>`
    + `<button type="button" class="pg-lobby-action-btn" data-bg="online-join-menu"><span class="pg-lobby-action-title"><svg aria-hidden="true" style="width:15px;height:15px;flex:none"><use href="#fa-right-to-bracket"></use></svg><span>${esc(L('Lobby beitreten', 'Join lobby', 'Lobby bitreden'))}</span></span><span class="pg-lobby-action-sub">${esc(L('Raum1 bis Raum4 anzeigen', 'Show Room1 to Room4', 'Ruum1 bet Ruum4 wiesen'))}</span></button>`
    + `</div>${modalHtml}${roomsHtml}`
-   + `<details id="bg-online-local-prefs" class="bg-prefs-details"${o.prefsOpen ? ' open' : ''}><summary>${esc(L('⚙ Deine lokalen Einstellungen', '⚙ Your local settings', '⚙ Dien lokalen Instelln'))}</summary>${bgRenderLocalPrefsHtml()}</details>`
+   + bgRenderPrefsButtonHtml()
    + `</div>`;
  }
 
@@ -4157,24 +4209,8 @@ function renderLocalSetup() {
   + `<div><label for="bg-local-w">${esc(L('Weiß', 'White', 'Witt'))}</label><input id="bg-local-w" maxlength="24" value="${esc(wVal)}"${localOpponent==='ai-w'?' disabled':''}/></div>`
   + `<div><label for="bg-local-b">${esc(L('Schwarz', 'Black', 'Swatt'))}</label><input id="bg-local-b" maxlength="24" value="${esc(bVal)}"${localOpponent==='ai-b'?' disabled':''}/></div>`
   + `</div>`
-  + `<div class="bg-setup-grid" style="margin-top:8px">`
-  + `<div><label for="bg-match-target">${esc(L('Match-Länge', 'Match length', 'Match-Längt'))}</label><select id="bg-match-target"><option value="1"${cfgMatchTarget===1?' selected':''}>${esc(L('Einzelspiel (1 Pkt.)', 'Single game (1 pt)', 'Enkelspöl (1 Pkt.)'))}</option><option value="3"${cfgMatchTarget===3?' selected':''}>${esc(L('Match bis 3 Punkte', 'Match to 3 points', 'Match bet 3 Punkte'))}</option><option value="5"${cfgMatchTarget===5?' selected':''}>${esc(L('Match bis 5 Punkte', 'Match to 5 points', 'Match bet 5 Punkte'))}</option><option value="7"${cfgMatchTarget===7?' selected':''}>${esc(L('Match bis 7 Punkte', 'Match to 7 points', 'Match bet 7 Punkte'))}</option><option value="9"${cfgMatchTarget===9?' selected':''}>${esc(L('Match bis 9 Punkte', 'Match to 9 points', 'Match bet 9 Punkte'))}</option><option value="11"${cfgMatchTarget===11?' selected':''}>${esc(L('Match bis 11 Punkte', 'Match to 11 points', 'Match bet 11 Punkte'))}</option></select></div>`
-  + `<div><label for="bg-use-cube">${esc(L('Dopplerwürfel', 'Doubling cube', 'Verdubbel-Wörpel'))}</label><select id="bg-use-cube"><option value="0"${!cfgUseCube?' selected':''}>${esc(L('Aus (Standard)', 'Off (Default)', 'Ut (Standard)'))}</option><option value="1"${cfgUseCube?' selected':''}>${esc(L('An (×2..×64)', 'On (×2..×64)', 'An (×2..×64)'))}</option></select></div>`
-  + `<div><label for="bg-use-jacoby">${esc(L('Jacoby (Einzelspiel)', 'Jacoby (Single game)', 'Jacoby (Enkelspöl)'))}</label><select id="bg-use-jacoby"${(!cfgUseCube || cfgMatchTarget !== 1)?' disabled':''}><option value="0"${!cfgUseJacoby?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseJacoby?' selected':''}>${esc(L('An (Gammon ab ×2)', 'On (Gammon at ×2)', 'An (Gammon af ×2)'))}</option></select></div>`
-  + `<div><label for="bg-use-beaver">${esc(L('Beaver (Rück-Doppler)', 'Beaver (Redouble)', 'Beaver (Trügg-Verd.)'))}</label><select id="bg-use-beaver"${!cfgUseCube?' disabled':''}><option value="0"${!cfgUseBeaver?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="1"${cfgUseBeaver?' selected':''}>${esc(L('An (×4 behalten)', 'On (Keep cube ×4)', 'An (×4 behollen)'))}</option></select></div>`
-  + `</div>`
-  + `<div class="bg-setup-grid" style="margin-top:8px">`
-  + `<div><label for="bg-time-limit">${esc(L('Zeitlimit pro Spieler', 'Time limit per player', 'Tietlimit pro Speler'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus (Kein Limit)', 'Off (No limit)', 'Ut (Keen Limit)'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>${esc(L('1 Minute', '1 minute', '1 Minuut'))}</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>${esc(L('3 Minuten', '3 minutes', '3 Minuten'))}</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>${esc(L('5 Minuten', '5 minutes', '5 Minuten'))}</option></select></div>`
-  + `<div><label for="bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="bg-one-click" data-bg-pref="one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo / Auto-Ende)', '1-Click (Turbo / Auto-end)', '1-Klick (Turbo / Auto-Enn)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Mit Bestätigung)', '1-Click (With confirm)', '1-Klick (Mit Bestätigen)'))}</option><option value="0"${!cfgOneClick?' selected':''}>${esc(L('2-Klick (Ziel wählen)', '2-Click (Pick target)', '2-Klick (Teel wählen)'))}</option></select></div>`
-  + `</div>`
-  + `<div class="bg-setup-grid" style="margin-top:8px">`
-  + `<div><label for="bg-auto-roll">${esc(L('Automatisch würfeln', 'Auto-roll dice', 'Automatisch wörpeln'))}</label><select id="bg-auto-roll" data-bg-pref="auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus (Manuell)', 'Off (Manual)', 'Ut (Manuell)'))}</option><option value="1"${cfgAutoRoll && !cfgAutoSkipNoMoves?' selected':''}>${esc(L('An (Automatisch)', 'On (Automatic)', 'An (Automatisch)'))}</option><option value="1-skip"${cfgAutoRoll && cfgAutoSkipNoMoves?' selected':''}>${esc(L('An + Skip', 'On + Skip', 'An + Skip'))}</option></select></div>`
-  + `<div><label for="bg-board-theme">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</label><select id="bg-board-theme" data-bg-pref="board-theme"><option value="classic"${cfgBoardTheme==='classic'?' selected':''}>${esc(L('Klassisch (Holz/Grün)', 'Classic (Wood/Green)', 'Klassisch (Holt/Gröön)'))}</option><option value="tournament"${cfgBoardTheme==='tournament'?' selected':''}>${esc(L('Blau / Rot', 'Blue / Red', 'Blau / Root'))}</option></select></div>`
-  + `<div><label for="bg-last-move-mark">${esc(L('Letzter Zug markieren', 'Highlight last move', 'Letzten Toog markeeren'))}</label><select id="bg-last-move-mark" data-bg-pref="last-move-mark"><option value="on"${cfgLastMoveMark==='on'?' selected':''}>${esc(L('Ein', 'On', 'An'))}</option><option value="off"${cfgLastMoveMark==='off'?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="opponent"${cfgLastMoveMark==='opponent'?' selected':''}>${esc(L('Nur Gegner markieren', 'Opponent only', 'Bloots Gegner markeeren'))}</option></select></div>`
-  + `<div><label for="bg-point-numbers">${esc(L('Punktnummern', 'Point numbers', 'Punktnummern'))}</label><select id="bg-point-numbers" data-bg-pref="point-numbers"><option value="own"${cfgPointNumbers==='own'?' selected':''}>${esc(L('Eigene Sicht', 'Own view', 'Egen Sicht'))}</option><option value="white"${cfgPointNumbers==='white'?' selected':''}>${esc(L('Weiß-Sicht', 'White view', 'Witt-Sicht'))}</option></select></div>`
-  + `<div><label for="bg-mirror-board">${esc(L('Heimfeld', 'Home board', 'Heemfeld'))}</label><select id="bg-mirror-board" data-bg-pref="mirror-board"><option value="right"${cfgMirrorBoard==='right'?' selected':''}>${esc(L('Rechts (Standard)', 'Right (Default)', 'Rechts (Standard)'))}</option><option value="left"${cfgMirrorBoard==='left'?' selected':''}>${esc(L('Links (gespiegelt)', 'Left (Mirrored)', 'Links (spegelt)'))}</option></select></div>`
-  + `</div>`
-  + `<p class="bg-note" style="margin:6px 0 0;font-size:11px">${esc(L('„An + Skip“ überspringt Fehlwürfe nach kurzer Anzeige automatisch.', '“On + Skip” auto-skips rolls with no legal move after a brief pause.', '„An + Skip“ överspringt Fehlwörp na korte Anzeige automatisch.'))}</p>`
+  + bgRenderMatchRulesHtml(false)
+  + bgRenderPrefsButtonHtml()
   + `<div style="display:grid;gap:8px;margin-top:12px">`
   + `<button type="button" class="bg-primary" data-bg="local-start">${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
   + `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('Gespeicherte CSV laden', 'Load saved CSV', 'Spiekert CSV laden'))}</button>`
@@ -4364,7 +4400,7 @@ function renderGameView() {
   + (canCsvImport ? `<button type="button" data-bg="csv-import-btn">📂 ${esc(L('CSV laden', 'Load CSV', 'CSV laden'))}</button>` : '')
   + (isPractice ? `<button type="button" data-bg="learn-back">← ${esc(L('Lernen', 'Learn', 'Lehren'))}</button>` : '')
   + `<button type="button" data-bg="open-review" title="${esc(L('Analyse & .mat-Export', 'Analysis & .mat export', 'Analyse & .mat-Export'))}">📊 ${esc(L('Analyse', 'Review', 'Analyse'))}</button>`
-  + `<button type="button" data-bg="open-settings" title="${esc(L('Einstellungen', 'Settings', 'Instelln'))}" aria-label="${esc(L('Einstellungen', 'Settings', 'Instelln'))}">⚙️ ${esc(L('Optionen', 'Options', 'Opschonen'))}</button>`
+  + `<button type="button" data-bg="open-settings" title="${esc(L('Bedienung & Optik', 'Controls & look', 'Stüern & Optik'))}" aria-label="${esc(L('Bedienung & Optik', 'Controls & look', 'Stüern & Optik'))}">⚙️ ${esc(L('Optionen', 'Options', 'Opschonen'))}</button>`
   + `<button type="button" data-bg="bg-diag">🩺 ${esc(L('BG-Diagnose', 'BG Diagnostics', 'BG-Diagnose'))}</button>`
   + (isOnline ? `<button type="button" data-bg="online-diag">📡 ${esc(L('Netzwerk', 'Network', 'Nettwark'))}</button>` : '')
   + `</div>`
@@ -4498,6 +4534,7 @@ function bgRender() {
  document.getElementById('bg-rules-button').textContent = L('Spielregeln', 'Rules', 'Spölregeln');
  document.getElementById('bg-exit').textContent = L('Zum Menü', 'Main menu', 'To’n Menü');
  bgUpdateOrientBtn();
+ app.classList.toggle('bg-fast', cfgMoveSpeed === 'fast');
  app.dataset.navPage = (g || bgMode === 'tutorial') ? 'play' : 'setup';
  if (bgMode === 'learn-menu') {
   out.innerHTML = renderLearnMenu();
@@ -4699,9 +4736,6 @@ out.addEventListener('click', e => {
  if (act === 'online-leave') { bgNotifyLeave(); bgStopCelebration(); g = null; bgResetOnline(true); bgRender(); return; }
 });
 
-out.addEventListener('toggle', e => {
- if (e.target?.id === 'bg-online-local-prefs' && bgOnline) bgOnline.prefsOpen = !!e.target.open;
-}, true);
 out.addEventListener('change', e => {
  const t = e.target;
  if (t.id === 'bg-local-opponent') { localOpponent = t.value; bgSaveCfg(); bgRender(); return; }

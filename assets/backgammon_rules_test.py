@@ -111,7 +111,7 @@ console.log('Backgammon MET/Cube tests passed');
 TESTS = r"""
 const a = require('node:assert/strict');
 var selectedFrom, pendingSteps, turnBackup, coachHintStep, coachHintUsed, diceRollAnim, diceRollAnimTimer;
-var bgOnline = null;
+var bgOnline = null, cfgMoveSpeed = 'normal';
 const bgMakeToken = () => '0123456789abcdef01234567';
 const L = x => x, buzz = () => {}, bgRender = () => {}, bgIsAiTurn = () => false, bgMaybeAutoBearOff = () => {}, bgMaybeAutoRoll = () => {};
 const bgScheduleRollLuck = () => {}, bgMaybeRecordMissedDouble = () => {}, bgRecordTurnSteps = () => {}, bgRecordMatEvent = () => {}, bgPlaySfx = () => {};
