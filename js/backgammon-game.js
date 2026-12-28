@@ -4971,6 +4971,19 @@ rules.addEventListener('close', () => {
  else document.getElementById('bg-rules-button')?.focus();
 });
 
+document.addEventListener('visibilitychange', () => {
+ if (document.hidden) {
+  bgStopCelebration();
+  if (diceRollAnimTimer) { clearTimeout(diceRollAnimTimer); diceRollAnimTimer = null; diceRollAnim = false; }
+ } else if (!app.hidden && bgIsAiTurn() && !aiThinking && !aiTimer) {
+  bgScheduleAiTurn();
+ }
+});
+window.addEventListener('pagehide', () => {
+ bgStopCelebration();
+ if (diceRollAnimTimer) { clearTimeout(diceRollAnimTimer); diceRollAnimTimer = null; diceRollAnim = false; }
+ if (bgAudioCtx) { try { bgAudioCtx.close().catch(() => {}); } catch (_) {} bgAudioCtx = null; }
+});
 window.addEventListener('collection-languagechange', () => {
  if (!app.hidden) bgRender();
  if (rules.open) bgRenderRules();

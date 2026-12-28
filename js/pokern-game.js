@@ -534,7 +534,7 @@ function startNewHand(game,isFirst=false){
  // First to act pre-flop: UTG (left of BB); in Heads-Up, Dealer/SB acts first pre-flop
  const firstPreflop=nextActiveSeat(game.players,game.bbIdx,p=>!p.folded&&!p.allIn);
  game.currentIdx=firstPreflop;
- game.logText=L('Hand #'+game.handNum+' · Blinds '+game.sb+'/'+game.bb,'Hand #'+game.handNum+' · Blinds '+game.sb+'/'+game.bb);
+ game.logText=L('Hand #'+game.handNum+' · Blinds '+game.sb+'/'+game.bb,'Hand #'+game.handNum+' · Blinds '+game.sb+'/'+game.bb,'Hand #'+game.handNum+' · Blinds '+game.sb+'/'+game.bb);
 
  // Edge case: if blinds put everyone (or all but one) all-in immediately
  if(firstPreflop===-1||(countCanAct(game)===1&&game.players[firstPreflop].bet===game.currentBet)){
@@ -642,7 +642,7 @@ function awardUncontestedWinner(game,winner){
   payouts:[{idx:winner.idx,name:winner.name,amount:totalPot,handLabel:L('Alle anderen ausgestiegen','All others folded','All anderen ausgestiegen'),cards:[]}],
   revealed:[]
  };
- game.logText=winner.name+' '+L('gewinnt den Pot ('+totalPot+' Chips).','wins the pot ('+totalPot+' chips).');
+ game.logText=winner.name+' '+L('gewinnt den Pot ('+totalPot+' Chips).','wins the pot ('+totalPot+' chips).','wünnt den Pot ('+totalPot+' Chips).');
  markEliminated(game);
 }
 
@@ -825,19 +825,19 @@ function pkBeginnerActionLabel(raw){
  if(/^fold$/i.test(s))return L('Fold (rausgegangen)','Fold (folded)','Fold (rausgegangen)');
  if(/^check$/i.test(s))return L('Check (geschoben)','Check (checked)','Check (geschoben)');
  const callAllIn=s.match(/^call all-in\s*\((.+)\)$/i);
- if(callAllIn)return L('Call All-in (mitgegangen · '+callAllIn[1]+')','Call All-in ('+callAllIn[1]+')');
+ if(callAllIn)return L('Call All-in (mitgegangen · '+callAllIn[1]+')','Call All-in ('+callAllIn[1]+')','Call All-in (mitgahn · '+callAllIn[1]+')');
  const callM=s.match(/^call\s*\((.+)\)$/i);
- if(callM)return L('Call (mitgegangen · '+callM[1]+')','Call (called · '+callM[1]+')');
+ if(callM)return L('Call (mitgegangen · '+callM[1]+')','Call (called · '+callM[1]+')','Call (mitgahn · '+callM[1]+')');
  const raiseM=s.match(/^raise\s*\((.+)\)$/i);
- if(raiseM)return L('Raise (erhöht auf '+raiseM[1]+')','Raise (to '+raiseM[1]+')');
+ if(raiseM)return L('Raise (erhöht auf '+raiseM[1]+')','Raise (to '+raiseM[1]+')','Raise (höger up '+raiseM[1]+')');
  const betM=s.match(/^bet\s*\((.+)\)$/i);
- if(betM)return L('Bet (gesetzt · '+betM[1]+')','Bet ('+betM[1]+')');
+ if(betM)return L('Bet (gesetzt · '+betM[1]+')','Bet ('+betM[1]+')','Bet (sett · '+betM[1]+')');
  const allInM=s.match(/^all-in\s*\((.+)\)$/i);
- if(allInM)return L('All-in (alle Chips · '+allInM[1]+')','All-in ('+allInM[1]+')');
+ if(allInM)return L('All-in (alle Chips · '+allInM[1]+')','All-in ('+allInM[1]+')','All-in (all Chips · '+allInM[1]+')');
  const sbM=s.match(/^sb\s*\((.+)\)$/i);
- if(sbM)return L('Small Blind ('+sbM[1]+')','Small Blind ('+sbM[1]+')');
+ if(sbM)return L('Small Blind ('+sbM[1]+')','Small Blind ('+sbM[1]+')','Small Blind ('+sbM[1]+')');
  const bbM=s.match(/^bb\s*\((.+)\)$/i);
- if(bbM)return L('Big Blind ('+bbM[1]+')','Big Blind ('+bbM[1]+')');
+ if(bbM)return L('Big Blind ('+bbM[1]+')','Big Blind ('+bbM[1]+')','Big Blind ('+bbM[1]+')');
  return s;
 }
 function pkSyncHandJournal(game){
@@ -848,7 +848,7 @@ function pkSyncHandJournal(game){
   pkHandJournal=[];
   const blindsLine=(game.players[game.sbIdx]?game.players[game.sbIdx].name+' SB ('+game.sb+')':'')
    +(game.players[game.bbIdx]?' · '+game.players[game.bbIdx].name+' BB ('+game.bb+')':'');
-  if(blindsLine)pkHandJournal.push({idx:-1,text:L('Hand #'+game.handNum+': ','Hand #'+game.handNum+': ')+blindsLine});
+  if(blindsLine)pkHandJournal.push({idx:-1,text:L('Hand #'+game.handNum+': ','Hand #'+game.handNum+': ','Hand #'+game.handNum+': ')+blindsLine});
  }
  if(game.logText){
   const lastEntry=pkHandJournal[pkHandJournal.length-1];
@@ -2334,11 +2334,11 @@ function renderTable(){
   if(ev)myHandEvalText=handRankLabel(ev);
  }else if(me&&!me.eliminated&&!me.folded&&me.hole.length===2){
   if(me.hole[0].val===me.hole[1].val){
-   myHandEvalText=L('Pocket-Paar ('+rankWord(me.hole[0].val,true)+')','Pocket Pair ('+rankWord(me.hole[0].val,true)+')');
+   myHandEvalText=L('Pocket-Paar ('+rankWord(me.hole[0].val,true)+')','Pocket Pair ('+rankWord(me.hole[0].val,true)+')','Pocket-Paar ('+rankWord(me.hole[0].val,true)+')');
   }else{
    const hi=Math.max(me.hole[0].val,me.hole[1].val);
    const suited=me.hole[0].suit===me.hole[1].suit;
-   myHandEvalText=L('Starthand: '+rankWord(hi)+' hoch'+(suited?' (suited)':''),'Starting hand: '+rankWord(hi)+' high'+(suited?' (suited)':''));
+   myHandEvalText=L('Starthand: '+rankWord(hi)+' hoch'+(suited?' (suited)':''),'Starting hand: '+rankWord(hi)+' high'+(suited?' (suited)':''),'Starthand: '+rankWord(hi)+' hooch'+(suited?' (suited)':''));
   }
  }
 
@@ -2357,7 +2357,7 @@ function renderTable(){
  if(g.stage==='showdown'&&g.showdownInfo){
   const sd=g.showdownInfo;
   actionsHtml='<div class="pk-showdown-box">'
-   +'<h3 style="margin:0 0 6px;color:#fcd34d;font-size:16px;font-weight:900">'+esc(L('Ergebnis Hand #'+g.handNum,'Result Hand #'+g.handNum))+'</h3>'
+   +'<h3 style="margin:0 0 6px;color:#fcd34d;font-size:16px;font-weight:900">'+esc(L('Ergebnis Hand #'+g.handNum,'Result Hand #'+g.handNum,'Ergebnis Hand #'+g.handNum))+'</h3>'
    +sd.payouts.map(w=>'<p style="margin:4px 0;font-size:14px">🏆 '+pkColorName(w.name,w.idx)+' '+esc(L('gewinnt','wins','wünnt'))+' <strong style="color:#fde68a">+'+w.amount+' Chips</strong>'+(w.handLabel?' · <span>'+esc(w.handLabel)+'</span>':'')+'</p>').join('')
    +(sd.revealed&&sd.revealed.length?'<div style="margin-top:8px;border-top:1px solid #356c50;padding-top:6px">'+sd.revealed.map(r=>'<div class="pk-note" style="margin:3px 0">'+pkColorName(r.name,r.idx)+': <strong>'+r.hole.map(cardShortText).join(' ')+'</strong> — '+esc(r.handLabel)+'</div>').join('')+'</div>':'')
    +(isHost
@@ -2417,7 +2417,7 @@ function renderTable(){
   :'';
 
  out.innerHTML=pkConnBanner+'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
-  +'<span class="pk-stage-badge">'+esc(L('Hand #'+g.handNum,'Hand #'+g.handNum))+' · '+esc(stageNames[g.stage]||g.stage)+' · Blinds '+g.sb+'/'+g.bb+'</span>'
+  +'<span class="pk-stage-badge">'+esc(L('Hand #'+g.handNum,'Hand #'+g.handNum,'Hand #'+g.handNum))+' · '+esc(stageNames[g.stage]||g.stage)+' · Blinds '+g.sb+'/'+g.bb+'</span>'
   +'<span class="pk-note" style="margin:0;min-height:1.4em">'+esc(g.logText||'')+'</span>'
   +(pkOnline.status?'<span class="pk-note" role="status">'+esc(pkOnline.status)+'</span>':'')
   +'</div>'
@@ -2425,7 +2425,7 @@ function renderTable(){
   +'<div class="pk-table-felt">'
   +'<div class="pk-pot-row">'
   +'<span class="pk-pot-pill">💰 '+esc(L('Hauptpot: ','Main Pot: ','Hauptpot: '))+mainPot+'</span>'
-  +sidePots.map((sp,i)=>'<span class="pk-sidepot-pill">'+esc(L('Nebenpot '+(i+1)+': ','Side Pot '+(i+1)+': '))+sp.amount+'</span>').join('')
+  +sidePots.map((sp,i)=>'<span class="pk-sidepot-pill">'+esc(L('Nebenpot '+(i+1)+': ','Side Pot '+(i+1)+': ','Nebenpot '+(i+1)+': '))+sp.amount+'</span>').join('')
   +'</div>'
   +boardHtml
   +'</div>'
@@ -2775,6 +2775,13 @@ out.addEventListener('click',e=>{
  if(act==='act-raise'){sendOrApply({turnId:g.turnId,action:'raise',targetBet:raiseDraft});return;}
 });
 
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){pkClearAITimer();}
+ else if(!app.hidden&&((pkAutoMode&&pkIsPureAIDuel())||pkIsLocalAITurn())&&pkAITimer===null){pkScheduleAITurn();}
+});
+window.addEventListener('pagehide',()=>{
+ pkClearAITimer();
+});
 window.addEventListener('collection-languagechange',()=>{
  if(!app.hidden)render(true);
  if(rules.open)renderRules();

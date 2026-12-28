@@ -535,38 +535,6 @@ function legalStepsFast(st, side, die) {
  return out;
 }
 
-function applyStepFast(st, side, step) {
- const next = {
-  points: st.points.slice(),
-  bar: { w: st.bar.w, b: st.bar.b },
-  off: { w: st.off.w, b: st.off.b }
- };
- if (step.from === -2) {
-  if (side === 1) next.bar.w--; else next.bar.b--;
- } else {
-  next.points[step.from] -= side;
- }
- if (step.to === -1) {
-  if (side === 1) next.off.w++; else next.off.b++;
- } else {
-  if (next.points[step.to] * side === -1) {
-   next.points[step.to] = 0;
-   if (side === 1) next.bar.b++; else next.bar.w++;
-  }
-  next.points[step.to] += side;
- }
- return next;
-}
-
-function fastStateSig(st, rem) {
- const pts = st.points;
- let s = '';
- for (let i = 0; i < 24; i++) s += String.fromCharCode(pts[i] + 64);
- s += String.fromCharCode(st.bar.w + 64, st.bar.b + 64, st.off.w + 64, st.off.b + 64);
- for (let i = 0; i < rem.length; i++) s += rem[i];
- return s;
-}
-
 function stepPriority(cur, side, step) {
  if (step.from === -2) return 10 + (step.to >= 0 && cur.points[step.to] * side === -1 ? 4 : 0);
  if (step.to === -1) return 6.5 + (side === 1 ? (step.from + 1) : (24 - step.from)) * 0.15;

@@ -838,7 +838,7 @@ function chEvaluatePracticeMove(fenBefore, uciPlayed, sanPlayed) {
   chRender();
  });
 }
-const CH_AI_ELOS = window.PartygamesStats?.chessAiElos || [0, 450, 600, 750, 900, 1050, 1250, 1425, 1600, 1775, 1900];
+const CH_AI_ELOS = window.PartygamesStats?.chessAiElos || [0, 450, 600, 750, 925, 1125, 1425, 1575, 1750, 1850, 2000];
 const CH_AI_LEVELS_META = [
  null,
  { de: 'Anfänger',        en: 'Beginner',     pd: 'Anfänger' },
@@ -4145,6 +4145,10 @@ styleDlg?.addEventListener('close', () => {
  chClearDemoFX();
  if (styleFocus?.isConnected) styleFocus.focus();
  styleFocus = null;
+});
+document.addEventListener('visibilitychange', () => {
+ if (document.hidden) { chClearFX(); chClearDemoFX(); chStopCelebration(); }
+ else if (!app.hidden && chIsAiTurn() && !aiThinking && !aiTimer) { chScheduleAiMove(); }
 });
 window.addEventListener('pagehide', () => {
  chClearFX(); chClearDemoFX();

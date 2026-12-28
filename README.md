@@ -50,11 +50,11 @@ Die No-Limit-Variante von Texas Hold’em für 2–8 Spieler – offline „Auf 
 
 ### Schach / Chess
 
-Klassisches Schach für 2 Spieler – an einem Gerät (klassisch festes Brett, Gegenüber-Tischmodus oder automatisches Drehen), offline gegen die 10-Stufen-KI (stufenlos per Schieberegler einstellbar) oder online mit Freunden auf eigenen Geräten. Über **Schach lernen** stehen zusätzlich ein 10-teiliges Einsteiger-Tutorial, 20 taktische und strategische Fortgeschrittenen-Lektionen sowie eine begleitete Übungspartie mit Coach (Vorab-Tipp und Zugbewertung) bereit. Laufende Partien lassen sich per CSV sichern und fortsetzen.
+Klassisches Schach für 2 Spieler – an einem Gerät (klassisch festes Brett, Gegenüber-Tischmodus oder automatisches Drehen), offline gegen die 10-Stufen-KI (stufenlos per Schieberegler einstellbar) oder online mit Freunden auf eigenen Geräten. Mehrere Brett- und Figurenstile, optionale 3D-Tischperspektive, Kampf-Animationen, Schachuhr und Bewertungsbalken lassen sich flexibel zuschalten. Über **Schach lernen** stehen zusätzlich eine Regeleinführung, ein 10-teiliges Einsteiger-Tutorial, 20 taktische und strategische Fortgeschrittenen-Lektionen sowie eine begleitete Übungspartie mit Coach (Vorab-Tipp und Zugbewertung) bereit. Laufende Partien lassen sich per CSV sichern und fortsetzen.
 
 ### Backgammon
 
-Der Brettspielklassiker für 2 Spieler – an einem Gerät, offline gegen die 7-Stufen-KI oder online mit Freunden auf eigenen Geräten. Mit vollständiger Regelprüfung (Bar-Vorrang, maximale Würfelzahl, korrektes Abtragen), Teilzug-Undo, Pip-Count, Einzelspiel oder Match-Wertung (bis 3 oder 5 Punkte inklusive Gammon und Backgammon), optionalem Dopplerwürfel sowie CSV-Export und -Import. Über **Backgammon lernen** führen eine Regeleinführung und 6 interaktive Übungen durch die Grundregeln.
+Der Brettspielklassiker für 2 Spieler – an einem Gerät, offline gegen die 7-Stufen-KI oder online mit Freunden auf eigenen Geräten. Mit vollständiger Regelprüfung (Bar-Vorrang, maximale Würfelzahl, korrektes Abtragen), Teilzug-Undo, Pip-Count, Einzelspiel oder Match-Wertung (bis 3, 5, 7, 9 oder 11 Punkte inklusive Gammon, Backgammon und Crawford-Regel), optionalem Dopplerwürfel (samt Jacoby- und Beaver-Regel), optionaler Zug- und Spielanalyse sowie CSV-Export und -Import. Über **Backgammon lernen** führen eine Regeleinführung, 6 Einsteiger-Übungen und 10 Fortgeschrittenen-Lektionen durch Regeln und Strategie.
 
 ## Gemeinsam spielen
 

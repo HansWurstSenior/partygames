@@ -17,28 +17,28 @@ const ALL_CATS=[...UPPER,...LOWER];
 
 const SUM_5_TO_39=Array.from({length:35},(_,i)=>i+5);
 const CAT_META={
- ones:{de:'Einser',en:'Aces',hintDe:'Alle 1er',hintEn:'All 1s',fullDe:'Zählt die Summe aller gewürfelten Einsen.',fullEn:'Counts the sum of all rolled 1s.',options:[0,1,2,3,4,5,6]},
- twos:{de:'Zweier',en:'Twos',hintDe:'Alle 2er',hintEn:'All 2s',fullDe:'Zählt die Summe aller gewürfelten Zweien.',fullEn:'Counts the sum of all rolled 2s.',options:[0,2,4,6,8,10,12]},
- threes:{de:'Dreier',en:'Threes',hintDe:'Alle 3er',hintEn:'All 3s',fullDe:'Zählt die Summe aller gewürfelten Dreien.',fullEn:'Counts the sum of all rolled 3s.',options:[0,3,6,9,12,15,18]},
- fours:{de:'Vierer',en:'Fours',hintDe:'Alle 4er',hintEn:'All 4s',fullDe:'Zählt die Summe aller gewürfelten Vieren.',fullEn:'Counts the sum of all rolled 4s.',options:[0,4,8,12,16,20,24]},
- fives:{de:'Fünfer',en:'Fives',hintDe:'Alle 5er',hintEn:'All 5s',fullDe:'Zählt die Summe aller gewürfelten Fünfen.',fullEn:'Counts the sum of all rolled 5s.',options:[0,5,10,15,20,25,30]},
- sixes:{de:'Sechser',en:'Sixes',hintDe:'Alle 6er',hintEn:'All 6s',fullDe:'Zählt die Summe aller gewürfelten Sechsen.',fullEn:'Counts the sum of all rolled 6s.',options:[0,6,12,18,24,30,36]},
- threeKind:{de:'Dreierpasch',en:'3 of a Kind',hintDe:'Alle Augen (3+ Gl.)',hintEn:'All dice (3+ same)',fullDe:'Mindestens 3 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 3 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
- fourKind:{de:'Viererpasch',en:'4 of a Kind',hintDe:'Alle Augen (4+ Gl.)',hintEn:'All dice (4+ same)',fullDe:'Mindestens 4 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 4 of a kind — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
- twoPairs:{de:'Zwei Paare',en:'Two Pairs',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',fullDe:'Zwei verschiedene Paare – zählt die Augensumme aller Würfel (4 Gleiche zählen nicht).',fullEn:'Two distinct pairs — scores the sum of all dice (4 of a kind does not count).',options:[0,...SUM_5_TO_39]},
- threePairs:{de:'Drei Paare',en:'Three Pairs',hintDe:'35 Pkt. (3 Paare)',hintEn:'35 pts (3 pairs)',fullDe:'Drei verschiedene Paare – bringt fest 35 Punkte (4+2 oder 6 Gleiche zählen nicht).',fullEn:'Three distinct pairs — scores a fixed 35 points (4+2 or 6 of a kind do not count).',options:[0,35]},
- fullHouse:{de:'Full House',en:'Full House',hintDe:'25 Pkt. (3 + 2 Gl.)',hintEn:'25 pts (3 + 2 same)',fullDe:'Ein Drilling und ein Paar (3 + 2 Gleiche) – bringt fest 25 Punkte.',fullEn:'Three of a kind plus a pair (3 + 2) — scores a fixed 25 points.',options:[0,25]},
- twoTriples:{de:'Zwei Dreier',en:'Two Triples',hintDe:'45 Pkt. (3 + 3 Gl.)',hintEn:'45 pts (3 + 3 same)',fullDe:'Zwei verschiedene Drillinge (3 + 3 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Two distinct triples (3 + 3 of a kind) — scores a fixed 45 points (6 of a kind does not count).',options:[0,45]},
- bigFullHouse:{de:'Großes Full House',en:'Big Full House',hintDe:'45 Pkt. (4 + 2 Gl.)',hintEn:'45 pts (4 + 2 same)',fullDe:'Ein Vierling und ein Paar (4 + 2 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Four of a kind plus a pair (4 + 2) — scores a fixed 45 points (6 of a kind does not count).',options:[0,45]},
- smallStraight:{de:'Kleine Straße',en:'Small Straight',hintDe:'30 Pkt. (4er-Folge)',hintEn:'30 pts (4 in a row)',fullDe:'Vier aufeinanderfolgende Zahlen (z. B. 1–4, 2–5, 3–6; in Extreme auch 0–3 / 4–7) – bringt 30 Punkte.',fullEn:'Four consecutive numbers (e.g. 1–4, 2–5, 3–6; in Extreme also 0–3 / 4–7) — scores 30 points.',options:[0,30]},
- largeStraight:{de:'Große Straße',en:'Large Straight',hintDe:'40 Pkt. (5er-Folge)',hintEn:'40 pts (5 in a row)',fullDe:'Fünf aufeinanderfolgende Zahlen (1–5 oder 2–6; in Extreme auch 0–4 / 3–7) – bringt 40 Punkte.',fullEn:'Five consecutive numbers (1–5 or 2–6; in Extreme also 0–4 / 3–7) — scores 40 points.',options:[0,40]},
- highway:{de:'Highway',en:'Highway',hintDe:'50 Pkt. (6er-Folge)',hintEn:'50 pts (6 in a row)',fullDe:'Sechs aufeinanderfolgende Zahlen (1–6; in Extreme auch 0–5 oder 2–7) – bringt 50 Punkte.',fullEn:'Six consecutive numbers (1–6; in Extreme also 0–5 or 2–7) — scores 50 points.',options:[0,50]},
- extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',hintDe:'75 Pkt. (6 Gleiche)',hintEn:'75 pts (6 of a kind)',fullDe:'Alle 6 Würfel zeigen dieselbe Zahl – bringt 75 Punkte (Folge-Bonus je nach gewählter Bonusregel).',fullEn:'All 6 dice show the same number — scores 75 points (extra bonus depends on selected rule).',options:[0,75]},
- yahtzee:{de:'Kniffel',en:'Yahtzee',hintDe:'50 Pkt. (5 Gleiche)',hintEn:'50 pts (5 of a kind)',fullDe:'Mindestens 5 Würfel zeigen dieselbe Zahl – bringt 50 Punkte.',fullEn:'At least 5 dice show the same number — scores 50 points.',options:[0,50]},
- tenOrLess:{de:'10 oder weniger',en:'10 or Less',hintDe:'40 Pkt. (Summe ≤ 10)',hintEn:'40 pts (sum ≤ 10)',fullDe:'Die Augensumme aller 6 Würfel beträgt höchstens 10 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 10 or less — scores a fixed 40 points.',options:[0,40]},
- thirtyThreeOrMore:{de:'33 oder mehr',en:'33 or More',hintDe:'40 Pkt. (Summe ≥ 33)',hintEn:'40 pts (sum ≥ 33)',fullDe:'Die Augensumme aller 6 Würfel beträgt mindestens 33 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 33 or more — scores a fixed 40 points.',options:[0,40]},
- chance:{de:'Chance',en:'Chance',hintDe:'Alle Augen',hintEn:'All dice',fullDe:'Beliebiger Wurf – zählt die Augensumme aller Würfel.',fullEn:'Any roll — scores the sum of all dice.',options:[0,...SUM_5_TO_39]},
- superChance:{de:'Super Chance',en:'Super Chance',hintDe:'Alle Augen × 2',hintEn:'All dice × 2',fullDe:'Beliebiger Wurf – zählt die doppelte Augensumme aller 6 Würfel.',fullEn:'Any roll — scores double the sum of all 6 dice.',options:[0,...SUM_5_TO_39.map(v=>v*2)]}
+ ones:{de:'Einser',en:'Aces',pd:'Eener',hintDe:'Alle 1er',hintEn:'All 1s',hintPd:'All 1er',fullDe:'Zählt die Summe aller gewürfelten Einsen.',fullEn:'Counts the sum of all rolled 1s.',fullPd:'Tellt de Summ vun all wörpelten Eeners.',options:[0,1,2,3,4,5,6]},
+ twos:{de:'Zweier',en:'Twos',pd:'Tweeer',hintDe:'Alle 2er',hintEn:'All 2s',hintPd:'All 2er',fullDe:'Zählt die Summe aller gewürfelten Zweien.',fullEn:'Counts the sum of all rolled 2s.',fullPd:'Tellt de Summ vun all wörpelten Tweeers.',options:[0,2,4,6,8,10,12]},
+ threes:{de:'Dreier',en:'Threes',pd:'Dreier',hintDe:'Alle 3er',hintEn:'All 3s',hintPd:'All 3er',fullDe:'Zählt die Summe aller gewürfelten Dreien.',fullEn:'Counts the sum of all rolled 3s.',fullPd:'Tellt de Summ vun all wörpelten Dreiers.',options:[0,3,6,9,12,15,18]},
+ fours:{de:'Vierer',en:'Fours',pd:'Veerer',hintDe:'Alle 4er',hintEn:'All 4s',hintPd:'All 4er',fullDe:'Zählt die Summe aller gewürfelten Vieren.',fullEn:'Counts the sum of all rolled 4s.',fullPd:'Tellt de Summ vun all wörpelten Veerers.',options:[0,4,8,12,16,20,24]},
+ fives:{de:'Fünfer',en:'Fives',pd:'Fiever',hintDe:'Alle 5er',hintEn:'All 5s',hintPd:'All 5er',fullDe:'Zählt die Summe aller gewürfelten Fünfen.',fullEn:'Counts the sum of all rolled 5s.',fullPd:'Tellt de Summ vun all wörpelten Fievers.',options:[0,5,10,15,20,25,30]},
+ sixes:{de:'Sechser',en:'Sixes',pd:'Sösser',hintDe:'Alle 6er',hintEn:'All 6s',hintPd:'All 6er',fullDe:'Zählt die Summe aller gewürfelten Sechsen.',fullEn:'Counts the sum of all rolled 6s.',fullPd:'Tellt de Summ vun all wörpelten Sössers.',options:[0,6,12,18,24,30,36]},
+ threeKind:{de:'Dreierpasch',en:'3 of a Kind',pd:'Dreierpasch',hintDe:'Alle Augen (3+ Gl.)',hintEn:'All dice (3+ same)',hintPd:'All Ogen (3+ Gl.)',fullDe:'Mindestens 3 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 3 of a kind — scores the sum of all dice.',fullPd:'Tominnst 3 glieke Wörpel – tellt de Ogensumm vun all Wörpel.',options:[0,...SUM_5_TO_39]},
+ fourKind:{de:'Viererpasch',en:'4 of a Kind',pd:'Veererpasch',hintDe:'Alle Augen (4+ Gl.)',hintEn:'All dice (4+ same)',hintPd:'All Ogen (4+ Gl.)',fullDe:'Mindestens 4 gleiche Würfel – zählt die Augensumme aller Würfel.',fullEn:'At least 4 of a kind — scores the sum of all dice.',fullPd:'Tominnst 4 glieke Wörpel – tellt de Ogensumm vun all Wörpel.',options:[0,...SUM_5_TO_39]},
+ twoPairs:{de:'Zwei Paare',en:'Two Pairs',pd:'Twee Paare',hintDe:'Alle Augen (2 Paare)',hintEn:'All dice (2 pairs)',hintPd:'All Ogen (2 Paare)',fullDe:'Zwei verschiedene Paare – zählt die Augensumme aller Würfel (4 Gleiche zählen nicht).',fullEn:'Two distinct pairs — scores the sum of all dice (4 of a kind does not count).',fullPd:'Twee verscheden Paare – tellt de Ogensumm vun all Wörpel (4 Glieke tellt nich).',options:[0,...SUM_5_TO_39]},
+ threePairs:{de:'Drei Paare',en:'Three Pairs',pd:'Dree Paare',hintDe:'35 Pkt. (3 Paare)',hintEn:'35 pts (3 pairs)',hintPd:'35 Pkt. (3 Paare)',fullDe:'Drei verschiedene Paare – bringt fest 35 Punkte (4+2 oder 6 Gleiche zählen nicht).',fullEn:'Three distinct pairs — scores a fixed 35 points (4+2 or 6 of a kind do not count).',fullPd:'Dree verscheden Paare – bringt fast 35 Punkte (4+2 oder 6 Glieke tellt nich).',options:[0,35]},
+ fullHouse:{de:'Full House',en:'Full House',pd:'Full House',hintDe:'25 Pkt. (3 + 2 Gl.)',hintEn:'25 pts (3 + 2 same)',hintPd:'25 Pkt. (3 + 2 Gl.)',fullDe:'Ein Drilling und ein Paar (3 + 2 Gleiche) – bringt fest 25 Punkte.',fullEn:'Three of a kind plus a pair (3 + 2) — scores a fixed 25 points.',fullPd:'Een Drilling un een Paar (3 + 2 Glieke) – bringt fast 25 Punkte.',options:[0,25]},
+ twoTriples:{de:'Zwei Dreier',en:'Two Triples',pd:'Twee Dreiers',hintDe:'45 Pkt. (3 + 3 Gl.)',hintEn:'45 pts (3 + 3 same)',hintPd:'45 Pkt. (3 + 3 Gl.)',fullDe:'Zwei verschiedene Drillinge (3 + 3 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Two distinct triples (3 + 3 of a kind) — scores a fixed 45 points (6 of a kind does not count).',fullPd:'Twee verscheden Drillings (3 + 3 Glieke) – bringt fast 45 Punkte (6 Glieke tellt nich).',options:[0,45]},
+ bigFullHouse:{de:'Großes Full House',en:'Big Full House',pd:'Groot Full House',hintDe:'45 Pkt. (4 + 2 Gl.)',hintEn:'45 pts (4 + 2 same)',hintPd:'45 Pkt. (4 + 2 Gl.)',fullDe:'Ein Vierling und ein Paar (4 + 2 Gleiche) – bringt fest 45 Punkte (6 Gleiche zählen nicht).',fullEn:'Four of a kind plus a pair (4 + 2) — scores a fixed 45 points (6 of a kind does not count).',fullPd:'Een Veerling un een Paar (4 + 2 Glieke) – bringt fast 45 Punkte (6 Glieke tellt nich).',options:[0,45]},
+ smallStraight:{de:'Kleine Straße',en:'Small Straight',pd:'Lütte Straat',hintDe:'30 Pkt. (4er-Folge)',hintEn:'30 pts (4 in a row)',hintPd:'30 Pkt. (4er-Reeg)',fullDe:'Vier aufeinanderfolgende Zahlen (z. B. 1–4, 2–5, 3–6; in Extreme auch 0–3 / 4–7) – bringt 30 Punkte.',fullEn:'Four consecutive numbers (e.g. 1–4, 2–5, 3–6; in Extreme also 0–3 / 4–7) — scores 30 points.',fullPd:'Veer up’nannerfolgeln Tallen (t. B. 1–4, 2–5, 3–6; in Extreme ok 0–3 / 4–7) – bringt 30 Punkte.',options:[0,30]},
+ largeStraight:{de:'Große Straße',en:'Large Straight',pd:'Grote Straat',hintDe:'40 Pkt. (5er-Folge)',hintEn:'40 pts (5 in a row)',hintPd:'40 Pkt. (5er-Reeg)',fullDe:'Fünf aufeinanderfolgende Zahlen (1–5 oder 2–6; in Extreme auch 0–4 / 3–7) – bringt 40 Punkte.',fullEn:'Five consecutive numbers (1–5 or 2–6; in Extreme also 0–4 / 3–7) — scores 40 points.',fullPd:'Fiev up’nannerfolgeln Tallen (1–5 oder 2–6; in Extreme ok 0–4 / 3–7) – bringt 40 Punkte.',options:[0,40]},
+ highway:{de:'Highway',en:'Highway',pd:'Highway',hintDe:'50 Pkt. (6er-Folge)',hintEn:'50 pts (6 in a row)',hintPd:'50 Pkt. (6er-Reeg)',fullDe:'Sechs aufeinanderfolgende Zahlen (1–6; in Extreme auch 0–5 oder 2–7) – bringt 50 Punkte.',fullEn:'Six consecutive numbers (1–6; in Extreme also 0–5 or 2–7) — scores 50 points.',fullPd:'Söss up’nannerfolgeln Tallen (1–6; in Extreme ok 0–5 oder 2–7) – bringt 50 Punkte.',options:[0,50]},
+ extremeKniffel:{de:'Kniffel Extrem',en:'Yahtzee Extreme',pd:'Kniffel Extrem',hintDe:'75 Pkt. (6 Gleiche)',hintEn:'75 pts (6 of a kind)',hintPd:'75 Pkt. (6 Glieke)',fullDe:'Alle 6 Würfel zeigen dieselbe Zahl – bringt 75 Punkte (Folge-Bonus je nach gewählter Bonusregel).',fullEn:'All 6 dice show the same number — scores 75 points (extra bonus depends on selected rule).',fullPd:'All 6 Wörpel wiest desülve Tall – bringt 75 Punkte (Folge-Bonus na wählte Bonusregel).',options:[0,75]},
+ yahtzee:{de:'Kniffel',en:'Yahtzee',pd:'Kniffel',hintDe:'50 Pkt. (5 Gleiche)',hintEn:'50 pts (5 of a kind)',hintPd:'50 Pkt. (5 Glieke)',fullDe:'Mindestens 5 Würfel zeigen dieselbe Zahl – bringt 50 Punkte.',fullEn:'At least 5 dice show the same number — scores 50 points.',fullPd:'Tominnst 5 Wörpel wiest desülve Tall – bringt 50 Punkte.',options:[0,50]},
+ tenOrLess:{de:'10 oder weniger',en:'10 or Less',pd:'10 oder weniger',hintDe:'40 Pkt. (Summe ≤ 10)',hintEn:'40 pts (sum ≤ 10)',hintPd:'40 Pkt. (Summ ≤ 10)',fullDe:'Die Augensumme aller 6 Würfel beträgt höchstens 10 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 10 or less — scores a fixed 40 points.',fullPd:'De Ogensumm vun all 6 Wörpel is hööchstens 10 – bringt fast 40 Punkte.',options:[0,40]},
+ thirtyThreeOrMore:{de:'33 oder mehr',en:'33 or More',pd:'33 oder mehr',hintDe:'40 Pkt. (Summe ≥ 33)',hintEn:'40 pts (sum ≥ 33)',hintPd:'40 Pkt. (Summ ≥ 33)',fullDe:'Die Augensumme aller 6 Würfel beträgt mindestens 33 – bringt fest 40 Punkte.',fullEn:'The sum of all 6 dice is 33 or more — scores a fixed 40 points.',fullPd:'De Ogensumm vun all 6 Wörpel is tominnst 33 – bringt fast 40 Punkte.',options:[0,40]},
+ chance:{de:'Chance',en:'Chance',pd:'Chance',hintDe:'Alle Augen',hintEn:'All dice',hintPd:'All Ogen',fullDe:'Beliebiger Wurf – zählt die Augensumme aller Würfel.',fullEn:'Any roll — scores the sum of all dice.',fullPd:'Beliebigen Worp – tellt de Ogensumm vun all Wörpel.',options:[0,...SUM_5_TO_39]},
+ superChance:{de:'Super Chance',en:'Super Chance',pd:'Super Chance',hintDe:'Alle Augen × 2',hintEn:'All dice × 2',hintPd:'All Ogen × 2',fullDe:'Beliebiger Wurf – zählt die doppelte Augensumme aller 6 Würfel.',fullEn:'Any roll — scores double the sum of all 6 dice.',fullPd:'Beliebigen Worp – tellt de dubbele Ogensumm vun all 6 Wörpel.',options:[0,...SUM_5_TO_39.map(v=>v*2)]}
 };
 
 const MULTI_RULES=['scratch-100','joker-100','bonus-50-free','none'];
@@ -893,7 +893,7 @@ function importKniffelnCSVText(text,overrideMode){
    const raw=(row[p+1]||'').trim();
    if(raw===''||raw==='-'||raw==='·'){sheets[p][key]=null;continue;}
    const val=Number(raw);
-   if(!Number.isInteger(val)||!allowed.includes(val))throw Error(L('Ungültiger Wert in Kategorie ','Invalid value in category ','Ungültiger Wert in Kategorie ')+L(CAT_META[key].de,CAT_META[key].en)+': '+raw);
+   if(!Number.isInteger(val)||!allowed.includes(val))throw Error(L('Ungültiger Wert in Kategorie ','Invalid value in category ','Ungültiger Wert in Kategorie ')+L(CAT_META[key].de,CAT_META[key].en,CAT_META[key].pd)+': '+raw);
    sheets[p][key]=val;
   }
  }
@@ -1293,7 +1293,7 @@ function aiNoteHTML(){
  const isAi=typeof n.isAI==='boolean'?n.isAI:!!aiLevelOf(n.player);
  const prefix=isAi?('🤖 '+esc(L('Letzter KI-Zug: ','Last AI move: ','Letzter KI-Toog: '))):('🎲 '+esc(L('Letzter Zug: ','Last move: ','Letzter Toog: ')));
  const rTxt=n.rolls?' ('+n.rolls+' '+esc(n.rolls===1?L('Wurf','roll','Worp'):L('Würfe','rolls','Wörp'))+')':'';
- return '<p class="kn-note kn-ai-note" role="status">'+prefix+person(n.player)+' → '+esc(L(CAT_META[n.cat].de,CAT_META[n.cat].en))+': '+n.pts+(n.bonus?' (+'+n.bonus+' '+esc(L('Bonus','bonus','Bonus'))+')':'')+rTxt+'</p>';
+ return '<p class="kn-note kn-ai-note" role="status">'+prefix+person(n.player)+' → '+esc(L(CAT_META[n.cat].de,CAT_META[n.cat].en,CAT_META[n.cat].pd))+': '+n.pts+(n.bonus?' (+'+n.bonus+' '+esc(L('Bonus','bonus','Bonus'))+')':'')+rTxt+'</p>';
 }
 function canUndoEntries(){return !!g&&Array.isArray(g.history)&&g.history.length>0&&!(g.ai||[]).some(Boolean)&&(g.mode!=='online'||(knOnline&&knOnline.isHost))}
 function renderScoreSheet(){
@@ -1320,8 +1320,8 @@ function renderScoreSheet(){
 
  const renderRow=(cat)=>{
   const meta=CAT_META[cat];
-  const fullDesc=L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn);
-  html+='<tr><td class="kn-cat-cell" data-kn-cat-tip="'+cat+'" title="'+esc(fullDesc)+'" tabindex="0" role="button" aria-label="'+esc(L(meta.de,meta.en)+': '+fullDesc)+'">'+esc(L(meta.de,meta.en))+'<div class="kn-cat-hint">'+esc(L(meta.hintDe,meta.hintEn))+'</div></td>';
+  const fullDesc=L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn,meta.fullPd||meta.hintPd);
+  html+='<tr><td class="kn-cat-cell" data-kn-cat-tip="'+cat+'" title="'+esc(fullDesc)+'" tabindex="0" role="button" aria-label="'+esc(L(meta.de,meta.en,meta.pd)+': '+fullDesc)+'">'+esc(L(meta.de,meta.en,meta.pd))+'<div class="kn-cat-hint">'+esc(L(meta.hintDe,meta.hintEn,meta.hintPd))+'</div></td>';
   colOrder.forEach(pIdx=>{const s=g.sheets[pIdx];
    const val=s[cat];
    const isMyOnlineTurn=g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx);
@@ -1342,7 +1342,7 @@ function renderScoreSheet(){
     if(!rowActiveCats(s).includes(cat)){html+='<span class="kn-note">'+esc(L('Reihenfolge','Order','Reihenfolge'))+'</span>';html+='</td>';return;}
     const scratchOnly=activeMultiRule(s)==='scratch-100'&&!!(g.manualBonusAdded||g.manualExtremeBonusAdded);
     const opts=scratchOnly?[0]:allowedOptionsForCat(cat,s);
-    html+='<select class="kn-manual-select" data-kn-turn="'+g.turnId+'" data-kn-manual-select="'+cat+'" aria-label="'+esc(L(meta.de,meta.en))+'">'
+    html+='<select class="kn-manual-select" data-kn-turn="'+g.turnId+'" data-kn-manual-select="'+cat+'" aria-label="'+esc(L(meta.de,meta.en,meta.pd))+'">'
      +'<option value="">'+esc(L('Wählen …','Select …','Wählen …'))+'</option>'
      +opts.map(v=>'<option value="'+v+'">'+(v===0?L('0 (Streichen)','0 (Scratch)','0 (Streichen)'):v)+'</option>').join('')
      +'</select>';
@@ -2114,7 +2114,7 @@ function render(focus=false){
   }else if(g.mode==='digital'||g.mode==='online'){
    const curSheet=g.sheets[g.current];
    const tdCat=isTopDown(curSheet)?nextTopDownCat(curSheet):null;
-   const tdHint=tdCat?'<p class="kn-note" style="margin:6px 0 0">'+esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en))+'</p>':'';
+   const tdHint=tdCat?'<p class="kn-note" style="margin:6px 0 0">'+esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en,CAT_META[tdCat].pd))+'</p>':'';
    topHTML='<div class="kn-box'+(rolling?' kn-rolling':'')+'" style="border-color:'+knGamePal(g.current).color+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
@@ -2143,7 +2143,7 @@ function render(focus=false){
    +'<h2 style="margin:0">'+person(g.current)+'</h2>'
    +'<span class="kn-note">'+esc(L('Runde ','Round ','Runn ')+g.round+'/'+totalRounds+' · '+L('Kniffel-Block','Score sheet','Kniffel-Block'))+'</span>'
    +'</div>'
-   +'<p class="kn-note">'+(tdCat?esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en)):esc(L('Würfle mit echten Würfeln und wähle unten dein Feld zum Eintragen aus.','Roll your physical dice and pick a category below to enter your score.','Würfle mit echten Wörpeln un wähle ünnen dien Feld zum Eintragen ut.')))+'</p>'
+   +'<p class="kn-note">'+(tdCat?esc(L('Von oben nach unten – nächstes Feld: ','Top to bottom — next box: ','Van baven na ünnen – nächstes Feld: '))+esc(L(CAT_META[tdCat].de,CAT_META[tdCat].en,CAT_META[tdCat].pd)):esc(L('Würfle mit echten Würfeln und wähle unten dein Feld zum Eintragen aus.','Roll your physical dice and pick a category below to enter your score.','Würfle mit echten Wörpeln un wähle ünnen dien Feld zum Eintragen ut.')))+'</p>'
    +'</div>';
   }
   const jokerInfo=['digital','online'].includes(g.mode)&&g.hasRolled&&!g.over&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx))&&jokerActive(g.dice,g.sheets[g.current]);
@@ -2151,7 +2151,7 @@ function render(focus=false){
   const matching=jokerFace>=1&&jokerFace<=6?UPPER[jokerFace-1]:null;
   const curSh=g.sheets[g.current];
   const followPts=isSixOfAKind(g.dice,curSh)&&curSh.extremeKniffel===75?extremeBonusPoints(curSh):extraYahtzeePoints(curSh);
-  const hint=jokerInfo?'<p class="kn-note" role="status">'+esc(activeMultiRule(curSh)==='scratch-100'?L('Folge-Kniffel (+'+followPts+' Pkt.): ein beliebiges freies Feld mit 0 streichen.','Extra Yahtzee (+'+followPts+' pts): scratch any open box for 0.','Folge-Kniffel (+'+followPts+' Pkt.): een beliebiges freies Feld mit 0 strieken.'):activeMultiRule(curSh)==='bonus-50-free'?L('Folge-Kniffel (+'+followPts+' Pkt.): ein beliebiges freies Feld mit Höchstpunktzahl wählen.','Extra Yahtzee (+'+followPts+' pts): choose any open box at its maximum score.','Folge-Kniffel (+'+followPts+' Pkt.): een beliebiges freies Feld mit Höchstpunktzahl wählen.'):matching&&curSh[matching]===null?L('Joker: zuerst im Feld ','Joker: first score in ','Joker: zuerst im Feld ')+L(CAT_META[matching].de,CAT_META[matching].en):lowerCatsForSheet(curSh).some(c=>curSh[c]===null)?L('Joker: ein freies Feld im unteren Block wählen','Joker: choose an open lower-section box','Joker: een freies Feld im unteren Block wählen'):L('Joker: ein freies oberes Feld mit 0 streichen.','Joker: scratch an open upper-section box for 0.','Joker: een freies oberes Feld mit 0 strieken.'))+'</p>':'';
+  const hint=jokerInfo?'<p class="kn-note" role="status">'+esc(activeMultiRule(curSh)==='scratch-100'?L('Folge-Kniffel (+'+followPts+' Pkt.): ein beliebiges freies Feld mit 0 streichen.','Extra Yahtzee (+'+followPts+' pts): scratch any open box for 0.','Folge-Kniffel (+'+followPts+' Pkt.): een beliebiges freies Feld mit 0 strieken.'):activeMultiRule(curSh)==='bonus-50-free'?L('Folge-Kniffel (+'+followPts+' Pkt.): ein beliebiges freies Feld mit Höchstpunktzahl wählen.','Extra Yahtzee (+'+followPts+' pts): choose any open box at its maximum score.','Folge-Kniffel (+'+followPts+' Pkt.): een beliebiges freies Feld mit Höchstpunktzahl wählen.'):matching&&curSh[matching]===null?L('Joker: zuerst im Feld ','Joker: first score in ','Joker: zuerst im Feld ')+L(CAT_META[matching].de,CAT_META[matching].en,CAT_META[matching].pd):lowerCatsForSheet(curSh).some(c=>curSh[c]===null)?L('Joker: ein freies Feld im unteren Block wählen','Joker: choose an open lower-section box','Joker: een freies Feld im unteren Block wählen'):L('Joker: ein freies oberes Feld mit 0 streichen.','Joker: scratch an open upper-section box for 0.','Joker: een freies oberes Feld mit 0 strieken.'))+'</p>':'';
   const undoBtns=[];
   if(canUndoRoll())undoBtns.push('<button type="button" data-kn="undo-roll">'+esc(L('↩ Wurf rückgängig','↩ Undo roll','↩ Worp trüggnehmen'))+'</button>');
   if(canUndoEntries())undoBtns.push('<button type="button" data-kn="undo-entry">'+esc(L('↩ Eintrag rückgängig','↩ Undo entry','↩ Indrag trüggnehmen'))+'</button>');
@@ -2272,7 +2272,7 @@ function knToggleCatTip(cell,cat){
  knCloseCatTip();
  const el=document.createElement('div');
  el.className='kn-cat-tip';el.setAttribute('role','tooltip');
- el.innerHTML='<strong>'+esc(L(meta.de,meta.en))+'</strong>'+esc(L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn));
+ el.innerHTML='<strong>'+esc(L(meta.de,meta.en,meta.pd))+'</strong>'+esc(L(meta.fullDe||meta.hintDe,meta.fullEn||meta.hintEn,meta.fullPd||meta.hintPd));
  el.addEventListener('click',knCloseCatTip);
  app.appendChild(el);
  const r=cell.getBoundingClientRect();
@@ -2464,6 +2464,7 @@ document.getElementById('kn-rules-button').onclick=window.openKniffelnRules;
 document.getElementById('kn-rules-close').onclick=()=>rules.close();
 rules.addEventListener('close',()=>{if(rulesFocus?.isConnected)rulesFocus.focus();else document.getElementById('kn-rules-button')?.focus();});
 window.addEventListener('collection-languagechange',()=>{if(!app.hidden)render();if(rules.open)renderRules();});
+window.addEventListener('pagehide',()=>{cancelAI();});
 window.addEventListener('beforeunload',e=>{if((g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')))&&!window.partygamesExitApproved&&!window.partygamesUpdateApproved){e.preventDefault();e.returnValue='';}});
 window.PartygamesHealth?.ready('kniffeln');
 })();

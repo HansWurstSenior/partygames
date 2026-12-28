@@ -2,7 +2,7 @@
 'use strict';
 
 // ============================================================================
-// Partygames Chess AI v3.8 (10 modular levels: 1..10, ~450 to ~2,050+ Elo, Online Rapid scale)
+// Partygames Chess AI v3.8 (10 modular levels: 1..10, ~450 to ~2,000+ Elo, Online Rapid scale)
 // Runs as a Web Worker for non-blocking search, with automatic main-thread
 // fallback (e.g. file:// or restricted environments).
 // ============================================================================

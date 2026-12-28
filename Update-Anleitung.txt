@@ -2,22 +2,23 @@ Partygames – Veröffentlichung und Updates
 
 Diese Datei beschreibt die Veröffentlichung. Die README enthält die allgemeine Projektbeschreibung für alle zehn Spiele und drei Sprachen (Deutsch, Englisch, Plattdeutsch).
 
-Veröffentlichen:
-- index.html und sw.js gemeinsam ersetzen, möglichst in einem GitHub-Commit.
-- Geänderte oder neue Module in den Ordnern js/ (ausgelagerte Spiel-, KI- und Tutorial-Module sowie peerjs.min.js), i18n/ (en.json, pd.json) und assets/ mit hochladen.
-- README.md bei Bedarf aktualisieren.
-- Vorhandenes Manifest (manifest.webmanifest) und den Ordner icons/ beibehalten, sofern das Update dafür keine neuen Dateien enthält.
-- Das Prüfskript release_check.py dient zur lokalen Qualitätsprüfung vor dem Release und muss nicht auf GitHub Pages hochgeladen werden.
+Automatische Veröffentlichung über GitHub (Standardweg):
+- Eine vollständige Release-ZIP (Dateiname mit Semver X.Y.Z, z. B. partygames-X.Y.Z-release.zip, ohne umschließende Repo-Ordner wie .git, .github, releases oder _site) in den Ordner releases/ auf GitHub hochladen.
+- Der Workflow (.github/workflows/deploy-release-zip.yml) startet automatisch, prüft das Archiv (Integrität, Pfade, Pflichtdateien index.html, sw.js und manifest.webmanifest) und führt auf einem temporären Stand alle Prüfskripte aus: Python-Syntaxprüfung in assets/, release_check.py (inkl. node --check), ice-config.js-Syntaxprüfung, backgammon_rules_test.py und tutorial_test.py.
+- Enthält das Repository bereits eine Live-TURN-Konfiguration in ice-config.js, bleibt diese erhalten, falls die hochgeladene ZIP nur eine leere Vorlage enthält.
+- Danach werden die Dateien nach main übernommen, die verarbeitete ZIP aus releases/ entfernt, automatisch Git-Tag und GitHub-Release (mit Release-Notes aus sw.js) angelegt und GitHub Pages neu bereitgestellt.
+- Hinweis: Der Entpack-Schritt kopiert und überschreibt Dateien, löscht aber keine aus der ZIP entfernten Dateien automatisch aus dem Repository. Gelöschte oder umbenannte Dateien bei Bedarf manuell auf GitHub entfernen.
 
-Versionspflege:
-- Die application-version in index.html und der erste Eintrag in RELEASE_HISTORY in sw.js müssen übereinstimmen.
-- Neue Release-Einträge mit Änderungen auf Deutsch, Englisch und Plattdeutsch (de, en, pd) oben ergänzen; bestehende Historie beibehalten.
-- Neue Dateien im Offline-Cache (z. B. unter js/ oder assets/) müssen im SHELL-Array in sw.js eingetragen sein.
+Versionspflege & Qualitätsprüfung:
+- Dateiname-Semver, application-version (samt application-build, Seitentitel und Versionszeile) in index.html und der oberste Eintrag in RELEASE_HISTORY in sw.js müssen exakt übereinstimmen.
+- Neue Release-Einträge mit spielerfreundlichen Änderungen auf Deutsch, Englisch und Plattdeutsch (de, en, pd) oben ergänzen; bestehende Historie beibehalten.
+- Neue Dateien im Offline-Cache (z. B. unter js/, i18n/ oder assets/) müssen im SHELL-Array in sw.js eingetragen sein.
 - RELEASE.version und die Cache-Version werden automatisch aus RELEASE_HISTORY abgeleitet.
 - Live-Versionsanzeigen der Oberfläche werden aus den Anwendungsmetadaten erzeugt. Alte Changelog-Überschriften nicht umnummerieren.
+- Für lokale Tests stehen die Skripte unter assets/ bereit (release_check.py, backgammon_rules_test.py, tutorial_test.py sowie ui_test.py und ui_regression_test.py mit Playwright); sie werden nicht auf GitHub Pages veröffentlicht.
 
 Nach der Veröffentlichung:
-- Erfolgreiche Veröffentlichung bei GitHub Pages abwarten (kann einige Minuten dauern).
+- Erfolgreichen Workflow-Durchlauf und GitHub-Pages-Deployment abwarten (kann einige Minuten dauern).
 - Glocke öffnen und auf Updates prüfen. Ein gefundener Serverstand ist noch nicht zwingend vollständig installationsbereit.
 - Erst ein vollständig bereitstehendes Update nach Bestätigung aktivieren. Dabei geht eine laufende Partie verloren; gespeicherte Einstellungen und Tutorial-Fortschritte bleiben normalerweise erhalten.
 - Wenn die PWA weiter einen alten Stand anzeigt, die Versions- und Fehlerangaben in der Glocke prüfen.
