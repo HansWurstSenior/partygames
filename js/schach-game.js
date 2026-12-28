@@ -1353,8 +1353,8 @@ function importChessCSVText(text) {
   posCounts: Object.keys(posCounts).length ? posCounts : null,
   statsRecorded: savedStatus !== 'playing',
   turnId: prevTurnId + 1,
-  timePreset: targetMode === 'local' ? timePreset : '0',
-  clocks: targetMode === 'local' ? clocks : null
+  timePreset,
+  clocks
  });
  chStopCelebration();
  selectedSq = null; legalTargets = []; pendingPromo = null;
@@ -1503,7 +1503,11 @@ function chBroadcastState() {
   drawDeclinedTurnId: Number.isInteger(g.drawDeclinedTurnId) ? g.drawDeclinedTurnId : -1,
   rematchOffer: g.rematchOffer || null,
   posCounts: g.posCounts,
-  turnId: g.turnId
+  turnId: g.turnId,
+  timePreset: g.timePreset || '0',
+  timeBaseSec: Number(g.timeBaseSec) || 0,
+  timeIncSec: Number(g.timeIncSec) || 0,
+  clocks: g.clocks ? { w: Math.max(0, Math.round(Number(g.clocks.w) || 0)), b: Math.max(0, Math.round(Number(g.clocks.b) || 0)) } : { w: 0, b: 0 }
  };
  chOnline.conns.forEach((c, i) => {
   if (c && c.open && chOnline.players[i + 1]) {
@@ -1527,6 +1531,9 @@ function chApplyStateFromHost(state, myColor) {
  const prevTurnId = (g && g.mode === 'online') ? (g.turnId || 0) : 0;
  if (myColor === 'w' || myColor === 'b') chOnline.myColor = myColor;
  const st = fromFEN(state.fen);
+ const validPreset = CH_TIME_PRESETS[String(state.timePreset)] ? String(state.timePreset) : '0';
+ const tp = chParseTimePreset(validPreset);
+ const hasClocks = state.clocks && Number.isFinite(Number(state.clocks.w)) && Number.isFinite(Number(state.clocks.b));
  g = {
   mode: 'online',
   names: state.names || { w: 'Weiß', b: 'Schwarz' },
@@ -1542,6 +1549,10 @@ function chApplyStateFromHost(state, myColor) {
   posCounts: state.posCounts || {},
   statsRecorded: prevStatus !== 'playing' && state.status !== 'playing' ? !!g?.statsRecorded : false,
   turnId: state.turnId || 1,
+  timePreset: validPreset,
+  timeBaseSec: tp.base,
+  timeIncSec: tp.inc,
+  clocks: hasClocks ? { w: Math.max(0, Math.round(Number(state.clocks.w))), b: Math.max(0, Math.round(Number(state.clocks.b))) } : { w: tp.base, b: tp.base },
   history: []
  };
  selectedSq = null; legalTargets = []; pendingPromo = null;
@@ -1634,7 +1645,7 @@ function chStartOnlineMatch(swapColors = false) {
  const names = hostCol === 'w'
   ? { w: chOnline.players[0].name, b: chOnline.players[1].name }
   : { w: chOnline.players[1].name, b: chOnline.players[0].name };
- g = makeNewGame({ mode: 'online', names, turnId: (g?.turnId || 0) + 1 });
+ g = makeNewGame({ mode: 'online', names, turnId: (g?.turnId || 0) + 1, timePreset: swapColors ? (g?.timePreset || localTimePreset || '0') : (localTimePreset || '0') });
  csvFeedback = '';
  chOnline.status = ''; chSetGameNotice('', '');
  chBroadcastState();
@@ -2167,6 +2178,14 @@ function renderOnlineLobby() {
    + `<option value="random"${hostColorPref==='random'?' selected':''}>${esc(L('Zufällig', 'Random', 'Tofällig'))}</option>`
    + `<option value="w"${hostColorPref==='w'?' selected':''}>${esc(L('Weiß (zieht zuerst)', 'White (moves first)', 'Witt (tüht toeerst)'))}</option>`
    + `<option value="b"${hostColorPref==='b'?' selected':''}>${esc(L('Schwarz', 'Black', 'Swatt'))}</option>`
+   + `</select>`
+   + `<label for="ch-online-time" style="margin-top:10px">${esc(L('Schachuhr (Zeit pro Spieler)', 'Chess clock (time per player)', 'Schachklock (Tiet pro Speler)'))}</label>`
+   + `<select id="ch-online-time">`
+   + `<option value="0"${localTimePreset==='0'?' selected':''}>${esc(L('Ohne Uhr', 'No clock', 'Ahn Klock'))}</option>`
+   + `<option value="180+2"${localTimePreset==='180+2'?' selected':''}>3+2 (Blitz)</option>`
+   + `<option value="300+0"${localTimePreset==='300+0'?' selected':''}>5+0 (Blitz)</option>`
+   + `<option value="600+5"${localTimePreset==='600+5'?' selected':''}>10+5 (Rapid)</option>`
+   + `<option value="900+10"${localTimePreset==='900+10'?' selected':''}>15+10 (Rapid)</option>`
    + `</select>`
    + `<div style="display:grid;gap:8px;margin-top:12px">`
    + `<button type="button" class="ch-primary" data-ch="online-start"${canStart ? '' : ' disabled'}>${esc(L('Partie starten', 'Start match', 'Partie starten'))}</button>`
@@ -2990,7 +3009,7 @@ out.addEventListener('change', e => {
  }
  if (t.id === 'ch-local-ai-level') { localAiLevel = chNormalizeAiLevel(t.value); saveCfg(); return; }
  if (t.id === 'ch-local-layout') { localLayout = t.value; saveCfg(); return; }
- if (t.id === 'ch-local-time') { localTimePreset = CH_TIME_PRESETS[t.value] ? t.value : '0'; saveCfg(); return; }
+ if (t.id === 'ch-local-time' || t.id === 'ch-online-time') { localTimePreset = CH_TIME_PRESETS[t.value] ? t.value : '0'; saveCfg(); return; }
  if (t.id === 'ch-host-color') { hostColorPref = t.value; saveCfg(); return; }
  if (t.id === 'ch-csv-file') {
   const file = t.files?.[0];
@@ -4165,7 +4184,6 @@ window.addEventListener('collection-languagechange', () => {
 setInterval(() => {
  if (app.hidden || !g || g.mode === 'tutorial' || g.status !== 'playing' || !g.timeBaseSec || !g.clocks) return;
  if (g.mode !== 'online' && document.querySelector('dialog[open]')) return;
- if (g.mode === 'online' && !chOnline?.isHost) return;
  const col = g.turn;
  if (typeof g.clocks[col] !== 'number') return;
  g.clocks[col] = Math.max(0, g.clocks[col] - 1);
@@ -4175,6 +4193,7 @@ setInterval(() => {
   el.classList.toggle('low', rem <= 30);
  });
  if (rem <= 0) {
+  if (g.mode === 'online' && !chOnline?.isHost) return; // host is authoritative
   chClearAiTimer();
   g.status = 'timeout';
   g.winner = col === 'w' ? 'b' : 'w';

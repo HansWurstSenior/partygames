@@ -1707,7 +1707,7 @@ async function pkCreateRoom(){
      if(pkOnline.conns.includes(conn)){if(!g)pkBroadcastLobby();return;}
      if(pkOnline.conns.length>=7){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(_){}return;}
      if(g){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(_){}return;}
-     const pkPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('pk',conn.peer,String(d.pin||'')===pkOnline.pin):{allowed:String(d.pin||'')===pkOnline.pin,locked:false,retryAfterSec:0};if(!pkPinChk.allowed){const wait=pkPinChk.retryAfterSec;const msg=pkPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg});conn.close();}catch(_){}return;}
+     const pkPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('pk',conn.peer,String(d.pin||'')===pkOnline.pin):{allowed:String(d.pin||'')===pkOnline.pin,locked:false,retryAfterSec:0};if(!pkPinChk.allowed){const wait=pkPinChk.retryAfterSec;const msg=pkPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,reason:pkPinChk.locked?'pin-locked':'pin',retryAfterSec:pkPinChk.locked?wait:0,msg});conn.close();}catch(_){}return;}
      const guestName=String(d.name||'').trim().slice(0,24)||('Spieler '+(pkOnline.players.length+1));
      if(pkOnline.players.some(pl=>String(pl.name||'').trim().toLocaleLowerCase()===guestName.toLocaleLowerCase())){
       try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(_){}
@@ -1936,7 +1936,7 @@ async function pkJoinRoom(slot,pin,resume=null){
    if(d.type==='PK_ERR'){
     if(joinTimer)clearTimeout(joinTimer);
     pkOnline.view='join-list';
-    pkOnline.status=String(d.msg||L('Beitritt abgelehnt.','Join rejected.','Beitritt abgelehnt.'));
+    const wSec=Math.max(1,Number(d.retryAfterSec)||15);pkOnline.status=d.reason==='pin-locked'?L('Zu viele falsche Zugangscodes. Bitte '+wSec+' Sek. warten.','Too many wrong access codes. Please wait '+wSec+'s.','To vele verkehrte Togangscodes. Bitte '+wSec+' Sek. töven.'):(d.reason==='pin'?L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'):String(d.msg||L('Beitritt abgelehnt.','Join rejected.','Bitritt aflehnt.')));
     render();return;
    }
    if(d.type==='PK_LEFT'){

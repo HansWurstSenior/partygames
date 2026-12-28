@@ -882,8 +882,8 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
 
         function roomNumber(code) { return parseInt(code, 10) - 999; }
 
-        function rejectJoin(conn, msg) {
-            conn.send({ type: 'ERROR', msg: msg });
+        function rejectJoin(conn, msg, extra) {
+            conn.send(extra && typeof extra === 'object' ? { type: 'ERROR', msg: msg, ...extra } : { type: 'ERROR', msg: msg });
             setTimeout(() => { try { conn.close(); } catch (e) {} }, 400);
         }
 
@@ -1308,7 +1308,9 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 netLog('swim.action-rejected-rx', { role: 'guest', room: currentRoomCode, reason: data.reason });
                 showSwimTransientHint(swimReasonHint(data.reason));
             } else if (data.type === 'ERROR') {
-                showNotice("Fehler", data.msg);
+                const wSec=Math.max(1,Number(data.retryAfterSec)||15);
+                const errMsg=data.reason==='pin-locked'?swimL('Zu viele falsche Zugangscodes. Bitte '+wSec+' Sek. warten.','Too many wrong access codes. Please wait '+wSec+'s.','To vele verkehrte Togangscodes. Bitte '+wSec+' Sek. töven.'):(data.reason==='pin'?swimL('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'):data.msg);
+                showNotice(swimL('Fehler','Error','Fehler'), errMsg);
                 if (!isHost) teardownNetwork(); // abgelehnt: Verbindung beenden, Raumliste bleibt offen
             }
         }
@@ -2582,7 +2584,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 case 'PLAYER_LEFT_NOTICE': return typeof d.msg==='string'&&d.msg.length<=300;
                 case 'ACTION_REJECTED': return typeof d.reason==='string'&&d.reason.length<=40;
                 case 'REMATCH_START': return typeof d.id==='string'&&d.id.length>0&&d.id.length<=64;
-                case 'ERROR': return typeof d.msg === 'string' && d.msg.length <= 1000;
+                case 'ERROR': return typeof d.msg === 'string' && d.msg.length <= 1000 && (typeof d.reason === 'undefined' || d.reason === 'pin' || d.reason === 'pin-locked') && (typeof d.retryAfterSec === 'undefined' || (Number.isFinite(Number(d.retryAfterSec)) && Number(d.retryAfterSec) >= 0 && Number(d.retryAfterSec) <= 600));
                 case 'GAME_OVER_EVENT': return typeof d.winnerName === 'string' && d.winnerName.length <= 40 && (d.matchHistory === undefined || validStats(d.matchHistory)) && (d.gameKey === undefined || (typeof d.gameKey === 'string' && d.gameKey.length <= 140));
                 case 'ASSIGN_PLAYER_IDX':
                     return validPublicPlayers(d.players) && Number.isInteger(d.idx) && d.idx >= 0 && d.idx < d.players.length && typeof d.roomName === 'string' && d.roomName.length <= 60;
@@ -3041,7 +3043,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 if(!c)return true;
                 if(d.protocol!==ONLINE_PROTOCOL){rejectJoin(c,'Die Online-Versionen sind nicht kompatibel. Bitte die App auf allen Geräten aktualisieren.');return true;}
                 if(typeof d.playerName!=='string'||!d.playerName.trim()||d.playerName.length>40||!/^[a-f0-9]{48}$/.test(d.resumeToken)){rejectJoin(c,'Ungültige Anmeldung.');return true;}
-                const swPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('swim',c.peer,String(d.pin)===roomPin):{allowed:String(d.pin)===roomPin,locked:false,retryAfterSec:0};if(!swPinChk.allowed){const wait=Math.max(1,Number(swPinChk.retryAfterSec)||15);rejectJoin(c,swPinChk.locked?swimL('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):swimL('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'));return true;}
+                const swPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('swim',c.peer,String(d.pin)===roomPin):{allowed:String(d.pin)===roomPin,locked:false,retryAfterSec:0};if(!swPinChk.allowed){const wait=Math.max(1,Number(swPinChk.retryAfterSec)||15);rejectJoin(c,swPinChk.locked?swimL('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):swimL('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'),{reason:swPinChk.locked?'pin-locked':'pin',retryAfterSec:swPinChk.locked?wait:0});return true;}
                 if(d.instance&&d.instance!==netSession.instance){netSend(c,{type:'NET_SESSION_GONE'});networkLater(()=>c.close(),500);return true;}
                 if(member&&c.lobbyReady){sendAssignment(c,players.indexOf(member));return true;}
                 let idx=players.findIndex(p=>p.resumeToken===d.resumeToken);
@@ -3158,7 +3160,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 if(!valid()||!validMessage(d))return;c.lastRx=Date.now();
                 if(recoveryClientMessage(d,c))return;
                 if(!validClientMessage(d))return;
-                if(d.type==='ERROR'){ns.fatal=true;setNetPause(true,d.msg);return;}
+                if(d.type==='ERROR'){ns.fatal=true;const wSec=Math.max(1,Number(d.retryAfterSec)||15);const eMsg=d.reason==='pin-locked'?swimL('Zu viele falsche Zugangscodes. Bitte '+wSec+' Sek. warten.','Too many wrong access codes. Please wait '+wSec+'s.','To vele verkehrte Togangscodes. Bitte '+wSec+' Sek. töven.'):(d.reason==='pin'?swimL('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'):d.msg);setNetPause(true,eMsg);return;}
                 if(d.type==='ASSIGN_PLAYER_IDX'){
                     if(typeof d.instance!=='string'||!/^[a-f0-9]{48}$/.test(d.instance)||(ns.instance&&ns.instance!==d.instance)){ns.fatal=true;setNetPause(true,'Sitzung stimmt nicht überein. Bitte neu beitreten.');return;}
                     ns.instance=d.instance;ns.assigned=true;ns.synced=false;c.lobbyReady=true;
