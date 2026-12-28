@@ -1244,6 +1244,9 @@ function pkPreflopDecision(game,p,lv,pos,toCall,potTotal,maxTotal,minTarget,canR
  const effBB=(p.bet+p.chips)/bb;
  const betCount=pkHandCtx.streetBetCount||0;
  const roll=secureInt(100)/100;
+ const openTo=mult=>{
+  return Math.min(maxTotal,Math.max(minTarget,Math.round(bb*mult)));
+ };
  const raiseTo=mult=>{
   return Math.min(maxTotal,Math.max(minTarget,Math.round(game.currentBet+bb*mult)));
  };
@@ -1271,10 +1274,10 @@ function pkPreflopDecision(game,p,lv,pos,toCall,potTotal,maxTotal,minTarget,canR
  // Normal preflop: solid, avoids trash OOP & never folds monsters
  if(lv==='normal'){
   if(toCall===0){
-   if(canRaise&&pf>=0.56&&roll<0.82)return {turnId:game.turnId,action:'raise',targetBet:raiseTo(2.5)};
+   if(canRaise&&pf>=0.56&&roll<0.82)return {turnId:game.turnId,action:'raise',targetBet:openTo(2.5)};
    return {turnId:game.turnId,action:'check'};
   }
-  if(pf>=0.74&&canRaise&&roll<0.78)return {turnId:game.turnId,action:'raise',targetBet:raiseTo(betCount>=1?3.5:2.5)};
+  if(pf>=0.74&&canRaise&&roll<0.78)return {turnId:game.turnId,action:'raise',targetBet:betCount>=1?raiseTo(3.5):openTo(2.5)};
   if(betCount<=1){
    if(pf>=0.45)return {turnId:game.turnId,action:'call'};
    if(pf>=0.36&&(toCall<=bb*2.5||pos.isLate||pos.isBB)&&potOdds<=0.34)return {turnId:game.turnId,action:'call'};
@@ -1293,13 +1296,13 @@ function pkPreflopDecision(game,p,lv,pos,toCall,potTotal,maxTotal,minTarget,canR
   // Unopened or limped pot
   if(toCall===0){
    if(canRaise&&(pf>=openThr||(lv==='pro'&&pos.isSB&&pf>=0.34&&roll<0.55))){
-    return {turnId:game.turnId,action:'raise',targetBet:raiseTo(openSize)};
+    return {turnId:game.turnId,action:'raise',targetBet:openTo(openSize)};
    }
    return {turnId:game.turnId,action:'check'};
   }
   if(canRaise&&pf>=openThr&&roll<(lv==='pro'?0.88:0.82)){
    const extraLimps=Math.max(0,Math.floor(potTotal/bb)-2);
-   return {turnId:game.turnId,action:'raise',targetBet:raiseTo(openSize+extraLimps*0.8)};
+   return {turnId:game.turnId,action:'raise',targetBet:openTo(openSize+extraLimps*0.8)};
   }
   if(toCall<=bb&&(pf>=0.30||(pos.isBB&&pf>=0.20)||pos.isLate&&pf>=0.32))return {turnId:game.turnId,action:'call'};
   return {turnId:game.turnId,action:'fold'};

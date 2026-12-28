@@ -281,9 +281,9 @@ const ADVANCED_LESSONS = [
    pd: 'Teeh dienen Toorn up de e-Linie – de Dame draff denn nich mehr wegteihn.'
   },
   success: {
-   de: 'Genau! Eine absolute Fesselung gegen den König gewinnt die Dame, weil sie die Linie nicht verlassen darf.',
-   en: 'Spot on! An absolute pin against the king wins the queen because it cannot legally leave the file.',
-   pd: 'Genau! Eene absolute Fesseln gegen den König winnt de Dame, wiel se de Linie nich verlaten draff.'
+   de: 'Genau! Eine absolute Fesselung gegen den König gewinnt die Dame gegen den Turm (nach Dxe1+ Kxe1), weil sie die Linie nicht verlassen darf.',
+   en: 'Spot on! An absolute pin against the king wins the queen for the rook (after Qxe1+ Kxe1) because it cannot legally leave the file.',
+   pd: 'Genau! Eene absolute Fesseln gegen den König winnt de Dame gegen den Toorn (na Dxe1+ Kxe1), wiel se de Linie nich verlaten draff.'
   }
  },
  {
@@ -463,9 +463,9 @@ const ADVANCED_LESSONS = [
   accept: ['e4e5'],
   title: { de: '10. Endspiel: Die Opposition', en: '10. Endgame: Opposition', pd: '10. Endspöl: De Oppositschoon' },
   desc: {
-   de: 'Spielsituation: Im reinen Bauernendspiel zählt jedes Feld. Wenn du jetzt e4 ziehst, blockiert Schwarz. Ziehe stattdessen deinen König aktiv vor den Bauern, um die direkte Opposition zu gewinnen!',
-   en: 'Game situation: In king-and-pawn endgames, every square counts. Pushing e4 lets Black blockade. Advance your king in front of the pawn to seize the direct opposition!',
-   pd: 'Spölsituatschoon: In’t reine Buernendspöl tellt jedes Feld. Wenn du nu e4 tühst, blockeert Swatt. Teeh stattdessen dienen König aktiv vör den Buern, üm de direkte Oppositschoon to winnen!'
+   de: 'Spielsituation: Im reinen Bauernendspiel zählt jedes Feld. Weicht dein König zur Seite aus, übernimmt Schwarz die Opposition und kann das Endspiel remis halten. Ziehe deinen König gerade nach vorn, um die direkte Opposition zu erobern!',
+   en: 'Game situation: In king-and-pawn endgames, every square counts. Stepping sideways lets Black seize the opposition and hold a draw. Advance your king straight ahead to seize the direct opposition!',
+   pd: 'Spölsituatschoon: In’t reine Buernendspöl tellt jedes Feld. Wiekt dien König na de Siet ut, övernimmt Swatt de Oppositschoon un kann remis hollen. Teeh dienen König graad na vörn, üm de direkte Oppositschoon to erovern!'
   },
   hint: {
    de: 'Stelle deinen König direkt gegenüber dem schwarzen König auf e5 (mit genau einem Feld Abstand dazwischen).',
@@ -545,9 +545,9 @@ const ADVANCED_LESSONS = [
    pd: 'Slah mit dienen Toorn up c1 den ungedeckten Springer up c7.'
   },
   success: {
-   de: 'Stark! Nach Txc7 verliert Schwarz nicht nur den Springer, sondern muss auch sofort seine Dame retten.',
-   en: 'Strong! After Rxc7 Black loses the knight and must immediately rescue the queen.',
-   pd: 'Stark! Na Txc7 verlüst Swatt nich blots den Springer, sondern mutt ok foorts siene Dame redden.'
+   de: 'Stark! Nach Txc7 verliert Schwarz den Springer – seine Dame steht ungedeckt und muss abgetauscht (Dxd2+ Kxd2) oder weggezogen werden.',
+   en: 'Strong! After Rxc7 Black loses the knight — the queen is now undefended and must either trade off (Qxd2+ Kxd2) or retreat.',
+   pd: 'Stark! Na Txc7 verlüst Swatt den Springer – siene Dame steiht ungedeckt un mutt aftuuscht (Dxd2+ Kxd2) oder wegtagen warrn.'
   }
  },
  {

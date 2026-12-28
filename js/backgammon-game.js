@@ -2108,7 +2108,7 @@ function bgCanBeaverNow() {
 }
 function bgCanOfferDoubleNow() {
  if (!g || !g.useCube || g.phase !== 'roll' || g.cubeVal >= 64) return false;
- if (g.openingPending || g.crawfordGame || g.scores[g.turn] + g.cubeVal >= g.matchTarget) return false;
+ if (g.openingPending || g.crawfordGame || (g.matchTarget > 1 && g.scores[g.turn] + g.cubeVal >= g.matchTarget)) return false;
  if (g.cubeOwner && g.cubeOwner !== g.turn) return false;
  return true;
 }
@@ -2837,7 +2837,7 @@ function buildBackgammonCSV() {
  lines.push(['BAR_OFF', `${g.bar.w},${g.bar.b},${g.off.w},${g.off.b}`].map(bgCsvCell).join(';'));
  lines.push(['DICE', g.dice.join(','), g.remDice.join(','), g.usedDice.join(',')].map(bgCsvCell).join(';'));
  if (g.timeLimitSec > 0) lines.push(['CLOCKS', String(g.timeLimitSec), String(g.clocks?.w || 0), String(g.clocks?.b || 0)].map(bgCsvCell).join(';'));
- if (g.useJacoby || g.useBeaver) lines.push(['RULES', g.useJacoby ? '1' : '0', g.useBeaver ? '1' : '0'].map(bgCsvCell).join(';'));
+ if (g.useJacoby || g.useBeaver || g.crawfordGame || g.crawfordPlayed) lines.push(['RULES', g.useJacoby ? '1' : '0', g.useBeaver ? '1' : '0', g.crawfordGame ? '1' : '0', g.crawfordPlayed ? '1' : '0'].map(bgCsvCell).join(';'));
  return '\uFEFF' + lines.join('\r\n');
 }
 
@@ -2885,7 +2885,7 @@ function importBackgammonCSVText(text) {
  const cubeVal = Math.max(1, parseInt(meta[11] || '1', 10) || 1);
  const cubeOwner = (meta[12]?.trim() === 'w' || meta[12]?.trim() === 'b') ? meta[12].trim() : null;
 
- let points = null, bar = { w: 0, b: 0 }, off = { w: 0, b: 0 }, dice = [], remDice = [], usedDice = [], tlSec = 0, clocks = { w: 0, b: 0 }, impJacoby = false, impBeaver = false;
+ let points = null, bar = { w: 0, b: 0 }, off = { w: 0, b: 0 }, dice = [], remDice = [], usedDice = [], tlSec = 0, clocks = { w: 0, b: 0 }, impJacoby = false, impBeaver = false, impCrawford = null, impCrawfordPlayed = false;
  for (let i = 1; i < rows.length; i++) {
   const k = (rows[i][0] || '').trim();
   if (k === 'POINTS' && rows[i][1]) {
@@ -2905,6 +2905,8 @@ function importBackgammonCSVText(text) {
   } else if (k === 'RULES') {
    impJacoby = rows[i][1]?.trim() === '1';
    impBeaver = rows[i][2]?.trim() === '1';
+   if (rows[i][3] !== undefined && rows[i][3].trim() !== '') impCrawford = rows[i][3].trim() === '1';
+   impCrawfordPlayed = rows[i][4]?.trim() === '1';
   }
  }
  if (!points) throw Error(L('Brettstellung fehlt in der CSV.', 'Board state missing in CSV.', 'Brettstellung fehlt in de CSV.'));
@@ -2939,8 +2941,10 @@ function importBackgammonCSVText(text) {
  bgStopCelebration();
  g = bgMakeNewGame({
   mode: targetMode, names: effNames, aiColor: null, matchTarget: mTarget, useCube, useJacoby: impJacoby, useBeaver: impBeaver,
-  scores: { w: scoreW, b: scoreB }, turn, turnId: (g?.turnId || 0) + 1
+  scores: { w: scoreW, b: scoreB }, turn, turnId: (g?.turnId || 0) + 1,
+  crawfordPlayed: impCrawfordPlayed
  });
+ if (impCrawford !== null && mTarget > 1) g.crawfordGame = impCrawford && !impCrawfordPlayed;
  g.points = points; g.bar = bar; g.off = off;
  g.phase = (phase === 'move' && remDice.length) ? 'move' : (phase === 'game-over' || phase === 'match-over' ? phase : 'roll');
  g.dice = dice; g.remDice = g.phase === 'move' ? remDice : []; g.usedDice = usedDice;
@@ -3063,7 +3067,7 @@ function bgBroadcastState() {
   names: g.names, points: g.points, bar: g.bar, off: g.off,
   turn: g.turn, phase: g.phase, noMoves: !!g.noMoves, dice: g.dice, remDice: g.remDice, usedDice: g.usedDice,
   scores: g.scores, matchTarget: g.matchTarget, useCube: g.useCube, useJacoby: !!g.useJacoby, useBeaver: !!g.useBeaver, timeLimitSec: g.timeLimitSec || 0, clocks: g.clocks || { w: 0, b: 0 },
-  openingPending: g.openingPending, crawfordGame: g.crawfordGame,
+  openingPending: g.openingPending, crawfordGame: g.crawfordGame, crawfordPlayed: !!g.crawfordPlayed,
   cubeVal: g.cubeVal, cubeOwner: g.cubeOwner, doubleOfferBy: g.doubleOfferBy, beavered: !!g.beavered,
   resignOfferBy: g.resignOfferBy || null, resignOfferMult: Number(g.resignOfferMult) || 0, resignPrevPhase: g.resignPrevPhase || 'roll',
   lastNotice: g.lastNotice, lastMoveSummary: g.lastMoveSummary || null, moveHistory: Array.isArray(g.moveHistory) ? g.moveHistory.slice(-4) : [], winner: g.winner, winType: g.winType, turnId: g.turnId,
@@ -3109,6 +3113,7 @@ function bgApplyStateFromHost(state, myColor) {
   useBeaver: !!state.useBeaver,
   openingPending: !!state.openingPending,
   crawfordGame: !!state.crawfordGame,
+  crawfordPlayed: !!state.crawfordPlayed,
   timeLimitSec: Number(state.timeLimitSec) || 0,
   clocks: state.clocks ? { w: Number(state.clocks.w) || 0, b: Number(state.clocks.b) || 0 } : { w: 0, b: 0 },
   cubeVal: state.cubeVal || 1,
@@ -4798,6 +4803,7 @@ function bgLeave(mode = 'hide') {
   return false;
  }
  bgClearAiTimer();
+ window.PartygamesBackgammonAI?.cancelAsync?.(true);
  bgStopCelebration();
  bgCloseReviewModal();
  bgCloseResignModal();
@@ -4972,8 +4978,8 @@ window.addEventListener('collection-languagechange', () => {
  if (bgReviewDlg?.open) bgRenderReviewModal();
 });
 
-})();
-
 window.addEventListener('beforeunload', e => {
  if (g && g.mode !== 'tutorial' && (g.phase === 'roll' || g.phase === 'move' || g.phase === 'double-offer' || g.phase === 'resign-offer') && !window.partygamesExitApproved && !window.partygamesUpdateApproved) { e.preventDefault(); e.returnValue = ''; }
 });
+
+})();

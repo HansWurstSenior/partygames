@@ -16,7 +16,7 @@ for(const [track,list] of [['B',P.BEGINNER_LESSONS],['A',P.ADVANCED_LESSONS]]){
   const opp=-pos.turn;let ksq=pos.b.findIndex(x=>x===6*opp);if(T.isAttacked(pos.b,ksq,pos.turn))issues.push('side not to move in check');
   const hf=(l.highlightFrom||'')+(l.highlightTo||'');
   let note='';
-  if(l.accept){for(const a of l.accept)if(!legal.includes(a))issues.push('accept illegal '+a);const bu=uci(T.searchBestMove(l.fen,10));if(!l.accept.includes(bu))issues.push('engine prefers '+bu);const an=T.analyzePosition(l.fen,l.accept[0]);if(an&&an.played&&an.played.cpLoss>120)issues.push('accepted move is refuted (loss '+an.played.cpLoss+'cp vs '+an.best.uci+')'); if(l.highlightFrom&&!l.accept.includes(hf))issues.push('highlight '+hf+' not in accept')}
+  if(l.accept){for(const a of l.accept)if(!legal.includes(a))issues.push('accept illegal '+a);const bu=uci(T.searchBestMove(l.fen,10));if(!l.accept.includes(bu))issues.push('engine prefers '+bu);const an=T.analyzePosition(l.fen,l.accept[0]);if(an&&an.played&&an.played.cpLoss>120)issues.push('accepted move is refuted (loss '+an.played.cpLoss+'cp vs '+an.best.uci+')'); if(l.highlightFrom&&!l.accept.includes(hf)&&!l.accept.some(x=>x.length===5&&x.startsWith(hf)))issues.push('highlight '+hf+' not in accept')}
   else if(l.checkMode==='mate'){const mates=legal.filter(u=>isMate(l.fen,u));note='mates: '+mates.join(',');if(!mates.length)issues.push('no mate exists');if(!mates.includes(hf))issues.push('highlight '+hf+' is not mate')}
   else if(l.checkMode==='anyLegal'){note='legal '+legal.length+': '+legal.join(',');if(!legal.includes(hf))issues.push('highlight illegal')}
   else issues.push('unknown mode '+l.checkMode);
@@ -77,7 +77,14 @@ def run_node(code: str, label: str) -> list[str]:
         if " :: " not in line:
             continue
         head, issues = line.split(" :: ", 1)
-        real = [i for i in issues.split("; ") if i != "ok" and not i.startswith(("engine prefers", "highlight"))]
+        real = []
+        for i in issues.split("; "):
+            if i == "ok":
+                continue
+            if i.startswith("engine prefers"):
+                print(f"WARN {label}: {head} :: {i}", file=sys.stderr)
+            else:
+                real.append(i)
         if real:
             bad.append(f"{head} :: {'; '.join(real)}")
     return [f"{label}: {l}" for l in bad]

@@ -1404,7 +1404,7 @@ function cubeOutcomeTable(m, stake) {
 
 // Evaluates a cube position strictly from `offererSide`'s POV (assumed to be on roll).
 function evaluateCubeDecision(state, offererSide, level = 6, matchCtx = null) {
- const cfg = LEVEL_CFG[6];
+ const cfg = LEVEL_CFG[level == null ? 6 : resolveLevel(level)];
  const m = normalizeMatchCtx(state, offererSide, matchCtx);
  const probs = estimateOutcomeProbs(state, offererSide, cfg);
  const pWin = probs.winProb;
@@ -1663,9 +1663,16 @@ function runMainThreadFallback(req) {
   pendingMap.delete(req.id);
   if (req.cmd === 'luck') {
    try { req.cb(computeRollLuck(req.state, req.side, req.dicePair, !!req.isOpening)); }
-   catch (_) { req.cb(null); }
+   catch (err) {
+    try { window.PartygamesAppDiagLog?.log('bg-ai-error', { src: 'fallback', cmd: 'luck', msg: String(err && err.message || err) }); } catch (_) {}
+    req.cb(null);
+   }
   } else {
-   req.cb(chooseTurn(req.state, req.side, req.legalTurns, req.level));
+   try { req.cb(chooseTurn(req.state, req.side, req.legalTurns, req.level)); }
+   catch (err) {
+    try { window.PartygamesAppDiagLog?.log('bg-ai-error', { src: 'fallback', cmd: 'move', msg: String(err && err.message || err) }); } catch (_) {}
+    req.cb((req.legalTurns && req.legalTurns[0]?.moves) || []);
+   }
   }
  }, req.cmd === 'luck' ? 60 : 35);
 }
@@ -1726,8 +1733,9 @@ function computeRollLuckAsync(state, side, dicePair, isOpening, cb) {
  return dispatchWorker({ id: ++pendingId, cmd: 'luck', state, side, dicePair, isOpening: !!isOpening, cb });
 }
 
-function cancelAsync() {
- for (const [k, v] of pendingMap.entries()) { if (v.cmd === 'move') pendingMap.delete(k); }
+function cancelAsync(terminateWorker = false) {
+ for (const [k, v] of pendingMap.entries()) { if (terminateWorker || v.cmd === 'move') pendingMap.delete(k); }
+ if (terminateWorker && worker) { try { worker.terminate(); } catch (_) {} worker = null; }
 }
 
 window.PartygamesBackgammonAI = Object.freeze({

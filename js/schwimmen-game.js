@@ -634,15 +634,17 @@ function swimAIKnockSurvival(hand,middle,myIdx,trials=130){
  }
  return safe/trials;
 }
-function swimL(de,en,pd){return typeof L==='function'?L(de,en,pd):(window.gameLanguage==='en'?en:de);}
+function swimL(de,en,pd){return typeof window.collectionL==='function'?window.collectionL(de,en,pd):(window.gameLanguage==='en'?en:(window.gameLanguage==='pd'&&pd!==undefined?pd:de));}
 function swimAILog(text,take=[],put=[]){
  const entry={idx:currentPlayerIdx,name:players[currentPlayerIdx].name,text,take:take.map(c=>({...c})),put:put.map(c=>({...c}))};
  swimAIPublic.push(entry);if(swimAIPublic.length>8)swimAIPublic.shift();
  const sumLbl=swimL('Letzte KI-Aktionen','Recent AI actions','Leste KI-Akschoonen');
  const takeLbl=swimL('Nimmt','Takes','Nimmt');
  const putLbl=swimL('Legt ab','Discards','Leggt af');
- document.getElementById('swim-ai-events').innerHTML='<summary>'+escapeHTML(sumLbl)+'</summary>'+swimAIPublic.slice().reverse().map(e=>'<div class="ai-event"><p>'+swimColoredName(e.name,e.idx)+': <span>'+escapeHTML(e.text)+'</span></p>'+(e.take.length||e.put.length?'<div class="ai-cards">'+(e.take.length?'<span>'+escapeHTML(takeLbl)+':</span>'+e.take.map(c=>createCardHTML(c,'hand')).join(''):'')+(e.put.length?'<span>'+escapeHTML(putLbl)+':</span>'+e.put.map(c=>createCardHTML(c,'hand')).join(''):'')+'</div>':'')+'</div>').join('');
- document.getElementById('swim-ai-events').hidden=false;
+ const row=(lbl,cards)=>cards.length?'<div class="ai-event-cards"><span>'+escapeHTML(lbl)+':</span>'+cards.map(c=>'<span class="ai-event-card">'+cardSvg400(c)+'</span>').join('')+'</div>':'';
+ const el=document.getElementById('swim-ai-events');
+ el.innerHTML='<summary>'+escapeHTML(sumLbl)+'</summary>'+swimAIPublic.slice().reverse().map(e=>'<div class="ai-event"><p>'+swimColoredName(e.name,e.idx)+': <span>'+escapeHTML(e.text)+'</span></p>'+row(takeLbl,e.take)+row(putLbl,e.put)+'</div>').join('');
+ el.hidden=false;
 }
 function swimAITick(){
  if(!swimIsAITurn())return;
@@ -691,7 +693,7 @@ function swimAITick(){
     if(myTurns>=7)req-=0.09;
     else if(myTurns>=5)req-=0.04;
     if(kp>=req||(move.kind==='pass'&&myTurns>=11)){
-     swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;
+     swimAILog(swimL('Klopft.','Knocks.','Kloppt.'));actionKnock();return;
     }
    }
   }
@@ -703,7 +705,7 @@ function swimAITick(){
   if(knockerIdx===null&&myTurns>=1){
    const curSc=calculateScore(p.hand);
    const thr=myTurns<=2?27:(myTurns<=5?25:23);
-   if(curSc>=thr||myTurns>=10){swimAILog(swimL('Klopft.','Knocks.','Knullt.'));actionKnock();return;}
+   if(curSc>=thr||myTurns>=10){swimAILog(swimL('Klopft.','Knocks.','Kloppt.'));actionKnock();return;}
   }
   swimAILog(swimL('Schiebt.','Passes.','Schufft.'));actionPass();
  }finally{swimSuppressUndoSave=false;}
@@ -3039,7 +3041,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                 if(!c)return true;
                 if(d.protocol!==ONLINE_PROTOCOL){rejectJoin(c,'Die Online-Versionen sind nicht kompatibel. Bitte die App auf allen Geräten aktualisieren.');return true;}
                 if(typeof d.playerName!=='string'||!d.playerName.trim()||d.playerName.length>40||!/^[a-f0-9]{48}$/.test(d.resumeToken)){rejectJoin(c,'Ungültige Anmeldung.');return true;}
-                const swPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('swim',c.peer,String(d.pin)===roomPin):{allowed:String(d.pin)===roomPin,locked:false,retryAfterSec:0};if(!swPinChk.allowed){rejectJoin(c,swPinChk.locked?'Zu viele falsche Zugangscodes. Bitte kurz warten.':'Falscher Zugangscode.');return true;}
+                const swPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('swim',c.peer,String(d.pin)===roomPin):{allowed:String(d.pin)===roomPin,locked:false,retryAfterSec:0};if(!swPinChk.allowed){const wait=Math.max(1,Number(swPinChk.retryAfterSec)||15);rejectJoin(c,swPinChk.locked?swimL('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):swimL('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.'));return true;}
                 if(d.instance&&d.instance!==netSession.instance){netSend(c,{type:'NET_SESSION_GONE'});networkLater(()=>c.close(),500);return true;}
                 if(member&&c.lobbyReady){sendAssignment(c,players.indexOf(member));return true;}
                 let idx=players.findIndex(p=>p.resumeToken===d.resumeToken);

@@ -1084,7 +1084,9 @@ function undoLocalMove() {
  selectedSq = null;
  legalTargets = [];
  pendingPromo = null;
+ chEvalState = { fen: '', cp: 0, text: '0.0', whitePct: 50, seq: chEvalState.seq + 1 };
  chRender();
+ if (showEvalBar && g.status === 'playing') chRefreshEvalBar();
  if (chIsAiTurn()) chScheduleAiMove();
 }
 
@@ -1122,6 +1124,9 @@ function buildChessCSV() {
  lines.push(['FEN', toFEN(g)].map(chCsvCell).join(';'));
  const lm = g.lastMove ? `${g.lastMove.fr},${g.lastMove.fc},${g.lastMove.tr},${g.lastMove.tc}` : '';
  lines.push(['LAST_MOVE', lm].map(chCsvCell).join(';'));
+ if (g.timeBaseSec > 0 && g.clocks) {
+  lines.push(['CLOCKS', g.timePreset || '0', String(Math.max(0, Math.round(Number(g.clocks.w) || 0))), String(Math.max(0, Math.round(Number(g.clocks.b) || 0)))].map(chCsvCell).join(';'));
+ }
  lines.push(['TYPE', 'PLY', 'SAN', 'FROM', 'TO', 'PROMO'].join(';'));
  for (const [pk, cnt] of Object.entries(g.posCounts || {})) {
   if (Number.isInteger(cnt) && cnt > 0) lines.push(['POS_COUNT', pk, String(cnt)].map(chCsvCell).join(';'));
@@ -1278,6 +1283,8 @@ function importChessCSVText(text) {
 
  let fen = '';
  let lastMove = null;
+ let timePreset = '0';
+ let clocks = null;
  const posCounts = {};
  const moves = [];
  for (let i = 1; i < rows.length; i++) {
@@ -1286,6 +1293,12 @@ function importChessCSVText(text) {
   else if (k === 'LAST_MOVE' && rows[i][1]?.trim()) {
    const pts = rows[i][1].trim().split(',').map(Number);
    if (pts.length === 4 && pts.every(Number.isInteger)) lastMove = { fr: pts[0], fc: pts[1], tr: pts[2], tc: pts[3] };
+  } else if (k === 'CLOCKS' && CH_TIME_PRESETS[rows[i][1]?.trim()]) {
+   const cw = Number(rows[i][2]), cb = Number(rows[i][3]);
+   if (Number.isFinite(cw) && Number.isFinite(cb) && cw >= 0 && cb >= 0) {
+    timePreset = rows[i][1].trim();
+    clocks = { w: Math.min(cw, 86400), b: Math.min(cb, 86400) };
+   }
   } else if (k === 'POS_COUNT' && rows[i][1]?.trim()) {
    const cnt = parseInt(rows[i][2], 10);
    if (Number.isInteger(cnt) && cnt > 0) posCounts[rows[i][1].trim()] = cnt;
@@ -1327,6 +1340,7 @@ function importChessCSVText(text) {
  }
 
  const prevTurnId = g?.turnId || 0;
+ chEvalState = { fen: '', cp: 0, text: '0.0', whitePct: 50, seq: chEvalState.seq + 1 };
  g = makeNewGame({
   mode: targetMode,
   names: effNames,
@@ -1338,7 +1352,9 @@ function importChessCSVText(text) {
   drawOffer: savedDrawOffer,
   posCounts: Object.keys(posCounts).length ? posCounts : null,
   statsRecorded: savedStatus !== 'playing',
-  turnId: prevTurnId + 1
+  turnId: prevTurnId + 1,
+  timePreset: targetMode === 'local' ? timePreset : '0',
+  clocks: targetMode === 'local' ? clocks : null
  });
  chStopCelebration();
  selectedSq = null; legalTargets = []; pendingPromo = null;
@@ -1347,6 +1363,7 @@ function importChessCSVText(text) {
   : L('CSV importiert (beendete Partie).', 'CSV imported (finished game).', 'CSV importeert (afslaten Partie).');
  if (targetMode === 'online' && chOnline?.isHost) chBroadcastState();
  chRender();
+ if (showEvalBar && g.status === 'playing') chRefreshEvalBar();
 }
 
 // ============================================================================
