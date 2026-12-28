@@ -941,6 +941,9 @@ function knDetectRollHighlight(game){
  if(ext&&counts.includes(4)&&counts.includes(2)&&canTarget('bigFullHouse')){
   return {key:'bigFullHouse',tier:'epic',icon:'🏰',title:L('Großes Full House!','Big Full House!','Groot Full House!'),sub:joinSub(rollSub,L('45 Pkt.','45 pts','45 Pkt.'))};
  }
+ if(d10&&counts.filter(n=>n>=3).length>=2&&canTarget('twoTriples')){
+  return {key:'twoTriples',tier:'epic',icon:'💎',title:L('Zwei Dreier!','Two Triples!','Twee Dreiers!'),sub:joinSub(rollSub,L('45 Pkt.','45 pts','45 Pkt.'))};
+ }
  if(!isHighway&&hasRun(5)&&canTarget('largeStraight')){
   return {key:'largeStraight',tier:'epic',icon:'✨',title:L('Große Straße!','Large Straight!','Grote Straat!'),sub:joinSub(rollSub,L('40 Pkt.','40 pts','40 Pkt.'))};
  }
@@ -953,8 +956,8 @@ function knDetectRollHighlight(game){
  if(ext&&counts.filter(n=>n>=2).length>=3&&canTarget('threePairs')){
   return {key:'threePairs',tier:'strong',icon:'⚡',title:L('Drei Paare!','Three Pairs!','Dree Paare!'),sub:joinSub(rollSub,L('35 Pkt.','35 pts','35 Pkt.'))};
  }
- if(!ext&&counts.some(n=>n>=4)&&sum>24&&canTarget('fourKind')){
-  return {key:'fourKind',tier:'strong',icon:'💪',title:L('Starker Viererpasch!','Strong 4 of a Kind!','Starken Veererpasch!'),sub:joinSub(sum+' '+L('Augen','pips','Ogen'),rollSub)};
+ if(!ext&&counts.some(n=>n>=4)&&canTarget('fourKind')){
+  return {key:'fourKind',tier:'strong',icon:'💪',title:L('Viererpasch!','4 of a Kind!','Veererpasch!'),sub:joinSub(sum+' '+L('Augen','pips','Ogen'),rollSub)};
  }
  return null;
 }
