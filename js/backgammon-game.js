@@ -4021,6 +4021,7 @@ function bgRenderMatchRulesHtml(isOnline = false) {
   + `<div style="grid-column:1 / -1"><label for="bg-time-limit">${esc(L('Zeitlimit', 'Time limit', 'Tietlimit'))}</label><select id="bg-time-limit"><option value="0"${cfgTimeLimitSec===0?' selected':''}>${esc(L('Aus (Kein Limit)', 'Off (No limit)', 'Ut (Keen Limit)'))}</option><option value="60"${cfgTimeLimitSec===60?' selected':''}>${esc(L('1 Minute', '1 minute', '1 Minuut'))}</option><option value="180"${cfgTimeLimitSec===180?' selected':''}>${esc(L('3 Minuten', '3 minutes', '3 Minuten'))}</option><option value="300"${cfgTimeLimitSec===300?' selected':''}>${esc(L('5 Minuten', '5 minutes', '5 Minuten'))}</option></select></div>`
   + `</div></div>`;
 }
+let bgSettingsPreviewCol = 'b'; // 'b' default so Eigene Sicht vs Weiß-Sicht visibly differs
 function bgApplyPrefChange(prefKey, value) {
  if (prefKey === 'one-click') { cfgOneClick = value !== '0'; cfgAutoConfirm = value === '1-auto'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
  if (prefKey === 'auto-roll') {
@@ -4030,10 +4031,6 @@ function bgApplyPrefChange(prefKey, value) {
   if ((!cfgAutoRoll || (!cfgAutoSkipNoMoves && g?.phase === 'move' && g?.noMoves)) && autoRollTimer) { clearTimeout(autoRollTimer); autoRollTimer = null; }
   else if (g && g.phase === 'roll') bgMaybeAutoRoll();
   else if (g && g.phase === 'move' && g.noMoves && cfgAutoSkipNoMoves) bgMaybeAutoSkipNoMoves();
-  if (bgSettingsDlg?.open) {
-   bgRenderSettingsModal();
-   document.getElementById('dlg-bg-auto-roll')?.focus({ preventScroll: true });
-  }
   if (g) bgRender();
   bgUpdatePrefsSummary();
   return true;
@@ -4052,44 +4049,163 @@ function bgApplyPrefChange(prefKey, value) {
  if (prefKey === 'mirror-board') { cfgMirrorBoard = value === 'left' ? 'left' : 'right'; bgSaveCfg(); if (g) bgRender(); bgUpdatePrefsSummary(); return true; }
  return false;
 }
-function bgRenderSettingsModal() {
+function bgRenderSettingsPreviewHtml(pulseDice = false) {
+ const flipForBlack = bgSettingsPreviewCol === 'b';
+ const isMirrored = cfgMirrorBoard === 'left';
+ const themeCls = cfgBoardTheme === 'tournament' ? ' is-tournament' : ' is-classic';
+ const speedCls = cfgMoveSpeed === 'fast' ? ' is-fast' : '';
+ const pts = flipForBlack
+  ? [12,13,14,15,16,17, 18,19,20,21,22,23]
+  : [11,10,9,8,7,6, 5,4,3,2,1,0];
+ if (isMirrored) pts.reverse();
+ const sample = flipForBlack
+  ? { 12: 2, 16: -2, 18: -3, 19: 1, 20: -2 }
+  : { 11: -2, 7: 2, 5: 3, 4: -1, 3: 2 };
+ const pvFrom = flipForBlack ? 23 : 0;
+ const pvTo = flipForBlack ? 19 : 4;
+ const showLast = cfgLastMoveMark !== 'off';
+ const isHome = idx => flipForBlack ? idx >= 18 : idx <= 5;
+ const leftLabel = isMirrored ? L('Heimfeld', 'Home board', 'Heemfeld') : L('Außenfeld', 'Outer board', 'Butenfeld');
+ const rightLabel = isMirrored ? L('Außenfeld', 'Outer board', 'Butenfeld') : L('Heimfeld', 'Home board', 'Heemfeld');
+ const ptHtml = (idx, pos) => {
+  const v = sample[idx] || 0;
+  const cnt = Math.abs(v);
+  const col = v > 0 ? 'w' : 'b';
+  let chks = '';
+  for (let k = 0; k < Math.min(cnt, 3); k++) chks += `<span class="bg-pv-chk ${col}"></span>`;
+  const cls = ['bg-pv-pt', idx % 2 === 0 ? 'tri-a' : 'tri-b'];
+  if (isHome(idx)) cls.push('is-home-pt');
+  if (showLast && idx === pvFrom) cls.push('is-last-from');
+  if (showLast && idx === pvTo) cls.push('is-last-to');
+  const gridCol = pos < 6 ? (pos + 1) : (pos + 2);
+  return `<div class="${cls.join(' ')}" style="grid-column:${gridCol}"><span class="bg-pv-tri"></span><span class="bg-pv-stack">${chks}</span></div>`;
+ };
+ const numHtml = (idx, pos) => {
+  const num = (cfgPointNumbers === 'own' && flipForBlack) ? (24 - idx) : (idx + 1);
+  const gridCol = pos < 6 ? (pos + 1) : (pos + 2);
+  return `<span class="bg-pv-num${isHome(idx) ? ' is-home-num' : ''}" style="grid-column:${gridCol}">${num}</span>`;
+ };
+ const diePal = flipForBlack
+  ? { die: '#18181b', cupDark: '#d4d4d8', pip: '#fafafa' }
+  : { die: '#fffdf7', cupDark: '#d97706', pip: '#1c1917' };
+ const mkDie = val => window.PartygamesUI?.dieSVG
+  ? `<span class="bg-pv-die${pulseDice ? ' rolling' : ''}">${window.PartygamesUI.dieSVG(val, { pal: diePal, inset: 4, strokeWidth: 4, pipRadius: 9 })}</span>`
+  : `<span class="bg-pv-die${pulseDice ? ' rolling' : ''}">${val}</span>`;
+ const diceSideCls = isMirrored ? ' is-right' : ' is-left';
+ const legendHtml = cfgLastMoveMark === 'off'
+  ? `<span class="bg-pv-legend-off">${esc(L('Markierung aus', 'Highlight off', 'Markeren ut'))}</span>`
+  : `<span class="bg-pv-legend"><span class="bg-pv-dot from"></span>${esc(L('Start', 'From', 'Start'))} <span class="bg-pv-dot to"></span>${esc(L('Ziel', 'To', 'Teel'))}${cfgLastMoveMark === 'opponent' ? ' · ' + esc(L('nur Gegner', 'opp. only', 'bloots Geg.')) : ''}</span>`;
+ return `<div id="bg-settings-preview" class="bg-pv-shell${themeCls}${speedCls}" aria-hidden="true">`
+  + `<div class="bg-pv-zones">`
+  + `<span class="bg-pv-zone${isMirrored ? ' is-home' : ''}" style="grid-column:1 / span 6">${esc(leftLabel)}</span>`
+  + `<span class="bg-pv-zone-bar" style="grid-column:7"></span>`
+  + `<span class="bg-pv-zone${!isMirrored ? ' is-home' : ''}" style="grid-column:8 / span 6">${esc(rightLabel)}</span>`
+  + `</div>`
+  + `<div class="bg-pv-grid">`
+  + pts.map((idx, pos) => ptHtml(idx, pos)).join('')
+  + `<div class="bg-pv-bar" style="grid-column:7"><span>BAR</span></div>`
+  + `<div class="bg-pv-dice${diceSideCls}">${mkDie(4)}${mkDie(2)}</div>`
+  + `</div>`
+  + `<div class="bg-pv-num-row">${pts.map((idx, pos) => numHtml(idx, pos)).join('')}<span class="bg-pv-num-bar" style="grid-column:7"></span></div>`
+  + `</div>`
+  + `<div class="bg-pv-controls">`
+  + `<div class="bg-pv-col-toggle" role="group" aria-label="${esc(L('Vorschau-Perspektive', 'Preview side', 'Vörschau-Sicht'))}">`
+  + `<button type="button" class="${flipForBlack ? 'is-active' : ''}" data-bg-opt="pv-col" data-val="b">${esc(L('Schwarz', 'Black', 'Swatt'))}</button>`
+  + `<button type="button" class="${!flipForBlack ? 'is-active' : ''}" data-bg-opt="pv-col" data-val="w">${esc(L('Weiß', 'White', 'Witt'))}</button>`
+  + `</div>`
+  + legendHtml
+  + `</div>`;
+}
+function bgRenderSettingsModal(pulseDice = false) {
  const dlg = document.getElementById('bg-settings-modal');
  const box = document.getElementById('bg-settings-content');
  const titleEl = document.getElementById('bg-settings-title');
  const closeBtn = document.getElementById('bg-settings-close');
  if (!dlg || !box) return;
  if (titleEl) titleEl.textContent = '⚙️ ' + L('Bedienung & Optik', 'Controls & look', 'Stüern & Optik');
- if (closeBtn) closeBtn.textContent = L('Schließen', 'Close', 'Tomaken');
- box.innerHTML = bgRenderLocalPrefsHtml('dlg-');
+ if (closeBtn) {
+  closeBtn.textContent = '✕';
+  closeBtn.setAttribute('aria-label', L('Schließen', 'Close', 'Tomaken'));
+ }
+ box.innerHTML = bgRenderLocalPrefsHtml(pulseDice);
 }
 function bgOpenSettingsModal() {
  const dlg = document.getElementById('bg-settings-modal');
  if (!dlg) return;
  settingsFocus = document.activeElement;
- bgRenderSettingsModal();
+ bgRenderSettingsModal(false);
  if (!dlg.open) dlg.showModal();
 }
 function bgCloseSettingsModal() {
  const dlg = document.getElementById('bg-settings-modal');
  if (dlg && dlg.open) dlg.close();
 }
-function bgRenderLocalPrefsHtml(idPrefix = '') {
- const skipHint = (cfgAutoRoll && cfgAutoSkipNoMoves)
-  ? `<p class="bg-note bg-prefs-hint">${esc(L('„An + Skip“ überspringt Fehlwürfe nach kurzer Anzeige automatisch.', '“On + Skip” auto-skips rolls with no legal move after a brief pause.', '„An + Skip“ överspringt Fehlwörp na korte Anzeige automatisch.'))}</p>`
-  : '';
- return `<div class="bg-prefs-section bg-prefs-section-first"><p class="bg-prefs-title">${esc(L('Bedienung & Spieltempo', 'Controls & pace', 'Stüern & Tempo'))}</p>`
-  + `<div class="bg-prefs-stack">`
-  + `<div><label for="${idPrefix}bg-one-click">${esc(L('Steuerung', 'Controls', 'Stüern'))}</label><select id="${idPrefix}bg-one-click" data-bg-pref="one-click"><option value="1-auto"${cfgOneClick && cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Turbo / Auto-Ende)', '1-Click (Turbo / Auto-end)', '1-Klick (Turbo / Auto-Enn)'))}</option><option value="1"${cfgOneClick && !cfgAutoConfirm?' selected':''}>${esc(L('1-Klick (Mit Bestätigung)', '1-Click (With confirm)', '1-Klick (Mit Bestätigen)'))}</option><option value="0"${!cfgOneClick?' selected':''}>${esc(L('2-Klick (Ziel wählen)', '2-Click (Pick target)', '2-Klick (Teel wählen)'))}</option></select></div>`
-  + `<div><label for="${idPrefix}bg-auto-roll">${esc(L('Automatisch würfeln', 'Auto-roll dice', 'Automatisch wörpeln'))}</label><select id="${idPrefix}bg-auto-roll" data-bg-pref="auto-roll"><option value="0"${!cfgAutoRoll?' selected':''}>${esc(L('Aus (Manuell)', 'Off (Manual)', 'Ut (Manuell)'))}</option><option value="1"${cfgAutoRoll && !cfgAutoSkipNoMoves?' selected':''}>${esc(L('An (Automatisch)', 'On (Automatic)', 'An (Automatisch)'))}</option><option value="1-skip"${cfgAutoRoll && cfgAutoSkipNoMoves?' selected':''}>${esc(L('An + Skip', 'On + Skip', 'An + Skip'))}</option></select>${skipHint}</div>`
-  + `<div><label for="${idPrefix}bg-move-speed">${esc(L('Zug-Tempo', 'Move speed', 'Toog-Tempo'))}</label><select id="${idPrefix}bg-move-speed" data-bg-pref="move-speed"><option value="normal"${cfgMoveSpeed==='normal'?' selected':''}>${esc(L('Normal (Standard)', 'Normal (Default)', 'Normal (Standard)'))}</option><option value="fast"${cfgMoveSpeed==='fast'?' selected':''}>${esc(L('Schnell (kürzere Pausen)', 'Fast (shorter pauses)', 'Gau (kortere Pausen)'))}</option></select></div>`
-  + `</div></div>`
-  + `<div class="bg-prefs-section"><p class="bg-prefs-title">${esc(L('Optik & Brettansicht', 'Look & board view', 'Optik & Brettansicht'))}</p>`
-  + `<div class="bg-setup-grid">`
-  + `<div><label for="${idPrefix}bg-board-theme">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</label><select id="${idPrefix}bg-board-theme" data-bg-pref="board-theme"><option value="classic"${cfgBoardTheme==='classic'?' selected':''}>${esc(L('Klassisch', 'Classic', 'Klassisch'))}</option><option value="tournament"${cfgBoardTheme==='tournament'?' selected':''}>${esc(L('Blau / Rot', 'Blue / Red', 'Blau / Root'))}</option></select></div>`
-  + `<div><label for="${idPrefix}bg-last-move-mark">${esc(L('Letzter Zug', 'Last move', 'Letzten Toog'))}</label><select id="${idPrefix}bg-last-move-mark" data-bg-pref="last-move-mark"><option value="on"${cfgLastMoveMark==='on'?' selected':''}>${esc(L('Ein', 'On', 'An'))}</option><option value="off"${cfgLastMoveMark==='off'?' selected':''}>${esc(L('Aus', 'Off', 'Ut'))}</option><option value="opponent"${cfgLastMoveMark==='opponent'?' selected':''}>${esc(L('Nur Gegner', 'Opponent only', 'Bloots Gegner'))}</option></select></div>`
-  + `<div><label for="${idPrefix}bg-point-numbers">${esc(L('Punktnummern', 'Point numbers', 'Punktnummern'))}</label><select id="${idPrefix}bg-point-numbers" data-bg-pref="point-numbers"><option value="own"${cfgPointNumbers==='own'?' selected':''}>${esc(L('Eigene Sicht', 'Own view', 'Egen Sicht'))}</option><option value="white"${cfgPointNumbers==='white'?' selected':''}>${esc(L('Weiß-Sicht', 'White view', 'Witt-Sicht'))}</option></select></div>`
-  + `<div><label for="${idPrefix}bg-mirror-board">${esc(L('Heimfeld', 'Home board', 'Heemfeld'))}</label><select id="${idPrefix}bg-mirror-board" data-bg-pref="mirror-board"><option value="right"${cfgMirrorBoard==='right'?' selected':''}>${esc(L('Rechts (Std.)', 'Right (std.)', 'Rechts (Std.)'))}</option><option value="left"${cfgMirrorBoard==='left'?' selected':''}>${esc(L('Links (Spiegel)', 'Left (Mirror)', 'Links (Spegel)'))}</option></select></div>`
-  + `</div></div>`;
+function bgRenderLocalPrefsHtml(pulseDice = false) {
+ const ctrlVal = !cfgOneClick ? '0' : (cfgAutoConfirm ? '1-auto' : '1');
+ const rollVal = !cfgAutoRoll ? '0' : (cfgAutoSkipNoMoves ? '1-skip' : '1');
+ const lookNote = bgSettingsPreviewCol === 'w'
+  ? L('Hinweis: „Eigene Sicht“ ändert die Nummern, sobald du Schwarz spielst.', 'Note: “Own view” flips numbers when you play Black.', 'Henwies: „Egen Sicht“ ännert de Nummern, wenn du Swatt spölst.')
+  : (cfgLastMoveMark === 'opponent'
+   ? L('Nur Gegner: Markiert gegnerische Züge – deine eigenen bleiben ruhig.', 'Opponent only: Highlights opponent moves; your own stay clean.', 'Bloots Gegner: Markeert gegnersche Töög – dien egen blievt ruhig.')
+   : L('Schwarz-Sicht aktiv: 6–1 (Eigene) statt 19–24 (Weiß-Sicht) im Heimfeld.', 'Black view active: 6–1 (Own) vs. 19–24 (White view) in home board.', 'Swatt-Sicht an: 6–1 (Egen) statt 19–24 (Witt-Sicht) in’t Heemfeld.'));
+ const speedNote = cfgMoveSpeed === 'fast'
+  ? L('Schnell: kürzere Würfel-Animation, Auto- und KI-Pausen.', 'Fast: shorter dice animation, auto-roll, and AI pauses.', 'Gau: kortere Wörpel-Animatschoon, Auto- un KI-Pausen.')
+  : (cfgAutoRoll && cfgAutoSkipNoMoves
+   ? L('„An + Skip“ überspringt Fehlwürfe nach kurzer Anzeige automatisch.', '“On + Skip” auto-skips rolls with no legal move after a brief pause.', '„An + Skip“ överspringt Fehlwörp na korte Anzeige automatisch.')
+   : (!cfgOneClick
+    ? L('2-Klick: Erst Stein wählen, dann Zielfeld antippen.', '2-Click: Select a checker, then tap the target point.', '2-Klick: Eerst Steen wählen, denn Teelfeld antippen.')
+    : (cfgAutoConfirm
+     ? L('1-Klick Turbo beendet Züge automatisch ohne Bestätigen.', '1-Click Turbo confirms turns automatically.', '1-Klick Turbo maakt Töög automatisch to Enn.')
+     : L('1-Klick führt Züge sofort aus; Abschluss über Bestätigen.', '1-Click moves immediately; finish turn via confirm.', '1-Klick maakt Töög foorts; Enn över Bestätigen.'))));
+ return bgRenderSettingsPreviewHtml(pulseDice)
+  + `<h3>${esc(L('Optik & Brettansicht', 'Look & board view', 'Optik & Brettansicht'))}</h3>`
+  + `<p class="bg-opt-label">${esc(L('Brett-Design', 'Board theme', 'Brett-Design'))}</p>`
+  + `<div class="bg-opt-theme-grid">`
+  + `<button type="button" class="bg-opt-card${cfgBoardTheme === 'classic' ? ' is-active' : ''}" data-bg-opt="board-theme" data-val="classic">`
+  + `<span class="bg-opt-swatch"><span style="background:#c9a675"></span><span style="background:#7c3e26"></span></span>`
+  + `<span>${esc(L('Klassisch', 'Classic', 'Klassisch'))}</span></button>`
+  + `<button type="button" class="bg-opt-card${cfgBoardTheme === 'tournament' ? ' is-active' : ''}" data-bg-opt="board-theme" data-val="tournament">`
+  + `<span class="bg-opt-swatch"><span style="background:#2ea3f2"></span><span style="background:#ef3b2d"></span></span>`
+  + `<span>${esc(L('Blau / Rot', 'Blue / Red', 'Blau / Root'))}</span></button>`
+  + `</div>`
+  + `<p class="bg-opt-label">${esc(L('Letzter Zug', 'Last move', 'Letzten Toog'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-3">`
+  + `<button type="button" class="${cfgLastMoveMark === 'on' ? 'is-active' : ''}" data-bg-opt="last-move-mark" data-val="on">${esc(L('Ein', 'On', 'An'))}</button>`
+  + `<button type="button" class="${cfgLastMoveMark === 'off' ? 'is-active' : ''}" data-bg-opt="last-move-mark" data-val="off">${esc(L('Aus', 'Off', 'Ut'))}</button>`
+  + `<button type="button" class="${cfgLastMoveMark === 'opponent' ? 'is-active' : ''}" data-bg-opt="last-move-mark" data-val="opponent">${esc(L('Nur Gegner', 'Opponent', 'Bloots Geg.'))}</button>`
+  + `</div>`
+  + `<p class="bg-opt-label">${esc(L('Punktnummern', 'Point numbers', 'Punktnummern'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-2">`
+  + `<button type="button" class="${cfgPointNumbers === 'own' ? 'is-active' : ''}" data-bg-opt="point-numbers" data-val="own">${esc(L('Eigene Sicht', 'Own view', 'Egen Sicht'))}</button>`
+  + `<button type="button" class="${cfgPointNumbers === 'white' ? 'is-active' : ''}" data-bg-opt="point-numbers" data-val="white">${esc(L('Weiß-Sicht', 'White view', 'Witt-Sicht'))}</button>`
+  + `</div>`
+  + `<p class="bg-opt-label">${esc(L('Heimfeld', 'Home board', 'Heemfeld'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-2">`
+  + `<button type="button" class="${cfgMirrorBoard === 'right' ? 'is-active' : ''}" data-bg-opt="mirror-board" data-val="right">${esc(L('Rechts (Std.)', 'Right (std.)', 'Rechts (Std.)'))}</button>`
+  + `<button type="button" class="${cfgMirrorBoard === 'left' ? 'is-active' : ''}" data-bg-opt="mirror-board" data-val="left">${esc(L('Links (Spiegel)', 'Left (Mirror)', 'Links (Spegel)'))}</button>`
+  + `</div>`
+  + `<p class="bg-style-note">${esc(lookNote)}</p>`
+  + `<h3>${esc(L('Bedienung & Spieltempo', 'Controls & pace', 'Stüern & Tempo'))}</h3>`
+  + `<p class="bg-opt-label">${esc(L('Steuerung', 'Controls', 'Stüern'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-3">`
+  + `<button type="button" class="${ctrlVal === '1-auto' ? 'is-active' : ''}" data-bg-opt="one-click" data-val="1-auto">${esc(L('1-Klick Turbo', '1-Click Turbo', '1-Klick Turbo'))}</button>`
+  + `<button type="button" class="${ctrlVal === '1' ? 'is-active' : ''}" data-bg-opt="one-click" data-val="1">${esc(L('1-Klick', '1-Click', '1-Klick'))}</button>`
+  + `<button type="button" class="${ctrlVal === '0' ? 'is-active' : ''}" data-bg-opt="one-click" data-val="0">${esc(L('2-Klick', '2-Click', '2-Klick'))}</button>`
+  + `</div>`
+  + `<p class="bg-opt-label">${esc(L('Automatisch würfeln', 'Auto-roll dice', 'Automatisch wörpeln'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-3">`
+  + `<button type="button" class="${rollVal === '0' ? 'is-active' : ''}" data-bg-opt="auto-roll" data-val="0">${esc(L('Aus', 'Off', 'Ut'))}</button>`
+  + `<button type="button" class="${rollVal === '1' ? 'is-active' : ''}" data-bg-opt="auto-roll" data-val="1">${esc(L('An', 'On', 'An'))}</button>`
+  + `<button type="button" class="${rollVal === '1-skip' ? 'is-active' : ''}" data-bg-opt="auto-roll" data-val="1-skip">${esc(L('An + Skip', 'On + Skip', 'An + Skip'))}</button>`
+  + `</div>`
+  + `<p class="bg-opt-label">${esc(L('Zug-Tempo', 'Move speed', 'Toog-Tempo'))}</p>`
+  + `<div class="bg-seg-grid bg-seg-2">`
+  + `<button type="button" class="${cfgMoveSpeed === 'normal' ? 'is-active' : ''}" data-bg-opt="move-speed" data-val="normal">${esc(L('Normal', 'Normal', 'Normal'))}</button>`
+  + `<button type="button" class="${cfgMoveSpeed === 'fast' ? 'is-active' : ''}" data-bg-opt="move-speed" data-val="fast">${esc(L('Schnell', 'Fast', 'Gau'))}</button>`
+  + `</div>`
+  + `<p class="bg-style-note">${esc(speedNote)}</p>`
+  + `<div class="bg-style-footer"><span class="bg-style-saved">✓ ${esc(L('Sofort gespeichert', 'Saved automatically', 'Foorts spiekert'))}</span>`
+  + `<button type="button" class="bg-primary" data-bg-opt="done">✓ ${esc(L('Fertig', 'Done', 'Klaar'))}</button></div>`;
 }
 
 function renderOnlineLobby() {
@@ -4896,8 +5012,24 @@ const bgStatsCloseBtn = document.getElementById('bg-stats-close');
 if (bgStatsCloseBtn) bgStatsCloseBtn.onclick = bgCloseStatsModal;
 const bgSettingsDlg = document.getElementById('bg-settings-modal');
 document.getElementById('bg-settings-close')?.addEventListener('click', bgCloseSettingsModal);
-bgSettingsDlg?.addEventListener('click', e => { if (e.target === e.currentTarget) bgCloseSettingsModal(); });
-bgSettingsDlg?.addEventListener('change', e => { const t = e.target; if (t.dataset?.bgPref) bgApplyPrefChange(t.dataset.bgPref, t.value); });
+bgSettingsDlg?.addEventListener('click', e => {
+ if (e.target === e.currentTarget) { bgCloseSettingsModal(); return; }
+ const btn = e.target.closest?.('[data-bg-opt]');
+ if (!btn) return;
+ const opt = btn.dataset.bgOpt;
+ const val = btn.dataset.val;
+ if (opt === 'done') { bgCloseSettingsModal(); return; }
+ if (opt === 'pv-col') {
+  bgSettingsPreviewCol = val === 'w' ? 'w' : 'b';
+  bgRenderSettingsModal(false);
+  bgSettingsDlg.querySelector(`[data-bg-opt="pv-col"][data-val="${bgSettingsPreviewCol}"]`)?.focus({ preventScroll: true });
+  return;
+ }
+ if (bgApplyPrefChange(opt, val)) {
+  bgRenderSettingsModal(opt === 'move-speed');
+  bgSettingsDlg.querySelector(`[data-bg-opt="${opt}"][data-val="${val}"]`)?.focus({ preventScroll: true });
+ }
+});
 bgSettingsDlg?.addEventListener('close', () => { if (settingsFocus?.isConnected) settingsFocus.focus(); settingsFocus = null; });
 const bgReviewDlg = document.getElementById('bg-review-modal');
 document.getElementById('bg-review-close')?.addEventListener('click', bgCloseReviewModal);
