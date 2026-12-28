@@ -23,6 +23,7 @@ REQUIRED_SCRIPT_IDS = [
     "partygames-health",
     "partygames-net",
     "schwimmen-game",
+    "hochstapler-game",
     "werwolf-game",
     "mia-engine",
     "mia-ui",
@@ -39,6 +40,7 @@ EXTERNAL_GAME_FILES = (
     "js/kniffeln-game.js",
     "js/pokern-game.js",
     "js/schach-game.js",
+    "js/hochstapler-game.js",
     "js/werwolf-game.js",
     "js/perudo-game.js",
 )
@@ -341,7 +343,7 @@ def check_html(html_text: str, external_js: dict[str, str] | None = None) -> lis
     return errors
 
 
-def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
+def check_sw_sync(html_text: str, sw_text: str, external_js: dict[str, str] | None = None) -> list[str]:
     errors: list[str] = []
     html_ver = extract_meta_version(html_text)
     sw_m = re.search(r'\bconst\s+RELEASE_HISTORY\s*=\s*\[\s*\{\s*"version"\s*:\s*"([^"]+)"', sw_text)
@@ -370,10 +372,11 @@ def check_sw_sync(html_text: str, sw_text: str) -> list[str]:
         except json.JSONDecodeError as exc:
             errors.append(f"RELEASE_HISTORY in sw.js is not valid JSON: {exc}")
 
-    html_parser = extract_function_body(html_text, "parseExtra")
+    hs_ext = (external_js or {}).get("js/hochstapler-game.js", "")
+    hs_parser = extract_function_body(hs_ext, "parseExtra") or extract_function_body(html_text, "parseExtra")
     sw_parser = extract_function_body(sw_text, "parseExtra")
-    if html_parser and sw_parser and html_parser != sw_parser:
-        errors.append("parseExtra() implementation differs between index.html and sw.js")
+    if hs_parser and sw_parser and hs_parser != sw_parser:
+        errors.append("parseExtra() implementation differs between js/hochstapler-game.js (or index.html) and sw.js")
 
     if HAS_NODE:
         chk = subprocess.run(["node", "--check"], input=sw_text, text=True, capture_output=True)
@@ -419,7 +422,11 @@ def check_extended_quality(html_text: str, sw_text: str, zip_names: list[str] | 
         if f'id="{req_id}"' not in html_text:
             errors.append(f"Missing statistics element/module: {req_id}")
 
-    hs_scope = next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "EXTRA_URL=" in m.group(1) and "window.openHochstapler" in m.group(1)), "")
+    hs_scope = (
+        find_script_by_id(html_text, "hochstapler-game")
+        or (external_js or {}).get("js/hochstapler-game.js", "")
+        or next((m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script\s*>', html_text, re.I | re.S) if "EXTRA_URL=" in m.group(1) and "window.openHochstapler" in m.group(1)), "")
+    )
     ww_scope = (
         find_script_by_id(html_text, "werwolf-game")
         or (external_js or {}).get("js/werwolf-game.js", "")
@@ -482,7 +489,7 @@ def main() -> int:
     errs = check_html(html_text, ext_js_local)
     try:
         sw_text = Path(args.sw_path).read_text(encoding="utf-8")
-        errs.extend(check_sw_sync(html_text, sw_text))
+        errs.extend(check_sw_sync(html_text, sw_text, ext_js_local))
     except FileNotFoundError:
         sw_text = ""
         errs.append(f"Service worker file not found: {args.sw_path}")
@@ -521,7 +528,7 @@ def main() -> int:
                 errs.extend(check_html(zip_html, zip_ext_js))
                 if "sw.js" in names:
                     zip_sw = zf.read("sw.js").decode("utf-8")
-                    errs.extend(check_sw_sync(zip_html, zip_sw))
+                    errs.extend(check_sw_sync(zip_html, zip_sw, zip_ext_js))
                     if zip_html != html_text:
                         errs.append("ZIP index.html differs from the checked --html file")
                     if sw_text and zip_sw != sw_text:
