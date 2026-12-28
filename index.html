@@ -4,14 +4,14 @@
 <head>
 <script>window.gameLanguage='de';try{const l=localStorage.getItem('collection-language');if(l==='en'||l==='pd')window.gameLanguage=l}catch(_){}</script><script id="theme-preload">(()=>{let theme='default';try{const saved=localStorage.getItem('collection-theme');if(saved==='dark'||saved==='default')theme=saved}catch(e){}document.documentElement.setAttribute('data-theme',theme)})();</script>
 <meta charset="utf-8"/>
-<meta content="10.12.4" name="application-version"/>
-<meta name="application-build" content="10.12.4-bg-preview"/>
+<meta content="10.12.5" name="application-version"/>
+<meta name="application-build" content="10.12.5-bg-tabs"/>
 <meta name="description" content="Zehn Partyspiele: Schwimmen, Hochstapler, Werwolf, Secret Hitler, Meiern, Kniffeln, Perudo, Pokern, Schach und Backgammon. Deutsch, Englisch und Plattdeutsch."/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<title>Partygames 10.12.4 · Zehn Partyspiele</title>
+<title>Partygames 10.12.5 · Zehn Partyspiele</title>
 <script id="pg-early-diag">(()=>{
  'use strict';
  let level='error';
@@ -702,7 +702,7 @@ html[data-theme="dark"]{color-scheme:dark;background:#080808}
 html[data-theme="dark"] body{background:#080808 !important;background-image:none !important;color:#fff !important}
 html[data-theme="dark"] body::before,html[data-theme="dark"] body::after{background:none !important}
 html[data-theme="dark"] #app{background:#101010 !important;border-color:#333 !important;box-shadow:none !important;color:#fff}
-html[data-theme="dark"] :where([class*="bg-"],.rules-panel,.rules-close,.rules-menu-button,.name-edit-352,.knock-notice-panel,#starter-choice,.starter-buttons button,#btn-rematch,#btn-close-first-turn-knock,#net-diagnostic-text):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *):not(.bg-pv-shell):not(.bg-pv-shell *)){background-color:#1c1c1c !important;background-image:none !important;border-color:#484848 !important;color:#fff !important;box-shadow:none !important}
+html[data-theme="dark"] :where([class*="bg-"],.rules-panel,.rules-close,.rules-menu-button,.name-edit-352,.knock-notice-panel,#starter-choice,.starter-buttons button,#btn-rematch,#btn-close-first-turn-knock,#net-diagnostic-text):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *):not(.bg-pv-shell):not(.bg-pv-shell *):not(.bg-pv-dot):not(.bg-opt-swatch):not(.bg-opt-swatch *):not(.bg-pv-speed-dice):not(.bg-pv-speed-dice *)){background-color:#1c1c1c !important;background-image:none !important;border-color:#484848 !important;color:#fff !important;box-shadow:none !important}
 html[data-theme="dark"] :where([class*="text-"],h1,h2,h3,p,label,.rules-note,.round-card-label-400,.round-inactive-352,#own-turn-label,#rematch-hint,button,input,textarea):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *)){color:#fff !important}
 html[data-theme="dark"] :where([class*="border-"],.rules-panel,.rules-header,.rules-footer,.changelog-footer):where(:not(.playing-card):not(.playing-card *):not(.round-card-400):not(.round-card-400 *):not(.round-mini-352):not(.round-mini-352 *):not(.bg-board-shell):not(.bg-board-shell *):not(.bg-board-stage):not(.bg-board-stage *)){border-color:#484848 !important}
 html[data-theme="dark"] :where(.rules-overlay,[class*="bg-black/"]){background:rgba(0,0,0,.88) !important}
@@ -2720,84 +2720,105 @@ html[data-theme="dark"] #bg-review-modal .bg-review-note{color:#c9c9c9 !importan
 #bg-resign-content .bg-resign-opts{display:grid;gap:8px;margin-top:10px}
 #bg-resign-content .bg-resign-opts button{width:100%;min-height:44px;font-weight:800}
 #bg-app .bg-cube-badge.bg-jacoby-tag{margin-left:2px}
-dialog#bg-settings-modal{max-height:calc(100dvh - 16px) !important;padding:10px 12px !important;display:flex;flex-direction:column;overflow:hidden !important}
+dialog#bg-settings-modal{width:min(500px,calc(100% - 16px)) !important;max-width:calc(100% - 16px) !important;max-height:calc(100dvh - 16px) !important;padding:12px 12px 11px !important;display:flex;flex-direction:column;overflow:hidden !important}
 dialog#bg-settings-modal:not([open]){display:none !important}
-dialog#bg-settings-modal header{position:static !important;padding:0 0 6px !important;margin:0 !important;flex:0 0 auto;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;gap:8px !important}
-dialog#bg-settings-modal h2{font-size:16px !important;line-height:1.2 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-dialog#bg-settings-modal #bg-settings-close{min-height:30px !important;height:30px !important;padding:2px 9px !important;font-size:12px !important;flex:none !important;white-space:nowrap !important;width:auto !important}
-dialog#bg-settings-modal #bg-settings-content{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-top:6px}
-dialog#bg-settings-modal .bg-pv-shell{width:100%;max-width:340px;margin:0 auto;box-sizing:border-box;border-radius:12px;padding:4px 4px 3px;background:#2d1c10;border:2px solid #785334;box-shadow:0 6px 18px rgba(0,0,0,.38);flex:0 0 auto;user-select:none}
+dialog#bg-settings-modal header{position:static !important;padding:0 0 8px !important;margin:0 !important;flex:0 0 auto;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;gap:8px !important}
+dialog#bg-settings-modal h2{font-size:18px !important;line-height:1.2 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+dialog#bg-settings-modal #bg-settings-close{min-height:34px !important;height:34px !important;min-width:34px !important;padding:2px 10px !important;font-size:14px !important;flex:none !important;white-space:nowrap !important;width:auto !important}
+dialog#bg-settings-modal #bg-settings-content{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-top:8px}
+dialog#bg-settings-modal .bg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;border-radius:12px;background:rgba(4,28,17,.65);border:1px solid rgba(113,172,137,.35);margin-bottom:10px;flex:0 0 auto}
+dialog#bg-settings-modal .bg-tab{min-height:40px !important;height:40px !important;padding:4px 8px !important;font-size:14px !important;font-weight:800 !important;border-radius:9px !important;border:1px solid transparent !important;background:transparent !important;color:#d1fae5 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog#bg-settings-modal .bg-tab.is-active{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+dialog#bg-settings-modal .bg-tab-panel{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:1px 1px 4px}
+@media (min-height:620px){dialog#bg-settings-modal .bg-tab-panel{min-height:465px}}
+dialog#bg-settings-modal .bg-pv-shell{width:100%;max-width:370px;margin:0 auto;box-sizing:border-box;border-radius:12px;padding:5px 5px 4px;background:#2d1c10;border:2px solid #785334;box-shadow:0 6px 18px rgba(0,0,0,.38);flex:0 0 auto;user-select:none}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament{background:#121418;border-color:#3f444d}
-dialog#bg-settings-modal .bg-pv-zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 22px repeat(6,minmax(0,1fr));align-items:center;margin-bottom:3px;gap:0}
-dialog#bg-settings-modal .bg-pv-zone{grid-row:1;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#d6c7b2;line-height:1.2;padding:2px 4px;border-radius:5px;white-space:nowrap}
+dialog#bg-settings-modal .bg-pv-zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 24px repeat(6,minmax(0,1fr));align-items:center;margin-bottom:3px;gap:0}
+dialog#bg-settings-modal .bg-pv-zone{grid-row:1;text-align:center;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#d6c7b2;line-height:1.2;padding:2px 4px;border-radius:5px;white-space:nowrap}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-zone{color:#cbd5e1}
 dialog#bg-settings-modal .bg-pv-zone.is-home{background:rgba(251,191,36,.22);color:#fde68a;box-shadow:inset 0 0 0 1px rgba(251,191,36,.55)}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-zone.is-home{background:rgba(251,191,36,.2);color:#fde68a}
-dialog#bg-settings-modal .bg-pv-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 22px repeat(6,minmax(0,1fr));height:66px;background:#163826;border:1.5px solid #593b23;border-radius:7px;overflow:hidden}
+dialog#bg-settings-modal .bg-pv-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 24px repeat(6,minmax(0,1fr));height:80px;background:#163826;border:1.5px solid #593b23;border-radius:7px;overflow:hidden}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-grid{background:#d8dce2;border-color:#262a33}
 dialog#bg-settings-modal .bg-pv-pt{position:relative;grid-row:1;height:100%;overflow:hidden}
 dialog#bg-settings-modal .bg-pv-pt.is-home-pt{background:rgba(251,191,36,.07)}
-dialog#bg-settings-modal .bg-pv-tri{position:absolute;inset:0;clip-path:polygon(50% 18%,92% 100%,8% 100%);pointer-events:none}
+dialog#bg-settings-modal .bg-pv-tri{position:absolute;inset:0;clip-path:polygon(50% 16%,92% 100%,8% 100%);pointer-events:none}
 dialog#bg-settings-modal .bg-pv-pt.tri-a .bg-pv-tri{background:#c9a675}
 dialog#bg-settings-modal .bg-pv-pt.tri-b .bg-pv-tri{background:#7c3e26}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.tri-a .bg-pv-tri{background:#2ea3f2}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.tri-b .bg-pv-tri{background:#ef3b2d}
 dialog#bg-settings-modal .bg-pv-pt.is-last-from{box-shadow:inset 0 0 0 2px rgba(244,114,182,.85);background:rgba(244,114,182,.18)}
 dialog#bg-settings-modal .bg-pv-pt.is-last-to{box-shadow:inset 0 0 0 2px rgba(56,189,248,.92);background:rgba(56,189,248,.24)}
-dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.is-last-from{box-shadow:inset 0 0 0 2px rgba(219,39,119,.9);background:rgba(219,39,119,.18)}
-dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.is-last-to{box-shadow:inset 0 0 0 2px rgba(2,132,199,.95);background:rgba(2,132,199,.24)}
+dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.is-last-from{box-shadow:inset 0 0 0 2px rgba(219,39,119,.92);background:rgba(219,39,119,.20)}
+dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.is-last-to{box-shadow:inset 0 0 0 2px rgba(2,132,199,.96);background:rgba(2,132,199,.26)}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-pt.is-home-pt{background:rgba(245,158,11,.10)}
 dialog#bg-settings-modal .bg-pv-stack{position:relative;z-index:1;height:100%;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:2px}
-dialog#bg-settings-modal .bg-pv-chk{width:clamp(11px,3.2vw,14px);height:clamp(11px,3.2vw,14px);border-radius:50%;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.4);margin-top:-3px}
+dialog#bg-settings-modal .bg-pv-chk{width:clamp(13px,3.8vw,17px);height:clamp(13px,3.8vw,17px);border-radius:50%;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.4);margin-top:-3px}
 dialog#bg-settings-modal .bg-pv-chk.w{background:radial-gradient(circle at 35% 30%,#ffffff,#e7dec8);border:1.5px solid #78350f}
 dialog#bg-settings-modal .bg-pv-chk.b{background:radial-gradient(circle at 35% 30%,#3f3f46,#18181b);border:1.5px solid #d4d4d8}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-chk.b{background:radial-gradient(circle at 35% 30%,#4b5563,#111827);border:1.5px solid #cbd5e1}
 dialog#bg-settings-modal .bg-pv-bar{grid-row:1;background:#3a2414;border-left:1.5px solid #6b472b;border-right:1.5px solid #6b472b;display:flex;align-items:center;justify-content:center}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-bar{background:#181b21;border-color:#333842}
-dialog#bg-settings-modal .bg-pv-bar span{font-size:7px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.55);writing-mode:vertical-rl;transform:rotate(180deg)}
-dialog#bg-settings-modal .bg-pv-dice{position:absolute;top:5px;z-index:2;display:flex;gap:4px;transform:translateX(-50%);pointer-events:none}
+dialog#bg-settings-modal .bg-pv-bar span{font-size:8px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.58);writing-mode:vertical-rl;transform:rotate(180deg)}
+dialog#bg-settings-modal .bg-pv-dice{position:absolute;top:6px;z-index:2;display:flex;gap:4px;transform:translateX(-50%);pointer-events:none}
 dialog#bg-settings-modal .bg-pv-dice.is-left{left:23%}
 dialog#bg-settings-modal .bg-pv-dice.is-right{left:77%}
-dialog#bg-settings-modal .bg-pv-die{width:22px;height:22px;display:block;border-radius:5px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+dialog#bg-settings-modal .bg-pv-die{width:24px;height:24px;display:block;border-radius:6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 dialog#bg-settings-modal .bg-pv-die svg{width:100%;height:100%;display:block}
 dialog#bg-settings-modal .bg-pv-die.rolling{animation:bg-die-shake .42s cubic-bezier(.36,.07,.19,.97) both}
 dialog#bg-settings-modal .bg-pv-die.rolling:nth-child(even){animation-delay:.05s}
-dialog#bg-settings-modal .bg-pv-shell.is-fast .bg-pv-die.rolling{animation-duration:.18s}
-dialog#bg-settings-modal .bg-pv-shell.is-fast .bg-pv-die.rolling:nth-child(even){animation-delay:.02s}
+dialog#bg-settings-modal .is-fast .bg-pv-die.rolling{animation-duration:.18s}
+dialog#bg-settings-modal .is-fast .bg-pv-die.rolling:nth-child(even){animation-delay:.02s}
 @media (prefers-reduced-motion:reduce){dialog#bg-settings-modal .bg-pv-die.rolling{animation:none !important}}
-dialog#bg-settings-modal .bg-pv-num-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 22px repeat(6,minmax(0,1fr));align-items:center;margin-top:3px;padding:2px 0;border-radius:5px;background:#22140a}
+dialog#bg-settings-modal .bg-pv-num-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 24px repeat(6,minmax(0,1fr));align-items:center;margin-top:3px;padding:3px 0;border-radius:5px;background:#22140a}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-num-row{background:#1a1d24}
-dialog#bg-settings-modal .bg-pv-num{grid-row:1;text-align:center;font-size:9.5px;font-weight:700;color:#e5d9c8;line-height:1.15;font-variant-numeric:tabular-nums}
+dialog#bg-settings-modal .bg-pv-num{grid-row:1;text-align:center;font-size:11px;font-weight:700;color:#e5d9c8;line-height:1.15;font-variant-numeric:tabular-nums}
 dialog#bg-settings-modal .bg-pv-shell.is-tournament .bg-pv-num{color:#f3f4f6}
 dialog#bg-settings-modal .bg-pv-num.is-home-num{color:#fde68a;font-weight:900}
-dialog#bg-settings-modal .bg-pv-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;max-width:340px;margin:5px auto 2px;flex:0 0 auto}
-dialog#bg-settings-modal .bg-pv-col-toggle{display:inline-flex;gap:3px}
-dialog#bg-settings-modal .bg-pv-col-toggle button{min-height:24px !important;height:24px !important;padding:1px 9px !important;font-size:10.5px !important;border-radius:999px !important;font-weight:700 !important}
+dialog#bg-settings-modal .bg-pv-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;max-width:370px;margin:7px auto 4px;flex:0 0 auto}
+dialog#bg-settings-modal .bg-pv-col-toggle{display:inline-flex;gap:4px}
+dialog#bg-settings-modal .bg-pv-col-toggle button{min-height:30px !important;height:30px !important;padding:2px 12px !important;font-size:12.5px !important;border-radius:999px !important;font-weight:700 !important}
 dialog#bg-settings-modal .bg-pv-col-toggle button.is-active{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important}
-dialog#bg-settings-modal .bg-pv-legend{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:#d1fae5;white-space:nowrap}
-dialog#bg-settings-modal .bg-pv-legend-off{font-size:10.5px;color:#a7f3d0;opacity:.8;white-space:nowrap}
-dialog#bg-settings-modal .bg-pv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-dialog#bg-settings-modal .bg-pv-dot.from{background:rgba(244,114,182,.9);margin-left:0}
-dialog#bg-settings-modal .bg-pv-dot.to{background:rgba(56,189,248,.95);margin-left:4px}
-dialog#bg-settings-modal h3{font-size:12px !important;margin:8px 0 3px !important;line-height:1.15 !important;color:#fde68a !important;padding-top:6px;border-top:1px solid rgba(113,172,137,.28)}
-dialog#bg-settings-modal .bg-opt-label{font-size:10.5px;font-weight:700;color:#d1fae5;margin:5px 0 2px;line-height:1.15}
-dialog#bg-settings-modal .bg-opt-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-dialog#bg-settings-modal .bg-opt-card{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 6px !important;min-height:36px !important;font-size:11.5px !important;border-radius:10px !important;line-height:1.15 !important}
+dialog#bg-settings-modal .bg-pv-legend{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#d1fae5;white-space:nowrap}
+dialog#bg-settings-modal .bg-pv-legend-off{font-size:12px;color:#a7f3d0;opacity:.85;white-space:nowrap}
+dialog#bg-settings-modal .bg-pv-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35)}
+dialog#bg-settings-modal .bg-pv-dot.from{background:#f472b6 !important}
+dialog#bg-settings-modal .bg-pv-dot.to{background:#38bdf8 !important;margin-left:5px}
+dialog#bg-settings-modal .bg-speed-preview{display:flex;align-items:center;gap:9px;padding:10px 10px;border-radius:12px;background:rgba(4,28,17,.58);border:1px solid rgba(113,172,137,.4);margin-bottom:6px;flex:0 0 auto}
+dialog#bg-settings-modal .bg-pv-speed-dice{display:flex;align-items:center;gap:6px;flex:none}
+dialog#bg-settings-modal .bg-pv-speed-dice .bg-pv-die{width:34px;height:34px;border-radius:7px}
+dialog#bg-settings-modal .bg-speed-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+dialog#bg-settings-modal .bg-speed-meta strong{font-size:14.5px;color:#fde68a;line-height:1.2}
+dialog#bg-settings-modal .bg-speed-meta span{font-size:12px;color:#d1fae5;line-height:1.25}
+dialog#bg-settings-modal .bg-speed-test-btn{flex:none;min-height:38px !important;height:38px !important;padding:4px 12px !important;font-size:13px !important;font-weight:800 !important;border-radius:10px !important;white-space:nowrap}
+dialog#bg-settings-modal .bg-opt-group{margin-top:10px;flex:0 0 auto}
+dialog#bg-settings-modal .bg-opt-label{font-size:13px;font-weight:800;color:#d1fae5;margin:0 0 5px;line-height:1.2}
+dialog#bg-settings-modal .bg-opt-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+dialog#bg-settings-modal .bg-opt-card{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px !important;min-height:44px !important;font-size:14px !important;font-weight:800 !important;border-radius:11px !important;line-height:1.15 !important}
 dialog#bg-settings-modal .bg-opt-card.is-active{border:2px solid #fbbf24 !important;box-shadow:0 0 0 1.5px rgba(251,191,36,.42);color:#fde68a !important}
-dialog#bg-settings-modal .bg-opt-swatch{width:30px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.35);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;flex:none}
-dialog#bg-settings-modal .bg-seg-grid{display:grid;gap:4px}
+dialog#bg-settings-modal .bg-opt-swatch{width:34px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.4);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;flex:none}
+dialog#bg-settings-modal .bg-seg-grid{display:grid;gap:6px}
 dialog#bg-settings-modal .bg-seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 dialog#bg-settings-modal .bg-seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-dialog#bg-settings-modal .bg-seg-grid button{min-height:31px !important;height:31px !important;padding:3px 4px !important;font-size:clamp(10.5px,2.85vw,11.5px) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:9px !important}
+dialog#bg-settings-modal .bg-seg-grid button{min-height:42px !important;height:42px !important;padding:4px 6px !important;font-size:clamp(12px,3.5vw,14px) !important;font-weight:700 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px !important}
 dialog#bg-settings-modal .bg-seg-grid button.is-active{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important}
-dialog#bg-settings-modal .bg-style-note{font-size:10.5px;line-height:1.25;color:#bee4cc;margin:5px 0 0}
-dialog#bg-settings-modal .bg-style-footer{margin-top:auto !important;padding-top:8px !important;border-top:1px solid rgba(113,172,137,.28);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap !important;flex:0 0 auto}
-dialog#bg-settings-modal .bg-style-saved{font-size:10.5px;font-weight:700;color:#86efac;white-space:nowrap}
-dialog#bg-settings-modal .bg-style-footer button{flex:0 0 auto !important;min-height:34px !important;height:34px !important;padding:4px 14px !important;font-size:12.5px !important}
+dialog#bg-settings-modal .bg-style-note{font-size:12.5px;line-height:1.35;color:#bee4cc;margin:6px 0 0}
+dialog#bg-settings-modal .bg-style-footer{margin-top:8px !important;padding-top:9px !important;border-top:1px solid rgba(113,172,137,.28);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap !important;flex:0 0 auto}
+dialog#bg-settings-modal .bg-style-saved{font-size:12.5px;font-weight:700;color:#86efac;white-space:nowrap}
+dialog#bg-settings-modal .bg-style-footer button{flex:0 0 auto !important;min-height:40px !important;height:40px !important;padding:6px 18px !important;font-size:14px !important}
 dialog#bg-settings-modal button.bg-primary,html[data-theme="dark"] dialog#bg-settings-modal button.bg-primary{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important;font-weight:900 !important}
-html[data-theme="dark"] dialog#bg-settings-modal h3{border-top-color:rgba(255,255,255,.16);color:#fde68a !important}
-html[data-theme="dark"] dialog#bg-settings-modal .bg-opt-label{color:#e5e7eb !important}
-html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-legend,html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-legend-off,html[data-theme="dark"] dialog#bg-settings-modal .bg-style-note{color:#c9c9c9 !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-tabs{background:#141414 !important;border-color:#4b4b4b !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-tab{background:transparent !important;border-color:transparent !important;color:#d4d4d4 !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-tab.is-active{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-speed-preview{background:#151515 !important;border-color:#4b4b4b !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-speed-meta strong{color:#fde68a !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-speed-meta span{color:#d4d4d4 !important}
+html[data-theme="dark"] dialog#bg-settings-modal :is(.bg-pv-controls,.bg-pv-col-toggle,.bg-pv-legend,.bg-pv-legend-off,.bg-opt-group,.bg-opt-label,.bg-style-note,.bg-style-footer,.bg-style-saved,.bg-speed-meta,.bg-speed-meta strong,.bg-speed-meta span,.bg-tab-panel){background:transparent !important}
+@media (max-width:360px){dialog#bg-settings-modal .bg-pv-speed-dice .bg-pv-die{width:28px;height:28px}dialog#bg-settings-modal .bg-speed-test-btn{padding:4px 9px !important;font-size:12px !important}}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-opt-label{color:#f3f4f6 !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-legend,html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-legend-off,html[data-theme="dark"] dialog#bg-settings-modal .bg-style-note{color:#d1d5db !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-dot.from{background:#f472b6 !important;border-color:rgba(255,255,255,.45) !important}
+html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-dot.to{background:#38bdf8 !important;border-color:rgba(255,255,255,.45) !important}
 html[data-theme="dark"] dialog#bg-settings-modal .bg-opt-card.is-active{background:#2d281a !important;border-color:#fbbf24 !important;color:#fde68a !important}
 html[data-theme="dark"] dialog#bg-settings-modal .bg-seg-grid button.is-active,html[data-theme="dark"] dialog#bg-settings-modal .bg-pv-col-toggle button.is-active{background:#fbbf24 !important;color:#10251b !important;border-color:#fde68a !important}
 html[data-theme="dark"] dialog#bg-settings-modal .bg-style-footer{border-top-color:rgba(255,255,255,.16)}
@@ -3123,7 +3144,7 @@ dialog#ch-style-modal .ch-style-footer button{flex:0 0 auto !important;min-heigh
 <div aria-labelledby="tab-schach" class="collection-panel" hidden="" id="panel-schach" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Schach</h2><button class="pg-stats-trigger" onclick="window.PartygamesStats?.open('chess')" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Schach</p><button class="pg-menu-action pg-action-primary" id="btn-schach-local" onclick="openSchach('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2Zm2-2 1-5-2-2 1-4 3-2 1-2 2 2c2 0 4 2 4 5 0 2-1 4-2 5l1 3H7Z"/><circle cx="11.5" cy="7.5" r=".8" fill="currentColor"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-schach-online" onclick="openSchach('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-schach-tutorial" onclick="openSchach('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Schach lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button ch-menu-rules" onclick="openSchachRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('schach')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 <div aria-labelledby="tab-backgammon" class="collection-panel" hidden="" id="panel-backgammon" inert="" role="tabpanel"><div class="pg-panel-head"><h2>Backgammon</h2><button class="pg-stats-trigger" onclick="window.bgOpenStatsModal?.()" type="button">▤ Statistik</button></div><p class="collection-description">2 Spieler · ein/eigene Geräte · Klassisches Brettspiel</p><button class="pg-menu-action pg-action-primary" id="btn-backgammon-local" onclick="openBackgammon('local')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M5 4l2.2 6.5L9.4 4M14.6 4l2.2 6.5L19 4M5 20l2.2-6.5L9.4 20M14.6 20l2.2-6.5L19 20" fill="currentColor" fill-opacity=".35"/></svg><div class="text-left"><div>Auf einem Gerät</div><div>An einem Gerät oder gegen Computer</div></div></button><button class="pg-menu-action pg-action-online" id="btn-backgammon-online" onclick="openBackgammon('online')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><div class="text-left"><div>Online mit Freunden</div><div>Eigene Geräte · Raum erstellen oder beitreten</div></div></button><button class="pg-menu-action pg-action-sheet" id="btn-backgammon-tutorial" onclick="openBackgammon('tutorial')" type="button"><svg aria-hidden="true" class="collection-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4Z"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/><path d="M22 7v6"/></svg><div class="text-left"><div>Backgammon lernen</div><div>Einsteiger, Fortgeschrittene &amp; Übungspartie</div></div></button><div class="game-info-actions"><button class="rules-menu-button bg-menu-rules" onclick="openBackgammonRules()" type="button">Spielregeln</button><button class="rules-menu-button" onclick="openChangelog('backgammon')" type="button">Was ist neu?</button><button class="rules-menu-button app-exit-button" onclick="exitPartygames()" type="button">Beenden</button></div></div>
 </div></div>
-<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.12.4 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
+<button id="pwa-install" type="button" data-no-translate>Als App installieren</button><div class="collection-footer"><p data-no-translate id="collection-version-label">v10.12.5 · Zehn Partyspiele</p><button id="home-turn-status" class="pg-turn-badge" data-tone="stun" data-no-translate type="button" onclick="openAppDiagnostics()" title="App-Diagnose öffnen">TURN: wird geprüft…</button> · <button id="pg-backup-open-btn" data-no-translate type="button" onclick="window.openPartygamesBackup?.()">Backup</button> · <a href="./update.html" style="color:#fde68a;text-decoration:underline;font-size:11px">Update-Hilfe</a> · <a href="./impressum.html" id="footer-impressum-link" style="color:#fde68a;text-decoration:underline;font-size:11px">Impressum</a></div>
 </div>
 <!-- ================= 2A. PASS-AND-PLAY SETUP ================= -->
 <div class="hidden h-full w-full flex flex-col justify-between p-5 safe-bottom overflow-y-auto z-10" id="screen-setup-local">
