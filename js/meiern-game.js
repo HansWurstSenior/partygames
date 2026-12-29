@@ -13,7 +13,7 @@ function name(i){if(g)return g.names[i];const raw=names[i];return !edited[i]&&/^
 const person=i=>'<span data-no-translate>'+esc(name(i))+'</span>';
 function button(label,action,primary=false){return '<button type="button" data-mx="'+action+'"'+(primary?' class="mx-primary"':'')+'>'+esc(label)+'</button>'}
 function save(){try{localStorage.setItem('collection-meiern-setup',JSON.stringify({names,edited,activeFlags,count,startLives,mode}))}catch(e){}}
-try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(stored.activeFlags))activeFlags=activeFlags.map((_,i)=>stored.activeFlags[i]!==false);if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;}}catch(e){}
+try{const stored=JSON.parse(localStorage.getItem('collection-meiern-setup'));if(stored&&Array.isArray(stored.names)){names=names.map((n,i)=>{const v=typeof stored.names[i]==='string'?stored.names[i].trim().slice(0,24):'';return v||n;});edited=edited.map((v,i)=>stored.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));if(Array.isArray(stored.activeFlags))activeFlags=activeFlags.map((_,i)=>stored.activeFlags[i]!==false);if(Number.isInteger(stored.count)&&stored.count>=2&&stored.count<=12)count=stored.count;window.pgEnsureMinActive?.(activeFlags,count,2);if([3,5,6].includes(stored.startLives))startLives=stored.startLives;if(['lives','drinks'].includes(stored.mode))mode=stored.mode;}}catch(e){}
 
 function allowedBids(){
  if(!g)return MiaGame.order;
@@ -280,7 +280,7 @@ out.addEventListener('input',e=>{if(e.target.matches('[data-mx-name]')){const i=
 out.addEventListener('change',e=>{
  if(g)return;
  if(e.target.id==='mx-mode'){mode=e.target.value==='drinks'?'drinks':'lives';save();render();document.getElementById('mx-mode')?.focus()}
- if(e.target.id==='mx-count'){count=Number(e.target.value);save();render();document.getElementById('mx-count')?.focus()}
+ if(e.target.id==='mx-count'){const n=Number(e.target.value);if(Number.isInteger(n)&&n>=2&&n<=12){count=n;window.pgEnsureMinActive?.(activeFlags,count,2);save();render();document.getElementById('mx-count')?.focus();}}
  if(e.target.id==='mx-lives'){startLives=Number(e.target.value);save()}
  if(e.target.matches?.('[data-mx-pos]')){const i=Number(e.target.dataset.mxPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){const top=app.scrollTop,wt=window.scrollY;window.pgMoveItem(names,i,j);window.pgMoveItem(edited,i,j);window.pgMoveItem(activeFlags,i,j);save();render();const el=out.querySelector(`[data-mx-pos="${j}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}}
 });

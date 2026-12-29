@@ -20,6 +20,7 @@ try{
  if(st&&Array.isArray(st.edited)){edited=edited.map((v,i)=>st.edited[i]===true&&names[i]!=='Spieler '+(i+1));}
  if(st&&Array.isArray(st.activeFlags)){activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);}
  if(st&&Number.isInteger(st.count)&&st.count>=2&&st.count<=6)count=st.count;
+ window.pgEnsureMinActive?.(activeFlags,count,2);
  if(st&&typeof st.rulePalifico==='boolean')rulePalifico=st.rulePalifico;
  if(st&&typeof st.ruleCalza==='boolean')ruleCalza=st.ruleCalza;
  if(st&&typeof st.ruleWildOnes==='boolean')ruleWildOnes=st.ruleWildOnes;
@@ -669,7 +670,7 @@ out.addEventListener('focusin',e=>{
 out.addEventListener('change',e=>{
  const t=e.target;
  if(!t)return;
- if(t.id==='pr-count'){const n=Number(t.value);if(n>=2&&n<=6){count=n;savePerudoSetup();render();}}
+ if(t.id==='pr-count'){const n=Number(t.value);if(Number.isInteger(n)&&n>=2&&n<=6){count=n;window.pgEnsureMinActive?.(activeFlags,count,2);savePerudoSetup();render();}}
  else if(t.id==='pr-wild'){ruleWildOnes=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-palifico'){rulePalifico=t.value==='1';savePerudoSetup();render();}
  else if(t.id==='pr-calza'){ruleCalza=t.value==='1';savePerudoSetup();render();}

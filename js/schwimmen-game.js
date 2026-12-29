@@ -11,6 +11,7 @@ function loadSwimLocalSetup(){
   if(raw&&typeof raw==='object'){
    if(Number.isInteger(raw.playerCount)&&raw.playerCount>=2&&raw.playerCount<=6)playerCount=raw.playerCount;
    if(Array.isArray(raw.activeFlags))localActiveFlags=localActiveFlags.map((_,i)=>raw.activeFlags[i]!==false);
+   window.pgEnsureMinActive?.(localActiveFlags,playerCount,2);
    if(raw.aiTypes&&typeof raw.aiTypes==='object'){
     for(const [k,v] of Object.entries(raw.aiTypes)){
      const idx=Number(k);
@@ -139,6 +140,7 @@ function escapeHTML(str) {
         function setPlayerCount(count) {
             if (!Number.isInteger(count) || count < 2 || count > 6) return false;
             playerCount = count;
+            window.pgEnsureMinActive?.(localActiveFlags, playerCount, 2);
             saveSwimLocalSetup();
             for (let index = 2; index <= 6; index++) {
                 const button = document.getElementById('cnt-' + index);

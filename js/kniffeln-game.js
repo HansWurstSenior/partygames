@@ -1275,6 +1275,7 @@ try{
    edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));
    if(Array.isArray(st.activeFlags))activeFlags=activeFlags.map((_,i)=>st.activeFlags[i]!==false);
    if(Number.isInteger(st.count)&&st.count>=1&&st.count<=8)count=st.count;
+   window.pgEnsureMinActive?.(activeFlags,count,count>=2?2:1);
    if(['digital','online','sheet'].includes(st.gameMode))gameMode=st.gameMode;
    if(MULTI_RULES.includes(st.multiYahtzeeRule))multiYahtzeeRule=st.multiYahtzeeRule;
    if(ENTRY_ORDERS.includes(st.entryOrder))entryOrder=st.entryOrder;if(typeof st.knVariant==='string'&&KN_VARIANTS.includes(st.knVariant))knVariant=st.knVariant;
@@ -2869,10 +2870,11 @@ function cancelRoll(){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=fal
 
 function startGame(){
  if(g||app.hidden||!Number.isInteger(count)||count<1||count>8)return;
+ const minAct=count>=2?2:1;
  const activeSlots=names.slice(0,count).map((_,i)=>({idx:i,nm:pName(i).trim().slice(0,24),act:activeFlags[i]!==false})).filter(x=>x.act);
- if(activeSlots.length<1){
+ if(activeSlots.length<minAct){
   const err=document.getElementById('kn-error');
-  if(err)err.textContent=L('Bitte mindestens 1 aktiven Spieler auswählen.','Select at least 1 active player.','Bitte tominnst 1 aktiven Speler wählen.');
+  if(err)err.textContent=minAct===1?L('Bitte mindestens 1 aktiven Spieler auswählen.','Select at least 1 active player.','Bitte tominnst 1 aktiven Speler wählen.'):L('Bitte mindestens 2 aktive Spieler auswählen.','Select at least 2 active players.','Bitte tominnst 2 aktive Spelers wählen.');
   return;
  }
  const clean=activeSlots.map(x=>x.nm);
@@ -2960,7 +2962,7 @@ out.addEventListener('change',e=>{
  if(g)return;
  if(e.target.matches?.('[data-kn-pos]')&&!g){const i=Number(e.target.dataset.knPos),j=Number(e.target.value);if(Number.isInteger(i)&&Number.isInteger(j)&&i!==j&&i>=0&&i<count&&j>=0&&j<count){const nextAi=aiTypes.slice(0,count);window.pgMoveItem(nextAi,i,j);if(gameMode==='digital'&&nextAi[0]!=='human'){e.target.value=String(i);return;}const top=app.scrollTop,wt=window.scrollY;const nmSlice=names.slice(0,count),edSlice=edited.slice(0,count),acSlice=activeFlags.slice(0,count),aiSlice=aiTypes.slice(0,count);window.pgMoveItem(nmSlice,i,j);window.pgMoveItem(edSlice,i,j);window.pgMoveItem(acSlice,i,j);window.pgMoveItem(aiSlice,i,j);nmSlice.forEach((v,k)=>{names[k]=v;});edSlice.forEach((v,k)=>{edited[k]=v;});acSlice.forEach((v,k)=>{activeFlags[k]=v;});aiSlice.forEach((v,k)=>{aiTypes[k]=k===0?'human':v;});saveSetup();render();const el=out.querySelector(`[data-kn-pos="${j}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});app.scrollTop=top;if(window.scrollY!==wt)window.scrollTo(0,wt);}return;}
  if(e.target.matches?.('[data-kn-type]')){const i=Number(e.target.dataset.knType);if(Number.isInteger(i)&&i>0&&i<8){aiTypes[i]=['normal','strong'].includes(e.target.value)?e.target.value:'human';saveSetup();if(gameMode==='digital'){const pSel=out.querySelector(`[data-kn-pos="${i}"]`),opt0=pSel?.querySelector('option[value="0"]');if(opt0)opt0.disabled=aiTypes[i]!=='human';if(i===1){const blk=aiTypes[1]!=='human',s0=out.querySelector('[data-kn-pos="0"]');if(s0){s0.disabled=count<=1||blk;const t=blk?L('Platz 1 muss ein Mensch bleiben','Slot 1 must remain human','Platz 1 mutt en Minsch blieven'):L('Position ändern','Change position','Positschoon ännern');s0.title=t;s0.setAttribute('aria-label',blk?t:(L('Position von Spieler ','Position of player ','Positschoon vun Speler ')+'1'));}}}}return;}
- if(e.target.id==='kn-count'){const next=Number(e.target.value);if(Number.isInteger(next)&&next>=1&&next<=8)count=next;saveSetup();render();document.getElementById('kn-count')?.focus();}
+ if(e.target.id==='kn-count'){const next=Number(e.target.value);if(Number.isInteger(next)&&next>=1&&next<=8){count=next;window.pgEnsureMinActive?.(activeFlags,count,count>=2?2:1);}saveSetup();render();document.getElementById('kn-count')?.focus();}
  if(e.target.dataset.knSetting==='multi-rule'){const fid=e.target.id;if(MULTI_RULES.includes(e.target.value))multiYahtzeeRule=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
  if(e.target.dataset.knSetting==='entry-order'){const fid=e.target.id;if(ENTRY_ORDERS.includes(e.target.value))entryOrder=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}if(e.target.dataset.knSetting==='variant'){const fid=e.target.id;if(KN_VARIANTS.includes(e.target.value))knVariant=e.target.value;saveSetup();render();document.getElementById(fid)?.focus();}
 });
