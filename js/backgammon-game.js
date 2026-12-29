@@ -1415,7 +1415,8 @@ function bgLoadStats() {
     pr: (h.pr !== null && h.pr !== undefined && Number.isFinite(Number(h.pr))) ? Math.round(Number(h.pr) * 10) / 10 : null,
     luck: (h.luck !== null && h.luck !== undefined && Number.isFinite(Number(h.luck))) ? Math.round(Number(h.luck) * 100) / 100 : null,
     eloDelta: Math.round(Number(h.eloDelta) || 0),
-    matId: (typeof h.matId === 'string' && h.matId) ? h.matId.slice(0, 64) : ''
+    matId: (typeof h.matId === 'string' && h.matId) ? h.matId.slice(0, 64) : '',
+    appVersion: (typeof h.appVersion === 'string' && h.appVersion.trim()) ? h.appVersion.trim().slice(0, 20) : ''
    }));
   }
  } catch (_) {}
@@ -1611,7 +1612,8 @@ function bgRecordFinishedGame(game) {
   winType: mult,
   pr: gamePr,
  luck: myLuck,
-  eloDelta
+  eloDelta,
+  appVersion: String(document.querySelector('meta[name="application-version"]')?.content || '').trim().slice(0, 20)
  });
  if (st.history.length > 40) st.history.length = 40;
  let matEntryId = '';
@@ -1659,7 +1661,7 @@ function bgBuildStatsCSV() {
   lines.push(['OPP', op.name, String(op.games), String(op.wins), String(op.losses), String(op.gammons), String(op.backgammons), op.lastPlayed].map(bgCsvCell).join(';'));
  }
  for (const h of st.history) {
-  lines.push(['HIST', h.ts, h.mode, String(h.aiLevel), h.opponent, h.won ? '1' : '0', String(h.scoreW), String(h.scoreL), String(h.matchTarget), h.isMatchEnd ? '1' : '0', String(h.winType), h.pr !== null ? String(h.pr) : '', String(h.eloDelta), (h.luck !== null && h.luck !== undefined) ? String(h.luck) : ''].map(bgCsvCell).join(';'));
+  lines.push(['HIST', h.ts, h.mode, String(h.aiLevel), h.opponent, h.won ? '1' : '0', String(h.scoreW), String(h.scoreL), String(h.matchTarget), h.isMatchEnd ? '1' : '0', String(h.winType), h.pr !== null ? String(h.pr) : '', String(h.eloDelta), (h.luck !== null && h.luck !== undefined) ? String(h.luck) : '', h.appVersion || ''].map(bgCsvCell).join(';'));
  }
  return lines.join('\r\n');
 }
@@ -1733,7 +1735,8 @@ function bgImportStatsCSVText(text) {
     winType: [1,2,3].includes(Number(r[10])) ? Number(r[10]) : 1,
     pr: r[11] !== '' && Number.isFinite(Number(r[11])) ? Math.round(Number(r[11]) * 10) / 10 : null,
     eloDelta: Math.round(Number(r[12]) || 0),
-   luck: (r[13] !== undefined && r[13] !== '' && Number.isFinite(Number(r[13]))) ? Math.round(Number(r[13]) * 100) / 100 : null
+   luck: (r[13] !== undefined && r[13] !== '' && Number.isFinite(Number(r[13]))) ? Math.round(Number(r[13]) * 100) / 100 : null,
+    appVersion: (typeof r[14] === 'string' && r[14].trim()) ? r[14].trim().slice(0, 20) : ''
    });
   }
  }
@@ -1827,6 +1830,7 @@ function bgRenderStatsModal() {
    if (h.pr !== null) metaParts.push(`PR ${h.pr.toFixed(1)}`);
    if (h.luck !== null && h.luck !== undefined) metaParts.push(`Luck ${bgFormatLuck(h.luck)}`);
    if (h.eloDelta !== 0) metaParts.push(`Elo ${h.eloDelta > 0 ? '+' : ''}${h.eloDelta}`);
+   if (h.appVersion) metaParts.push(`v${h.appVersion}`);
    const hasMat = !!(h.matId && Array.isArray(st.matArchive) && st.matArchive.some(x => x && x.id === h.matId));
   const matBtn = hasMat ? `<button type="button" data-bg-mat-dl="${esc(h.matId)}" style="min-height:28px;padding:2px 8px;font-size:11px;white-space:nowrap" title="${esc(L('Match als .mat herunterladen', 'Download match as .mat', 'Match as .mat daalladen'))}">⤓ .mat</button>` : '';
   return `<div class="bg-hist-item"><div><strong>${esc(h.opponent)}</strong><div style="font-size:11px;opacity:.82;margin-top:2px">${esc(metaParts.join(' · '))}</div></div><div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px">${badge}${matBtn}</div></div>`;

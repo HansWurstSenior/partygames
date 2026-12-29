@@ -2244,13 +2244,19 @@ function renderTable(){
   const wIdx=g.players.findIndex(p=>p.name===g.winnerName);
   if(!g.statsRecorded&&window.PartygamesStats){
    g.statsRecorded=true;
-   const maxPot=Math.max(Number(g.biggestPot)||0,g.players.reduce((m,p)=>Math.max(m,Number(p.chips)||0),0));
+   const survivors=g.players.filter(p=>!p.departed&&p.chips>0);
+   const winSeat=survivors.length===1?survivors[0]:(wIdx>=0?g.players[wIdx]:null);
+   const isWin=p=>winSeat?p.idx===winSeat.idx:p.name===g.winnerName;
+   const maxPot=Math.max(0,Math.round(Number(g.biggestPot)||0));
+   const aiResults=g.players.filter(p=>p.isAI).map(p=>({level:normAILevel(p.aiStrength),won:isWin(p)}));
+   const winSuffix=(winSeat&&winSeat.isAI)?(' · '+pkAILevelLabel(normAILevel(winSeat.aiStrength))):'';
    window.PartygamesStats.recordMultiGame('pokern',{
     winner:g.winnerName,
     hands:Number(g.handNum)||0,
     biggestPot:maxPot,
-    detail:(Number(g.handNum)||0)+' Hände · Pot '+maxPot,
-    players:g.players.filter(p=>!p.isAI).map(p=>({name:p.name,won:p.name===g.winnerName}))
+    detail:(Number(g.handNum)||0)+' Hände · Pot '+maxPot+winSuffix,
+    aiResults,
+    players:g.players.filter(p=>!p.isAI).map(p=>({name:p.name,won:isWin(p)}))
    });
   }
   out.innerHTML='<div class="pk-gameover-card">'
