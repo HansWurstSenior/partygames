@@ -738,28 +738,107 @@ function chHandleTutorialMove(mv) {
   chRender();
  }
 }
-function chFormatTagReason(tags) {
- if (!Array.isArray(tags) || !tags.length) return '';
- if (tags.includes('mate')) return L('setzt Schachmatt!', 'delivers checkmate!', 'sett Schachmatt!');
- if (tags.includes('promo')) return L('Bauernumwandlung', 'pawn promotion', 'Buernümwanneln');
- if (tags.includes('check') && tags.includes('capture')) return L('Schach & Figur gewinnen', 'check & capture', 'Schach & Figur winnen');
- if (tags.includes('check')) return L('gibt Schach', 'gives check', 'gifft Schach');
- if (tags.includes('capture')) return L('schlägt Material', 'captures material', 'sleiht Material');
- if (tags.includes('castle')) return L('bringt den König in Sicherheit', 'castles king to safety', 'bringt den König in Sekerheit');
- if (tags.includes('develop')) return L('entwickelt eine Figur', 'develops a piece', 'entwickelt eene Figur');
- if (tags.includes('center')) return L('stärkt das Zentrum', 'strengthens the center', 'stärkt dat Zentrum');
- return L('verbessert deine Stellung', 'improves your position', 'verbetert diene Stellung');
+function chPieceName(type) {
+ if (type === 'P') return L('Bauer', 'Pawn', 'Buer');
+ if (type === 'N') return L('Springer', 'Knight', 'Springer');
+ if (type === 'B') return L('Läufer', 'Bishop', 'Löper');
+ if (type === 'R') return L('Turm', 'Rook', 'Toorn');
+ if (type === 'Q') return L('Dame', 'Queen', 'Dame');
+ if (type === 'K') return L('König', 'King', 'König');
+ return L('Figur', 'Piece', 'Figur');
 }
-function chSanForFenMove(fen, mvObj) {
+function chPieceCapName(type) {
+ if (type === 'P') return L('einen Bauern', 'a pawn', 'eenen Buern');
+ if (type === 'N') return L('einen Springer', 'a knight', 'eenen Springer');
+ if (type === 'B') return L('einen Läufer', 'a bishop', 'eenen Löper');
+ if (type === 'R') return L('einen Turm', 'a rook', 'eenen Toorn');
+ if (type === 'Q') return L('die Dame', 'the queen', 'de Dame');
+ if (type === 'K') return L('den König', 'the king', 'den König');
+ return L('eine Figur', 'a piece', 'eene Figur');
+}
+function chPromoTarget(type) {
+ if (type === 'Q') return L('zur Dame', 'to a Queen', 'to eene Dame');
+ if (type === 'R') return L('zum Turm', 'to a Rook', 'to eenen Toorn');
+ if (type === 'B') return L('zum Läufer', 'to a Bishop', 'to eenen Löper');
+ if (type === 'N') return L('zum Springer', 'to a Knight', 'to eenen Springer');
+ return L('zur Dame', 'to a Queen', 'to eene Dame');
+}
+function chFormatTagReason(tags, info = null) {
+ const list = Array.isArray(tags) ? tags : [];
+ if (info?.isMate || list.includes('mate')) return L('setzt Schachmatt!', 'delivers checkmate!', 'sett Schachmatt!');
+ if (info?.isCheck || list.includes('check')) return L('gibt Schach', 'gives check', 'gifft Schach');
+ if (info?.castle || list.includes('castle')) return L('bringt den König in Sicherheit', 'moves the king to safety', 'bringt den König in Sekerheit');
+ if (list.includes('develop')) {
+  if (info?.pType === 'N') return L('bringt den Springer ins Spiel', 'brings the knight into play', 'bringt den Springer in’t Spöl');
+  if (info?.pType === 'B') return L('bringt den Läufer ins Spiel', 'brings the bishop into play', 'bringt den Löper in’t Spöl');
+  return L('bringt eine Figur ins Spiel', 'develops a piece', 'bringt eene Figur in’t Spöl');
+ }
+ if (list.includes('center')) return L('stärkt die Brettmitte', 'controls the center', 'stärkt de Brettmitt');
+ if (info?.promo || list.includes('promo')) return '';
+ if (info?.capType || list.includes('capture')) return '';
+ return list.length ? L('verbessert deine Stellung', 'improves your position', 'verbetert diene Stellung') : '';
+}
+function chFormatPawnLoss(loss) {
+ const approx = Math.round(loss / 10) / 10;
+ if (Math.abs(approx - 1) < 0.05) return L('ca. 1 Bauer Nachteil', 'approx. 1 pawn worse', 'ca. 1 Buer Nadeel');
+ const numStr = approx.toFixed(1).replace('.', window.gameLanguage === 'en' ? '.' : ',').replace(/([.,])0$/, '');
+ return L('ca. ' + numStr + ' Bauern Nachteil', 'approx. ' + numStr + ' pawns worse', 'ca. ' + numStr + ' Buern Nadeel');
+}
+function chDescribeFenMove(fen, mvObj, sanFallback = '') {
+ const from = (mvObj && Number.isInteger(mvObj.fr) && Number.isInteger(mvObj.fc)) ? sqName(mvObj.fr, mvObj.fc) : '';
+ const to = (mvObj && Number.isInteger(mvObj.tr) && Number.isInteger(mvObj.tc)) ? sqName(mvObj.tr, mvObj.tc) : '';
+ const fallbackCoords = (from && to) ? (from + ' → ' + to) : (sanFallback || '');
  try {
   const st = fromFEN(fen);
-  const leg = legalMovesForSquare(st, mvObj.fr, mvObj.fc).find(m => m.tr === mvObj.tr && m.tc === mvObj.tc && (m.promo || '') === (mvObj.promo || ''));
-  if (!leg) return sqName(mvObj.fr, mvObj.fc) + '→' + sqName(mvObj.tr, mvObj.tc);
+  const leg = mvObj ? legalMovesForSquare(st, mvObj.fr, mvObj.fc).find(m => m.tr === mvObj.tr && m.tc === mvObj.tc && (m.promo || '') === (mvObj.promo || '')) : null;
+  if (!leg) return { label: sanFallback || fallbackCoords, san: sanFallback || '', from, to, pType: '', capType: '', promo: '', castle: '', isCheck: false, isMate: false, fallback: true };
   const next = applyRawMove(st, leg);
-  return buildSAN(st, leg, next, allLegalMoves(next));
+  const nextMoves = allLegalMoves(next);
+  const san = buildSAN(st, leg, next, nextMoves);
+  const moving = st.board[leg.fr][leg.fc] || '';
+  const pType = moving[1] || '';
+  const capPiece = leg.enPassant ? (st.turn === 'w' ? 'bP' : 'wP') : (st.board[leg.tr][leg.tc] || '');
+  const capType = capPiece ? (capPiece[1] || '') : '';
+  const isCheck = isInCheck(next.board, next.turn);
+  const isMate = isCheck && nextMoves.length === 0;
+  let label;
+  if (leg.castle === 'K') label = L('Kurze Rochade', 'Short castle', 'Korte Rochade');
+  else if (leg.castle === 'Q') label = L('Lange Rochade', 'Long castle', 'Lange Rochade');
+  else if (leg.promo) {
+   const prTxt = chPromoTarget(leg.promo);
+   label = capType
+    ? L('Bauer schlägt auf ' + to + ' und wird ' + prTxt, 'Pawn captures on ' + to + ' and promotes ' + prTxt, 'Buer sleiht up ' + to + ' un warrt ' + prTxt)
+    : L('Bauer zieht auf ' + to + ' und wird ' + prTxt, 'Pawn moves to ' + to + ' and promotes ' + prTxt, 'Buer tüht up ' + to + ' un warrt ' + prTxt);
+  } else if (capType) {
+   label = leg.enPassant
+    ? (chPieceName(pType) + ' ' + L('schlägt en passant auf ', 'captures en passant on ', 'sleiht en passant up ') + to)
+    : (chPieceName(pType) + ' ' + L('schlägt ', 'captures ', 'sleiht ') + chPieceCapName(capType) + ' ' + L('auf ', 'on ', 'up ') + to);
+  } else {
+   label = chPieceName(pType) + ' ' + L('auf ', 'to ', 'up ') + to;
+  }
+  return { label, san, from, to, pType, capType, promo: leg.promo || '', castle: leg.castle || '', isCheck, isMate, fallback: false };
  } catch (_) {
-  return sqName(mvObj.fr, mvObj.fc) + '→' + sqName(mvObj.tr, mvObj.tc);
+  return { label: sanFallback || fallbackCoords, san: sanFallback || '', from, to, pType: '', capType: '', promo: '', castle: '', isCheck: false, isMate: false, fallback: true };
  }
+}
+function chMoveHtml(info) {
+ if (!info) return '';
+ const lbl = esc(info.label || info.san || '');
+ if (info.san && info.san !== info.label) return lbl + ' <span class="ch-san-ref">(' + esc(info.san) + ')</span>';
+ return lbl;
+}
+function chMoveText(info) {
+ if (!info) return '';
+ if (info.san && info.san !== info.label) return info.label + ' (' + info.san + ')';
+ return info.label || info.san || '';
+}
+function chParseUciMove(uci) {
+ const s = String(uci || '').trim();
+ if (s.length < 4) return null;
+ const from = parseSq(s.slice(0, 2)), to = parseSq(s.slice(2, 4));
+ if (!from || !to || from.c < 0 || to.c < 0 || from.r < 0 || from.r > 7 || to.r < 0 || to.r > 7) return null;
+ const promo = s.length >= 5 ? s[4].toUpperCase() : '';
+ return { fr: from.r, fc: from.c, tr: to.r, tc: to.c, promo };
 }
 function chRequestPracticeHint() {
  if (!g || g.mode !== 'practice' || g.status !== 'playing' || chIsAiTurn() || coachBusy) return;
@@ -773,66 +852,93 @@ function chRequestPracticeHint() {
   coachBusy = false;
   if (!g || g.mode !== 'practice' || g.turnId !== expectedTurn || !res?.best) { chRender(); return; }
   const b = res.best;
-  const san = chSanForFenMove(fenSnap, b);
-  const reason = chFormatTagReason(b.tags);
-  coachHintMove = { fr: b.fr, fc: b.fc, tr: b.tr, tc: b.tc, san, reason };
+  const bInfo = chDescribeFenMove(fenSnap, b);
+  const reason = chFormatTagReason(b.tags, bInfo);
+  const details = [(!bInfo.fallback && bInfo.from && bInfo.to) ? (bInfo.from + ' → ' + bInfo.to) : '', reason].filter(Boolean).join(' · ');
+  coachHintMove = { fr: b.fr, fc: b.fc, tr: b.tr, tc: b.tc, san: bInfo.san, reason };
   coachFeedback = {
    cls: 'good',
-   title: '💡 ' + L('Tipp vorab: ', 'Pre-move hint: ', 'Tipp vöraf: ') + san,
-   text: sqName(b.fr, b.fc) + ' → ' + sqName(b.tr, b.tc) + (reason ? ' · ' + reason : '')
+   title: '💡 ' + L('Tipp vorab: ', 'Pre-move hint: ', 'Tipp vöraf: ') + chMoveText(bInfo),
+   titleHtml: '💡 ' + esc(L('Tipp vorab: ', 'Pre-move hint: ', 'Tipp vöraf: ')) + chMoveHtml(bInfo),
+   text: details,
+   textHtml: esc(details)
   };
   chRender();
  });
 }
 function chEvaluatePracticeMove(fenBefore, uciPlayed, sanPlayed) {
  if (!window.PartygamesChessAI?.analyzeAsync) return;
+ const playedInfo = chDescribeFenMove(fenBefore, chParseUciMove(uciPlayed), sanPlayed);
  coachBusy = true;
  coachFeedback = {
   cls: '',
-  title: '🔍 ' + L('Coach prüft deinen Zug ', 'Coach analyzing your move ', 'Coach pröövt dienen Toog ') + sanPlayed + ' …',
-  text: ''
+  title: '🔍 ' + L('Coach prüft deinen Zug: ', 'Coach analyzing your move: ', 'Coach pröövt dienen Toog: ') + chMoveText(playedInfo) + ' …',
+  titleHtml: '🔍 ' + esc(L('Coach prüft deinen Zug: ', 'Coach analyzing your move: ', 'Coach pröövt dienen Toog: ')) + chMoveHtml(playedInfo) + ' …',
+  text: '',
+  textHtml: ''
  };
  chRender();
  window.PartygamesChessAI.analyzeAsync(fenBefore, uciPlayed, res => {
   coachBusy = false;
   if (!g || g.mode !== 'practice' || !res?.best) { chRender(); return; }
   const best = res.best;
-  const bestSan = chSanForFenMove(fenBefore, best);
-  const bestReason = chFormatTagReason(best.tags);
+  const bestInfo = chDescribeFenMove(fenBefore, best);
+  const bestReason = chFormatTagReason(best.tags, bestInfo);
+  const altDetails = [(!bestInfo.fallback && bestInfo.from && bestInfo.to) ? (bestInfo.from + ' → ' + bestInfo.to) : '', bestReason].filter(Boolean).join(' · ');
   const pl = res.played;
   const loss = pl ? pl.cpLoss : 0;
   const isBest = !pl || pl.rank === 1 || best.uci === uciPlayed || loss <= 15;
-  const pawns = (loss / 100).toFixed(1).replace('.', window.gameLanguage === 'en' ? '.' : ',');
 
   if (isBest) {
+   const sub = L('Das war der beste Zug in dieser Stellung.', 'That was the best move in this position.', 'Dat weer de beste Toog in disse Stellung.');
    coachFeedback = {
     cls: 'good',
-    title: '🌟 ' + L('Starker Zug! (', 'Strong move! (', 'Starken Toog! (') + sanPlayed + ')',
-    text: L('Das war der beste Zug in dieser Stellung.', 'That was the best move in this position.', 'Dat weer de beste Toog in disse Stellung.')
+    title: '🌟 ' + L('Starker Zug: ', 'Strong move: ', 'Starken Toog: ') + chMoveText(playedInfo),
+    titleHtml: '🌟 ' + esc(L('Starker Zug: ', 'Strong move: ', 'Starken Toog: ')) + chMoveHtml(playedInfo),
+    text: sub,
+    textHtml: esc(sub)
    };
   } else if (loss <= 45) {
+   const lead = L('Knappe Alternative: ', 'Close alternative: ', 'Knappe Alternative: ');
+   const tail = altDetails ? ' · ' + altDetails : '';
    coachFeedback = {
     cls: 'good',
-    title: '✅ ' + L('Guter Zug (', 'Good move (', 'Gooden Toog (') + sanPlayed + ')',
-    text: L('Knappe Alternative war ', 'Close alternative was ', 'Knappe Alternative weer ') + bestSan + (bestReason ? ' (' + bestReason + ').' : '.')
+    title: '✅ ' + L('Guter Zug: ', 'Good move: ', 'Gooden Toog: ') + chMoveText(playedInfo),
+    titleHtml: '✅ ' + esc(L('Guter Zug: ', 'Good move: ', 'Gooden Toog: ')) + chMoveHtml(playedInfo),
+    text: lead + chMoveText(bestInfo) + tail,
+    textHtml: esc(lead) + chMoveHtml(bestInfo) + esc(tail)
    };
   } else if (loss <= 115) {
+   const lead = L('Besser war: ', 'Better was: ', 'Beter weer: ');
+   const tail = altDetails ? ' · ' + altDetails : '';
    coachFeedback = {
     cls: 'inacc',
-    title: '🟡 ' + L('Ungenauigkeit (', 'Inaccuracy (', 'Ungenauigkeit (') + sanPlayed + ')',
-    text: L('Besser war ', 'Better was ', 'Beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + (bestReason ? ', ' + bestReason : '') + ').'
+    title: '🟡 ' + L('Ungenauigkeit: ', 'Inaccuracy: ', 'Ungenauigkeit: ') + chMoveText(playedInfo),
+    titleHtml: '🟡 ' + esc(L('Ungenauigkeit: ', 'Inaccuracy: ', 'Ungenauigkeit: ')) + chMoveHtml(playedInfo),
+    text: lead + chMoveText(bestInfo) + tail,
+    textHtml: esc(lead) + chMoveHtml(bestInfo) + esc(tail)
    };
   } else if (loss <= 260) {
+   const lead = L('Besser war: ', 'Better was: ', 'Beter weer: ');
+   const lossTxt = chFormatPawnLoss(loss);
+   const tail = (altDetails ? ' · ' + altDetails : '') + ' · ' + lossTxt;
    coachFeedback = {
     cls: 'mistake',
-    title: '🟠 ' + L('Fehler (', 'Mistake (', 'Fehler (') + sanPlayed + ')',
-    text: L('Besser war ', 'Better was ', 'Beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + ') · ' + L('ca. ', 'approx. ', 'ca. ') + pawns + ' ' + L('Bauerneinheiten verschenkt.', 'pawns lost.', 'Buern-Eenheiten verschenkt.')
+    title: '🟠 ' + L('Fehler: ', 'Mistake: ', 'Fehler: ') + chMoveText(playedInfo),
+    titleHtml: '🟠 ' + esc(L('Fehler: ', 'Mistake: ', 'Fehler: ')) + chMoveHtml(playedInfo),
+    text: lead + chMoveText(bestInfo) + tail,
+    textHtml: esc(lead) + chMoveHtml(bestInfo) + esc(tail)
    };
   } else {
+   const lead = L('Deutlich besser war: ', 'Much better was: ', 'Düütlich beter weer: ');
+   const undoHint = L('Mit „Zurück“ kannst du es direkt neu versuchen.', 'Use “Undo” to try again right away.', 'Mit „Trügg“ kannst du dat direkt nochmaal versöken.');
+   const tail = (altDetails ? ' · ' + altDetails : '') + '. ' + undoHint;
    coachFeedback = {
     cls: 'blunder',
-    title: '🔴 ' + L('Grober Patzer! (', 'Blunder! (', 'Groven Patzer! (') + sanPlayed + ')',
-    text: L('Deutlich besser war ', 'Much better was ', 'Düütlich beter weer ') + bestSan + ' (' + sqName(best.fr, best.fc) + '→' + sqName(best.tr, best.tc) + (bestReason ? ', ' + bestReason : '') + '). ' + L('Mit „Zurück“ kannst du es direkt neu versuchen.', 'Use “Undo” to try again right away.', 'Mit „Trügg“ kannst du dat direkt nochmaal versöken.')
+    title: '🔴 ' + L('Grober Patzer: ', 'Blunder: ', 'Groven Patzer: ') + chMoveText(playedInfo),
+    titleHtml: '🔴 ' + esc(L('Grober Patzer: ', 'Blunder: ', 'Groven Patzer: ')) + chMoveHtml(playedInfo),
+    text: lead + chMoveText(bestInfo) + tail,
+    textHtml: esc(lead) + chMoveHtml(bestInfo) + esc(tail)
    };
   }
   chRender();
@@ -2398,9 +2504,10 @@ function renderGameBoard() {
  const canHintNow = isPractice && g.status === 'playing' && !chIsAiTurn() && !coachBusy;
  const coachHtml = isPractice
   ? `<div class="ch-coach-box${coachFeedback?.cls ? ' ' + coachFeedback.cls : ''}">`
-    + `<div class="ch-coach-head"><span class="ch-coach-title">${esc(coachFeedback?.title || L('🎓 Schach-Coach bereit', '🎓 Chess Coach ready', '🎓 Schach-Coach klaar'))}</span>`
+    + `<div class="ch-coach-head"><span class="ch-coach-title">${coachFeedback ? (coachFeedback.titleHtml || esc(coachFeedback.title || '')) : esc(L('🎓 Schach-Coach bereit', '🎓 Chess Coach ready', '🎓 Schach-Coach klaar'))}</span>`
     + `<button type="button" class="ch-primary" data-ch="practice-hint" style="min-height:32px;padding:4px 10px;font-size:12px"${canHintNow ? '' : ' disabled'}>💡 ${esc(L('Tipp vorab', 'Pre-move hint', 'Tipp vöraf'))}</button></div>`
-    + `<p class="ch-coach-text">${esc(coachFeedback?.text || L('Ziehe selbst oder hol dir vorab einen Tipp. Nach jedem eigenen Zug bewertet der Coach deinen Zug.', 'Make a move or ask for a hint first. After every move, the coach rates your play.', 'Teeh sülvst oder haal di vöraf eenen Tipp. Na jeden egen Toog bewertet de Coach dienen Toog.'))}</p></div>`
+    + (() => { const ct = coachFeedback ? (coachFeedback.textHtml !== undefined ? coachFeedback.textHtml : esc(coachFeedback.text || '')) : esc(L('Ziehe selbst oder hol dir vorab einen Tipp. Nach jedem eigenen Zug bewertet der Coach deinen Zug.', 'Make a move or ask for a hint first. After every move, the coach rates your play.', 'Teeh sülvst oder haal di vöraf eenen Tipp. Na jeden egen Toog bewertet de Coach dienen Toog.')); return ct ? `<p class="ch-coach-text">${ct}</p>` : ''; })()
+    + `</div>`
   : '';
 
  return ((isOnline && chOnline?.gameNotice) ? `<p class="ch-conn-banner${chOnline.gameNoticeTone === 'ok' ? ' ch-conn-ok' : ''}" role="status" aria-live="polite">${esc(chOnline.gameNotice)}</p>` : '')
