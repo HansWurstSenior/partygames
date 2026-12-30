@@ -752,7 +752,7 @@ function knStyleAreDefaults(){return knDiceTheme==='classic'&&knRollSpeed===2&&k
 function knStyleSummaryText(){
  const th=knActiveDiceTheme().name();
  const am=(KN_ANIM_MODES.find(m=>m.id===knAnimMode)||KN_ANIM_MODES[0]).name();
- const hm=knHighlightMode==='off'?L('Aus','Off','Ut'):(knHighlightMode==='on'?L('An','On','An'):(knHighlightMode==='dopamine'?'Flash+':'Show'));
+ const hm=knHighlightMode==='off'?L('Aus','Off','Ut'):(knHighlightMode==='on'?L('Dezent','Subtle','Sacht'):(knHighlightMode==='dopamine'?'Show+':'Show'));
  return th+' · '+am+' · '+L('T','S','T')+knRollSpeed+' · '+hm;
 }
 function knUpdateStyleSummary(){
@@ -1270,23 +1270,9 @@ function knDetectRollHighlight(game,includeAll=false){
    return {key:'twoPairs',tier:'nice',icon:'✌️',title:L('Zwei Paare!','Two Pairs!','Twee Paare!'),sub:joinSub(sum+' '+L('Augen','pips','Ogen'),rollSub),match:idxOf(pf[0]),alt:pf.slice(1).flatMap(f=>idxOf(f)),sweep:'shine'};
   }
   const uIcons=['','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
-  const td=isTopDown(sheet);
   for(let f=6;f>=1;f--){
    const uCat=UPPER[f-1];
-   if(canTarget(uCat)&&(counts[f]>=3||(td&&counts[f]>=1))){
-    const c=counts[f],m=CAT_META[uCat];
-    return {key:uCat,tier:'spark',icon:uIcons[f],title:c+'× '+L(m.de,m.en,m.pd)+'!',sub:joinSub((c*f)+' '+L('Pkt.','pts','Pkt.'),rollSub),match:idxOf(f),sweep:'shine'};
-   }
-  }
-  if(d10&&canTarget('superChance')&&(sum>=24||td)){
-   return {key:'superChance',tier:'spark',icon:'🌟',title:L('Super Chance!','Super Chance!','Super Chance!'),sub:joinSub(L('Summe ','Sum ','Summ ')+sum,(sum*2)+' '+L('Pkt.','pts','Pkt.'),rollSub),match:allIdx,sweep:'shine'};
-  }
-  if(canTarget('chance')&&(sum>=(ext?25:20)||td)){
-   return {key:'chance',tier:'spark',icon:'🍀',title:L('Chance!','Chance!','Chance!'),sub:joinSub(sum+' '+L('Pkt.','pts','Pkt.'),rollSub),match:allIdx,sweep:'shine'};
-  }
-  for(let f=6;f>=1;f--){
-   const uCat=UPPER[f-1];
-   if(canTarget(uCat)&&counts[f]>=2){
+   if(canTarget(uCat)&&counts[f]>=3){
     const c=counts[f],m=CAT_META[uCat];
     return {key:uCat,tier:'spark',icon:uIcons[f],title:c+'× '+L(m.de,m.en,m.pd)+'!',sub:joinSub((c*f)+' '+L('Pkt.','pts','Pkt.'),rollSub),match:idxOf(f),sweep:'shine'};
    }
@@ -1996,19 +1982,70 @@ function knScratchConfirmMessage(cat,sheet,isDigital=true){
  }
  return parts.join(' ');
 }
+const KN_DOWNGRADE_UPGRADES={
+ smallStraight:['highway','largeStraight'],
+ largeStraight:['highway'],
+ fullHouse:['extremeKniffel','yahtzee','bigFullHouse','twoTriples'],
+ twoPairs:['bigFullHouse','twoTriples','threePairs','fullHouse'],
+ threeKind:['extremeKniffel','yahtzee','bigFullHouse','twoTriples','fourKind','fullHouse'],
+ fourKind:['extremeKniffel','yahtzee','bigFullHouse'],
+ yahtzee:['extremeKniffel'],
+ chance:['extremeKniffel','yahtzee','highway','bigFullHouse','twoTriples','largeStraight','tenOrLess','thirtyThreeOrMore','threePairs','smallStraight'],
+ superChance:['extremeKniffel','yahtzee','highway','bigFullHouse','twoTriples','largeStraight','tenOrLess','thirtyThreeOrMore']
+};
+function knFindUpgradeForPick(cat,dice,sheet){
+ if(!sheet||isTopDown(sheet)||jokerActive(dice,sheet))return null;
+ const cands=KN_DOWNGRADE_UPGRADES[cat];
+ if(!cands||!cands.length)return null;
+ const catPts=calcScore(cat,dice,sheet);
+ if(catPts<=0)return null;
+ const allowed=scoringCategories(dice,sheet);
+ let best=null;
+ for(const up of cands){
+  if(sheet[up]!==null||!allowed.includes(up))continue;
+  const upPts=calcScore(up,dice,sheet);
+  if(upPts<=0)continue;
+  const allowEqual=(cat==='threeKind'&&up==='fourKind'&&upPts===catPts);
+  if(upPts>catPts||allowEqual){
+   if(!best||upPts>best.pts)best={cat:up,pts:upPts,catPts};
+  }
+ }
+ return best;
+}
+function knConfirmDowngrade(cat,up,onConfirm){
+ const cMeta=CAT_META[cat],uMeta=CAT_META[up.cat];
+ const cName=cMeta?L(cMeta.de,cMeta.en,cMeta.pd):cat;
+ const uName=uMeta?L(uMeta.de,uMeta.en,uMeta.pd):up.cat;
+ const msg=up.pts>up.catPts
+  ?L('Du hast „'+uName+'“ (+'+up.pts+') gewürfelt. Wirklich nur „'+cName+'“ (+'+up.catPts+') eintragen?','You rolled “'+uName+'” (+'+up.pts+'). Really score “'+cName+'” (+'+up.catPts+') instead?','Du hest „'+uName+'“ (+'+up.pts+') wörpelt. Würklich bloots „'+cName+'“ (+'+up.catPts+') indregen?')
+  :L('Du hast „'+uName+'“ (+'+up.pts+') gewürfelt. Wirklich im kleineren Feld „'+cName+'“ (+'+up.catPts+') eintragen?','You rolled “'+uName+'” (+'+up.pts+'). Really score in the smaller box “'+cName+'” (+'+up.catPts+')?','Du hest „'+uName+'“ (+'+up.pts+') wörpelt. Würklich in’t lüttjere Feld „'+cName+'“ (+'+up.catPts+') indregen?');
+ const title=L('Höhere Kategorie möglich!','Higher box available!','Höhere Kategorie mööglich!');
+ const okText=L('Trotzdem eintragen','Score anyway','Liekers indregen');
+ const cancelText=L('Abbrechen','Cancel','Afbreken');
+ if(typeof window.pgConfirm==='function'){
+  window.pgConfirm(msg,onConfirm,{title,okText,cancelText});
+  return;
+ }
+ if(collectionConfirm(msg))onConfirm();
+}
 function knRequestPickDigital(cat){
  if(!g||!['digital','online'].includes(g.mode)||!g.hasRolled||rolling||g.over||isAITurn()||!ALL_CATS.includes(cat))return;
  const s=g.sheets[g.current];
  if(!s||s[cat]!==null||!scoringCategories(g.dice,s).includes(cat))return;
  if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
- if(calcScore(cat,g.dice,s)>0){scoreCategoryDigital(cat);return;}
  const gameRef=g,turnId=g.turnId;
- const msg=knScratchConfirmMessage(cat,s,true);
- knConfirmScratch(cat,msg,()=>{
+ const runPick=()=>{
   if(g!==gameRef||!g||g.turnId!==turnId||rolling||g.over||isAITurn())return;
   if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
   scoreCategoryDigital(cat);
- });
+ };
+ if(calcScore(cat,g.dice,s)>0){
+  const up=knFindUpgradeForPick(cat,g.dice,s);
+  if(up){knConfirmDowngrade(cat,up,runPick);return;}
+  scoreCategoryDigital(cat);
+  return;
+ }
+ knConfirmScratch(cat,knScratchConfirmMessage(cat,s,true),runPick);
 }
 
 function scoreCategoryManual(cat,val){
@@ -3453,10 +3490,10 @@ function knRenderStyleModal(pulsePreview=false){
   +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Highlight-Einblendungen','Highlight effects','Highlight-Effekten'))+'</p>'
   +'<div class="kn-style-seg kn-seg-2">'
   +'<button type="button" class="'+(knHighlightMode==='off'?'is-active':'')+'" data-kn-style="highlights" data-val="off">'+esc(L('Aus','Off','Ut'))+'</button>'
-  +'<button type="button" class="'+(knHighlightMode==='on'?'is-active':'')+'" data-kn-style="highlights" data-val="on">'+esc(L('An','On','An'))+'</button>'
+  +'<button type="button" class="'+(knHighlightMode==='on'?'is-active':'')+'" data-kn-style="highlights" data-val="on">'+esc(L('Dezent','Subtle','Sacht'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='plus'?'is-active is-show':'')+'" data-kn-style="highlights" data-val="plus">✨ '+esc(L('Show','Show','Show'))+'</button>'
-  +'<button type="button" class="'+(knHighlightMode==='dopamine'?'is-active is-dopa':'')+'" data-kn-style="highlights" data-val="dopamine">⚡ '+esc(L('Flash+','Flash+','Flash+'))+'</button>'
-  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Volles Effekt-Feuerwerk: Jede Kategorie (auch 3er-Pasch, Full House, 1er–6er & Chance) mit Grafik, Konfetti & Randblitz.','Full fireworks: Every category (incl. 3 of a kind, Full House, 1s–6s & Chance) with banner, confetti & edge glow.','Vull Füürwark: Jede Kategorie (ok 3er-Pasch, Full House, 1er–6er & Chance) mit Grafik, Konfetti & Randblitz.'):(knHighlightMode==='plus'?L('Banner + Effekte direkt auf den Treffer-Würfeln & Feld-Glanz; Gegner dezent & stumm.','Banner + effects right on matching dice & row glow; opponents muted & silent.','Banner + Effekten direkt op de Treffer-Wörpel & Feld-Glanz; Gegner sacht & still.'):(knHighlightMode==='on'?L('Kompaktes Banner & Sound; Gegner dezent & stumm.','Compact banner & sound; opponents muted & silent.','Kompakt Banner & Sound; Gegner sacht & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
+  +'<button type="button" class="'+(knHighlightMode==='dopamine'?'is-active is-dopa':'')+'" data-kn-style="highlights" data-val="dopamine">⚡ '+esc(L('Show+','Show+','Show+'))+'</button>'
+  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Volles Effekt-Feuerwerk: Paschs, Straßen, Full House, Zwei/Drei Paare & 3+ Gleiche oben – mit Konfetti & Randblitz (ohne Chance & einzelne Paare).','Full fireworks: Of-a-kind, straights, Full House, 2/3 pairs & 3+ matching upper dice — with confetti & edge glow (no Chance or single pairs).','Vull Füürwark: Paschs, Straten, Full House, Twee/Dree Paare & 3+ Glieke baven – mit Konfetti & Randblitz (ahn Chance & einzelne Paare).'):(knHighlightMode==='plus'?L('Banner + Effekte direkt auf den Treffer-Würfeln & Feld-Glanz; Gegner dezent & stumm.','Banner + effects right on matching dice & row glow; opponents muted & silent.','Banner + Effekten direkt op de Treffer-Wörpel & Feld-Glanz; Gegner sacht & still.'):(knHighlightMode==='on'?L('Kompaktes Banner & Sound; Gegner dezent & stumm.','Compact banner & sound; opponents muted & silent.','Kompakt Banner & Sound; Gegner sacht & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
   +'<div class="kn-style-footer">'
   +'<button type="button" class="kn-style-reset-btn" data-kn-style="reset"'+(isDef?' disabled':'')+'>↺ '+esc(L('Standard','Default','Standard'))+'</button>'
   +'<span class="kn-style-saved">✓ '+esc(savedTxt)+'</span>'
