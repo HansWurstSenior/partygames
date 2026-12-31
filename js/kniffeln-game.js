@@ -1277,7 +1277,9 @@ function knDetectRollHighlight(game,includeAll=false){
   if(sheet.extremeKniffel===75&&eBonus>0){
    return {key:'extremeKniffel',tier:'extreme',icon:'💥',title:L('Folge-Kniffel Extrem! +'+eBonus,'Extra Yahtzee Extreme! +'+eBonus,'Folge-Kniffel Extrem! +'+eBonus),sub:rollSub,match:allIdx,sweep:'shine'};
   }
-  return {key:'extremeKniffel',tier:'extreme',icon:'💥',title:L('Kniffel Extrem!','Yahtzee Extreme!','Kniffel Extrem!'),sub:joinSub(rollSub,sheet.extremeKniffel===null?L('75 Pkt.','75 pts','75 Pkt.'):''),match:allIdx,sweep:'shine'};
+  if(canTarget('extremeKniffel')){
+   return {key:'extremeKniffel',tier:'extreme',icon:'💥',title:L('Kniffel Extrem!','Yahtzee Extreme!','Kniffel Extrem!'),sub:joinSub(rollSub,L('75 Pkt.','75 pts','75 Pkt.')),match:allIdx,sweep:'shine'};
+  }
  }
  if(counts.some(n=>n>=5)){
   const f5=counts.findIndex(n=>n>=5);
@@ -1286,7 +1288,9 @@ function knDetectRollHighlight(game,includeAll=false){
   if(!d10&&sheet.yahtzee===50&&fBonus>0){
    return {key:'yahtzee',tier:'kniffel',icon:'👑',title:L('Folge-Kniffel! +'+fBonus,'Extra Yahtzee! +'+fBonus,'Folge-Kniffel! +'+fBonus),sub:rollSub,match:m5,sweep:'shine'};
   }
-  return {key:'yahtzee',tier:'kniffel',icon:'👑',title:L('Kniffel!','Yahtzee!','Kniffel!'),sub:joinSub(rollSub,sheet.yahtzee===null?L('50 Pkt.','50 pts','50 Pkt.'):''),match:m5,sweep:'shine'};
+  if(canTarget('yahtzee')){
+   return {key:'yahtzee',tier:'kniffel',icon:'👑',title:L('Kniffel!','Yahtzee!','Kniffel!'),sub:joinSub(rollSub,L('50 Pkt.','50 pts','50 Pkt.')),match:m5,sweep:'shine'};
+  }
  }
  const isHighway=ext&&hasRun(6);
  if(isHighway&&canTarget('highway')){
