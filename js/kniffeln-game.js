@@ -886,7 +886,7 @@ function knPrimeHighlightSig(game){
  knSyncShownTurn(game);
  knLastHighlightSig=(game&&game.hasRolled)?knRollSig(game):'';
  if(game&&game.hasRolled){
-  const curFx=knDetectRollHighlight(game,knIsFlashMode()&&!knIsOpponentTurn(game));
+  const curFx=knDetectRollHighlight(game,!knIsOpponentTurn(game));
   if(curFx&&curFx.key){
    knShownTurnKeys.add(curFx.key);
    const r=knTierRank(curFx.tier);
@@ -913,11 +913,39 @@ function knSetDiceStickyGlow(tier){
  sticky.classList.remove('kn-fx-glow-opp','kn-fx-glow-spark','kn-fx-glow-nice','kn-fx-glow-strong','kn-fx-glow-epic','kn-fx-glow-kniffel','kn-fx-glow-extreme');
  if(tier)sticky.classList.add('kn-fx-glow-'+tier);
 }
+const KN_SPEC_BY_KEY={
+ extremeKniffel:'fire',
+ yahtzee:'crown',
+ highway:'tires',
+ largeStraight:'streak',
+ bigFullHouse:'castle',
+ twoTriples:'prism',
+ threePairs:'bolt',
+ thirtyThreeOrMore:'ember',
+ tenOrLess:'frost',
+ fourKind:'impact'
+};
+const KN_DIE_SPEC_HTML={
+ fire:'<svg class="kn-spec-svg kn-spec-fire-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fl-out" d="M2 100C2 74 14 58 20 40C25 56 32 48 38 22C46 44 50 32 56 12C64 36 71 28 77 44C84 34 90 56 98 76V100Z" fill="#ea580c"/><path class="fl-mid" d="M12 100C14 80 22 66 28 50C34 62 42 52 48 30C55 50 61 44 66 56C72 48 79 66 86 80V100Z" fill="#f97316"/><path class="fl-core" d="M24 100C26 85 33 74 39 62C44 72 50 56 54 46C60 60 65 68 72 80C75 88 76 94 76 100Z" fill="#fef08a"/></svg><span class="kn-ember e1"></span><span class="kn-ember e2"></span><span class="kn-ember e3"></span>',
+ crown:'<svg class="kn-spec-svg kn-spec-crown-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="cr-star s1" d="M20 8L23 17L32 20L23 23L20 32L17 23L8 20L17 17Z" fill="#fef08a" stroke="#b45309" stroke-width="2"/><path class="cr-star s2" d="M80 12L82.5 19.5L90 22L82.5 24.5L80 32L77.5 24.5L70 22L77.5 19.5Z" fill="#fde047" stroke="#b45309" stroke-width="2"/><path class="cr-star s3" d="M50 5L52 11L58 13L52 15L50 21L48 15L42 13L48 11Z" fill="#fff" stroke="#d97706" stroke-width="1.5"/></svg>',
+ castle:'<svg class="kn-spec-svg kn-spec-gem-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon class="gm-main" points="50,6 60,20 50,34 40,20" fill="#e879f9" stroke="#fef08a" stroke-width="2.5"/><path class="gm-ray r1" d="M16 14L19 22L27 25L19 28L16 36L13 28L5 25L13 22Z" fill="#fde047"/><path class="gm-ray r2" d="M84 56L87 64L95 67L87 70L84 78L81 70L73 67L81 64Z" fill="#c084fc"/></svg>',
+ prism:'<svg class="kn-spec-svg kn-spec-gem-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon class="gm-main" points="50,12 63,30 50,48 37,30" fill="#c084fc" fill-opacity=".86" stroke="#fff" stroke-width="2"/><path class="gm-ray r1" d="M22 64L26 73L35 77L26 81L22 90L18 81L9 77L18 73Z" fill="#e0f2fe"/><path class="gm-ray r2" d="M78 10L81 18L89 21L81 24L78 32L75 24L67 21L75 18Z" fill="#fde047"/></svg>',
+ bolt:'<svg class="kn-spec-svg kn-spec-bolt-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bl-main" d="M58 4L24 52H48L38 96L76 44H52Z" fill="#fde047" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/></svg>',
+ ember:'<span class="kn-ember em1"></span><span class="kn-ember em2"></span><span class="kn-ember em3"></span><span class="kn-ember em4"></span>',
+ frost:'<svg class="kn-spec-svg kn-spec-frost-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="fr-flake f1" stroke="#0369a1" stroke-width="1.5" fill="#e0f2fe"><path d="M22 8L24.5 18L34 15L26 22L34 29L24.5 26L22 36L19.5 26L10 29L18 22L10 15L19.5 18Z"/></g><g class="fr-flake f2" stroke="#0284c7" stroke-width="1.5" fill="#bae6fd"><path d="M78 52L80 60L88 58L82 64L88 70L80 68L78 76L76 68L68 70L74 64L68 58L76 60Z"/></g><path class="fr-shimmer" d="M52 10L54 17L61 19L54 21L52 28L50 21L43 19L50 17Z" fill="#fff"/></svg>',
+ impact:'<svg class="kn-spec-svg kn-spec-impact-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="im-burst" d="M50 2L56 26L78 12L66 34L96 36L70 50L94 68L64 64L72 92L50 72L28 92L36 64L6 68L30 50L4 36L34 34L22 12L44 26Z" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/><path class="im-core" d="M12 12L28 28M88 12L72 28M12 88L28 72M88 88L72 72" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+const KN_TRAY_FX_HTML={
+ tires:'<svg class="kn-tray-tires-svg" viewBox="0 0 420 84" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="kn-tire-glow" opacity=".52"><rect x="0" y="13" width="420" height="19" rx="2" fill="#fde047" fill-opacity=".24"/><rect x="0" y="51" width="420" height="19" rx="2" fill="#fde047" fill-opacity=".24"/></g><g class="kn-tire-track" fill="#0f172a" fill-opacity=".86" stroke="#f8fafc" stroke-opacity=".35" stroke-width=".6"><path d="M6 15h10l6 7-6 7H6l6-7zM28 15h10l6 7-6 7H28l6-7zM50 15h10l6 7-6 7H50l6-7zM72 15h10l6 7-6 7H72l6-7zM94 15h10l6 7-6 7H94l6-7zM116 15h10l6 7-6 7H116l6-7zM138 15h10l6 7-6 7H138l6-7zM160 15h10l6 7-6 7H160l6-7zM182 15h10l6 7-6 7H182l6-7zM204 15h10l6 7-6 7H204l6-7zM226 15h10l6 7-6 7H226l6-7zM248 15h10l6 7-6 7H248l6-7zM270 15h10l6 7-6 7H270l6-7zM292 15h10l6 7-6 7H292l6-7zM314 15h10l6 7-6 7H314l6-7zM336 15h10l6 7-6 7H336l6-7zM358 15h10l6 7-6 7H358l6-7zM380 15h10l6 7-6 7H380l6-7zM402 15h10l6 7-6 7H402l6-7z"/><path d="M6 53h10l6 7-6 7H6l6-7zM28 53h10l6 7-6 7H28l6-7zM50 53h10l6 7-6 7H50l6-7zM72 53h10l6 7-6 7H72l6-7zM94 53h10l6 7-6 7H94l6-7zM116 53h10l6 7-6 7H116l6-7zM138 53h10l6 7-6 7H138l6-7zM160 53h10l6 7-6 7H160l6-7zM182 53h10l6 7-6 7H182l6-7zM204 53h10l6 7-6 7H204l6-7zM226 53h10l6 7-6 7H226l6-7zM248 53h10l6 7-6 7H248l6-7zM270 53h10l6 7-6 7H270l6-7zM292 53h10l6 7-6 7H292l6-7zM314 53h10l6 7-6 7H314l6-7zM336 53h10l6 7-6 7H336l6-7zM358 53h10l6 7-6 7H358l6-7zM380 53h10l6 7-6 7H380l6-7zM402 53h10l6 7-6 7H402l6-7z"/></g><line x1="0" y1="42" x2="420" y2="42" stroke="#fde047" stroke-opacity=".68" stroke-width="2" stroke-dasharray="16 14"/></svg><span class="kn-tire-sweep" aria-hidden="true"></span>',
+ streak:'<svg class="kn-tray-streak-svg" viewBox="0 0 420 84" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="st-l1" d="M-20 20L440 16" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><path class="st-l2" d="M-40 42L440 42" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/><path class="st-l3" d="M-20 64L440 68" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/></svg>'
+};
 function knClearDieFxDom(){
  out.querySelectorAll('.kn-die-btn').forEach(el=>{
   el.classList.remove('kn-die-fx-match','kn-die-fx-alt','kn-die-fx-dim','kn-die-fx-opp','kn-die-fx-shine','kn-die-fx-hop','kn-die-fx-wave','kn-die-tier-spark','kn-die-tier-nice','kn-die-tier-strong','kn-die-tier-epic','kn-die-tier-kniffel','kn-die-tier-extreme');
   el.style.removeProperty('--kn-fx-i');
+  el.querySelectorAll('.kn-die-spec').forEach(s=>s.remove());
  });
+ out.querySelectorAll('.kn-tray-fx').forEach(el=>el.remove());
 }
 function knApplyDieFxDom(animate=false){
  knClearDieFxDom();
@@ -941,12 +969,29 @@ function knApplyDieFxDom(animate=false){
     if(animate&&!reduced){
      if(orderMap.has(idx))btn.style.setProperty('--kn-fx-i',String(orderMap.get(idx)));
      btn.classList.add('kn-die-fx-hop',fx.sweep==='wave'?'kn-die-fx-wave':'kn-die-fx-shine');
+     if(fx.spec&&KN_DIE_SPEC_HTML[fx.spec]){
+      const sp=document.createElement('span');
+      sp.className='kn-die-spec kn-spec-'+fx.spec+(inA?' is-alt':'');
+      sp.setAttribute('aria-hidden','true');
+      sp.innerHTML=KN_DIE_SPEC_HTML[fx.spec];
+      btn.appendChild(sp);
+     }
     }
    }
   }else{
    btn.classList.add('kn-die-fx-dim');
   }
  });
+ if(animate&&!reduced&&!isOpp&&fx.spec&&KN_TRAY_FX_HTML[fx.spec]){
+  const sticky=out.querySelector('.kn-dice-sticky');
+  if(sticky){
+   const ov=document.createElement('div');
+   ov.className='kn-tray-fx kn-tray-fx-'+fx.spec;
+   ov.setAttribute('aria-hidden','true');
+   ov.innerHTML=KN_TRAY_FX_HTML[fx.spec];
+   sticky.appendChild(ov);
+  }
+ }
 }
 function knClearDieFx(){
  if(knDieFxTimer){clearTimeout(knDieFxTimer);knDieFxTimer=null;}
@@ -1165,7 +1210,8 @@ function knShowFxBanner(fx){
    match:fx.match,
    alt:fx.alt||[],
    sweep:fx.sweep||'shine',
-   waveOrder:fx.waveOrder||fx.match
+   waveOrder:fx.waveOrder||fx.match,
+   spec:(isDopa&&!reduced&&fx.key&&KN_SPEC_BY_KEY[fx.key])?KN_SPEC_BY_KEY[fx.key]:''
   };
   const sig=knRollSig(g);
   const doAnim=sig!==knDieFxAnimSig;
@@ -1287,7 +1333,7 @@ function knMaybeCheckRollHighlight(){
  if(!sig||sig===knLastHighlightSig)return;
  knLastHighlightSig=sig;
  const isOpp=knIsOpponentTurn(g);
- const fx=knDetectRollHighlight(g,knIsFlashMode()&&!isOpp);
+ const fx=knDetectRollHighlight(g,!isOpp);
  if(!fx)return;
  const rank=knTierRank(fx.tier);
  if(knShownTurnKeys.has(fx.key)||rank<knShownTurnMaxTier)return;
@@ -2108,7 +2154,7 @@ function renderScoreSheet(){
  const totalRounds=activeCatsForSheet(g.sheets[0]).length;
  const showChips=isD10Kniffel(g)&&['digital','online'].includes(g.mode);
  const activeChipReady=canUseExtraChip(g)&&!rolling&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx));
- const curHighlight=((knHighlightMode==='plus'||knHighlightMode==='dopamine')&&['digital','online'].includes(g.mode)&&g.hasRolled&&!rolling&&!g.over&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx)))?knDetectRollHighlight(g,knIsFlashMode()):null;
+ const curHighlight=((knHighlightMode==='plus'||knHighlightMode==='dopamine')&&['digital','online'].includes(g.mode)&&g.hasRolled&&!rolling&&!g.over&&!isAITurn()&&(g.mode!=='online'||(knOnline&&g.current===knOnline.myIdx)))?knDetectRollHighlight(g,true):null;
  const colOrder=g.names.map((_,i)=>i);
  if(g.mode==='online'&&knOnline&&Number.isInteger(knOnline.myIdx)&&knOnline.myIdx>0&&knOnline.myIdx<colOrder.length){
   colOrder.splice(knOnline.myIdx,1);colOrder.unshift(knOnline.myIdx);
@@ -3493,7 +3539,7 @@ function knRenderStyleModal(pulsePreview=false){
   +'<button type="button" class="'+(knHighlightMode==='on'?'is-active':'')+'" data-kn-style="highlights" data-val="on">'+esc(L('Dezent','Subtle','Sacht'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='plus'?'is-active is-show':'')+'" data-kn-style="highlights" data-val="plus">✨ '+esc(L('Show','Show','Show'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='dopamine'?'is-active is-dopa':'')+'" data-kn-style="highlights" data-val="dopamine">⚡ '+esc(L('Show+','Show+','Show+'))+'</button>'
-  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Volles Effekt-Feuerwerk: Paschs, Straßen, Full House, Zwei/Drei Paare & 3+ Gleiche oben – mit Konfetti & Randblitz (ohne Chance & einzelne Paare).','Full fireworks: Of-a-kind, straights, Full House, 2/3 pairs & 3+ matching upper dice — with confetti & edge glow (no Chance or single pairs).','Vull Füürwark: Paschs, Straten, Full House, Twee/Dree Paare & 3+ Glieke baven – mit Konfetti & Randblitz (ahn Chance & einzelne Paare).'):(knHighlightMode==='plus'?L('Banner + Effekte direkt auf den Treffer-Würfeln & Feld-Glanz; Gegner dezent & stumm.','Banner + effects right on matching dice & row glow; opponents muted & silent.','Banner + Effekten direkt op de Treffer-Wörpel & Feld-Glanz; Gegner sacht & still.'):(knHighlightMode==='on'?L('Kompaktes Banner & Sound; Gegner dezent & stumm.','Compact banner & sound; opponents muted & silent.','Kompakt Banner & Sound; Gegner sacht & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
+  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Alle Treffer-Kategorien mit vollem Feuerwerk: Konfetti, Randblitz & Spezialeffekten (Flammen, Reifenspuren, Blitze u. a.).','All scoring combos with full fireworks: confetti, edge glow & signature effects (flames, tire tracks, bolts & more).','All Treffer-Kategorien mit vull Füürwark: Konfetti, Randblitz & Spezial-Effekten (Flammen, Reifensporen, Blitze u. a.).'):(knHighlightMode==='plus'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) mit Banner, Würfel-Effekt & Feld-Glanz; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) with banner, dice glow & row highlight; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) mit Banner, Wörpel-Effekt & Feld-Glanz; Gegner ruhig & still.'):(knHighlightMode==='on'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) als kompaktes Banner & Sound; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) as a compact banner & sound; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) as kompakt Banner & Sound; Gegner ruhig & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
   +'<div class="kn-style-footer">'
   +'<button type="button" class="kn-style-reset-btn" data-kn-style="reset"'+(isDef?' disabled':'')+'>↺ '+esc(L('Standard','Default','Standard'))+'</button>'
   +'<span class="kn-style-saved">✓ '+esc(savedTxt)+'</span>'
