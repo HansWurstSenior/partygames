@@ -1807,6 +1807,7 @@ function knDetectRerollRisk(game){
  const anyUnheld=dice.some((_,i)=>!held[i]);
  let preserved=true;
  const k=fx.key;
+ if(k==='twoPairs')return null;
  if(k==='extremeKniffel')preserved=heldCounts.includes(6);
  else if(k==='yahtzee')preserved=heldCounts.some(n=>n>=5);
  else if(k==='highway')preserved=hasHeldRun(6);
@@ -1816,7 +1817,6 @@ function knDetectRerollRisk(game){
  else if(k==='smallStraight')preserved=hasHeldRun(4);
  else if(k==='tenOrLess'||k==='thirtyThreeOrMore')preserved=!anyUnheld;
  else if(k==='threePairs')preserved=heldCounts.filter(n=>n>=2).length>=3;
- else if(k==='twoPairs')preserved=heldCounts.filter(n=>n>=2).length>=2;
  else if(k==='fourKind')preserved=heldCounts.some(n=>n>=4);
  else if(k==='fullHouse')preserved=heldCounts.some(n=>n>=3)&&heldCounts.filter(n=>n>=2).length>=2;
  else if(k==='threeKind')preserved=heldCounts.some(n=>n>=3);
