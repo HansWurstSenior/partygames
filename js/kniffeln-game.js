@@ -695,7 +695,7 @@ let g=null,rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=nu
 let knAudioCtx=null,knFxTimer=null,knDieFxTimer=null,knTrayPunchTimer=null,knLandTimer=null,knLandMask=null,knLastScored=null,knLastScoredTimer=null,knLastHighlightSig='',knActiveFxTier='',knActiveDieFx=null,knDieFxAnimSig='',knShownTurnId=-1,knShownTurnKeys=new Set(),knShownTurnMaxTier=0;
 const KN_HIGHLIGHT_MODES=['off','on','plus','dopamine'];
 function knIsFlashMode(){return knHighlightMode==='dopamine';}
-let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knTensionActive=false;
+let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knRerollGuard=false,knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knTensionActive=false;
 const KN_LOCK_SVG='<span class="kn-lock-badge" aria-hidden="true"><svg class="kn-lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.8 7V5.1a3.2 3.2 0 0 1 6.4 0V7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="2.8" y="7" width="10.4" height="7.2" rx="2" fill="currentColor"/></svg></span>';
 const KN_DICE_THEMES=[
  {id:'classic',pal:null,sw:'#fff7dd',rim:'#c6a662',pip:'#1d2622',name:()=>L('Klassisch','Classic','Klassisch')},
@@ -748,12 +748,12 @@ function knIsOpponentTurn(game){
  return game.mode==='digital'&&Array.isArray(game.ai)&&!!normalizeAiLevel(game.ai[game.current]);
 }
 function knAllDiceHeld(game){return !!(game&&game.hasRolled&&Array.isArray(game.dice)&&game.dice.length>0&&Array.isArray(game.held)&&game.held.length===game.dice.length&&game.held.every(Boolean));}
-function knStyleAreDefaults(){return knDiceTheme==='classic'&&knRollSpeed===2&&knAnimMode==='shake'&&knHighlightMode==='plus';}
+function knStyleAreDefaults(){return knDiceTheme==='classic'&&knRollSpeed===2&&knAnimMode==='shake'&&knHighlightMode==='plus'&&!knRerollGuard;}
 function knStyleSummaryText(){
  const th=knActiveDiceTheme().name();
  const am=(KN_ANIM_MODES.find(m=>m.id===knAnimMode)||KN_ANIM_MODES[0]).name();
  const hm=knHighlightMode==='off'?L('Aus','Off','Ut'):(knHighlightMode==='on'?L('Dezent','Subtle','Sacht'):(knHighlightMode==='dopamine'?'Show+':'Show'));
- return th+' · '+am+' · '+L('T','S','T')+knRollSpeed+' · '+hm;
+ return th+' · '+am+' · '+L('T','S','T')+knRollSpeed+' · '+hm+(knRerollGuard?' · '+L('Schutz','Guard','Schuutz'):'');
 }
 function knUpdateStyleSummary(){
  const txt=knStyleSummaryText();
@@ -947,6 +947,24 @@ function knClearDieFxDom(){
  });
  out.querySelectorAll('.kn-tray-fx').forEach(el=>el.remove());
 }
+function knIsExtendedShowFx(fx,game){
+ if(!fx||!game)return false;
+ const sh=game.sheets?.[game.current];
+ if(!sh)return false;
+ const canT=cat=>isTopDown(sh)?nextTopDownCat(sh)===cat:sh[cat]===null;
+ if(fx.key==='extremeKniffel'){
+  if(sh.extremeKniffel===75&&extremeBonusPoints(sh)>0)return true;
+  return canT('extremeKniffel');
+ }
+ if(fx.key==='highway'&&canT('highway'))return true;
+ if(fx.key==='bigFullHouse'&&canT('bigFullHouse'))return true;
+ if(fx.key==='twoTriples'&&canT('twoTriples'))return true;
+ if(fx.key==='yahtzee'&&!isExtremeKniffel(sh)){
+  if(sh.yahtzee===50&&extraYahtzeePoints(sh)>0)return true;
+  return canT('yahtzee');
+ }
+ return false;
+}
 function knApplyDieFxDom(animate=false){
  knClearDieFxDom();
  if(!knActiveDieFx||(knHighlightMode!=='plus'&&knHighlightMode!=='dopamine')||!g||rolling)return;
@@ -971,7 +989,7 @@ function knApplyDieFxDom(animate=false){
      btn.classList.add('kn-die-fx-hop',fx.sweep==='wave'?'kn-die-fx-wave':'kn-die-fx-shine');
      if(fx.spec&&KN_DIE_SPEC_HTML[fx.spec]){
       const sp=document.createElement('span');
-      sp.className='kn-die-spec kn-spec-'+fx.spec+(inA?' is-alt':'');
+      sp.className='kn-die-spec kn-spec-'+fx.spec+(inA?' is-alt':'')+(fx.long?' is-long':'');
       sp.setAttribute('aria-hidden','true');
       sp.innerHTML=KN_DIE_SPEC_HTML[fx.spec];
       btn.appendChild(sp);
@@ -986,7 +1004,7 @@ function knApplyDieFxDom(animate=false){
   const sticky=out.querySelector('.kn-dice-sticky');
   if(sticky){
    const ov=document.createElement('div');
-   ov.className='kn-tray-fx kn-tray-fx-'+fx.spec;
+   ov.className='kn-tray-fx kn-tray-fx-'+fx.spec+(fx.long?' is-long':'');
    ov.setAttribute('aria-hidden','true');
    ov.innerHTML=KN_TRAY_FX_HTML[fx.spec];
    sticky.appendChild(ov);
@@ -1120,14 +1138,17 @@ function knShowFxBanner(fx){
  const reduced=knReducedMotion();
  const isOpp=!!fx.isOpponent;
  const isDopa=knIsFlashMode()&&!isOpp;
+ const isLong=isDopa&&!reduced&&!fx.noGlow&&knIsExtendedShowFx(fx,g);
  const tier=fx.tier||'strong';
- const dur=fx.durationMs||(isOpp?1550:(isDopa
-  ?(tier==='extreme'?2650:(tier==='kniffel'?2350:(tier==='epic'?2050:(tier==='strong'?1750:(tier==='nice'?1550:1250)))))
-  :(tier==='extreme'?2350:(tier==='kniffel'?2100:(tier==='epic'?1850:(tier==='strong'?1650:(tier==='nice'?1450:1150)))))));
+ const dur=fx.durationMs||(isOpp?1550:(isLong
+  ?(fx.key==='extremeKniffel'?4200:(fx.key==='yahtzee'?3800:3600))
+  :(isDopa
+   ?(tier==='extreme'?2650:(tier==='kniffel'?2350:(tier==='epic'?2050:(tier==='strong'?1750:(tier==='nice'?1550:1250)))))
+   :(tier==='extreme'?2350:(tier==='kniffel'?2100:(tier==='epic'?1850:(tier==='strong'?1650:(tier==='nice'?1450:1150))))))));
  if(isDopa&&!reduced&&tier!=='spark'){
   const screenFx=document.createElement('div');
   screenFx.id='kn-fx-screen';
-  screenFx.className='kn-fx-screen kn-fx-tier-'+tier;
+  screenFx.className='kn-fx-screen kn-fx-tier-'+tier+(isLong?' is-long':'');
   screenFx.setAttribute('aria-hidden','true');
   app.appendChild(screenFx);
  }
@@ -1137,7 +1158,7 @@ function knShowFxBanner(fx){
  host.setAttribute('role','status');
  host.setAttribute('aria-live','polite');
  const banner=document.createElement('div');
- banner.className='kn-fx-banner kn-fx-tier-'+tier+(isOpp?' is-opponent':'')+(isDopa?' is-dopamine':'')+(reduced?' is-reduced':'');
+ banner.className='kn-fx-banner kn-fx-tier-'+tier+(isOpp?' is-opponent':'')+(isDopa?' is-dopamine':'')+(isLong?' is-long':'')+(reduced?' is-reduced':'');
  if(isDopa&&!fx.durationMs)banner.style.animationDuration=dur+'ms';
  const titleEl=document.createElement('div');
  titleEl.className='kn-fx-title';
@@ -1211,14 +1232,15 @@ function knShowFxBanner(fx){
    alt:fx.alt||[],
    sweep:fx.sweep||'shine',
    waveOrder:fx.waveOrder||fx.match,
-   spec:(isDopa&&!reduced&&fx.key&&KN_SPEC_BY_KEY[fx.key])?KN_SPEC_BY_KEY[fx.key]:''
+   spec:(isDopa&&!reduced&&fx.key&&KN_SPEC_BY_KEY[fx.key])?KN_SPEC_BY_KEY[fx.key]:'',
+   long:isLong
   };
   const sig=knRollSig(g);
   const doAnim=sig!==knDieFxAnimSig;
   if(doAnim)knDieFxAnimSig=sig;
   knApplyDieFxDom(doAnim);
   const nSteps=Math.max(1,(fx.waveOrder||fx.match).length);
-  const dieDur=reduced?850:(isOpp?850:(tier==='spark'?820:Math.min(1150,Math.max(920,740+Math.max(0,nSteps-1)*75))));
+  const dieDur=reduced?850:(isOpp?850:(isLong?(fx.key==='extremeKniffel'?2550:(fx.key==='highway'?2450:2300)):(tier==='spark'?820:Math.min(1150,Math.max(920,740+Math.max(0,nSteps-1)*75)))));
   knDieFxTimer=setTimeout(()=>knClearDieFx(),dieDur);
  }
  if(!isOpp&&!fx.noSfx){
@@ -1430,7 +1452,7 @@ function knNotifyLeave(){
 }
 knResetOnline(false);
 
-function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,activeFlags,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes,diceTheme:knDiceTheme,rollSpeed:knRollSpeed,animMode:knAnimMode,highlightMode:knHighlightMode,showHighlights:knHighlightMode!=='off'}))}catch(e){}}
+function saveSetup(){try{localStorage.setItem('collection-kniffeln-setup',JSON.stringify({names,edited,activeFlags,count,gameMode:gameMode==='online'?'digital':gameMode,multiYahtzeeRule,entryOrder,knVariant,ai:aiTypes,diceTheme:knDiceTheme,rollSpeed:knRollSpeed,animMode:knAnimMode,highlightMode:knHighlightMode,showHighlights:knHighlightMode!=='off',rerollGuard:knRerollGuard}))}catch(e){}}
 try{
  const st=JSON.parse(localStorage.getItem('collection-kniffeln-setup'));
  if(st&&typeof st==='object'){
@@ -1439,6 +1461,7 @@ try{
   if(KN_ANIM_MODE_IDS.includes(st.animMode))knAnimMode=st.animMode;
   if(KN_HIGHLIGHT_MODES.includes(st.highlightMode))knHighlightMode=st.highlightMode;
   else if(typeof st.showHighlights==='boolean')knHighlightMode=st.showHighlights?'plus':'off';
+  if(typeof st.rerollGuard==='boolean')knRerollGuard=st.rerollGuard;
   if(Array.isArray(st.names)){
    names=names.map((n,i)=>{const v=typeof st.names[i]==='string'?st.names[i].trim().slice(0,24):'';return v||n;});
    edited=edited.map((v,i)=>st.edited?.[i]===true&&names[i]!=='Spieler '+(i+1));
@@ -1759,6 +1782,104 @@ function knTriggerLocalWobble(heldMask=null,withSfx=false,isTension=false){
    if(g){knTriggerLand(prevHeld);render();}
   },knRollDurationMs(false,false));
  }
+function knDetectRerollRisk(game){
+ if(!game||!['digital','online'].includes(game.mode)||!game.hasRolled||game.over||game.rollsLeft<=0)return null;
+ const sheet=game.sheets?.[game.current];
+ if(!sheet||!validDice(game.dice,sheet))return null;
+ const fx=knDetectRollHighlight(game,true);
+ if(!fx||!fx.key)return null;
+ const dice=game.dice;
+ const held=Array.isArray(game.held)?game.held:[];
+ const counts=Array(10).fill(0);
+ const heldCounts=Array(10).fill(0);
+ for(let i=0;i<dice.length;i++){
+  counts[dice[i]]++;
+  if(held[i])heldCounts[dice[i]]++;
+ }
+ const hasHeldRun=len=>{
+  for(let s=0;s<=10-len;s++){
+   let ok=true;
+   for(let k=0;k<len;k++)if(heldCounts[s+k]<=0){ok=false;break;}
+   if(ok)return true;
+  }
+  return false;
+ };
+ const anyUnheld=dice.some((_,i)=>!held[i]);
+ let preserved=true;
+ const k=fx.key;
+ if(k==='extremeKniffel')preserved=heldCounts.includes(6);
+ else if(k==='yahtzee')preserved=heldCounts.some(n=>n>=5);
+ else if(k==='highway')preserved=hasHeldRun(6);
+ else if(k==='bigFullHouse')preserved=heldCounts.includes(4)&&heldCounts.includes(2);
+ else if(k==='twoTriples')preserved=heldCounts.filter(n=>n>=3).length>=2;
+ else if(k==='largeStraight')preserved=hasHeldRun(5);
+ else if(k==='smallStraight')preserved=hasHeldRun(4);
+ else if(k==='tenOrLess'||k==='thirtyThreeOrMore')preserved=!anyUnheld;
+ else if(k==='threePairs')preserved=heldCounts.filter(n=>n>=2).length>=3;
+ else if(k==='twoPairs')preserved=heldCounts.filter(n=>n>=2).length>=2;
+ else if(k==='fourKind')preserved=heldCounts.some(n=>n>=4);
+ else if(k==='fullHouse')preserved=heldCounts.some(n=>n>=3)&&heldCounts.filter(n=>n>=2).length>=2;
+ else if(k==='threeKind')preserved=heldCounts.some(n=>n>=3);
+ else{
+  const uIdx=UPPER.indexOf(k);
+  if(uIdx>=0){
+   const f=uIdx+1;
+   preserved=heldCounts[f]>=counts[f];
+  }
+ }
+ if(preserved)return null;
+ const contrib=new Set([...(fx.match||[]),...(fx.alt||[])]);
+ let heldContrib=0,unheldContrib=0;
+ contrib.forEach(idx=>{
+  if(idx>=0&&idx<dice.length){
+   if(held[idx])heldContrib++;
+   else unheldContrib++;
+  }
+ });
+ if(unheldContrib===0){
+  unheldContrib=dice.reduce((acc,_,i)=>acc+(held[i]?0:1),0);
+ }
+ let pts=calcScore(k,dice,sheet);
+ if(k==='extremeKniffel'&&sheet.extremeKniffel===75&&extremeBonusPoints(sheet)>0)pts=extremeBonusPoints(sheet);
+ else if(k==='yahtzee'&&!isD10Kniffel(sheet)&&sheet.yahtzee===50&&extraYahtzeePoints(sheet)>0)pts=extraYahtzeePoints(sheet);
+ const meta=CAT_META[k];
+ const name=meta?L(meta.de,meta.en,meta.pd):k;
+ return {key:k,name,pts,heldContrib,unheldContrib,allSixRisk:(k==='tenOrLess'||k==='thirtyThreeOrMore')};
+}
+function knConfirmReroll(risk,onConfirm){
+ const pTxt=risk.pts>0?' (+'+risk.pts+')':'';
+ let msg;
+ if(risk.allSixRisk){
+  const wTxt=risk.unheldContrib===1?L('1 Würfel','1 die','1 Wörpel'):risk.unheldContrib+' '+L('Würfel','dice','Wörpel');
+  msg=L('Du hast „'+risk.name+'“'+pTxt+' gewürfelt, aber '+wTxt+' nicht gehalten. Beim Weiterwürfeln kann die Summe sich ändern – wirklich weiterwürfeln?','You rolled “'+risk.name+'”'+pTxt+', but '+wTxt+' not held. Rolling again may change the sum — roll anyway?','Du hest „'+risk.name+'“'+pTxt+' wörpelt, man '+wTxt+' nich fasthollen. Bi’t Wiederwörpeln kann sik de Summ ännern – würklich wieder wörpeln?');
+ }else if(risk.heldContrib===0){
+  msg=L('Du hast „'+risk.name+'“'+pTxt+' gewürfelt, aber keinen passenden Würfel gehalten! Wirklich weiterwürfeln?','You rolled “'+risk.name+'”'+pTxt+', but held no matching dice! Really roll again?','Du hest „'+risk.name+'“'+pTxt+' wörpelt, man keen passenden Wörpel fasthollen! Würklich wieder wörpeln?');
+ }else{
+  const uTxt=risk.unheldContrib===1?L('1 beteiligter Würfel ist','1 matching die is','1 passenden Wörpel is'):risk.unheldContrib+' '+L('beteiligte Würfel sind','matching dice are','passende Wörpel sünd');
+  msg=L('Du hast „'+risk.name+'“'+pTxt+' gewürfelt, aber '+uTxt+' nicht gehalten! Wirklich weiterwürfeln?','You rolled “'+risk.name+'”'+pTxt+', but '+uTxt+' not held! Really roll again?','Du hest „'+risk.name+'“'+pTxt+' wörpelt, man '+uTxt+' nich fasthollen! Würklich wieder wörpeln?');
+ }
+ const title=L('⚠️ Wirklich weiterwürfeln?','⚠️ Really roll again?','⚠️ Würklich wieder wörpeln?');
+ const okText=L('Trotzdem würfeln','Roll anyway','Liekers wörpeln');
+ const cancelText=L('Abbrechen','Cancel','Afbreken');
+ if(typeof window.pgConfirm==='function'){
+  window.pgConfirm(msg,onConfirm,{title,okText,cancelText});
+  return;
+ }
+ if(collectionConfirm(msg))onConfirm();
+}
+function knRequestRoll(){
+ if(!g||!['digital','online'].includes(g.mode)||g.over||rolling||g.rollsLeft<=0||isAITurn()||knAllDiceHeld(g))return;
+ if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
+ if(!knRerollGuard||!g.hasRolled){triggerRoll();return;}
+ const risk=knDetectRerollRisk(g);
+ if(!risk){triggerRoll();return;}
+ const gameRef=g,turnId=g.turnId,rollsLeft=g.rollsLeft;
+ knConfirmReroll(risk,()=>{
+  if(g!==gameRef||!g||g.turnId!==turnId||g.rollsLeft!==rollsLeft||rolling||g.over||isAITurn()||knAllDiceHeld(g))return;
+  if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
+  triggerRoll();
+ });
+}
  function triggerRoll(byAI=false){
   if(app.hidden||document.hidden||document.querySelector('dialog[open]')||!g||!['digital','online'].includes(g.mode)||g.over||rolling||g.rollsLeft<=0)return;
   if(!byAI&&isAITurn())return;
@@ -3261,7 +3382,7 @@ out.addEventListener('click',async e=>{
  if(act==='undo-entry'){undoLastEntry();return;}
  if(act==='undo-roll'){undoLastRoll();return;}
  if(act==='ready-to-roll'&&g.phase==='pass'){g.phase='handoff';rollReadyAt=Date.now()+500;render(true);return;}
- if(act==='roll'){triggerRoll();return;}
+ if(act==='roll'){knRequestRoll();return;}
  if(act==='extra-chip'){
   if(!canUseExtraChip(g)||rolling||isAITurn())return;
   if(g.mode==='online'&&(!knOnline||g.current!==knOnline.myIdx))return;
@@ -3482,6 +3603,7 @@ function knApplyStyleChange(opt,val){
  if(opt==='theme'&&KN_DICE_THEME_IDS.includes(val)){knDiceTheme=val;saveSetup();knUpdateStyleSummary();if(g)render();return true;}
  if(opt==='speed'&&[1,2,3].includes(Number(val))){knRollSpeed=Number(val);saveSetup();knUpdateStyleSummary();if(g)render();return true;}
  if(opt==='anim'&&KN_ANIM_MODE_IDS.includes(val)){knAnimMode=val;saveSetup();knUpdateStyleSummary();if(g)render();return true;}
+ if(opt==='reroll-guard'){knRerollGuard=val==='on';saveSetup();knUpdateStyleSummary();return true;}
  if(opt==='highlights'&&KN_HIGHLIGHT_MODES.includes(val)){
   knHighlightMode=val;
   if(val==='off')knClearFx();
@@ -3492,7 +3614,7 @@ function knApplyStyleChange(opt,val){
  return false;
 }
 function knResetStyleDefaults(){
- knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knStyleResetNotice=true;
+ knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knRerollGuard=false;knStyleResetNotice=true;
  saveSetup();knUpdateStyleSummary();if(g)render();
 }
 function knRenderStyleModal(pulsePreview=false){
@@ -3540,6 +3662,11 @@ function knRenderStyleModal(pulsePreview=false){
   +'<button type="button" class="'+(knHighlightMode==='plus'?'is-active is-show':'')+'" data-kn-style="highlights" data-val="plus">✨ '+esc(L('Show','Show','Show'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='dopamine'?'is-active is-dopa':'')+'" data-kn-style="highlights" data-val="dopamine">⚡ '+esc(L('Show+','Show+','Show+'))+'</button>'
   +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Alle Treffer-Kategorien mit vollem Feuerwerk: Konfetti, Randblitz & Spezialeffekten (Flammen, Reifenspuren, Blitze u. a.).','All scoring combos with full fireworks: confetti, edge glow & signature effects (flames, tire tracks, bolts & more).','All Treffer-Kategorien mit vull Füürwark: Konfetti, Randblitz & Spezial-Effekten (Flammen, Reifensporen, Blitze u. a.).'):(knHighlightMode==='plus'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) mit Banner, Würfel-Effekt & Feld-Glanz; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) with banner, dice glow & row highlight; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) mit Banner, Wörpel-Effekt & Feld-Glanz; Gegner ruhig & still.'):(knHighlightMode==='on'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) als kompaktes Banner & Sound; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) as a compact banner & sound; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) as kompakt Banner & Sound; Gegner ruhig & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
+  +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Verwürfel-Schutz','Roll guard','Verwörpel-Schuutz'))+'</p>'
+  +'<div class="kn-style-seg kn-seg-2">'
+  +'<button type="button" class="'+(!knRerollGuard?'is-active':'')+'" data-kn-style="reroll-guard" data-val="off">'+esc(L('Aus','Off','Ut'))+'</button>'
+  +'<button type="button" class="'+(knRerollGuard?'is-active':'')+'" data-kn-style="reroll-guard" data-val="on">'+esc(L('An','On','An'))+'</button>'
+  +'</div><p class="kn-style-note">'+esc(knRerollGuard?L('Fragt vor dem Weiterwürfeln nach, wenn du eine offene Kombination (z. B. Highway, Straße, Full House) dabei auflöst.','Asks before rolling again if it would break an open combo (e.g. Highway, Straight, Full House).','Fraagt vör’t Wiederwörpeln na, wenn du eene opene Kombinatschoon (t. B. Highway, Straat, Full House) oplööst.'):L('Optional: Schützt vor versehentlichem Weiterwürfeln bei guten Würfen.','Optional: Protects against accidentally rolling away good combos.','Optional: Schuult vör versehentlichem Wiederwörpeln bi goode Wörp.'))+'</p></div>'
   +'<div class="kn-style-footer">'
   +'<button type="button" class="kn-style-reset-btn" data-kn-style="reset"'+(isDef?' disabled':'')+'>↺ '+esc(L('Standard','Default','Standard'))+'</button>'
   +'<span class="kn-style-saved">✓ '+esc(savedTxt)+'</span>'
