@@ -695,15 +695,13 @@ let g=null,rolling=false,rollTimer=null,epoch=0,previousFocus=null,rulesFocus=nu
 let knAudioCtx=null,knFxTimer=null,knDieFxTimer=null,knTrayPunchTimer=null,knLandTimer=null,knLandMask=null,knLastScored=null,knLastScoredTimer=null,knLastHighlightSig='',knActiveFxTier='',knActiveDieFx=null,knDieFxAnimSig='',knShownTurnId=-1,knShownTurnKeys=new Set(),knShownTurnMaxTier=0;
 const KN_HIGHLIGHT_MODES=['off','on','plus','dopamine'];
 function knIsFlashMode(){return knHighlightMode==='dopamine';}
-let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knRerollGuard=false,knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knTensionActive=false;
+let knDiceTheme='classic',knRollSpeed=2,knAnimMode='shake',knHighlightMode='plus',knRerollGuard=false,knStyleFocus=null,knStyleResetNotice=false,knPreviewTimer=null,knPvShineTimer=null,knPvSpecIdx=-1,knTensionActive=false;
 const KN_LOCK_SVG='<span class="kn-lock-badge" aria-hidden="true"><svg class="kn-lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.8 7V5.1a3.2 3.2 0 0 1 6.4 0V7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="2.8" y="7" width="10.4" height="7.2" rx="2" fill="currentColor"/></svg></span>';
 const KN_DICE_THEMES=[
  {id:'classic',pal:null,sw:'#fff7dd',rim:'#c6a662',pip:'#1d2622',name:()=>L('Klassisch','Classic','Klassisch')},
- {id:'ivory',pal:{die:'#fffdf7',cupDark:'#b8aa8d',pip:'#1c1917'},sw:'#fffdf7',rim:'#b8aa8d',pip:'#1c1917',name:()=>L('Elfenbein','Ivory','Elfenbeen')},
  {id:'obsidian',pal:{die:'#27272a',cupDark:'#a1a1aa',pip:'#fafafa'},sw:'#27272a',rim:'#a1a1aa',pip:'#fafafa',name:()=>L('Obsidian','Obsidian','Obsidian')},
- {id:'ruby',pal:{die:'#991b1b',cupDark:'#f59e0b',pip:'#fffdf7'},sw:'#991b1b',rim:'#f59e0b',pip:'#fffdf7',name:()=>L('Rubin','Ruby','Rubin')},
  {id:'sapphire',pal:{die:'#1e3a8a',cupDark:'#93c5fd',pip:'#f8fafc'},sw:'#1e3a8a',rim:'#93c5fd',pip:'#f8fafc',name:()=>L('Saphir','Sapphire','Saphir')},
- {id:'amber',pal:{die:'#92400e',cupDark:'#fcd34d',pip:'#fef3c7'},sw:'#92400e',rim:'#fcd34d',pip:'#fef3c7',name:()=>L('Bernstein','Amber','Barnsteen')}
+ {id:'neon',pal:{die:'#ff2ea6',cupDark:'#9d174d',pip:'#1a0612'},sw:'#ff2ea6',rim:'#fbcfe8',pip:'#1a0612',name:()=>L('Neon-Pink','Neon Pink','Neon-Pink')}
 ];
 const KN_DICE_THEME_IDS=KN_DICE_THEMES.map(t=>t.id);
 const KN_ANIM_MODES=[
@@ -3544,23 +3542,93 @@ window.addEventListener('resize',()=>{if(knActiveFxTier||app.querySelector('#kn-
 window.addEventListener('pagehide',()=>{cancelAI();knClearFx();knClearLand();knClearFloatPts();knClearPreviewRoll();knCloseAudioCtx();});
 window.addEventListener('beforeunload',e=>{if((g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')))&&!window.partygamesExitApproved&&!window.partygamesUpdateApproved){e.preventDefault();e.returnValue='';}});
 const knStyleDlg=document.getElementById('kn-style-modal');
+const KN_SPEED_ICONS=[
+ '',
+ '<svg class="kn-spd-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 2L10 6L2.5 10Z" fill="currentColor"/></svg>',
+ '<svg class="kn-spd-ico kn-spd-2" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 2L9 6L1.5 10Z M10.5 2L18 6L10.5 10Z" fill="currentColor"/></svg>',
+ '<svg class="kn-spd-ico kn-spd-3" viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path d="M1 2L8 6L1 10Z M9.5 2L16.5 6L9.5 10Z M18 2L25 6L18 10Z" fill="currentColor"/></svg>'
+];
+const KN_PREVIEW_SPECS=[
+ {key:'extremeKniffel',spec:'fire',tier:'extreme',sfx:'highlight-extreme',name:()=>L('Kniffel Extrem (Flammen)','Yahtzee Extreme (Flames)','Kniffel Extrem (Flammen)')},
+ {key:'highway',spec:'tires',tier:'epic',sfx:'highlight-epic',name:()=>L('Highway (Reifenspuren)','Highway (Tire tracks)','Highway (Reifensporen)')},
+ {key:'yahtzee',spec:'crown',tier:'kniffel',sfx:'highlight-kniffel',name:()=>L('Kniffel (Sternenfunkeln)','Yahtzee (Gold sparkles)','Kniffel (Steernfunkeln)')},
+ {key:'largeStraight',spec:'streak',tier:'epic',sfx:'highlight-epic',name:()=>L('Große Straße (Tempo-Spur)','Large Straight (Speed trail)','Grote Straat (Tempo-Spoor)')},
+ {key:'bigFullHouse',spec:'castle',tier:'epic',sfx:'highlight-epic',name:()=>L('Großes Full House (Juwelen)','Big Full House (Jewels)','Groot Full House (Juwelen)')},
+ {key:'twoTriples',spec:'prism',tier:'epic',sfx:'highlight-epic',name:()=>L('Zwei Dreier (Kristall-Prisma)','Two Triples (Crystal prism)','Twee Dreiers (Kristall-Prisma)')},
+ {key:'threePairs',spec:'bolt',tier:'strong',sfx:'highlight-strong',name:()=>L('Drei Paare (Blitze)','Three Pairs (Bolts)','Dree Paare (Blitze)')},
+ {key:'thirtyThreeOrMore',spec:'ember',tier:'strong',sfx:'highlight-strong',name:()=>L('33 oder mehr (Glut)','33 or More (Embers)','33 oder mehr (Gloot)')},
+ {key:'tenOrLess',spec:'frost',tier:'strong',sfx:'highlight-strong',name:()=>L('10 oder weniger (Frost)','10 or Less (Frost)','10 oder weniger (Frost)')},
+ {key:'fourKind',spec:'impact',tier:'strong',sfx:'highlight-strong',name:()=>L('Viererpasch (Schockstern)','4 of a Kind (Shock star)','Veererpasch (Schocksteern)')}
+];
+function knClearPreviewDom(){
+ const pv=document.getElementById('kn-style-preview');
+ if(!pv)return;
+ pv.classList.remove('kn-rolling','kn-pv-shine','kn-pv-dopa');
+ pv.querySelectorAll('.kn-pv-spark,.kn-die-spec,.kn-tray-fx').forEach(el=>el.remove());
+}
 function knClearPreviewRoll(){
  if(knPreviewTimer){clearTimeout(knPreviewTimer);knPreviewTimer=null;}
  if(knPvShineTimer){clearTimeout(knPvShineTimer);knPvShineTimer=null;}
+ knClearPreviewDom();
+}
+function knTriggerPreviewSpec(specObj,withSfx=true){
+ if(withSfx&&specObj?.sfx)knPlaySfx(specObj.sfx,false,true);
+ if(knPvShineTimer){clearTimeout(knPvShineTimer);knPvShineTimer=null;}
+ if(knReducedMotion()||knHighlightMode!=='dopamine'||!specObj)return;
  const pv=document.getElementById('kn-style-preview');
- if(pv){
-  pv.classList.remove('kn-rolling','kn-pv-shine','kn-pv-dopa');
-  pv.querySelectorAll('.kn-pv-spark').forEach(el=>el.remove());
+ if(!pv)return;
+ knClearPreviewDom();
+ void pv.offsetWidth;
+ pv.classList.add('kn-pv-dopa');
+ const cols=specObj.tier==='extreme'
+  ?['#fde047','#fb923c','#f472b6','#38bdf8','#86efac','#fff']
+  :(specObj.tier==='kniffel'
+   ?['#fde047','#fbbf24','#fef08a','#fb923c','#fff']
+   :(specObj.tier==='epic'
+    ?['#c084fc','#38bdf8','#fde047','#f472b6','#67e8f9']
+    :['#38bdf8','#7dd3fc','#fde047','#60a5fa','#fff']));
+ for(let i=0;i<22;i++){
+  const a=(Math.PI*2*i)/22+0.15;
+  const dist=44+(i%4)*20;
+  const sp=document.createElement('span');
+  sp.className='kn-pv-spark'+(i%2?' is-dot':'');
+  sp.setAttribute('aria-hidden','true');
+  sp.style.background=cols[i%cols.length];
+  sp.style.setProperty('--dx',Math.round(Math.cos(a)*dist*1.45)+'px');
+  sp.style.setProperty('--dy',Math.round(Math.sin(a)*dist*0.42)+'px');
+  pv.appendChild(sp);
  }
+ const sKey=specObj.spec;
+ if(sKey&&KN_DIE_SPEC_HTML[sKey]){
+  const twoTone=sKey==='castle'||sKey==='prism';
+  pv.querySelectorAll('.kn-pv-die').forEach((dieEl,idx)=>{
+   const sp=document.createElement('span');
+   sp.className='kn-die-spec kn-spec-'+sKey+(twoTone&&idx>=4?' is-alt':'');
+   sp.setAttribute('aria-hidden','true');
+   sp.innerHTML=KN_DIE_SPEC_HTML[sKey];
+   dieEl.appendChild(sp);
+  });
+ }
+ if(sKey&&KN_TRAY_FX_HTML[sKey]){
+  const ov=document.createElement('div');
+  ov.className='kn-tray-fx kn-tray-fx-'+sKey;
+  ov.setAttribute('aria-hidden','true');
+  ov.innerHTML=KN_TRAY_FX_HTML[sKey];
+  pv.appendChild(ov);
+ }
+ knPvShineTimer=setTimeout(()=>{
+  knPvShineTimer=null;
+  knClearPreviewDom();
+ },1250);
 }
 function knTriggerPreviewShine(){
  if(knPvShineTimer){clearTimeout(knPvShineTimer);knPvShineTimer=null;}
  if(knReducedMotion()||(knHighlightMode!=='plus'&&knHighlightMode!=='dopamine'))return;
+ if(knHighlightMode==='dopamine'&&knPvSpecIdx>=0){knTriggerPreviewSpec(KN_PREVIEW_SPECS[knPvSpecIdx],false);return;}
  const pv=document.getElementById('kn-style-preview');
  if(!pv)return;
  const dopa=knIsFlashMode();
- pv.classList.remove('kn-pv-shine','kn-pv-dopa');
- pv.querySelectorAll('.kn-pv-spark').forEach(el=>el.remove());
+ knClearPreviewDom();
  void pv.offsetWidth;
  pv.classList.add(dopa?'kn-pv-dopa':'kn-pv-shine');
  if(dopa){
@@ -3579,8 +3647,7 @@ function knTriggerPreviewShine(){
  }
  knPvShineTimer=setTimeout(()=>{
   knPvShineTimer=null;
-  const el=document.getElementById('kn-style-preview');
-  if(el){el.classList.remove('kn-pv-shine','kn-pv-dopa');el.querySelectorAll('.kn-pv-spark').forEach(x=>x.remove());}
+  knClearPreviewDom();
  },dopa?1200:1100);
 }
 function knTriggerPreviewRoll(withSfx=false){
@@ -3595,7 +3662,8 @@ function knTriggerPreviewRoll(withSfx=false){
   knPreviewTimer=null;
   const el=document.getElementById('kn-style-preview');
   if(el)el.classList.remove('kn-rolling');
-  if(knHighlightMode==='plus'||knHighlightMode==='dopamine')knTriggerPreviewShine();
+  if(knHighlightMode==='dopamine'&&knPvSpecIdx>=0)knTriggerPreviewSpec(KN_PREVIEW_SPECS[knPvSpecIdx],true);
+  else if(knHighlightMode==='plus'||knHighlightMode==='dopamine')knTriggerPreviewShine();
  },knRollDurationMs(false));
 }
 function knApplyStyleChange(opt,val){
@@ -3614,7 +3682,7 @@ function knApplyStyleChange(opt,val){
  return false;
 }
 function knResetStyleDefaults(){
- knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knRerollGuard=false;knStyleResetNotice=true;
+ knDiceTheme='classic';knRollSpeed=2;knAnimMode='shake';knHighlightMode='plus';knRerollGuard=false;knPvSpecIdx=-1;knStyleResetNotice=true;
  saveSetup();knUpdateStyleSummary();if(g)render();
 }
 function knRenderStyleModal(pulsePreview=false){
@@ -3631,11 +3699,14 @@ function knRenderStyleModal(pulsePreview=false){
   +'<span class="kn-style-swatch" style="background:'+t.sw+';border-color:'+t.rim+'" aria-hidden="true"><span style="background:'+t.pip+'"></span><span style="background:'+t.pip+'"></span></span>'
   +'<span>'+esc(t.name())+'</span></button>'
  ).join('');
- const speedDesc=knRollSpeed===1
-  ?L('Ruhig (~620 ms): gemächlicher Wurf.','Relaxed (~620 ms): unhurried roll.','Ruhig (~620 ms): sinnig Worp.')
-  :(knRollSpeed===3
-   ?L('Schnell (~230 ms): knackig und flott.','Fast (~230 ms): crisp and snappy.','Gau (~230 ms): knackig un flink.')
-   :L('Normal (~420 ms): ausgewogenes Standard-Tempo.','Normal (~420 ms): balanced default pace.','Normal (~420 ms): utwogen Standard-Tempo.'));
+ const speedLabels=['',
+  L('Tempo: Ruhig (~620 ms)','Speed: Slow (~620 ms)','Tempo: Ruhig (~620 ms)'),
+  L('Tempo: Normal (~420 ms)','Speed: Normal (~420 ms)','Tempo: Normal (~420 ms)'),
+  L('Tempo: Schnell (~230 ms)','Speed: Fast (~230 ms)','Tempo: Gau (~230 ms)')
+ ];
+ const speedIconBtns=[1,2,3].map(s=>
+  '<button type="button" class="kn-spd-btn kn-spd-btn-'+s+(knRollSpeed===s?' is-active':'')+'" data-kn-style="speed" data-val="'+s+'" aria-pressed="'+(knRollSpeed===s)+'" aria-label="'+esc(speedLabels[s])+'" title="'+esc(speedLabels[s])+'">'+KN_SPEED_ICONS[s]+'</button>'
+ ).join('');
  const activeAnim=KN_ANIM_MODES.find(m=>m.id===knAnimMode)||KN_ANIM_MODES[0];
  const animBtns=KN_ANIM_MODES.map(m=>
   '<button type="button" class="'+(knAnimMode===m.id?'is-active':'')+'" data-kn-style="anim" data-val="'+m.id+'">'+esc(m.name())+'</button>'
@@ -3644,15 +3715,12 @@ function knRenderStyleModal(pulsePreview=false){
  const savedTxt=knStyleResetNotice?L('Zurückgesetzt','Reset to default','Trüggsett'):L('Sofort gespeichert','Saved automatically','Foorts spiekert');
  box.innerHTML='<div class="kn-style-preview-wrap kn-table-'+knActiveDiceTheme().id+'">'
   +'<div id="kn-style-preview" class="kn-style-preview '+knDiceStickyClasses()+'" aria-hidden="true">'+pvDice+pvD10+'</div>'
-  +'<div class="kn-style-demo-row"><button type="button" class="kn-style-test-btn" data-kn-style="test">↻ '+esc(L('Vorschau testen','Test preview','Vörschau testen'))+'</button></div>'
+  +'<div class="kn-style-demo-row">'
+  +'<div class="kn-speed-icons" role="group" aria-label="'+esc(L('Würfeltempo','Roll speed','Wörpeltempo'))+'">'+speedIconBtns+'</div>'
+  +'<button type="button" class="kn-style-test-btn" data-kn-style="test">↻ '+esc(L('Vorschau testen','Test preview','Vörschau testen'))+'</button>'
+  +'</div>'
   +'</div>'
   +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Würfelfarbe','Dice color','Wörpelfarv'))+'</p><div class="kn-style-theme-grid">'+themeBtns+'</div><p class="kn-style-note">'+esc(L('Der grüne W10 in Extreme bleibt immer farblich abgesetzt.','The green d10 in Extreme always stays distinct.','De gröne W10 in Extreme blifft jümmer kloor afsett.'))+'</p></div>'
-  +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Würfeltempo','Roll speed','Wörpeltempo'))+'</p>'
-  +'<div class="kn-style-seg kn-seg-3">'
-  +'<button type="button" class="'+(knRollSpeed===1?'is-active':'')+'" data-kn-style="speed" data-val="1">'+esc(L('1 · Ruhig','1 · Slow','1 · Ruhig'))+'</button>'
-  +'<button type="button" class="'+(knRollSpeed===2?'is-active':'')+'" data-kn-style="speed" data-val="2">'+esc(L('2 · Normal','2 · Normal','2 · Normal'))+'</button>'
-  +'<button type="button" class="'+(knRollSpeed===3?'is-active':'')+'" data-kn-style="speed" data-val="3">'+esc(L('3 · Schnell','3 · Fast','3 · Gau'))+'</button>'
-  +'</div><p class="kn-style-note">'+esc(speedDesc)+'</p></div>'
   +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Animationsmodus','Animation mode','Animatschoonsmodus'))+'</p>'
   +'<div class="kn-style-seg kn-seg-2">'+animBtns+'</div><p class="kn-style-note">'+esc(activeAnim.desc())+'</p></div>'
   +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Highlight-Einblendungen','Highlight effects','Highlight-Effekten'))+'</p>'
@@ -3661,7 +3729,7 @@ function knRenderStyleModal(pulsePreview=false){
   +'<button type="button" class="'+(knHighlightMode==='on'?'is-active':'')+'" data-kn-style="highlights" data-val="on">'+esc(L('Dezent','Subtle','Sacht'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='plus'?'is-active is-show':'')+'" data-kn-style="highlights" data-val="plus">✨ '+esc(L('Show','Show','Show'))+'</button>'
   +'<button type="button" class="'+(knHighlightMode==='dopamine'?'is-active is-dopa':'')+'" data-kn-style="highlights" data-val="dopamine">⚡ '+esc(L('Show+','Show+','Show+'))+'</button>'
-  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?L('Alle Treffer-Kategorien mit vollem Feuerwerk: Konfetti, Randblitz & Spezialeffekten (Flammen, Reifenspuren, Blitze u. a.).','All scoring combos with full fireworks: confetti, edge glow & signature effects (flames, tire tracks, bolts & more).','All Treffer-Kategorien mit vull Füürwark: Konfetti, Randblitz & Spezial-Effekten (Flammen, Reifensporen, Blitze u. a.).'):(knHighlightMode==='plus'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) mit Banner, Würfel-Effekt & Feld-Glanz; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) with banner, dice glow & row highlight; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) mit Banner, Wörpel-Effekt & Feld-Glanz; Gegner ruhig & still.'):(knHighlightMode==='on'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) als kompaktes Banner & Sound; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) as a compact banner & sound; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) as kompakt Banner & Sound; Gegner ruhig & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
+  +'</div><p class="kn-style-note">'+esc(knHighlightMode==='dopamine'?(knPvSpecIdx>=0?L('Vorschau ('+(knPvSpecIdx+1)+'/'+KN_PREVIEW_SPECS.length+'): '+KN_PREVIEW_SPECS[knPvSpecIdx].name()+' – nochmal tippen für den nächsten.','Preview ('+(knPvSpecIdx+1)+'/'+KN_PREVIEW_SPECS.length+'): '+KN_PREVIEW_SPECS[knPvSpecIdx].name()+' — tap again for next.','Vörschau ('+(knPvSpecIdx+1)+'/'+KN_PREVIEW_SPECS.length+'): '+KN_PREVIEW_SPECS[knPvSpecIdx].name()+' – nochmaal tippen för den nächsten.'):L('Alle Treffer mit Feuerwerk & Spezialeffekten – tippe auf Show+ zum Durchschalten.','All combos with fireworks & signature effects — tap Show+ to cycle previews.','All Treffers mit Füürwark & Spezial-Effekten – tipp op Show+ to’n Dörchschalten.')):(knHighlightMode==='plus'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) mit Banner, Würfel-Effekt & Feld-Glanz; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) with banner, dice glow & row highlight; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) mit Banner, Wörpel-Effekt & Feld-Glanz; Gegner ruhig & still.'):(knHighlightMode==='on'?L('Alle Treffer-Kategorien (ab 3 Gleichen, ohne Chance) als kompaktes Banner & Sound; Gegner ruhig & stumm.','All scoring combos (3+ matching, no Chance) as a compact banner & sound; opponents calm & silent.','All Treffer-Kategorien (af 3 Glieken, ahn Chance) as kompakt Banner & Sound; Gegner ruhig & still.'):L('Keine Banner, Würfel-Effekte oder Highlight-Sounds.','No banners, dice effects, or highlight sounds.','Keen Banner, Wörpel-Effekten oder Highlight-Sounds.'))))+'</p></div>'
   +'<div class="kn-style-group"><p class="kn-style-label">'+esc(L('Verwürfel-Schutz','Roll guard','Verwörpel-Schuutz'))+'</p>'
   +'<div class="kn-style-seg kn-seg-2">'
   +'<button type="button" class="'+(!knRerollGuard?'is-active':'')+'" data-kn-style="reroll-guard" data-val="off">'+esc(L('Aus','Off','Ut'))+'</button>'
@@ -3678,11 +3746,13 @@ function knOpenStyleModal(){
  if(!knStyleDlg)return;
  knStyleFocus=document.activeElement;
  knStyleResetNotice=false;
+ knPvSpecIdx=-1;
  knRenderStyleModal(false);
  if(!knStyleDlg.open)knStyleDlg.showModal();
 }
 function knCloseStyleModal(){
  knClearPreviewRoll();
+ knPvSpecIdx=-1;
  if(knStyleDlg?.open)knStyleDlg.close();
 }
 document.getElementById('kn-style-close')?.addEventListener('click',knCloseStyleModal);
@@ -3700,14 +3770,20 @@ knStyleDlg?.addEventListener('click',e=>{
   return;
  }
  if(knApplyStyleChange(opt,val)){
+  if(opt==='highlights'){
+   if(val==='dopamine')knPvSpecIdx=(knPvSpecIdx+1)%KN_PREVIEW_SPECS.length;
+   else knPvSpecIdx=-1;
+  }
   knRenderStyleModal(opt==='speed'||opt==='anim');
-  if(opt==='highlights'&&(val==='plus'||val==='dopamine')){knTriggerPreviewShine();if(val==='dopamine')knPlaySfx('highlight-epic',false,true);}
+  if(opt==='highlights'&&val==='plus')knTriggerPreviewShine();
+  else if(opt==='highlights'&&val==='dopamine')knTriggerPreviewSpec(KN_PREVIEW_SPECS[knPvSpecIdx],true);
   if(opt==='speed'||opt==='anim')knPlaySfx('roll');
   knStyleDlg.querySelector('[data-kn-style="'+opt+'"][data-val="'+val+'"]')?.focus({preventScroll:true});
  }
 });
 knStyleDlg?.addEventListener('close',()=>{
  knClearPreviewRoll();
+ knPvSpecIdx=-1;
  if(knStyleFocus?.isConnected)knStyleFocus.focus();
  knStyleFocus=null;
 });
