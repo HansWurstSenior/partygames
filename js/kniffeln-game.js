@@ -1339,14 +1339,6 @@ function knDetectRollHighlight(game,includeAll=false){
    const pf=[];counts.forEach((n,v)=>{if(n>=2)pf.push(v);});
    return {key:'twoPairs',tier:'nice',icon:'✌️',title:L('Zwei Paare!','Two Pairs!','Twee Paare!'),sub:joinSub(sum+' '+L('Augen','pips','Ogen'),rollSub),match:idxOf(pf[0]),alt:pf.slice(1).flatMap(f=>idxOf(f)),sweep:'shine'};
   }
-  const uIcons=['','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
-  for(let f=6;f>=1;f--){
-   const uCat=UPPER[f-1];
-   if(canTarget(uCat)&&counts[f]>=3){
-    const c=counts[f],m=CAT_META[uCat];
-    return {key:uCat,tier:'spark',icon:uIcons[f],title:c+'× '+L(m.de,m.en,m.pd)+'!',sub:joinSub((c*f)+' '+L('Pkt.','pts','Pkt.'),rollSub),match:idxOf(f),sweep:'shine'};
-   }
-  }
  }
  return null;
 }
