@@ -838,9 +838,6 @@ function knPlaySfx(kind,isTension=false,isDopa=false){
    knTone(ctx,195,now,0.075,0.05,'triangle',118);
   }else if(kind==='bonus'){
    [523.25,659.25,783.99].forEach((f,i)=>knTone(ctx,f,now+i*0.075,0.18,0.055,'triangle'));
-  }else if(kind==='highlight-spark'){
-   knTone(ctx,880,now,0.075,0.036,'sine',987.77);
-   knTone(ctx,1174.66,now+0.055,0.11,0.038,'triangle');
   }else if(kind==='highlight-nice'){
    [523.25,659.25,783.99].forEach((f,i)=>knTone(ctx,f,now+i*0.055,0.13,0.048,'triangle'));
   }else if(kind==='highlight-strong'){
@@ -864,7 +861,7 @@ function knRollSig(game){
  return game.turnId+':'+game.rollsLeft+':'+(game.extraRollUsed?1:0)+':'+game.dice.slice().sort((a,b)=>a-b).join(',');
 }
 function knTierRank(tier){
- return tier==='extreme'?6:(tier==='kniffel'?5:(tier==='epic'?4:(tier==='strong'?3:(tier==='nice'?2:(tier==='spark'?1:0)))));
+ return tier==='extreme'?5:(tier==='kniffel'?4:(tier==='epic'?3:(tier==='strong'?2:(tier==='nice'?1:0))));
 }
 function knResetShownTurn(){
  knShownTurnId=-1;
@@ -908,7 +905,7 @@ function knPositionFxHost(hostEl=null){
 function knSetDiceStickyGlow(tier){
  const sticky=out.querySelector('.kn-dice-sticky');
  if(!sticky)return;
- sticky.classList.remove('kn-fx-glow-opp','kn-fx-glow-spark','kn-fx-glow-nice','kn-fx-glow-strong','kn-fx-glow-epic','kn-fx-glow-kniffel','kn-fx-glow-extreme');
+ sticky.classList.remove('kn-fx-glow-opp','kn-fx-glow-nice','kn-fx-glow-strong','kn-fx-glow-epic','kn-fx-glow-kniffel','kn-fx-glow-extreme');
  if(tier)sticky.classList.add('kn-fx-glow-'+tier);
 }
 const KN_SPEC_BY_KEY={
@@ -939,7 +936,7 @@ const KN_TRAY_FX_HTML={
 };
 function knClearDieFxDom(){
  out.querySelectorAll('.kn-die-btn').forEach(el=>{
-  el.classList.remove('kn-die-fx-match','kn-die-fx-alt','kn-die-fx-dim','kn-die-fx-opp','kn-die-fx-shine','kn-die-fx-hop','kn-die-fx-wave','kn-die-tier-spark','kn-die-tier-nice','kn-die-tier-strong','kn-die-tier-epic','kn-die-tier-kniffel','kn-die-tier-extreme');
+  el.classList.remove('kn-die-fx-match','kn-die-fx-alt','kn-die-fx-dim','kn-die-fx-opp','kn-die-fx-shine','kn-die-fx-hop','kn-die-fx-wave','kn-die-tier-nice','kn-die-tier-strong','kn-die-tier-epic','kn-die-tier-kniffel','kn-die-tier-extreme');
   el.style.removeProperty('--kn-fx-i');
   el.querySelectorAll('.kn-die-spec').forEach(s=>s.remove());
  });
@@ -1095,7 +1092,7 @@ function knMarkScored(player,cat,upperBonus=false,yBonus=false){
 }
 function knSpawnParticles(layer,tier,isDopa=false){
  const count=isDopa
-  ?(tier==='extreme'?62:(tier==='kniffel'?46:(tier==='epic'?32:(tier==='strong'?22:(tier==='nice'?14:(tier==='spark'?8:0))))))
+  ?(tier==='extreme'?62:(tier==='kniffel'?46:(tier==='epic'?32:(tier==='strong'?22:(tier==='nice'?14:0)))))
   :(tier==='extreme'?16:(tier==='kniffel'?12:(tier==='epic'?8:0)));
  if(!count)return;
  const palettes={
@@ -1103,8 +1100,7 @@ function knSpawnParticles(layer,tier,isDopa=false){
   kniffel:['#fde047','#fbbf24','#fef08a','#fb923c','#fff'],
   epic:['#c084fc','#38bdf8','#fde047','#f472b6','#67e8f9'],
   strong:['#38bdf8','#7dd3fc','#fde047','#60a5fa','#fff'],
-  nice:['#34d399','#22d3ee','#fde68a','#6ee7b7'],
-  spark:['#fde68a','#86efac','#67e8f9','#fff']
+  nice:['#34d399','#22d3ee','#fde68a','#6ee7b7']
  };
  const colors=palettes[tier]||palettes.epic;
  const baseX=isDopa?(tier==='extreme'?168:(tier==='kniffel'?146:(tier==='epic'?122:(tier==='strong'?98:(tier==='nice'?78:56))))):(tier==='extreme'?64:(tier==='kniffel'?54:44));
@@ -1113,7 +1109,7 @@ function knSpawnParticles(layer,tier,isDopa=false){
   const ang=(Math.PI*2*i)/count+((i%3)-1)*0.14;
   const spread=0.62+((i*37)%100)/115;
   const dx=Math.round(Math.cos(ang)*baseX*spread);
-  const dy=Math.round(Math.sin(ang)*baseY*spread-(isDopa&&tier!=='spark'?12:0));
+  const dy=Math.round(Math.sin(ang)*baseY*spread-(isDopa?12:0));
   const sp=document.createElement('span');
   const shape=isDopa?(i%3===1?' is-dot':(i%3===2?' is-diamond':'')):'';
   sp.className='kn-fx-particle'+(isDopa?' is-dopa':'')+shape;
@@ -1143,7 +1139,7 @@ function knShowFxBanner(fx){
   :(isDopa
    ?(tier==='extreme'?2650:(tier==='kniffel'?2350:(tier==='epic'?2050:(tier==='strong'?1750:(tier==='nice'?1550:1250)))))
    :(tier==='extreme'?2350:(tier==='kniffel'?2100:(tier==='epic'?1850:(tier==='strong'?1650:(tier==='nice'?1450:1150))))))));
- if(isDopa&&!reduced&&tier!=='spark'){
+ if(isDopa&&!reduced){
   const screenFx=document.createElement('div');
   screenFx.id='kn-fx-screen';
   screenFx.className='kn-fx-screen kn-fx-tier-'+tier+(isLong?' is-long':'');
@@ -1178,11 +1174,9 @@ function knShowFxBanner(fx){
  }
  if(!reduced&&!isOpp){
   if(isDopa){
-   if(tier!=='spark'){
-    const ring=document.createElement('span');
-    ring.className='kn-fx-ring is-dopa kn-fx-tier-'+tier;
-    host.appendChild(ring);
-   }
+   const ring=document.createElement('span');
+   ring.className='kn-fx-ring is-dopa kn-fx-tier-'+tier;
+   host.appendChild(ring);
    if(tier==='epic'||tier==='kniffel'||tier==='extreme'){
     const ring2=document.createElement('span');
     ring2.className='kn-fx-ring is-dopa is-delayed kn-fx-tier-'+tier;
@@ -1238,7 +1232,7 @@ function knShowFxBanner(fx){
   if(doAnim)knDieFxAnimSig=sig;
   knApplyDieFxDom(doAnim);
   const nSteps=Math.max(1,(fx.waveOrder||fx.match).length);
-  const dieDur=reduced?850:(isOpp?850:(isLong?(fx.key==='extremeKniffel'?2550:(fx.key==='highway'?2450:2300)):(tier==='spark'?820:Math.min(1150,Math.max(920,740+Math.max(0,nSteps-1)*75)))));
+  const dieDur=reduced?850:(isOpp?850:(isLong?(fx.key==='extremeKniffel'?2550:(fx.key==='highway'?2450:2300)):Math.min(1150,Math.max(920,740+Math.max(0,nSteps-1)*75))));
   knDieFxTimer=setTimeout(()=>knClearDieFx(),dieDur);
  }
  if(!isOpp&&!fx.noSfx){
@@ -1427,6 +1421,15 @@ function knNetPillHtml(){
  const lbl=rtt>=1000?('⚠ '+(rtt/1000).toFixed(1).replace('.',window.gameLanguage==='en'?'.':',')+' s'):('● '+Math.round(rtt)+' ms');
  return ' <span class="kn-net-pill'+cls+'" title="'+esc(L('Antwortzeit zum Host','Round-trip time to host','Antwoordtiet to’n Host'))+'">'+esc(lbl)+'</span>';
 }
+function knUpdateNetPill(){
+ const noteEl=out.querySelector('.kn-note');
+ if(!noteEl)return;
+ const oldEl=noteEl.querySelector('.kn-net-pill');
+ const html=knNetPillHtml();
+ if(!html){oldEl?.remove();return;}
+ if(oldEl)oldEl.outerHTML=html.trim();
+ else noteEl.insertAdjacentHTML('beforeend',html);
+}
 function knResetOnline(destroyPeer=true){
  knClearPendingAct();
  knClearHostVisualRoll();
@@ -1456,7 +1459,7 @@ function knResetOnline(destroyPeer=true){
   gameNotice:'',gameNoticeTone:'',gameNoticeSeq:0,
   pendingAct:null,actSeq:0,clientTag:Math.random().toString(36).slice(2,7),
   processedActs:new Map(),stateRev:0,lastRev:-1,
-  rttMs:-1,pingSeq:0,pingSentAt:0,pingInFlightSeq:-1,missedPongs:0,lastRxAt:0
+  rttMs:-1,pingSeq:0,pingSentAt:0,pingInFlightSeq:-1,missedPongs:0,lastRxAt:0,lastPongAt:0
  };
 }
 function knSetGameNotice(msg='',tone='warn',autoClearMs=0){
@@ -1772,7 +1775,7 @@ function importKniffelnCSVText(text,overrideMode){
   rollHistory:[]
  };
  knPrimeHighlightSig(g);
- if(targetMode==='online'&&knOnline?.isHost)knBroadcastState();
+ if(targetMode==='online'&&knOnline?.isHost){knOnline.processedActs?.clear();knClearHostVisualRoll();knBroadcastState();}
  render(true);
  const fb=out.querySelector('[data-kn-csv-feedback]');
  if(fb)fb.textContent=over?L('Abgeschlossene Runde importiert.','Completed game imported.','Abgeschlossene Runn importiert.'):L('Spielstand importiert – weiter mit ','Game imported — continuing with ','Spielstand importiert – weiter mit ')+pName(g.current)+'.';
@@ -1837,7 +1840,13 @@ function knSendGuestAction(action,extraFields,label){
   pending.attempts=attempt;
   pending.slowLabel=true;
   window.PartygamesNet?.log?.('kn.act-retry',{role:'kn-guest',room:knNetRoom(session.roomCode),action,attempt,ms:Date.now()-pending.sentAt});
-  knSendToHost(pending.payload);
+  if(!knSendToHost(pending.payload)){
+   knClearPendingAct();
+   if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}
+   if(session.resumeToken)knRetryGuest(session,true);
+   else knHandleSendFail(label);
+   return;
+  }
   render();
  };
  pending.retryTimer=setTimeout(()=>sendRetry(2),KN_ACT_RETRY_MS);
@@ -2528,18 +2537,22 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
    knSendStateToConn(fromConn,fromIdx,actId);
    return;
   }
+  let interruptedVisualRoll=false;
   if(rolling&&knHostVisualRoll){
+   interruptedVisualRoll=true;
    epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;knClearHostVisualRoll();
   }else if(rolling){
    knSendStateToConn(fromConn,fromIdx,actId);
    return;
   }
+  const flushIfInterrupted=()=>{if(interruptedVisualRoll)knBroadcastState(null,'',fromConn,false);};
   if(g.current!==fromIdx||msg.turnId!==g.turnId){
    knSendStateToConn(fromConn,fromIdx,actId);
+   flushIfInterrupted();
    return;
   }
   if(msg.action==='extra-chip'){
-   if(!canUseExtraChip(g)){knSendStateToConn(fromConn,fromIdx,actId);return;}
+   if(!canUseExtraChip(g)){knSendStateToConn(fromConn,fromIdx,actId);flushIfInterrupted();return;}
    pushRollSnapshot();
    const sh=g.sheets[g.current];
    sh.extraChips=Math.max(0,(sh.extraChips||0)-1);
@@ -2555,11 +2568,12 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
   if(msg.action==='roll'){
    if(g.rollsLeft<=0||(Number.isInteger(msg.expectedRollsLeft)&&msg.expectedRollsLeft!==g.rollsLeft)){
     knSendStateToConn(fromConn,fromIdx,actId);
+    flushIfInterrupted();
     return;
    }
    if(Array.isArray(msg.held)&&msg.held.length===g.dice.length&&msg.held.every(x=>typeof x==='boolean'))g.held=msg.held.slice();
    if(!g.hasRolled)g.held=Array.from({length:g.dice.length},()=>false);
-   if(g.hasRolled&&knAllDiceHeld(g)){knSendStateToConn(fromConn,fromIdx,actId);return;}
+   if(g.hasRolled&&knAllDiceHeld(g)){knSendStateToConn(fromConn,fromIdx,actId);flushIfInterrupted();return;}
    knClearFx();
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const prevDice=g.dice.slice();
@@ -2596,7 +2610,7 @@ function knApplyRemoteAction(msg,fromIdx,fromConn=null){
   }
   if(msg.action==='pick'){
    const cat=String(msg.cat||'');
-   if(!applyKniffelnPick(cat,false)){knSendStateToConn(fromConn,fromIdx,actId);return;}
+   if(!applyKniffelnPick(cat,false)){knSendStateToConn(fromConn,fromIdx,actId);flushIfInterrupted();return;}
    if(dedupKey)knRememberAct(dedupKey);
    knBroadcastState(fromConn,actId);
    render(true);
@@ -2847,6 +2861,8 @@ function knRetryGuest(session,keepNotice=false){
  if(knOnline!==session||!session.resumeToken||session.retryTimer)return;
  session.retryDeadline ||= Date.now()+KN_RETRY_WINDOW;
  if(Date.now()>=session.retryDeadline){
+  knClearPendingAct();
+  if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}
   session.status=L('Wiederverbindung nicht gelungen.','Could not reconnect.','Wiederverbindung nich gelungen.');
   if(g)knSetGameNotice(session.status,'warn');
   render(true);return;
@@ -2911,13 +2927,14 @@ async function knJoinRoom(slot,pin,resume=null){
   }
   conn.on('open',()=>{
    if(knOnline!==session||session.peer!==p)return;
+   session.lastPongAt=Date.now();session.missedPongs=0;
    try{conn.send(resume?{type:'KN_RESUME',protocol:KN_PROTOCOL,token:session.resumeToken}:{type:'KN_JOIN',protocol:KN_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(_){if(resume)knRetryGuest(session);return;}
    knOnline.status=L('Mit Host verbunden – warte auf Lobby-Bestätigung …','Connected to host — waiting for lobby confirmation …','Mit Host verbunden – warte up Lobby-Bestätigung …');
    render();
   });
   conn.on('data',d=>{
    if(!d||typeof d!=='object'||d.protocol!==KN_PROTOCOL||knOnline!==session||session.peer!==p)return;
-   session.lastRxAt=Date.now();session.missedPongs=0;
+   if(d.type!=='KN_PING')session.lastRxAt=Date.now();
    if(d.type==='KN_RESUMED'&&resume){
     knClearPendingAct();
     if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}
@@ -2931,6 +2948,7 @@ async function knJoinRoom(slot,pin,resume=null){
     render(true);return;
    }
    if(d.type==='KN_PONG'){
+    session.lastPongAt=Date.now();session.missedPongs=0;
     const prevRtt=session.rttMs;
     if(Number.isFinite(Number(d.t))&&(d.seq===undefined||d.seq===session.pingInFlightSeq)){
      const rtt=Math.max(0,Date.now()-Number(d.t));
@@ -2938,7 +2956,7 @@ async function knJoinRoom(slot,pin,resume=null){
      session.pingInFlightSeq=-1;
      if(rtt>=1000)window.PartygamesNet?.log?.('ping.slow',{role:'kn-guest',room:knNetRoom(session.roomCode),rttMs:rtt});
      const bucket=v=>v<0?-1:(v>=1000?2:(v>=400?1:0));
-     if(g&&!rolling&&(prevRtt<0||bucket(prevRtt)!==bucket(rtt)))render();
+     if(g&&(prevRtt<0||bucket(prevRtt)!==bucket(rtt)))knUpdateNetPill();
     }
     if(g&&typeof d.rev==='number'&&Number.isFinite(d.rev)&&d.rev>(session.lastRev??-1)&&!session.pendingAct){
      knSendToHost({type:'KN_SYNC',protocol:KN_PROTOCOL});
@@ -2954,7 +2972,7 @@ async function knJoinRoom(slot,pin,resume=null){
    if(d.type==='KN_LEFT'){
      const leftName=String(d.name||'').slice(0,24)||L('Ein Mitspieler','A player','Een Mitspieler');
      const note=String(d.msg||(leftName+' '+L('hat das Spiel verlassen.','left the game.','hat das Spöl verlaten.'))).slice(0,160);
-     if(d.isHost){session.resumeToken='';session.retryDeadline=0;if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}}
+     if(d.isHost){session.resumeToken='';session.retryDeadline=0;if(session.retryTimer){clearTimeout(session.retryTimer);session.retryTimer=null;}knClearPendingAct();if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}}
      knOnline.leftNotice=note;
      knOnline.status=note;
      knSetGameNotice(note,'warn');
@@ -2991,7 +3009,7 @@ async function knJoinRoom(slot,pin,resume=null){
        ||(d.state.turnId!==pend.payload.turnId)
        ||(pend.action==='roll'&&d.state.rollsLeft!==pend.payload.expectedRollsLeft)
        ||(pend.action==='extra-chip'&&d.state.extraRollUsed)
-       ||(d.ackId===undefined);
+       ||(!hasRev&&d.ackId===undefined);
       if(ackMatch){
        const actMs=Date.now()-pend.sentAt;
        if(actMs>=900)window.PartygamesNet?.log?.('kn.act-slow',{role:'kn-guest',room:knNetRoom(session.roomCode),action:pend.action,attempt:pend.attempts,ms:actMs});
@@ -3052,6 +3070,8 @@ async function knJoinRoom(slot,pin,resume=null){
   const lost=()=>{
    if(knOnline!==session||session.peer!==p||conn.intentionalClose)return;
    if(session.resumeToken){knRetryGuest(session);return;}
+   knClearPendingAct();
+   if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}
    knOnline.status=L('Verbindung zum Host getrennt.','Connection to host lost.','Verbindung zum Host getrennt.');
    if(g)knSetGameNotice(knOnline.status,'warn');
    render();
@@ -3062,6 +3082,8 @@ async function knJoinRoom(slot,pin,resume=null){
   if(!knOnline||knOnline.peer!==p)return;
   if(joinTimer)clearTimeout(joinTimer);
   if(session.resumeToken){knRetryGuest(session);return;}
+  knClearPendingAct();
+  if(rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}
   knOnline.status=err?.type==='peer-unavailable'
    ?L('Raum ist nicht geöffnet. Host muss zuerst „Lobby erstellen“ wählen.','Room is not open. Host must select “Create lobby” first.','Ruum is nich upmaakt. Host muss zuerst „Lobby erstellen“ wählen.')
    :L('Verbindung zum Raum fehlgeschlagen.','Failed to connect to room.','Verbindung zum Ruum fehlgeschlagen.');
@@ -3087,13 +3109,13 @@ function knStartOnlineHostGame(){
 setInterval(()=>{
  if(!knOnline||app.hidden)return;
  if(knOnline.isHost){
-  const tNow=Date.now();
   for(const c of knOnline.conns){
-   if(c&&c.open){try{c.send({type:'KN_PING',protocol:KN_PROTOCOL,t:tNow});}catch(_){}}
+   if(c&&c.open){try{c.send({type:'KN_PING',protocol:KN_PROTOCOL});}catch(_){}}
   }
  }else if(knOnline.conns[0]?.open){
   const s=knOnline;
-  if(s.pingInFlightSeq>=0&&s.lastRxAt>0&&(Date.now()-s.lastRxAt)>=15000&&!s.retryTimer&&s.resumeToken){
+  const lastAck=Math.max(s.lastPongAt||0,s.lastRxAt||0);
+  if(s.pingInFlightSeq>=0&&lastAck>0&&(Date.now()-lastAck)>=15000&&!s.retryTimer&&s.resumeToken){
    s.missedPongs=(s.missedPongs||0)+1;
    if(s.missedPongs>=2){
     window.PartygamesNet?.log?.('ping.timeout',{role:'kn-guest',room:knNetRoom(s.roomCode),ms:Date.now()-s.lastRxAt,streak:s.missedPongs});
@@ -3748,7 +3770,7 @@ rules.addEventListener('close',()=>{if(rulesFocus?.isConnected)rulesFocus.focus(
 window.addEventListener('collection-languagechange',()=>{if(!app.hidden)render();if(rules.open)renderRules();if(knStyleDlg?.open)knRenderStyleModal(false);});
 app.addEventListener('scroll',()=>{if(knActiveFxTier||app.querySelector('#kn-fx-host'))knPositionFxHost();},{passive:true});
 window.addEventListener('resize',()=>{if(knActiveFxTier||app.querySelector('#kn-fx-host'))knPositionFxHost();},{passive:true});
-window.addEventListener('pagehide',()=>{cancelAI();knClearPendingAct();knClearHostVisualRoll();knClearFx();knClearLand();knClearFloatPts();knClearPreviewRoll();knCloseAudioCtx();});
+window.addEventListener('pagehide',()=>{cancelAI();if(knHostVisualRoll&&knOnline?.isHost&&g){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;knClearHostVisualRoll();knBroadcastState(null,'',null,false);}else if(knOnline&&!knOnline.isHost&&rolling){epoch++;clearTimeout(rollTimer);rollTimer=null;rolling=false;knTensionActive=false;}knClearPendingAct();knClearHostVisualRoll();knClearFx();knClearLand();knClearFloatPts();knClearPreviewRoll();knCloseAudioCtx();});
 window.addEventListener('beforeunload',e=>{if((g&&!g.over||(knOnline&&(knOnline.view==='host-wait'||knOnline.view==='guest-wait')))&&!window.partygamesExitApproved&&!window.partygamesUpdateApproved){e.preventDefault();e.returnValue='';}});
 const knStyleDlg=document.getElementById('kn-style-modal');
 const KN_SPEED_ICONS=[
