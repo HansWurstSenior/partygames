@@ -1141,7 +1141,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             }
 
             if (data.type === 'PING') {
-                if (conn) conn.send({ type: 'PONG' });
+                if (conn) netSend(conn, { type: 'PONG' });
                 return;
             }
 
@@ -1152,7 +1152,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             if (data.type === 'DISCOVERY_QUERY') {
                 if(data.protocol!==ONLINE_PROTOCOL){netLog('discovery.protocol-mismatch',{protocol:Number.isInteger(data.protocol)?data.protocol:-1});if(conn)netSend(conn,{type:'DISCOVERY_PROTOCOL_MISMATCH',protocol:ONLINE_PROTOCOL});return;}
                 if (conn) {
-                    conn.send({
+                    netSend(conn, {
                         type: 'DISCOVERY_RESPONSE', protocol:ONLINE_PROTOCOL,
                         roomName: `Raum${roomNumber(currentRoomCode)}`,
                         hostName: players[0]?.name || "Host",
@@ -1242,7 +1242,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
             peerConns.forEach(c => {
                 if (c.open) {
                     const idx = players.findIndex(p => p.peerId === c.peer);
-                    if (idx >= 0) c.send({type:'LOBBY_UPDATE',idx,players:publicPlayers(-1),roomName:customRoomName});
+                    if (idx >= 0) netSend(c, {type:'LOBBY_UPDATE',idx,players:publicPlayers(-1),roomName:customRoomName});
                 }
             });
         }
@@ -1352,7 +1352,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 if (!c.open) return;
                 const viewer = players.findIndex(p => p.peerId === c.peer);
                 if (viewer < 0) return;
-                c.send({type:'GAME_STATE_UPDATE', state:{...state, centerCards:starterPending ? [] : centerCards, players:publicPlayers(viewer), hand789Decision:viewer === currentPlayerIdx ? hand789Decision : null}});
+                netSend(c, {type:'GAME_STATE_UPDATE', state:{...state, centerCards:starterPending ? [] : centerCards, players:publicPlayers(viewer), hand789Decision:viewer === currentPlayerIdx ? hand789Decision : null}});
             });
             applyReceivedGameState(state);
         }
@@ -2223,7 +2223,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     if (c.open) {
                         const viewer = players.findIndex(p => p.peerId === c.peer);
                         const visible = publicPlayers(viewer, true);
-                        c.send({type:'ROUND_END_EVENT', payload:{...payload, players:visible, activeRes:payload.activeRes.map(r => ({...r, player:visible[r.idx]}))}});
+                        netSend(c, {type:'ROUND_END_EVENT', payload:{...payload, players:visible, activeRes:payload.activeRes.map(r => ({...r, player:visible[r.idx]}))}});
                     }
                 });
             }
@@ -2321,7 +2321,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 if (mode === 'online' && isHost) {
                     lastGameKey = currentSwimGameKey();
                     peerConns.forEach(c => {
-                        if (c.open) c.send({ type: 'GAME_OVER_EVENT', winnerName: winnerName, matchHistory, gameKey: lastGameKey });
+                        if (c.open) netSend(c, { type: 'GAME_OVER_EVENT', winnerName: winnerName, matchHistory, gameKey: lastGameKey });
                     });
                 }
                 showWinnerModal(winnerName);
@@ -2329,7 +2329,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 if (mode === 'online') {
                     if (!isHost) return;
                     peerConns.forEach(c => {
-                        if (c.open) c.send({ type: 'NEXT_ROUND_START' });
+                        if (c.open) netSend(c, { type: 'NEXT_ROUND_START' });
                     });
                 }
                 roundNumber++;
@@ -3379,7 +3379,7 @@ function saveManualName(input){
             const shrunk=mode==='online'&&staying.length!==players.length;
             if(mode==='online'){
                 players=staying;
-                for(const c of peerConns)if(c.open)c.send({type:'REMATCH_START',id});
+                for(const c of peerConns)if(c.open)netSend(c, {type:'REMATCH_START',id});
                 if(shrunk)broadcastLobbyState();
             }
             clearEndOverlays();
