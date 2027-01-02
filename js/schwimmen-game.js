@@ -885,7 +885,11 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
         function roomNumber(code) { return parseInt(code, 10) - 999; }
 
         function rejectJoin(conn, msg, extra) {
-            conn.send(extra && typeof extra === 'object' ? { type: 'ERROR', msg: msg, ...extra } : { type: 'ERROR', msg: msg });
+            try {
+                conn.send(extra && typeof extra === 'object' ? { type: 'ERROR', msg: msg, ...extra } : { type: 'ERROR', msg: msg });
+            } catch (err) {
+                window.PartygamesNet?.logSendError?.('swim', err, 'ERROR');
+            }
             setTimeout(() => { try { conn.close(); } catch (e) {} }, 400);
         }
 
@@ -989,14 +993,24 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 const room=knownPublicRooms[code],status=roomProbeStates[code]||'searching';
                 const button=document.createElement('button');button.type='button';
                 button.className='w-full p-2 bg-emerald-900 border border-emerald-700 rounded-xl text-left text-xs text-white';
-                let info, badge;
-                if(room){badge=escapeHTML(room.hostName);info=room.started?'Partie läuft':room.count>=room.max?`${room.count}/6 Spieler · Raum voll`:`${room.count}/6 Spieler · Beitreten`;}
-                else {badge=status==='searching'?'Wird geprüft …':status;info=status==='searching'?'Wird geprüft …':'Kein aktiver Raum gefunden';}
-                button.innerHTML=`<span class="flex justify-between gap-2"><span class="font-black text-amber-300">Raum ${roomNumber(code)}</span><span>${badge}</span></span><span class="block mt-1">${info}</span>`;
-                button.disabled=!room||room.started||room.count>=room.max;
+                let info, badge, isFull = false;
+                if(room){
+                    const safeMax = Number.isInteger(room.max) && room.max >= 1 && room.max <= 6 ? room.max : 6;
+                    const rawCount = Number(room.count);
+                    const safeCount = Number.isInteger(rawCount) && rawCount >= 1 ? Math.min(rawCount, safeMax) : safeMax;
+                    isFull = safeCount >= safeMax;
+                    badge = escapeHTML(String(room.hostName ?? 'Host'));
+                    info = room.started ? 'Partie läuft' : isFull ? `${safeCount}/${safeMax} Spieler · Raum voll` : `${safeCount}/${safeMax} Spieler · Beitreten`;
+                } else {
+                    badge = escapeHTML(status === 'searching' ? 'Wird geprüft …' : String(status ?? ''));
+                    info = status === 'searching' ? 'Wird geprüft …' : 'Kein aktiver Raum gefunden';
+                }
+                const safeRoomNum = Number.isFinite(roomNumber(code)) ? roomNumber(code) : '';
+                button.innerHTML=`<span class="flex justify-between gap-2"><span class="font-black text-amber-300">Raum ${escapeHTML(safeRoomNum)}</span><span>${badge}</span></span><span class="block mt-1">${escapeHTML(info)}</span>`;
+                button.disabled=!room||room.started||isFull;
                 button.classList.toggle('opacity-60',button.disabled);
                 button.onclick=()=>{
-                    if(room?.started||(room&&room.count>=room.max))return;
+                    if(room?.started||isFull)return;
                     if(status==='unavailable'&&!room){showNotice('Kein Raum registriert','Den Host zuerst einen Raum erstellen lassen oder die Suche aktualisieren.');return;}
                     askPin(code);
                 };
@@ -1926,7 +1940,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                     ? '<span class="text-[9px] text-red-400 font-bold">💀</span>'
                     : p.isSwimming
                         ? '<span class="text-xs text-cyan-400 animate-pulse font-extrabold">🏊</span>'
-                        : `<span class="text-[9px] text-amber-300 font-bold">${p.lives} 🛟</span>`;
+                        : `<span class="text-[9px] text-amber-300 font-bold">${Number.isFinite(Number(p.lives)) ? Math.max(0, Math.floor(Number(p.lives))) : 0} 🛟</span>`;
                 return `<div class="px-2 py-0.5 rounded-md bg-emerald-950/80 border text-[10px] font-bold text-white flex items-center gap-1" style="border-color:${swimPlayerColor(idx)}">${swimColoredName(p.name, idx)} ${badge}</div>`;
             }).join('');
 
@@ -2255,7 +2269,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                 let statusBadge = '';
                 if (r.player.isOut) statusBadge = `<span class="text-[10px] text-red-400 font-bold uppercase">💀 Ausgeschieden</span>`;
                 else if (r.player.isSwimming) statusBadge = `<span class="text-[10px] text-cyan-400 font-bold uppercase">🏊 Schwimmt</span>`;
-                else statusBadge = `<span class="text-[10px] text-emerald-300">${r.player.lives} 🛟 übrig</span>`;
+                else statusBadge = `<span class="text-[10px] text-emerald-300">${Number.isFinite(Number(r.player.lives)) ? Math.max(0, Math.floor(Number(r.player.lives))) : 0} 🛟 übrig</span>`;
 
                 item.innerHTML = `
                     <div class="round-result-top flex justify-between items-center gap-2"><div>
@@ -2266,7 +2280,7 @@ const { ICE_CFG, peerOptions: internetPeerOptions, loadPeerLib, createDiagnostic
                         <div>${statusBadge}</div>
                     </div>
                     <div class="text-right">
-                        <span class="text-base font-black ${isLoser ? 'text-red-300' : 'text-amber-400'}">${r.score}</span>
+                        <span class="text-base font-black ${isLoser ? 'text-red-300' : 'text-amber-400'}">${Number.isFinite(Number(r.score)) ? Number(r.score) : 0}</span>
                         <span class="text-[9px] text-emerald-400 block font-bold">Pkt.</span>
                     </div></div>
                     ${roundHandMarkup(r.player.hand)}
@@ -2500,7 +2514,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
                     row.className = "flex justify-between items-center p-2 rounded-lg bg-emerald-950 border text-xs";
                     row.style.borderColor = swimPlayerColor(idx);
                     
-                    let st = `${p.lives} 🛟`;
+                    let st = `${Number.isFinite(Number(p.lives)) ? Math.max(0, Math.floor(Number(p.lives))) : 0} 🛟`;
                     if (p.isOut) st = `<span class="text-red-400 font-bold">💀 Ausgeschieden</span>`;
                     else if (p.isSwimming) st = `<span class="text-cyan-400 font-bold">🏊 Schwimmt</span>`;
 
@@ -2621,7 +2635,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             gamePhase = 'aborted';
             hand789Decision = null;
             hideHand789Dialog();
-            if (isHost) peerConns.forEach(c => { if (c.open) { try { c.send({type:'GAME_ABORTED'}); } catch (_) {} } });
+            if (isHost) peerConns.forEach(c => { if (c.open) { try { c.send({type:'GAME_ABORTED'}); } catch (err) { window.PartygamesNet?.logSendError?.('swim', err, 'GAME_ABORTED'); } } });
             gameStarted = false;
             showScreen('screen-menu');
             ['modal-round-end','modal-game-over','screen-pass','modal-lives-overview','modal-confirm-swap'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
@@ -2881,7 +2895,7 @@ function resetMatchHistory(){matchHistory=[];document.getElementById('modal-matc
             const bytes = new Uint8Array(24); crypto.getRandomValues(bytes);
             return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
         }
-        function netSend(c,d) { try { if(c?.open) { c.send(d); return true; } } catch(_){} return false; }
+        function netSend(c,d) { try { if(c?.open) { c.send(d); return true; } } catch(err){ window.PartygamesNet?.logSendError?.('swim', err, d?.type); } return false; }
         function guestSend(d) {
             const ok=netSend(peerConns[0],d);
             if(!ok&&netActive()&&!isHost){netLog('guest.send-failed',{role:'guest',room:currentRoomCode,action:typeof d?.action==='string'?d.action:''});showSwimTransientHint(swimReasonHint('send-failed'));retryNetNow();}

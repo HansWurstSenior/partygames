@@ -784,7 +784,7 @@ function bgBroadcastReviewSync() {
  };
  bgOnline.conns.forEach((c, i) => {
   if (c && c.open && bgOnline.players[i + 1]) {
-   try { c.send(msg); } catch (_) {}
+   try { c.send(msg); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_REVIEW_SYNC'); }
   }
  });
 }
@@ -3021,7 +3021,7 @@ function bgNotifyLeave() {
  if (!bgOnline) return;
  const msg = { type: 'BG_LEFT', protocol: BG_PROTOCOL, name: bgOnline.onlineName || bgOnline.hostName || '', isHost: !!bgOnline.isHost };
  for (const c of bgOnline.conns) {
-  if (c && c.open) { try { c.send(msg); } catch (_) {} }
+  if (c && c.open) { try { c.send(msg); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, msg.type); } }
  }
 }
 
@@ -3062,7 +3062,7 @@ function bgBroadcastLobby() {
      roomCode: bgOnline.roomCode, pin: bgOnline.pin,
      hostName: bgOnline.hostName, players: list
     });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_LOBBY'); }
   }
  });
 }
@@ -3085,14 +3085,14 @@ function bgBroadcastState() {
   if (c && c.open && bgOnline.players[i + 1]) {
    try {
     c.send({ type: 'BG_STATE', protocol: BG_PROTOCOL, color: bgOnline.players[i + 1].color, state: payload });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_STATE'); }
   }
  });
 }
 
 function bgSendToHost(msg) {
  const c = bgOnline?.conns?.[0];
- if (c && c.open) { try { c.send(msg); return true; } catch (_) {} }
+ if (c && c.open) { try { c.send(msg); return true; } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, msg?.type); } }
  return false;
 }
 
@@ -3293,11 +3293,11 @@ async function bgCreateRoom() {
    conn.on('data', d => {
     if (bgOnline !== session || !d || d.protocol !== BG_PROTOCOL) return;
     if (d.type === 'BG_DISCOVER') {
-     try { conn.send({ type: 'BG_ROOM_INFO', protocol: BG_PROTOCOL, hostName: bgOnline.hostName, count: bgOnline.players.length, started: !!g }); } catch (_) {}
+     try { conn.send({ type: 'BG_ROOM_INFO', protocol: BG_PROTOCOL, hostName: bgOnline.hostName, count: bgOnline.players.length, started: !!g }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_ROOM_INFO'); }
      bgLater(() => { if (!bgOnline?.conns.includes(conn)) { try { conn.close(); } catch (_) {} } }, 3500);
      return;
     }
-    if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (_) {} return; }
+    if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_PONG'); } return; }
     if (d.type === 'BG_PONG') return;
     if (d.type === 'BG_LEFT') {
      const idxL = bgOnline.conns.indexOf(conn);
@@ -3321,7 +3321,7 @@ async function bgCreateRoom() {
     }
     if (d.type === 'BG_RESUME' && typeof d.token === 'string') {
      const pIdx = bgOnline.players.findIndex((pl, k) => k > 0 && pl.resumeToken === d.token);
-     if (pIdx < 1) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'expired' }); } catch (_) {} return; }
+     if (pIdx < 1) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'expired' }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_REJECT'); } return; }
      const oldConn = bgOnline.conns[pIdx - 1];
      bgOnline.conns[pIdx - 1] = conn;
      bgOnline.players[pIdx].peerId = conn.peer;
@@ -3335,10 +3335,10 @@ async function bgCreateRoom() {
     }
     if (d.type === 'BG_JOIN') {
      const bgPinChk = window.PartygamesNet?.checkPinAttempt ? window.PartygamesNet.checkPinAttempt('bg', conn.peer, String(d.pin || '') === bgOnline.pin) : { allowed: String(d.pin || '') === bgOnline.pin, locked: false, retryAfterSec: 0 };
-     if (!bgPinChk.allowed) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: bgPinChk.locked ? 'pin-locked' : 'pin', retryAfterSec: bgPinChk.retryAfterSec }); setTimeout(() => { try { conn.close(); } catch (_) {} }, 250); } catch (_) {} return; }
-     if (g || bgOnline.players.length >= 2) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'full' }); } catch (_) {} return; }
+     if (!bgPinChk.allowed) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: bgPinChk.locked ? 'pin-locked' : 'pin', retryAfterSec: bgPinChk.retryAfterSec }); setTimeout(() => { try { conn.close(); } catch (_) {} }, 250); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_REJECT'); } return; }
+     if (g || bgOnline.players.length >= 2) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'full' }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_REJECT'); } return; }
      const guestName = String(d.name || 'Gast').trim().slice(0, 24) || 'Gast';
-     if (bgOnline.players.some(pl => String(pl.name || '').trim().toLocaleLowerCase() === guestName.toLocaleLowerCase())) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'name' }); } catch (_) {} return; }
+     if (bgOnline.players.some(pl => String(pl.name || '').trim().toLocaleLowerCase() === guestName.toLocaleLowerCase())) { try { conn.send({ type: 'BG_REJECT', protocol: BG_PROTOCOL, reason: 'name' }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_REJECT'); } return; }
      bgOnline.conns = [conn];
      bgOnline.players = [bgOnline.players[0], { name: guestName, color: 'b', peerId: conn.peer, resumeToken: bgMakeToken(), offline: false }];
      bgOnline.status = guestName + L(' ist beigetreten – bereit zum Starten!', ' joined — ready to start!', ' is bitreden – klaar to’n Starten!');
@@ -3397,7 +3397,7 @@ async function bgScanRooms() {
   queryType: 'BG_DISCOVER', probeTimeoutMs: 22000, regTimeoutMs: 15000, retryDelayMs: 300, parallel: 2,
   onPeerCreated: p => { if (bgOnline === session) session.peer = p; },
   parseReply: (d, code) => d && d.protocol === BG_PROTOCOL && d.type === 'BG_ROOM_INFO'
-   ? { slot: code, num: Number(code) - 999, hostName: String(d.hostName || 'Host').slice(0, 24), count: Number(d.count) || 1, started: !!d.started }
+   ? { slot: code, num: Number(code) - 999, hostName: String(d.hostName || 'Host').slice(0, 24), count: Math.max(1, Math.min(2, Number.isInteger(Number(d.count)) ? Number(d.count) : 1)), started: !!d.started }
    : null,
   onState: (code, st, room) => {
    if (bgOnline !== session) return;
@@ -3496,11 +3496,11 @@ async function bgJoinRoom(slot, pin, resume = null) {
     conn.send(resume
      ? { type: 'BG_RESUME', protocol: BG_PROTOCOL, token: session.resumeToken }
      : { type: 'BG_JOIN', protocol: BG_PROTOCOL, pin: bgOnline.pin, name: guestName });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, resume ? 'BG_RESUME' : 'BG_JOIN'); }
   });
   conn.on('data', d => {
    if (bgOnline !== session || !d || d.protocol !== BG_PROTOCOL) return;
-   if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (_) {} return; }
+   if (d.type === 'BG_PING') { try { conn.send({ type: 'BG_PONG', protocol: BG_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_PONG'); } return; }
    if (d.type === 'BG_PONG') return;
    if (d.type === 'BG_LEFT') {
     clearTimeout(joinT);
@@ -3597,7 +3597,7 @@ async function bgShareCode(fromHostRoom = false) {
 setInterval(() => {
  if (app.hidden || !bgOnline) return;
  for (const c of bgOnline.conns) {
-  if (c && c.open) { try { c.send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (_) {} }
+  if (c && c.open) { try { c.send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_PING'); } }
  }
 }, 8000);
 

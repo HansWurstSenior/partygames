@@ -1492,7 +1492,7 @@ function knHandleSendFail(actionLabel){
 function knNotifyLeave(){
  if(!knOnline)return;
  const msg={type:'KN_LEFT',protocol:KN_PROTOCOL,name:knOnline.onlineName||knOnline.hostName||'',isHost:!!knOnline.isHost,msg:(knOnline.onlineName||knOnline.hostName||L('Ein Mitspieler','A player','Een Mitspieler'))+' '+L('hat das Spiel verlassen.','left the game.','hat das Spöl verlaten.')};
- for(const c of knOnline.conns){if(c&&c.open){try{c.send(msg);}catch(_){}}}
+ for(const c of knOnline.conns){if(c&&c.open){try{c.send(msg);}catch(err){window.PartygamesNet?.logSendError?.('kn',err,msg.type);}}}
 }
 knResetOnline(false);
 
@@ -2484,7 +2484,7 @@ function knCanSendToHost(){
 }
 function knSendToHost(payload){
  if(knCanSendToHost()){
-  try{knOnline.conns[0].send(payload);return true;}catch(_){return false;}
+  try{knOnline.conns[0].send(payload);return true;}catch(err){window.PartygamesNet?.logSendError?.('kn',err,payload?.type);return false;}
  }
  return false;
 }
@@ -2495,7 +2495,7 @@ function knSendStateToConn(conn,idx,ackId=''){
  if(!knOnline||!knOnline.isHost||!g||!conn||!conn.open)return false;
  const msg={type:'KN_STATE',protocol:KN_PROTOCOL,rev:knOnline.stateRev||0,idx,state:knBuildStateSnap()};
  if(ackId)msg.ackId=ackId;
- try{conn.send(msg);return true;}catch(_){return false;}
+ try{conn.send(msg);return true;}catch(err){window.PartygamesNet?.logSendError?.('kn',err,msg.type);return false;}
 }
 function knBroadcastState(targetConn=null,targetAckId='',excludeConn=null,bump=true){
  if(!knOnline||!knOnline.isHost||!g)return;
@@ -2506,7 +2506,7 @@ function knBroadcastState(targetConn=null,targetAckId='',excludeConn=null,bump=t
   if(c&&c!==excludeConn&&c.open){
    const msg={type:'KN_STATE',protocol:KN_PROTOCOL,rev,idx:i+1,state:snap};
    if(targetConn&&c===targetConn&&targetAckId)msg.ackId=targetAckId;
-   try{c.send(msg);}catch(_){}
+   try{c.send(msg);}catch(err){window.PartygamesNet?.logSendError?.('kn',err,msg.type);}
   }
  });
 }
@@ -2515,7 +2515,7 @@ function knBroadcastState(targetConn=null,targetAckId='',excludeConn=null,bump=t
   const held=Array.isArray(heldMask)&&(heldMask.length===5||heldMask.length===6)?heldMask.map(Boolean):g.held.map(Boolean);
   for(const c of knOnline.conns){
    if(c&&c!==excludeConn&&c.open){
-    try{c.send({type:'KN_ROLLING',protocol:KN_PROTOCOL,turnId:g.turnId,held});}catch(_){}
+    try{c.send({type:'KN_ROLLING',protocol:KN_PROTOCOL,turnId:g.turnId,held});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ROLLING');}
    }
   }
  }
@@ -2524,7 +2524,7 @@ function knBroadcastLobby(){
  const list=knOnline.players.map(p=>({name:p.name,ready:p.ready!==false}));
  knOnline.conns.forEach((c,i)=>{
   if(c&&c.open){
-   try{c.send({type:'KN_LOBBY',protocol:KN_PROTOCOL,idx:i+1,resumeToken:knOnline.players[i+1].resumeToken,roomCode:knOnline.roomCode,pin:knOnline.pin,hostName:knOnline.hostName,knVariant,multiYahtzeeRule,entryOrder,players:list});}catch(_){}
+   try{c.send({type:'KN_LOBBY',protocol:KN_PROTOCOL,idx:i+1,resumeToken:knOnline.players[i+1].resumeToken,roomCode:knOnline.roomCode,pin:knOnline.pin,hostName:knOnline.hostName,knVariant,multiYahtzeeRule,entryOrder,players:list});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_LOBBY');}
   }
  });
 }
@@ -2676,7 +2676,7 @@ async function knCreateRoom(){
        count:knOnline.players.length,
        started:!!g
       });
-     }catch(_){}
+     }catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ROOM_INFO');}
      knLater(()=>{if(!knOnline?.conns.includes(conn)){try{conn.close();}catch(_){}}},3500);
      return;
     }
@@ -2684,7 +2684,7 @@ async function knCreateRoom(){
      const pong={type:'KN_PONG',protocol:KN_PROTOCOL,rev:knOnline.stateRev||0};
      if(Number.isFinite(Number(d.t)))pong.t=Number(d.t);
      if(Number.isInteger(d.seq))pong.seq=d.seq;
-     try{conn.send(pong);}catch(_){}
+     try{conn.send(pong);}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_PONG');}
      return;
     }
     if(d.type==='KN_SYNC'){
@@ -2702,12 +2702,12 @@ async function knCreateRoom(){
       if(!g){
        knOnline.conns.splice(li,1);knOnline.players.splice(li+1,1);
        knOnline.leftNotice=note;knOnline.status=note;
-       for(const rem of knOnline.conns){if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}}
+       for(const rem of knOnline.conns){if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_LEFT');}}}
        knBroadcastLobby();
       }else{
        if(seat){seat.offline=true;seat.resumeToken='';}
        knOnline.leftNotice=note;knOnline.status=note;knSetGameNotice(note,'warn');
-       for(const rem of knOnline.conns){if(rem&&rem!==conn&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}}
+       for(const rem of knOnline.conns){if(rem&&rem!==conn&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_LEFT');}}}
       }
       render(true);
      }
@@ -2719,7 +2719,7 @@ async function knCreateRoom(){
      if(i<1)return;
      const old=knOnline.conns[i-1];
      try{conn.send({type:'KN_RESUMED',protocol:KN_PROTOCOL,rev:knOnline.stateRev||0,idx:i,state:g?knBuildStateSnap():null});}
-     catch(_){return;}
+     catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_RESUMED');return;}
      knOnline.conns[i-1]=conn;
      knOnline.players[i].offline=false;
      if(old&&old!==conn){old.intentionalClose=true;try{old.close();}catch(_){}}
@@ -2731,12 +2731,12 @@ async function knCreateRoom(){
     }
     if(d.type==='KN_JOIN'){
      if(knOnline.conns.includes(conn)){if(!g)knBroadcastLobby();return;}
-     if(knOnline.conns.length>=7){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(_){}return;}
-     if(g){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(_){}return;}
-     const knPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('kn',conn.peer,String(d.pin||'')===knOnline.pin):{allowed:String(d.pin||'')===knOnline.pin,locked:false,retryAfterSec:0};if(!knPinChk.allowed){const wait=knPinChk.retryAfterSec;const msg=knPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,reason:knPinChk.locked?'pin-locked':'pin',retryAfterSec:knPinChk.locked?wait:0,msg});conn.close();}catch(_){}return;}
+     if(knOnline.conns.length>=7){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ERR');}return;}
+     if(g){try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ERR');}return;}
+     const knPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('kn',conn.peer,String(d.pin||'')===knOnline.pin):{allowed:String(d.pin||'')===knOnline.pin,locked:false,retryAfterSec:0};if(!knPinChk.allowed){const wait=knPinChk.retryAfterSec;const msg=knPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,reason:knPinChk.locked?'pin-locked':'pin',retryAfterSec:knPinChk.locked?wait:0,msg});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ERR');}return;}
      const guestName=String(d.name||'').trim().slice(0,24)||('Spieler '+(knOnline.players.length+1));
      if(knOnline.players.some(pl=>String(pl.name||'').trim().toLocaleLowerCase()===guestName.toLocaleLowerCase())){
-      try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(_){}
+      try{conn.send({type:'KN_ERR',protocol:KN_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_ERR');}
       return;
      }
      if(!knOnline.conns.includes(conn))knOnline.conns.push(conn);
@@ -2760,7 +2760,7 @@ async function knCreateRoom(){
       knOnline.status=note;
       if(g)knSetGameNotice(note,'warn');
       for(const rem of knOnline.conns){
-       if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(_){}}
+       if(rem&&rem.open){try{rem.send({type:'KN_LEFT',protocol:KN_PROTOCOL,name:leftName,msg:note});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_LEFT');}}
       }
       knBroadcastLobby();
       render();
@@ -2830,7 +2830,7 @@ async function knScanRooms(){
   parallel:2,
   onPeerCreated:p=>{if(knOnline===session)session.peer=p;},
   parseReply:(d,code)=>d&&d.protocol===KN_PROTOCOL&&d.type==='KN_ROOM_INFO'
-   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started}
+   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Math.max(1,Math.min(8,Number.isInteger(Number(d.count))?Number(d.count):1)),started:!!d.started}
    :null,
   onState:(code,st,room)=>{
    if(knOnline!==session)return;
@@ -2928,7 +2928,7 @@ async function knJoinRoom(slot,pin,resume=null){
   conn.on('open',()=>{
    if(knOnline!==session||session.peer!==p)return;
    session.lastPongAt=Date.now();session.missedPongs=0;
-   try{conn.send(resume?{type:'KN_RESUME',protocol:KN_PROTOCOL,token:session.resumeToken}:{type:'KN_JOIN',protocol:KN_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(_){if(resume)knRetryGuest(session);return;}
+   try{conn.send(resume?{type:'KN_RESUME',protocol:KN_PROTOCOL,token:session.resumeToken}:{type:'KN_JOIN',protocol:KN_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,resume?'KN_RESUME':'KN_JOIN');if(resume)knRetryGuest(session);return;}
    knOnline.status=L('Mit Host verbunden – warte auf Lobby-Bestätigung …','Connected to host — waiting for lobby confirmation …','Mit Host verbunden – warte up Lobby-Bestätigung …');
    render();
   });
@@ -3110,7 +3110,7 @@ setInterval(()=>{
  if(!knOnline||app.hidden)return;
  if(knOnline.isHost){
   for(const c of knOnline.conns){
-   if(c&&c.open){try{c.send({type:'KN_PING',protocol:KN_PROTOCOL});}catch(_){}}
+   if(c&&c.open){try{c.send({type:'KN_PING',protocol:KN_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_PING');}}
   }
  }else if(knOnline.conns[0]?.open){
   const s=knOnline;
@@ -3126,7 +3126,7 @@ setInterval(()=>{
   const seq=++s.pingSeq;
   s.pingSentAt=Date.now();
   s.pingInFlightSeq=seq;
-  try{s.conns[0].send({type:'KN_PING',protocol:KN_PROTOCOL,t:s.pingSentAt,seq});}catch(_){}
+  try{s.conns[0].send({type:'KN_PING',protocol:KN_PROTOCOL,t:s.pingSentAt,seq});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_PING');}
  }
 },8000);
 window.knOnlineSnapshot=()=>knOnline?{view:knOnline.view,isHost:knOnline.isHost,myIdx:knOnline.myIdx,roomCode:knOnline.roomCode,registered:!!knOnline.peer?.open,playersCount:knOnline.players.length,scanning:knOnline.scanning,probeState:knOnline.probeState,inGame:!!g,status:knOnline.status}:null;

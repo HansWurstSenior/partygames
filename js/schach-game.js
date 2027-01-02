@@ -1549,7 +1549,7 @@ function chNotifyLeave() {
  if (!chOnline) return;
  const msg = { type: 'CH_LEFT', protocol: CH_PROTOCOL, name: chOnline.onlineName || '' };
  for (const c of chOnline.conns) {
-  if (c && c.open) { try { c.send(msg); } catch (_) {} }
+  if (c && c.open) { try { c.send(msg); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, msg.type); } }
  }
 }
 
@@ -1590,7 +1590,7 @@ function chBroadcastLobby() {
      roomCode: chOnline.roomCode, pin: chOnline.pin,
      hostName: chOnline.hostName, players: list
     });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_LOBBY'); }
   }
  });
 }
@@ -1619,14 +1619,14 @@ function chBroadcastState() {
   if (c && c.open && chOnline.players[i + 1]) {
    try {
     c.send({ type: 'CH_STATE', protocol: CH_PROTOCOL, color: chOnline.players[i + 1].color, state: payload });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_STATE'); }
   }
  });
 }
 
 function chSendToHost(msg) {
  const c = chOnline?.conns?.[0];
- if (c && c.open) { try { c.send(msg); return true; } catch (_) {} }
+ if (c && c.open) { try { c.send(msg); return true; } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, msg?.type); } }
  return false;
 }
 
@@ -1822,11 +1822,11 @@ async function chCreateRoom() {
    conn.on('data', d => {
     if (chOnline !== session || !d || d.protocol !== CH_PROTOCOL) return;
     if (d.type === 'CH_DISCOVER') {
-     try { conn.send({ type: 'CH_ROOM_INFO', protocol: CH_PROTOCOL, hostName: chOnline.hostName, count: chOnline.players.length, started: !!g }); } catch (_) {}
+     try { conn.send({ type: 'CH_ROOM_INFO', protocol: CH_PROTOCOL, hostName: chOnline.hostName, count: chOnline.players.length, started: !!g }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_ROOM_INFO'); }
      chLater(() => { if (!chOnline?.conns.includes(conn)) { try { conn.close(); } catch (_) {} } }, 3500);
      return;
     }
-    if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (_) {} return; }
+    if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_PONG'); } return; }
     if (d.type === 'CH_PONG') return;
     if (d.type === 'CH_LEFT') {
      const idxL = chOnline.conns.indexOf(conn);
@@ -1851,7 +1851,7 @@ async function chCreateRoom() {
     }
     if (d.type === 'CH_RESUME' && typeof d.token === 'string') {
      const pIdx = chOnline.players.findIndex((pl, k) => k > 0 && pl.resumeToken === d.token);
-     if (pIdx < 1) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'expired' }); } catch (_) {} return; }
+     if (pIdx < 1) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'expired' }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_REJECT'); } return; }
      const oldConn = chOnline.conns[pIdx - 1];
      chOnline.conns[pIdx - 1] = conn;
      chOnline.players[pIdx].peerId = conn.peer;
@@ -1866,10 +1866,10 @@ async function chCreateRoom() {
     }
     if (d.type === 'CH_JOIN') {
      const chPinChk = window.PartygamesNet?.checkPinAttempt ? window.PartygamesNet.checkPinAttempt('ch', conn.peer, String(d.pin || '') === chOnline.pin) : { allowed: String(d.pin || '') === chOnline.pin, locked: false, retryAfterSec: 0 };
-     if (!chPinChk.allowed) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: chPinChk.locked ? 'pin-locked' : 'pin', retryAfterSec: chPinChk.retryAfterSec }); setTimeout(() => { try { conn.close(); } catch (_) {} }, 250); } catch (_) {} return; }
-     if (g || chOnline.players.length >= 2) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'full' }); } catch (_) {} return; }
+     if (!chPinChk.allowed) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: chPinChk.locked ? 'pin-locked' : 'pin', retryAfterSec: chPinChk.retryAfterSec }); setTimeout(() => { try { conn.close(); } catch (_) {} }, 250); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_REJECT'); } return; }
+     if (g || chOnline.players.length >= 2) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'full' }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_REJECT'); } return; }
      const guestName = String(d.name || 'Gast').trim().slice(0, 24) || 'Gast';
-     if (chOnline.players.some(pl => String(pl.name || '').trim().toLocaleLowerCase() === guestName.toLocaleLowerCase())) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'name' }); } catch (_) {} return; }
+     if (chOnline.players.some(pl => String(pl.name || '').trim().toLocaleLowerCase() === guestName.toLocaleLowerCase())) { try { conn.send({ type: 'CH_REJECT', protocol: CH_PROTOCOL, reason: 'name' }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_REJECT'); } return; }
      chOnline.conns = [conn];
      chOnline.players = [
       chOnline.players[0],
@@ -1941,7 +1941,7 @@ async function chScanRooms() {
   parallel: 2,
   onPeerCreated: p => { if (chOnline === session) session.peer = p; },
   parseReply: (d, code) => d && d.protocol === CH_PROTOCOL && d.type === 'CH_ROOM_INFO'
-   ? { slot: code, num: Number(code) - 999, hostName: String(d.hostName || 'Host').slice(0, 24), count: Number(d.count) || 1, started: !!d.started }
+   ? { slot: code, num: Number(code) - 999, hostName: String(d.hostName || 'Host').slice(0, 24), count: Math.max(1, Math.min(2, Number.isInteger(Number(d.count)) ? Number(d.count) : 1)), started: !!d.started }
    : null,
   onState: (code, st, room) => {
    if (chOnline !== session) return;
@@ -2046,11 +2046,11 @@ async function chJoinRoom(slot, pin, resume = null) {
     conn.send(resume
      ? { type: 'CH_RESUME', protocol: CH_PROTOCOL, token: session.resumeToken }
      : { type: 'CH_JOIN', protocol: CH_PROTOCOL, pin: chOnline.pin, name: guestName });
-   } catch (_) {}
+   } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, resume ? 'CH_RESUME' : 'CH_JOIN'); }
   });
   conn.on('data', d => {
    if (chOnline !== session || !d || d.protocol !== CH_PROTOCOL) return;
-   if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (_) {} return; }
+   if (d.type === 'CH_PING') { try { conn.send({ type: 'CH_PONG', protocol: CH_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_PONG'); } return; }
    if (d.type === 'CH_PONG') return;
    if (d.type === 'CH_LEFT') {
     clearTimeout(joinT);
@@ -2139,7 +2139,7 @@ async function chShareCode(fromHostRoom = false) {
 setInterval(() => {
  if (app.hidden || !chOnline) return;
  for (const c of chOnline.conns) {
-  if (c && c.open) { try { c.send({ type: 'CH_PING', protocol: CH_PROTOCOL }); } catch (_) {} }
+  if (c && c.open) { try { c.send({ type: 'CH_PING', protocol: CH_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_PING'); } }
  }
 }, 8000);
 

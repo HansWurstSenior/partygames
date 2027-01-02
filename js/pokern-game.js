@@ -340,7 +340,7 @@ function pkLater(fn,ms){
 }
 function pkSendToHost(payload){
  if(pkOnline&&!pkOnline.isHost&&pkOnline.conns[0]?.open){
-  try{pkOnline.conns[0].send(payload);return true;}catch(_){return false;}
+  try{pkOnline.conns[0].send(payload);return true;}catch(err){window.PartygamesNet?.logSendError?.('pk',err,payload?.type);return false;}
  }
  return false;
 }
@@ -1604,7 +1604,7 @@ function pkBroadcastState(){
  pkOnline.conns.forEach((c,i)=>{
   if(c&&c.open&&!pkOnline.players[i+1]?.resumeUntil){
    const seatIdx=pkOnline.players[i+1]?.seatIdx??(i+1);
-   try{c.send({type:'PK_STATE',protocol:PK_PROTOCOL,state:sanitizePokerStateForViewer(g,seatIdx)});}catch(_){}
+   try{c.send({type:'PK_STATE',protocol:PK_PROTOCOL,state:sanitizePokerStateForViewer(g,seatIdx)});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_STATE');}
   }
  });
 }
@@ -1613,7 +1613,7 @@ function pkBroadcastLobby(){
  const list=pkOnline.players.map(p=>({name:p.name,ready:p.ready!==false}));
  pkOnline.conns.forEach((c,i)=>{
   if(c&&c.open&&!pkOnline.players[i+1]?.resumeUntil){
-   try{c.send({type:'PK_LOBBY',protocol:PK_PROTOCOL,idx:pkOnline.players[i+1].seatIdx??(i+1),resumeToken:pkOnline.players[i+1].resumeToken,roomCode:pkOnline.roomCode,pin:pkOnline.pin,hostName:pkOnline.hostName,players:list});}catch(_){}
+   try{c.send({type:'PK_LOBBY',protocol:PK_PROTOCOL,idx:pkOnline.players[i+1].seatIdx??(i+1),resumeToken:pkOnline.players[i+1].resumeToken,roomCode:pkOnline.roomCode,pin:pkOnline.pin,hostName:pkOnline.hostName,players:list});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_LOBBY');}
   }
  });
 }
@@ -1679,12 +1679,12 @@ async function pkCreateRoom(){
        count:pkOnline.players.length,
        started:!!g
       });
-     }catch(_){}
+     }catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_ROOM_INFO');}
      pkLater(()=>{if(!pkOnline?.conns.includes(conn)){try{conn.close();}catch(_){}}},3500);
      return;
     }
     if(d.type==='PK_PING'){
-     try{conn.send({type:'PK_PONG',protocol:PK_PROTOCOL});}catch(_){}
+     try{conn.send({type:'PK_PONG',protocol:PK_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_PONG');}
      return;
     }
     if(d.type==='PK_RESUME'){
@@ -1696,7 +1696,7 @@ async function pkCreateRoom(){
      seat.resumeUntil=0;
      pkOnline.conns[i-1]=conn;
      if(old&&old!==conn){old.intentionalClose=true;try{old.close();}catch(_){}}
-     try{conn.send({type:'PK_RESUMED',protocol:PK_PROTOCOL,idx:seat.seatIdx??i});}catch(_){}
+     try{conn.send({type:'PK_RESUMED',protocol:PK_PROTOCOL,idx:seat.seatIdx??i});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_RESUMED');}
      pkOnline.status=L('Spieler wieder verbunden.','Player reconnected.','Speler wieder verbunden.');
      if(g)pkSetGameNotice(pkOnline.status,'ok',4000);
      if(g)pkBroadcastState();else pkBroadcastLobby();
@@ -1704,12 +1704,12 @@ async function pkCreateRoom(){
     }
     if(d.type==='PK_JOIN'){
      if(pkOnline.conns.includes(conn)){if(!g)pkBroadcastLobby();return;}
-     if(pkOnline.conns.length>=7){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(_){}return;}
-     if(g){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(_){}return;}
-     const pkPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('pk',conn.peer,String(d.pin||'')===pkOnline.pin):{allowed:String(d.pin||'')===pkOnline.pin,locked:false,retryAfterSec:0};if(!pkPinChk.allowed){const wait=pkPinChk.retryAfterSec;const msg=pkPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,reason:pkPinChk.locked?'pin-locked':'pin',retryAfterSec:pkPinChk.locked?wait:0,msg});conn.close();}catch(_){}return;}
+     if(pkOnline.conns.length>=7){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Raum ist bereits voll (max. 8 Spieler).','Room is already full (max 8 players).','Ruum is bereits voll (max. 8 Speler).')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_ERR');}return;}
+     if(g){try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Partie läuft bereits.','Game already in progress.','Partie läuft bereits.')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_ERR');}return;}
+     const pkPinChk=window.PartygamesNet?.checkPinAttempt?window.PartygamesNet.checkPinAttempt('pk',conn.peer,String(d.pin||'')===pkOnline.pin):{allowed:String(d.pin||'')===pkOnline.pin,locked:false,retryAfterSec:0};if(!pkPinChk.allowed){const wait=pkPinChk.retryAfterSec;const msg=pkPinChk.locked?L('Zu viele falsche Zugangscodes. Bitte '+wait+' Sek. warten.','Too many wrong access codes. Please wait '+wait+'s.','To vele verkehrte Togangscodes. Bitte '+wait+' Sek. töven.'):L('Falscher Zugangscode.','Wrong access code.','Falscher Togangscode.');try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,reason:pkPinChk.locked?'pin-locked':'pin',retryAfterSec:pkPinChk.locked?wait:0,msg});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_ERR');}return;}
      const guestName=String(d.name||'').trim().slice(0,24)||('Spieler '+(pkOnline.players.length+1));
      if(pkOnline.players.some(pl=>String(pl.name||'').trim().toLocaleLowerCase()===guestName.toLocaleLowerCase())){
-      try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(_){}
+      try{conn.send({type:'PK_ERR',protocol:PK_PROTOCOL,msg:L('Dieser Name ist in der Lobby bereits vergeben. Bitte einen anderen Namen wählen.','That name is already taken in this lobby. Please pick another name.','Disse Naam is in de Lobby al vergeven. Bitte eenen annern Naam wählen.')});conn.close();}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_ERR');}
       return;
      }
      if(!pkOnline.conns.includes(conn))pkOnline.conns.push(conn);
@@ -1764,7 +1764,7 @@ async function pkCreateRoom(){
      if(g?.stage==='gameover'&&window.PartygamesCelebration)window.PartygamesCelebration.celebrate(app,['♠','♥','♦','♣']);
      }
      for(const rem of pkOnline.conns){
-      if(rem&&rem.open){try{rem.send({type:'PK_LEFT',protocol:PK_PROTOCOL,name:leftName,msg:note});}catch(_){}}
+      if(rem&&rem.open){try{rem.send({type:'PK_LEFT',protocol:PK_PROTOCOL,name:leftName,msg:note});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_LEFT');}}
      }
      if(!g)pkBroadcastLobby();
      render();
@@ -1827,7 +1827,7 @@ async function pkScanRooms(){
   parallel:2,
   onPeerCreated:p=>{if(pkOnline===session)session.peer=p;},
   parseReply:(d,code)=>d&&d.protocol===PK_PROTOCOL&&d.type==='PK_ROOM_INFO'
-   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Number(d.count)||1,started:!!d.started}
+   ?{slot:code,num:Number(code)-999,hostName:String(d.hostName||'Host').slice(0,24),count:Math.max(1,Math.min(8,Number.isInteger(Number(d.count))?Number(d.count):1)),started:!!d.started}
    :null,
   onState:(code,st,room)=>{
    if(pkOnline!==session)return;
@@ -1920,7 +1920,7 @@ async function pkJoinRoom(slot,pin,resume=null){
   }
   conn.on('open',()=>{
    if(pkOnline!==session||session.peer!==p)return;
-   try{conn.send(resume?{type:'PK_RESUME',protocol:PK_PROTOCOL,token:session.resumeToken}:{type:'PK_JOIN',protocol:PK_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(_){pkRetryGuest(session);return;}
+   try{conn.send(resume?{type:'PK_RESUME',protocol:PK_PROTOCOL,token:session.resumeToken}:{type:'PK_JOIN',protocol:PK_PROTOCOL,name:session.onlineName,pin:session.pin});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,resume?'PK_RESUME':'PK_JOIN');pkRetryGuest(session);return;}
    pkOnline.status=L('Mit Host verbunden – warte auf Lobby-Bestätigung …','Connected to host — waiting for lobby confirmation …','Mit Host verbunden – warte up Lobby-Bestätigung …');
    render();
   });
@@ -2055,10 +2055,10 @@ setInterval(()=>{
  if(!pkOnline||app.hidden)return;
  if(pkOnline.isHost){
   for(const c of pkOnline.conns){
-   if(c&&c.open){try{c.send({type:'PK_PING',protocol:PK_PROTOCOL});}catch(_){}}
+   if(c&&c.open){try{c.send({type:'PK_PING',protocol:PK_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_PING');}}
   }
  }else if(pkOnline.conns[0]?.open){
-  try{pkOnline.conns[0].send({type:'PK_PING',protocol:PK_PROTOCOL});}catch(_){}
+  try{pkOnline.conns[0].send({type:'PK_PING',protocol:PK_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_PING');}
  }
 },8000);
 
