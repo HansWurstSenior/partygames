@@ -33,6 +33,14 @@ JS_CONTRAST = """
 """
 
 
+def wait_menu_ready(page, timeout: int = 3000) -> None:
+    page.wait_for_selector("#screen-menu:not([inert]):not(.hidden)", timeout=timeout)
+
+
+def wait_language(page, lang: str, timeout: int = 5000) -> None:
+    page.wait_for_function("(expected) => window.gameLanguage === expected", arg=lang, timeout=timeout)
+
+
 def run(url: str, headed: bool) -> list[str]:
     failures, errors = [], []
     with sync_playwright() as p:
@@ -44,7 +52,7 @@ def run(url: str, headed: bool) -> list[str]:
             page.on("console", lambda m, w=width: errors.append(f"console.error@{w}px: {m.text}") if m.type == "error" else None)
 
             page.goto(url, wait_until="domcontentloaded")
-            page.wait_for_selector("#screen-menu", timeout=10000)
+            wait_menu_ready(page, timeout=10000)
             page.evaluate("document.documentElement.setAttribute('data-theme','dark')")
 
             # 1. All 10 games launch, show a heading, have no horizontal overflow and return cleanly
@@ -65,7 +73,7 @@ def run(url: str, headed: bool) -> list[str]:
                     page.evaluate("window.swimmingReturnToMenu?.()")
                 else:
                     page.evaluate("(sel) => document.querySelector(`${sel} button[id$='-exit']`)?.click()", app_sel)
-                page.wait_for_timeout(100)
+                wait_menu_ready(page)
 
             # 2. Backgammon & Schach learning-menu contrast checks
             page.evaluate("window.openBackgammon('tutorial')")
@@ -74,7 +82,7 @@ def run(url: str, headed: bool) -> list[str]:
                 if item["ratio"] < 4.5:
                     failures.append(f"Backgammon learn text contrast {item['ratio']:.2f}:1 at {width}px: {item['text']}")
             page.evaluate("document.getElementById('bg-exit')?.click()")
-            page.wait_for_timeout(100)
+            wait_menu_ready(page)
 
             page.evaluate("window.openSchach('tutorial')")
             page.wait_for_selector('#ch-app [data-ch="learn-open-beg"]', timeout=3000)
@@ -82,35 +90,44 @@ def run(url: str, headed: bool) -> list[str]:
                 if item["ratio"] < 4.5:
                     failures.append(f"Schach learn text contrast {item['ratio']:.2f}:1 at {width}px: {item['text']}")
             page.evaluate("document.getElementById('ch-exit')?.click()")
-            page.wait_for_timeout(100)
+            wait_menu_ready(page)
 
-            # 3. Secret Hitler rules & art dialog image loading
+            # 3. Secret Hitler rules & art dialog image loading (sheets live inside collapsed <details>)
             page.evaluate("window.openSecretHitlerRules?.()")
+            page.wait_for_selector("#sh-app details > summary", timeout=3000)
+            page.click("#sh-app details > summary")
             page.wait_for_selector('#sh-app [data-sh="art-fascistSheet"]', timeout=3000)
-            for art_act in ("art-fascistSheet", "art-liberalSheet", "art-roleSheet"):
+            for art_act, art_file in (
+                ("art-fascistSheet", "sh-fascist.webp"),
+                ("art-liberalSheet", "sh-liberal.webp"),
+                ("art-roleSheet", "sh-roles.webp"),
+            ):
                 page.click(f'#sh-app [data-sh="{art_act}"]')
                 page.wait_for_selector("#sh-art-dialog[open]", timeout=3000)
                 page.wait_for_function(
-                    "() => { const img = document.getElementById('sh-art-large'); return img && img.complete && img.naturalWidth > 0; }",
+                    "(fname) => { const img = document.getElementById('sh-art-large'); return img && (img.getAttribute('src') || '').endsWith(fname) && img.complete && img.naturalWidth > 0; }",
+                    arg=art_file,
                     timeout=5000,
                 )
                 page.click("#sh-art-close")
-                page.wait_for_timeout(80)
+                page.wait_for_selector("#sh-art-dialog:not([open])", state="attached", timeout=3000)
             page.evaluate("document.getElementById('sh-exit')?.click()")
-            page.wait_for_timeout(100)
+            wait_menu_ready(page)
 
-            # 4. Plattdeutsch exit label consistency in Kniffeln
+            # 4. Plattdeutsch exit label consistency in Kniffeln (async i18n load)
             page.evaluate("window.setLanguage?.('pd')")
-            page.wait_for_timeout(100)
+            wait_language(page, "pd")
+            page.wait_for_timeout(80)
             page.evaluate("window.openKniffeln('digital')")
             page.wait_for_selector("#kn-app:not([hidden])", timeout=3000)
             kn_exit_txt = page.locator("#kn-exit").inner_text().strip()
             if kn_exit_txt != "To’n Menü":
                 failures.append(f"kn-exit PD label mismatch at {width}px: got {kn_exit_txt!r}, expected 'To’n Menü'")
             page.evaluate("document.getElementById('kn-exit')?.click()")
-            page.wait_for_timeout(80)
+            wait_menu_ready(page)
             page.evaluate("window.setLanguage?.('de')")
-            page.wait_for_timeout(80)
+            wait_language(page, "de")
+            page.wait_for_timeout(60)
 
             # 5. update.html basic structure & layout check
             update_url = urljoin(url, "update.html")
