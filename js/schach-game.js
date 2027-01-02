@@ -2137,7 +2137,7 @@ async function chShareCode(fromHostRoom = false) {
 }
 
 setInterval(() => {
- if (app.hidden || !chOnline) return;
+ if (app.hidden || document.hidden || !chOnline) return;
  for (const c of chOnline.conns) {
   if (c && c.open) { try { c.send({ type: 'CH_PING', protocol: CH_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('ch', err, 'CH_PING'); } }
  }

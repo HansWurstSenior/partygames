@@ -3595,7 +3595,7 @@ async function bgShareCode(fromHostRoom = false) {
 }
 
 setInterval(() => {
- if (app.hidden || !bgOnline) return;
+ if (app.hidden || document.hidden || !bgOnline) return;
  for (const c of bgOnline.conns) {
   if (c && c.open) { try { c.send({ type: 'BG_PING', protocol: BG_PROTOCOL }); } catch (err) { window.PartygamesNet?.logSendError?.('bg', err, 'BG_PING'); } }
  }

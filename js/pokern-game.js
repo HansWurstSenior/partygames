@@ -2052,7 +2052,7 @@ async function pkCopyOnlineCode(fromHostRoom=false){
 }
 
 setInterval(()=>{
- if(!pkOnline||app.hidden)return;
+ if(!pkOnline||app.hidden||document.hidden)return;
  if(pkOnline.isHost){
   for(const c of pkOnline.conns){
    if(c&&c.open){try{c.send({type:'PK_PING',protocol:PK_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('pk',err,'PK_PING');}}

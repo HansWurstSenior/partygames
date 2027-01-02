@@ -2073,7 +2073,7 @@ function aiStep(){
  if(!best.cat){return}
  scoreCategoryDigital(best.cat);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isAITurn()&&!rolling&&!aiTimer)queueAI(300)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(knOnline&&!knOnline.isHost){knOnline.pingInFlightSeq=-1;knOnline.missedPongs=0;}if(isAITurn()&&!rolling&&!aiTimer)queueAI(300);}});
 
 function advanceTurn(){
  g.turnId++;g.manualBonusAdded=false;g.manualExtremeBonusAdded=false;
@@ -3107,7 +3107,7 @@ function knStartOnlineHostGame(){
  render(true);
 }
 setInterval(()=>{
- if(!knOnline||app.hidden)return;
+ if(!knOnline||app.hidden||document.hidden)return;
  if(knOnline.isHost){
   for(const c of knOnline.conns){
    if(c&&c.open){try{c.send({type:'KN_PING',protocol:KN_PROTOCOL});}catch(err){window.PartygamesNet?.logSendError?.('kn',err,'KN_PING');}}
