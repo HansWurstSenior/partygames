@@ -3278,7 +3278,7 @@ function render(focus=false){
  const diagBtn=document.getElementById('kn-net-diag-button');
  if(diagBtn){diagBtn.hidden=true;diagBtn.textContent=L('Netzwerkdiagnose','Network diagnostics','Nettwarkdiagnose');}
  document.getElementById('kn-rules-button').textContent=L('Spielregeln','Rules','Spölregeln');
- document.getElementById('kn-exit').textContent=L('Zum Menü','Main menu','Zum Menü');
+ document.getElementById('kn-exit').textContent=L('Zum Menü','Main menu','To’n Menü');
  app.dataset.navPage=g?'play':'setup';app.dataset.knVariant=knVariant;
 
  if(!g){

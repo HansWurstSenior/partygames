@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""End-to-end UI, button, layout & dark-mode test suite for Partygames PWA (Playwright)."""
+"""End-to-end UI, gameplay, dialog, lobby-badge, layout & dark-mode test suite for Partygames PWA (Playwright)."""
 import argparse
 import sys
-from pathlib import Path
 
 try:
     from playwright.sync_api import sync_playwright
@@ -14,6 +13,24 @@ except ImportError:
 def assert_no_horizontal_overflow(page, label: str) -> None:
     ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
     assert ov <= 2, f"[{label}] Horizontal overflow detected: {ov}px"
+
+
+def click_exit_to_menu(page, confirm_ok: bool = True) -> None:
+    exit_btn = page.locator("button:has-text('Zum Menü'), button:has-text('Main menu'), button:has-text('To’n Menü')").first
+    if exit_btn.is_visible():
+        exit_btn.click()
+        page.wait_for_timeout(120)
+    cfm = page.locator("#pg-confirm-dialog[open]")
+    if confirm_ok and cfm.count():
+        page.locator("#pg-cfm-ok").click()
+        page.wait_for_timeout(150)
+
+
+def open_menu_tab(page, panel_id: str) -> None:
+    tab = page.locator(f"button[aria-controls='{panel_id}']").first
+    if tab.count():
+        tab.click()
+        page.wait_for_timeout(80)
 
 
 def run_suite(url: str, headed: bool = False) -> list[str]:
@@ -32,7 +49,7 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
         page.goto(url, wait_until="networkidle")
         page.wait_for_timeout(300)
 
-        # 1. Main Menu & Global Controls (Theme, Language, Bell)
+        # 1. Main Menu & Global Controls (Theme, Language)
         assert_no_horizontal_overflow(page, "menu-default-portrait")
         page.click('button:has-text("Dark")')
         page.wait_for_timeout(120)
@@ -43,34 +60,24 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             page.wait_for_timeout(120)
             assert_no_horizontal_overflow(page, f"menu-dark-{lang_btn}")
 
-        # 2. All 10 Game Cards open & have working Rules + Return to Menu
+        # 2. All 10 Game Cards open cleanly & return to Menu
         game_panels = [
             "panel-hochstapler", "panel-werwolf", "panel-secret-hitler",
             "panel-meiern", "panel-perudo", "panel-schwimmen",
             "panel-kniffeln", "panel-pokern", "panel-schach", "panel-backgammon"
         ]
         for pid in game_panels:
-            tab = page.locator(f"button[aria-controls='{pid}']").first
-            if tab.count():
-                tab.click()
-                page.wait_for_timeout(80)
+            open_menu_tab(page, pid)
             card_btn = page.locator(f"#{pid} button.pg-action-primary").first
             if card_btn.count():
                 card_btn.click()
                 page.wait_for_timeout(150)
                 assert_no_horizontal_overflow(page, f"open-{pid}")
-                # Return to main menu if a back/exit button exists
-                exit_btn = page.locator("button:has-text('Zum Menü'), button:has-text('Main menu'), button:has-text('To’n Menü')").first
-                if exit_btn.is_visible():
-                    exit_btn.click()
-                    page.wait_for_timeout(150)
+                click_exit_to_menu(page)
 
-        # 3. Backgammon: Menu Stats button, Timed game + 10s delay, Dice swap, Confirm turn, Undo, Resign, Crown & Stats
-        page.locator("button[aria-controls='panel-backgammon']").first.click()
-        page.wait_for_timeout(80)
-
-        # Stats button on Backgammon panel header
-        page.click('#panel-backgammon button.pg-stats-trigger')
+        # 3. Backgammon: Menu Stats button, Timed game, Dice tray check, Resign & Landscape
+        open_menu_tab(page, "panel-backgammon")
+        page.click("#panel-backgammon button.pg-stats-trigger")
         page.wait_for_timeout(120)
         assert page.locator("#bg-stats-modal[open]").count() == 1, "Backgammon stats modal did not open"
         page.click("#bg-stats-close")
@@ -78,13 +85,10 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
 
         page.locator("#panel-backgammon button.pg-action-primary").first.click()
         page.wait_for_timeout(150)
-
-        # Start timed game with AI
         page.click('#bg-app button[data-bg="local-start"]')
         page.wait_for_timeout(250)
         assert_no_horizontal_overflow(page, "bg-game-portrait")
 
-        # Check board dice vs quick-confirm non-overlap & dark-mode rounded radius
         dice_box = page.locator("#bg-app .bg-board-dice .bg-dice-btn").first
         if dice_box.count():
             radius = dice_box.evaluate("el => getComputedStyle(el).borderRadius")
@@ -96,7 +100,6 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
                 if r1 and r2:
                     assert r1["x"] + r1["width"] <= r2["x"] + 2, f"Board dice ({r1}) overlaps quick-confirm ({r2})"
 
-        # Test Resign & Crown celebration + Stats button in banner
         page.click('#bg-app button[data-bg="resign"]')
         page.wait_for_timeout(120)
         confirm_ok = page.locator("dialog[open] button:has-text('Aufgeben'), dialog[open] button:has-text('Resign'), dialog[open] button:has-text('Upgeven')").last
@@ -104,14 +107,109 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             confirm_ok.click()
             page.wait_for_timeout(250)
 
-        # Landscape check on Backgammon
         page.set_viewport_size({"width": 844, "height": 390})
         page.wait_for_timeout(200)
         assert_no_horizontal_overflow(page, "bg-landscape")
         page.set_viewport_size({"width": 390, "height": 844})
         page.wait_for_timeout(150)
+        click_exit_to_menu(page)
 
-        # 4. Schach, Kniffeln, Meiern, Perudo, Poker, Schwimmen top-right stats triggers
+        # 4. Schwimmen: local start, rules modal, starter/action controls & leave confirm
+        open_menu_tab(page, "panel-schwimmen")
+        page.click("#btn-schwimmen-local")
+        page.wait_for_selector("#screen-setup-local:not(.hidden)", timeout=3000)
+        assert_no_horizontal_overflow(page, "swim-setup-local")
+        page.locator('#screen-setup-local button[onclick="openGameRules()"]').first.click()
+        page.wait_for_selector("#modal-game-rules:not(.hidden)", timeout=3000)
+        page.click("#btn-close-game-rules")
+        page.wait_for_timeout(100)
+        page.click('#screen-setup-local button[onclick="startLocalGame()"]')
+        page.wait_for_selector("#screen-game:not(.hidden)", timeout=3000)
+        page.wait_for_timeout(150)
+        starter_keep = page.locator("#starter-keep")
+        if starter_keep.is_visible():
+            starter_keep.click()
+            page.wait_for_timeout(150)
+        assert page.locator("#btn-pass").is_visible() and page.locator("#btn-knock").is_visible(), "Schwimmen action buttons missing"
+        assert page.locator("#btn-smart-swap").is_visible(), "Schwimmen smart-swap button missing"
+        assert_no_horizontal_overflow(page, "swim-game")
+        click_exit_to_menu(page)
+
+        # 5. Kniffeln: style modal, start, roll, score pick & exit confirmation
+        open_menu_tab(page, "panel-kniffeln")
+        page.click("#btn-kniffeln-digital")
+        page.wait_for_selector('#kn-app [data-kn="start"]', timeout=3000)
+        page.locator('#kn-app [data-kn="open-style"]').first.click()
+        page.wait_for_selector("#kn-style-modal[open]", timeout=3000)
+        page.click("#kn-style-close")
+        page.wait_for_timeout(100)
+        page.click('#kn-app [data-kn="start"]')
+        page.wait_for_selector('#kn-app [data-kn="roll"]', timeout=3000)
+        assert_no_horizontal_overflow(page, "kn-game")
+        page.click('#kn-app [data-kn="roll"]')
+        page.wait_for_selector("#kn-app button[data-kn-pick]:not([disabled])", timeout=5000)
+        page.locator("#kn-app button[data-kn-pick]:not([disabled])").first.click()
+        page.wait_for_timeout(200)
+        page.click("#kn-exit")
+        page.wait_for_selector("#pg-confirm-dialog[open]", timeout=3000)
+        page.click("#pg-cfm-ok")
+        page.wait_for_timeout(150)
+
+        # 6. Pokern: local start, human action button & exit confirmation
+        open_menu_tab(page, "panel-pokern")
+        page.click("#btn-pokern-local")
+        page.wait_for_selector('#pk-app [data-pk="local-start"]', timeout=3000)
+        page.click('#pk-app [data-pk="local-start"]')
+        page.wait_for_selector(
+            '#pk-app [data-pk="act-fold"], #pk-app [data-pk="act-check"], #pk-app [data-pk="act-call"], #pk-app [data-pk="act-raise"]',
+            timeout=8000,
+        )
+        assert_no_horizontal_overflow(page, "pk-game")
+        page.click("#pk-exit")
+        page.wait_for_selector("#pg-confirm-dialog[open]", timeout=3000)
+        page.click("#pg-cfm-ok")
+        page.wait_for_timeout(150)
+
+        # 7. Schach: style modal, local start, move e2->e4 & exit confirmation
+        open_menu_tab(page, "panel-schach")
+        page.click("#btn-schach-local")
+        page.wait_for_selector('#ch-app [data-ch="local-start"]', timeout=3000)
+        page.locator('#ch-app [data-ch="open-style"]').first.click()
+        page.wait_for_selector("#ch-style-modal[open]", timeout=3000)
+        page.click("#ch-style-close")
+        page.wait_for_timeout(100)
+        page.click('#ch-app [data-ch="local-start"]')
+        sq_e2 = page.locator('#ch-app button[data-ch="sq"][data-r="6"][data-c="4"]')
+        sq_e4 = page.locator('#ch-app button[data-ch="sq"][data-r="4"][data-c="4"]')
+        sq_e2.wait_for(timeout=3000)
+        assert_no_horizontal_overflow(page, "ch-game")
+        assert sq_e2.locator("svg").count() == 1, "Expected white pawn SVG on e2"
+        sq_e2.click()
+        page.wait_for_timeout(80)
+        sq_e4.click()
+        page.wait_for_timeout(180)
+        assert sq_e4.locator("svg").count() == 1 and sq_e2.locator("svg").count() == 0, "Pawn move e2->e4 did not update board"
+        page.click("#ch-exit")
+        page.wait_for_selector("#pg-confirm-dialog[open]", timeout=3000)
+        page.click("#pg-cfm-ok")
+        page.wait_for_timeout(150)
+
+        # 8. Online lobby footer badges outside the box (all 5 online games)
+        online_lobbies = [
+            ("schwimmen", "panel-schwimmen", "#btn-schwimmen-online", "#screen-setup-internet"),
+            ("kniffeln", "panel-kniffeln", "#btn-kniffeln-online", "#kn-app"),
+            ("pokern", "panel-pokern", "#btn-pokern-online", "#pk-app"),
+            ("schach", "panel-schach", "#btn-schach-online", "#ch-app"),
+            ("backgammon", "panel-backgammon", "#btn-backgammon-online", "#bg-app"),
+        ]
+        for key, panel_id, btn_sel, root_sel in online_lobbies:
+            open_menu_tab(page, panel_id)
+            page.click(btn_sel)
+            page.wait_for_selector(f"{root_sel} .pg-lobby-footer-row [data-pg-turn-status]", timeout=4000)
+            assert_no_horizontal_overflow(page, f"online-lobby-{key}")
+            click_exit_to_menu(page)
+
+        # 9. Shared top-right stats triggers
         for game_key, panel_id in [
             ("chess", "panel-schach"),
             ("kniffeln", "panel-kniffeln"),
@@ -120,12 +218,8 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             ("pokern", "panel-pokern"),
             ("schwimmen", "panel-schwimmen"),
         ]:
-            exit_btn = page.locator("button:has-text('Zum Menü'), button:has-text('Main menu'), button:has-text('To’n Menü')").first
-            if exit_btn.is_visible():
-                exit_btn.click()
-                page.wait_for_timeout(120)
-            page.locator(f"button[aria-controls='{panel_id}']").first.click()
-            page.wait_for_timeout(80)
+            click_exit_to_menu(page)
+            open_menu_tab(page, panel_id)
             trig = page.locator(f"#{panel_id} button.pg-stats-trigger").first
             assert trig.count() == 1, f"Missing top-right stats button in {game_key}"
             trig.click()
@@ -139,8 +233,6 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
     failures.extend(console_errors)
     failures.extend(page_errors)
     return failures
-
-
 
 
 def main() -> int:
