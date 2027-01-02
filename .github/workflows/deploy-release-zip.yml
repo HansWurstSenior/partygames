@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      run_ui_tests:
+        description: 'Playwright-UI-Tests (Chromium) zusätzlich ausführen'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   unpack-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -40,11 +45,44 @@ jobs:
         shell: python3 {0}
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          FORCE_UI_TESTS: ${{ inputs.run_ui_tests == true }}
         run: |
           import json, os, re, shutil, stat, subprocess, sys, tempfile, zipfile
           from pathlib import Path
 
           repo = Path(".").resolve()
+          force_ui_tests = os.environ.get("FORCE_UI_TESTS", "").strip().lower() == "true"
+
+          def write_outputs(pairs):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  for k, v in pairs.items():
+                      f.write(f"{k}={v}\n")
+
+          def prepare_ui_dir(source_root):
+              runner_temp = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir()))
+              ui_dir = runner_temp / "pg-ui-stage"
+              if ui_dir.exists():
+                  shutil.rmtree(ui_dir)
+              shutil.copytree(
+                  source_root,
+                  ui_dir,
+                  ignore=shutil.ignore_patterns(".git", ".github", "releases", "_site", "__pycache__", "*.pyc"),
+              )
+              # Fallback: UI-Testskripte aus dem Repo übernehmen, falls eine ältere ZIP sie nicht enthält
+              for script_name in ("ui_test.py", "ui_regression_test.py"):
+                  dst_script = ui_dir / "assets" / script_name
+                  fallback = repo / "assets" / script_name
+                  if not dst_script.is_file() and fallback.is_file():
+                      dst_script.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(fallback, dst_script)
+              # TURN-Worker nur in der isolierten Testkopie abschalten (verhindert CORS-/403-Fehler auf localhost)
+              (ui_dir / "ice-config.js").write_text(
+                  "window.PARTYGAMES_TURN_ENDPOINT = '';\n"
+                  "window.PARTYGAMES_TURN_TTL = 0;\n"
+                  "window.PARTYGAMES_ICE_SERVERS = [];\n",
+                  encoding="utf-8",
+              )
+              return ui_dir
 
           def run_cmd(cmd, label):
               print(f"--- {label} ---")
@@ -117,18 +155,32 @@ jobs:
           if not zips:
               print("Keine Release-ZIP in releases/ gefunden – führe Node-Prüfungen direkt auf main aus.")
               run_node_checks(repo, zip_path=None)
-              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-                  f.write("unpacked=false\n")
+              outputs = {"unpacked": "false", "full_tests": "true" if force_ui_tests else "false"}
+              if force_ui_tests:
+                  ui_dir = prepare_ui_dir(repo)
+                  outputs["ui_dir"] = str(ui_dir)
+                  print(f"Prüfmodus: vollständig (manuell angefordert) – Testkopie: {ui_dir}")
+              else:
+                  print("Prüfmodus: schnell")
+              write_outputs(outputs)
               sys.exit(0)
 
           def zip_sort_key(p):
               m = re.search(r"(\d+)\.(\d+)\.(\d+)", p.name)
+              is_major = 1 if re.search(r"-major\.zip$", p.name, flags=re.I) else 0
               if m:
-                  return (1, tuple(int(x) for x in m.groups()), p.stat().st_mtime, p.name)
-              return (0, (0, 0, 0), p.stat().st_mtime, p.name)
+                  return (1, tuple(int(x) for x in m.groups()), is_major, p.stat().st_mtime, p.name)
+              return (0, (0, 0, 0), is_major, p.stat().st_mtime, p.name)
 
           target_zip = sorted(zips, key=zip_sort_key)[-1]
+          is_major_zip = bool(re.search(r"-major\.zip$", target_zip.name, flags=re.I))
+          run_ui_tests = is_major_zip or force_ui_tests
           print(f"Verarbeite neueste ZIP: {target_zip.name} (gesamt: {len(zips)})")
+          if run_ui_tests:
+              reason = "-major.zip" if is_major_zip else "manuell angefordert"
+              print(f"Prüfmodus: vollständig inkl. Playwright/Chromium ({reason})")
+          else:
+              print("Prüfmodus: schnell (Node- & Integritätsprüfungen)")
 
           def has_live_turn_config(js_text):
               ep = re.search(r"PARTYGAMES_TURN_ENDPOINT\s*=\s*(['\"])(.*?)\1", js_text)
@@ -174,6 +226,7 @@ jobs:
 
           skip_names = {".DS_Store", "Thumbs.db"}
           protected_top = {".git", ".github", "releases", ".nojekyll", "_site"}
+          ui_dir = None
 
           with tempfile.TemporaryDirectory() as tmp:
               stage = Path(tmp) / "stage"
@@ -219,6 +272,10 @@ jobs:
 
               # Alle Prüfungen inkl. Node-Tests laufen auf stage/, bevor main verändert wird
               run_node_checks(stage, zip_path=target_zip)
+
+              # Isolierte Kopie für optionale Playwright-/Chromium-Tests sichern (vor dem Entfernen von stage/)
+              if run_ui_tests:
+                  ui_dir = prepare_ui_dir(stage)
 
               # Vorhandene Live-TURN-Konfiguration schützen, falls ZIP leere Vorlage liefert
               repo_ice = repo / "ice-config.js"
@@ -267,12 +324,64 @@ jobs:
               zp.unlink()
               print(f"Verarbeitete ZIP aus releases/ entfernt: {zp.name}")
 
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write("unpacked=true\n")
-              f.write(f"version={version}\n")
-              f.write(f"tag={tag}\n")
-              f.write(f"zip_asset={zip_asset}\n")
-              f.write(f"notes_file={notes_file}\n")
+          outputs = {
+              "unpacked": "true",
+              "full_tests": "true" if run_ui_tests else "false",
+              "version": version,
+              "tag": tag,
+              "zip_asset": str(zip_asset),
+              "notes_file": str(notes_file),
+          }
+          if ui_dir is not None:
+              outputs["ui_dir"] = str(ui_dir)
+          write_outputs(outputs)
+
+      - name: Playwright & Chromium installieren (nur bei -major.zip oder manuell)
+        if: steps.unpack.outputs.full_tests == 'true'
+        run: |
+          set -euo pipefail
+          PW_VENV="${RUNNER_TEMP}/pw-venv"
+          python3 -m venv "${PW_VENV}"
+          "${PW_VENV}/bin/pip" install --upgrade pip playwright
+          "${PW_VENV}/bin/python" -m playwright install --with-deps chromium
+
+      - name: Playwright-UI-Tests ausführen (nur bei -major.zip oder manuell)
+        if: steps.unpack.outputs.full_tests == 'true'
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          UI_DIR: ${{ steps.unpack.outputs.ui_dir }}
+        run: |
+          set -euo pipefail
+          PW_VENV="${RUNNER_TEMP}/pw-venv"
+          PW_PY="${PW_VENV}/bin/python"
+          HTTP_LOG="${RUNNER_TEMP}/pg-http.log"
+
+          test -d "${UI_DIR}"
+          test -f "${UI_DIR}/assets/ui_test.py"
+          test -f "${UI_DIR}/assets/ui_regression_test.py"
+
+          "${PW_PY}" -m http.server 4173 --bind 127.0.0.1 --directory "${UI_DIR}" >"${HTTP_LOG}" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "${SERVER_PID}" 2>/dev/null || true; rm -rf "${UI_DIR}" "${PW_VENV}"' EXIT
+
+          READY=0
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null 2>&1; then
+              READY=1
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "${READY}" -ne 1 ]; then
+            echo "Lokaler HTTP-Server auf 127.0.0.1:4173 nicht erreichbar:"
+            cat "${HTTP_LOG}" || true
+            exit 1
+          fi
+
+          echo "--- assets/ui_test.py (Playwright/Chromium) ---"
+          "${PW_PY}" "${UI_DIR}/assets/ui_test.py" --url http://127.0.0.1:4173/index.html
+          echo "--- assets/ui_regression_test.py (Playwright/Chromium) ---"
+          "${PW_PY}" "${UI_DIR}/assets/ui_regression_test.py" --url http://127.0.0.1:4173/index.html
 
       - name: Entpacktes Release committen & pushen
         if: steps.unpack.outputs.unpacked == 'true'
