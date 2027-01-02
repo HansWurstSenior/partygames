@@ -251,6 +251,8 @@ def run_suite(url: str, headed: bool = False) -> list[str]:
             open_menu_tab(page, panel_id)
             page.click(btn_sel)
             page.wait_for_selector(f"{root_sel} .pg-lobby-footer-row [data-pg-turn-status]", timeout=4000)
+            assert page.locator(f"{root_sel} .online-pin-diag-row .online-inline-diag-btn").count() == 0, f"Diag button left in PIN row for {key}"
+            assert page.locator(f"{root_sel} .pg-lobby-footer-row .online-inline-diag-btn").is_visible(), f"Diag button missing in footer row for {key}"
             assert_no_horizontal_overflow(page, f"online-lobby-{key}")
             click_exit_to_menu(page, exit_sel)
 
